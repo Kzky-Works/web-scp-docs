@@ -138,9 +138,10 @@
     const versions = { ...(route?.versions || {}) };
     if (!versions.PT && versions["PT/BR"]) versions.PT = versions["PT/BR"];
     const selected = preferredLanguage(versions);
+    // Same order as the link bridge and the app: preferred language, then English, then the original.
     const destination = safeURL(versions[selected])
-      || safeURL(route?.original?.url)
       || safeURL(versions.EN)
+      || safeURL(route?.original?.url)
       || fallback;
     if (!destination) throw new Error("No official article URL is available yet.");
 
@@ -150,7 +151,7 @@
       detail.textContent = "Tap below to open the installed app, or continue on the official wiki.";
     } else {
       status.textContent = "Opening the SCP article…";
-      detail.textContent = selected ? `Selected ${selected} from your language preference.` : "Opening the available original version.";
+      detail.textContent = selected ? `Selected ${selected} from your language preference.` : (safeURL(versions.EN) ? "Opening the English version." : "Opening the available original version.");
     }
     revealDestinations(destination, handoffParams);
   }

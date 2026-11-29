@@ -235,3 +235,12 @@ test("renders the five supplied SCP-020-IT versions and selects the Italian orig
   assert.equal(links.length, 5);
   assert.equal(links.find(link => link.textContent === "IT").href, originalURL);
 });
+
+test("falls back to English before the original, like the link bridge and the app (SCP-226-DE, RU reader)", async () => {
+  const englishURL = "https://scp-int.wikidot.com/scp-226-de";
+  const originalURL = "https://scp-wiki-de.wikidot.com/scp-226-de";
+  const result = await runRouter({search: "?id=0029ee5b0172d2fa577dc6e2", languages: ["ru-RU"],
+    route: {sourceURL: englishURL, original: {language: "DE", url: originalURL},
+      versions: {EN: englishURL, DE: originalURL}}});
+  assert.equal(result.elements.get("#open-web").href, englishURL);
+});
