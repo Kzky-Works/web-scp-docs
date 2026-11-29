@@ -131,6 +131,35 @@ class SharedArticleRouteTests(unittest.TestCase):
         )
         self.assertEqual(len(routes), 1)
 
+    def test_every_official_version_url_finds_the_same_versions(self) -> None:
+        english = "https://scp-int.wikidot.com/scp-226-de"
+        german = "https://scp-wiki-de.wikidot.com/scp-226-de"
+        routes = subject.build_routes({"entries": [{"sourceURL": english,
+            "original": {"language": "DE", "url": german},
+            "versions": [{"language": "EN", "url": english}, {"language": "DE", "url": german}]}]})
+        self.assertEqual(subject.add_version_aliases(routes), (1, 0))
+        for identifier, url in (("0029ee5b0172d2fa577dc6e2", english), ("3a43e279bcf034409628b31d", german)):
+            route = routes[identifier]
+            self.assertEqual(route["sourceURL"], url)
+            self.assertEqual(subject.route_id(route["sourceURL"]), identifier)
+            self.assertEqual(route["original"], {"language": "DE", "url": german})
+            self.assertEqual(route["versions"], {"EN": english, "DE": german})
+
+    def test_primary_route_wins_and_conflicting_aliases_are_dropped(self) -> None:
+        shared = "https://scp-jp.wikidot.com/scp-2470"
+        own = "https://scp-wiki-cn.wikidot.com/scp-2470"
+        routes = subject.build_routes({"entries": [
+            {"sourceURL": "https://scp-int.wikidot.com/scp-2470",
+             "versions": [{"language": "JP", "url": shared}]},
+            {"sourceURL": "https://scp-wiki.wikidot.com/scp-2470",
+             "versions": [{"language": "JP", "url": shared}, {"language": "CN", "url": own}]},
+            {"sourceURL": own, "versions": [{"language": "CN", "url": own}]},
+        ]})
+        primary = dict(routes[subject.route_id(own)])
+        self.assertEqual(subject.add_version_aliases(routes), (0, 1))
+        self.assertNotIn(subject.route_id(shared), routes)
+        self.assertEqual(routes[subject.route_id(own)], primary)
+
 
 if __name__ == "__main__":
     unittest.main()

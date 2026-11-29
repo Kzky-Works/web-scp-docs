@@ -92,6 +92,51 @@ def build_routes(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return routes
 
 
+def add_version_aliases(routes: dict[str, dict[str, Any]]) -> tuple[int, int]:
+    """Make every confirmed official version of a work reachable from its own URL.
+
+    The manifest keys a work by one registered URL (often the EN/INT copy), so a reader on the
+    original or another official translation found no route. Each alias key gets the same original
+    and version list, with ``sourceURL`` set to that version itself so the route ID check in the
+    app, the link bridge and the web router still holds. A primary route always wins over an
+    alias. When two different works claim the same version URL with different version lists, the
+    alias is dropped rather than guessed. Returns (aliases added, ambiguous URLs dropped).
+    """
+    aliases: dict[str, dict[str, Any]] = {}
+    ambiguous: set[str] = set()
+    for route in list(routes.values()):
+        candidates = set(route["versions"].values())
+        if route["original"]["url"]:
+            candidates.add(route["original"]["url"])
+        for url in sorted(candidates):
+            if not url or url == route["sourceURL"]:
+                continue
+            identifier = route_id(url)
+            if not identifier:
+                continue
+            primary = routes.get(identifier)
+            if primary is not None:
+                if primary["sourceURL"] != url:
+                    raise ValueError(f"route ID collision: {identifier}: {primary['sourceURL']} != {url}")
+                continue
+            if identifier in ambiguous:
+                continue
+            alias = {
+                "sourceURL": url,
+                "original": dict(route["original"]),
+                "versions": dict(route["versions"]),
+            }
+            existing = aliases.get(identifier)
+            if existing is not None:
+                if existing != alias:
+                    del aliases[identifier]
+                    ambiguous.add(identifier)
+                continue
+            aliases[identifier] = alias
+    routes.update(aliases)
+    return len(aliases), len(ambiguous)
+
+
 def add_catalog_routes(
     routes: dict[str, dict[str, Any]],
     catalog: dict[str, Any],
@@ -167,6 +212,8 @@ def main() -> int:
     if not isinstance(payload, dict):
         raise ValueError("translation manifest root must be an object")
     routes = build_routes(payload)
+    alias_count, ambiguous_count = add_version_aliases(routes)
+    print(f"OK: added {alias_count} official-version aliases; dropped {ambiguous_count} ambiguous URLs")
     if args.catalog is not None:
         with args.catalog.open(encoding="utf-8") as handle:
             catalog = json.load(handle)
