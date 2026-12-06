@@ -22,17 +22,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download current translation graph
+      - name: Fetch latest public SCP catalog
         run: >-
-          curl --fail --location --retry 3
-          --output "${RUNNER_TEMP}/manifest_daily_scp_translations.json"
-          https://raw.githubusercontent.com/Kzky-Works/data-scp-docs/main/list/en/manifest_daily_scp_translations.json
+          git clone --depth 1 --filter=blob:none
+          https://github.com/Kzky-Works/data-scp-docs.git
+          "${RUNNER_TEMP}/data-scp-docs"
 
-      - name: Verify the static router
+      - name: Rebuild daily fresh SCP feeds and home pages (all 17 locales)
+        run: |
+          python3 scripts/build_fresh_feed.py --data-root "${RUNNER_TEMP}/data-scp-docs/list"
+          python3 scripts/generate_pages.py --product-only
+
+      - name: Verify site tests and static scripts
         run: |
           python3 -m unittest discover -s tests -p 'test_*.py'
           node --check open/router.js
           node --check launch/launcher.js
+          node --check assets/fresh-feed.js
+          node --check assets/ads.js
           node --test tests/*_test.cjs
 
       - name: Assemble static site and route shards
@@ -40,7 +47,7 @@ jobs:
           mkdir -p "${RUNNER_TEMP}/site"
           tar --exclude=.git --exclude=.github --exclude=tests -cf - . | tar -xf - -C "${RUNNER_TEMP}/site"
           python3 scripts/build_shared_article_routes.py \
-            "${RUNNER_TEMP}/manifest_daily_scp_translations.json" \
+            "${RUNNER_TEMP}/data-scp-docs/list/en/manifest_daily_scp_translations.json" \
             "${RUNNER_TEMP}/site/routes" \
             --catalog assets/discovery-ja.json \
             --catalog-language JP

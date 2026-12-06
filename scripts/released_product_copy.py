@@ -202,13 +202,19 @@ def install(g):
         # Keep the existing search console in JA and existing hero in other locales.
         hero = old[: old.index("</section>") + len("</section>")]
         hero = hero.replace("13+", "16+")
+        from fresh_feed_ui import render_fresh_feed_section
+
+        fresh_feed = render_fresh_feed_section(lang)
         if lang == "ja":
             promo = interactive_tools_promo("ja")
+            lead_sections = hero + fresh_feed + promo
         elif lang == "en":
             promo = english_discovery_promo(g) + interactive_tools_promo("en")
+            lead_sections = hero + promo + fresh_feed
         else:
             promo = g["reading_home_promo"](lang)
-        g["INDEX"][lang]["body"] = hero + promo + media_showcase + mid_ad + current + bottom_ad + x_card + "</main>"
+            lead_sections = hero + fresh_feed + promo
+        g["INDEX"][lang]["body"] = lead_sections + media_showcase + mid_ad + current + bottom_ad + x_card + "</main>"
 
         if lang in g["FEATURES"]:
             kinds = ["home", "reader", "dossier", "search"]

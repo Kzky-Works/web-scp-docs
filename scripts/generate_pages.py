@@ -490,6 +490,11 @@ def layout(
     favicon = "assets/images/app-icon-6.0.0.png"
     use_sidebar = lang_code in SIDEBAR_LOCALES and page in SIDEBAR_PAGES
     page_script_tag = f'\n  <script src="{script}" defer></script>' if script else ""
+    rss_link_tag = ""
+    if page == "index" and lang_code == "en":
+        rss_link_tag = f'\n  <link rel="alternate" type="application/rss+xml" title="SCP Docs — New &amp; Daily SCP Picks" href="{BASE_URL}/feed.xml" />'
+    elif page == "index" and lang_code == "ja":
+        rss_link_tag = f'\n  <link rel="alternate" type="application/rss+xml" title="SCP Docs — 新着・今日のピックアップSCP" href="{BASE_URL}/feed-ja.xml" />'
     ads_head_tags = (
         f'\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'
         '\n  <script src="assets/ads.js" defer></script>'
@@ -523,7 +528,7 @@ def layout(
   <meta name="theme-color" content="#f4f0e6" />
   <link rel="icon" href="{favicon}" />
   <title>{escape(title)}</title>
-  <link rel="canonical" href="{page_url(page, lang_code)}" />
+  <link rel="canonical" href="{page_url(page, lang_code)}" />{rss_link_tag}
 {head_alternates(page)}
   <meta property="og:type" content="{og_type}" />
   <meta property="og:site_name" content="SCP Docs" />
@@ -3796,6 +3801,7 @@ def write_pages() -> None:
                 body=index["body"],
                 og_type="website",
                 image=True,
+                script="assets/fresh-feed.js",
             ),
             encoding="utf-8",
         )

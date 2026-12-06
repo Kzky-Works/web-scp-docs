@@ -1,0 +1,334 @@
+"""Localized 3-tab Fresh SCP Feed section renderer for all 17 home pages."""
+from __future__ import annotations
+
+import json
+from html import escape
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+FEED_PATH = ROOT / "assets" / "fresh-feed.json"
+
+UI_STRINGS: dict[str, dict[str, str]] = {
+    "en": {
+        "kicker": "DAILY ARCHIVE FEED",
+        "title": "New & Trending SCPs",
+        "lede": "Updated automatically every day from the public SCP catalog — discover newly posted articles, rising favorites, and today's rotated picks.",
+        "tab_new": "New Arrivals",
+        "tab_trending": "Trending",
+        "tab_daily": "Today's Pick",
+        "open_app": "Open in SCP Docs",
+        "read_wiki": "Official Wiki",
+        "more_link": "Browse all newest →",
+        "more_href": "discover.html?sort=newest",
+        "rss_href": "feed.xml",
+        "rss_label": "RSS",
+        "daily_note": "Rotates daily from highly rated catalog picks",
+    },
+    "ja": {
+        "kicker": "DAILY ARCHIVE FEED · 毎朝自動更新",
+        "title": "新着・話題のSCP",
+        "lede": "SCP-JP・翻訳SCP・SCP-INTの公開カタログから毎日自動更新。新着記事、最近評価が伸びている話題作、日替わりピックアップをすぐチェックできます。",
+        "tab_new": "新着SCP",
+        "tab_trending": "最近話題",
+        "tab_daily": "今日のピックアップ",
+        "open_app": "SCP Docsで開く",
+        "read_wiki": "公式Wikiで読む",
+        "more_link": "新着をすべて見る →",
+        "more_href": "discover-ja.html?sort=newest",
+        "rss_href": "feed-ja.xml",
+        "rss_label": "RSS",
+        "daily_note": "高評価カタログから毎日自動で入れ替わります",
+    },
+    "fr": {
+        "kicker": "FLUX QUOTIDIEN",
+        "title": "SCP récents et tendances",
+        "lede": "Mis à jour automatiquement chaque jour : nouvelles publications, articles populaires récents et sélections du jour.",
+        "tab_new": "Nouveautés",
+        "tab_trending": "Tendances",
+        "tab_daily": "Sélection du jour",
+        "open_app": "Ouvrir dans SCP Docs",
+        "read_wiki": "Wiki officiel",
+        "more_link": "Voir les collections →",
+        "more_href": "reading-fr.html",
+        "daily_note": "Renouvelé chaque jour automatiquement",
+    },
+    "ru": {
+        "kicker": "ЕЖЕДНЕВНАЯ ЛЕНТА",
+        "title": "Новые и популярные SCP",
+        "lede": "Обновляется автоматически каждый день: свежие статьи, набирающие рейтинг работы и ежедневная подборка.",
+        "tab_new": "Новинки",
+        "tab_trending": "В тренде",
+        "tab_daily": "Выбор дня",
+        "open_app": "Открыть в SCP Docs",
+        "read_wiki": "Официальная вики",
+        "more_link": "Подборки по темам →",
+        "more_href": "reading-ru.html",
+        "daily_note": "Обновляется каждый день автоматически",
+    },
+    "ko": {
+        "kicker": "DAILY ARCHIVE FEED · 매일 자동 업데이트",
+        "title": "신작 · 화제의 SCP",
+        "lede": "공개 SCP 카탈로그에서 매일 자동 업데이트됩니다. 새로 올라온 문서, 최근 주목받는 작품, 오늘의 추천을 바로 확인하세요.",
+        "tab_new": "신작 SCP",
+        "tab_trending": "최근 화제",
+        "tab_daily": "오늘의 픽",
+        "open_app": "SCP Docs에서 열기",
+        "read_wiki": "공식 위키",
+        "more_link": "테마별 추천 보기 →",
+        "more_href": "reading-ko.html",
+        "daily_note": "매일 자동으로 새로운 추천이 바뀝니다",
+    },
+    "es": {
+        "kicker": "BOLETÍN DIARIO",
+        "title": "SCP recientes y destacados",
+        "lede": "Actualizado automáticamente cada día: nuevas publicaciones, artículos en tendencia y selecciones del día.",
+        "tab_new": "Recientes",
+        "tab_trending": "Tendencias",
+        "tab_daily": "Selección de hoy",
+        "open_app": "Abrir en SCP Docs",
+        "read_wiki": "Wiki oficial",
+        "more_link": "Explorar colecciones →",
+        "more_href": "reading-es.html",
+        "daily_note": "Se renueva automáticamente cada día",
+    },
+    "pl": {
+        "kicker": "CODZIENNY PRZEGLĄD",
+        "title": "Nowe i popularne SCP",
+        "lede": "Aktualizowane automatycznie każdego dnia: nowe artykuły, zyskujące oceny teksty i codzienny wybór redakcyjny.",
+        "tab_new": "Nowości",
+        "tab_trending": "Na czasie",
+        "tab_daily": "Wybór dnia",
+        "open_app": "Otwórz w SCP Docs",
+        "read_wiki": "Oficjalna wiki",
+        "more_link": "Zobacz kolekcje →",
+        "more_href": "reading-pl.html",
+        "daily_note": "Zmienia się automatycznie każdego dnia",
+    },
+    "cs": {
+        "kicker": "DENNÍ PŘEHLED",
+        "title": "Nové a oblíbené SCP",
+        "lede": "Automaticky aktualizováno každý den: nové články, rostoucí tipy a dnešní výběr.",
+        "tab_new": "Novinky",
+        "tab_trending": "Trendy",
+        "tab_daily": "Výběr dne",
+        "open_app": "Otevřít v SCP Docs",
+        "read_wiki": "Oficiální wiki",
+        "more_link": "Tematické výběry →",
+        "more_href": "reading-cs.html",
+        "daily_note": "Každý den se automaticky obměňuje",
+    },
+    "de": {
+        "kicker": "TÄGLICHER ARCHIV-FEED",
+        "title": "Neue & angesagte SCPs",
+        "lede": "Täglich automatisch aktualisiert: neue Einträge, beliebte aktuelle Artikel und die Auswahl des Tages.",
+        "tab_new": "Neuheiten",
+        "tab_trending": "Angesagt",
+        "tab_daily": "Tagesauswahl",
+        "open_app": "In SCP Docs öffnen",
+        "read_wiki": "Offizielles Wiki",
+        "more_link": "Sammlungen ansehen →",
+        "more_href": "reading-de.html",
+        "daily_note": "Wechselt täglich automatisch",
+    },
+    "it": {
+        "kicker": "FEED GIORNALIERO",
+        "title": "SCP recenti e di tendenza",
+        "lede": "Aggiornato automaticamente ogni giorno: nuovi articoli, storie in crescita e selezioni del giorno.",
+        "tab_new": "Novità",
+        "tab_trending": "Di tendenza",
+        "tab_daily": "Scelta del giorno",
+        "open_app": "Apri in SCP Docs",
+        "read_wiki": "Wiki ufficiale",
+        "more_link": "Esplora raccolte →",
+        "more_href": "reading-it.html",
+        "daily_note": "Si aggiorna automaticamente ogni giorno",
+    },
+    "pt-BR": {
+        "kicker": "FEED DIÁRIO DO ARQUIVO",
+        "title": "SCPs novos e em alta",
+        "lede": "Atualizado automaticamente todos os dias: novidades, artigos em destaque recente e escolhas do dia.",
+        "tab_new": "Novidades",
+        "tab_trending": "Em alta",
+        "tab_daily": "Destaque do dia",
+        "open_app": "Abrir no SCP Docs",
+        "read_wiki": "Wiki oficial",
+        "more_link": "Ver coleções →",
+        "more_href": "reading-pt-br.html",
+        "daily_note": "Muda automaticamente todos os dias",
+    },
+    "th": {
+        "kicker": "อัปเดตรายวัน",
+        "title": "SCP มาใหม่และกำลังมาแรง",
+        "lede": "อัปเดตอัตโนมัติทุกวันจากแค็ตตาล็อก SCP: บทความใหม่ ผลงานยอดนิยมล่าสุด และบทความแนะนำประจำวัน",
+        "tab_new": "มาใหม่",
+        "tab_trending": "กำลังมาแรง",
+        "tab_daily": "แนะนำวันนี้",
+        "open_app": "เปิดใน SCP Docs",
+        "read_wiki": "วิกิทางการ",
+        "more_link": "ดูคอลเลกชันทั้งหมด →",
+        "more_href": "reading-th.html",
+        "daily_note": "เปลี่ยนรายการแนะนำอัตโนมัติทุกวัน",
+    },
+    "vi": {
+        "kicker": "CẬP NHẬT HẰNG NGÀY",
+        "title": "SCP mới & nổi bật",
+        "lede": "Tự động cập nhật mỗi ngày từ danh mục SCP: bài viết mới, tác phẩm được đánh giá cao gần đây và gợi ý hôm nay.",
+        "tab_new": "Mới nhất",
+        "tab_trending": "Nổi bật",
+        "tab_daily": "Gợi ý hôm nay",
+        "open_app": "Mở trong SCP Docs",
+        "read_wiki": "Wiki chính thức",
+        "more_link": "Xem tuyển tập →",
+        "more_href": "reading-vi.html",
+        "daily_note": "Tự động xoay vòng mỗi ngày",
+    },
+    "zh-Hans": {
+        "kicker": "每日档案动态",
+        "title": "最新与热门 SCP",
+        "lede": "每日从公开目录自动更新：最新发布的条目、近期高分佳作与每日精选推荐。",
+        "tab_new": "最新发布",
+        "tab_trending": "近期热门",
+        "tab_daily": "今日精选",
+        "open_app": "在 SCP Docs 中打开",
+        "read_wiki": "官方维基",
+        "more_link": "浏览主题选集 →",
+        "more_href": "reading-zh-hans.html",
+        "daily_note": "每日自动轮换高分推荐",
+    },
+    "zh-Hant": {
+        "kicker": "每日檔案動態",
+        "title": "最新與熱門 SCP",
+        "lede": "每日從公開目錄自動更新：最新發布條目、近期高分作品與今日精選推薦。",
+        "tab_new": "最新發布",
+        "tab_trending": "近期熱門",
+        "tab_daily": "今日精選",
+        "open_app": "在 SCP Docs 開啟",
+        "read_wiki": "官方維基",
+        "more_link": "瀏覽主題選集 →",
+        "more_href": "reading-zh-hant.html",
+        "daily_note": "每日自動輪替高分推薦",
+    },
+    "tr": {
+        "kicker": "GÜNLÜK ARŞİV AKIŞI",
+        "title": "Yeni ve Öne Çıkan SCP'ler",
+        "lede": "Her gün otomatik olarak güncellenir: yeni eklenenler, son dönemde yükselenler ve günün seçkisi.",
+        "tab_new": "Yeni Eklenenler",
+        "tab_trending": "Öne Çıkanlar",
+        "tab_daily": "Günün Seçkisi",
+        "open_app": "SCP Docs'ta aç",
+        "read_wiki": "Resmi Wiki",
+        "more_link": "Koleksiyonlara göz at →",
+        "more_href": "reading-tr.html",
+        "daily_note": "Her gün otomatik olarak yenilenir",
+    },
+    "id": {
+        "kicker": "PEMBARUAN ARSIP HARIAN",
+        "title": "SCP Baru & Populer",
+        "lede": "Diperbarui otomatis setiap hari dari katalog publik: artikel terbaru, pilihan populer terkini, dan rekomendasi hari ini.",
+        "tab_new": "Terbaru",
+        "tab_trending": "Populer",
+        "tab_daily": "Pilihan Hari Ini",
+        "open_app": "Buka di SCP Docs",
+        "read_wiki": "Wiki Resmi",
+        "more_link": "Lihat koleksi →",
+        "more_href": "reading-id.html",
+        "daily_note": "Berganti otomatis setiap hari",
+    },
+}
+
+
+def _load_feed() -> dict[str, Any]:
+    if not FEED_PATH.exists():
+        return {"updatedDate": "", "locales": {}}
+    return json.loads(FEED_PATH.read_text(encoding="utf-8"))
+
+
+def _render_card(item: dict[str, Any], ui: dict[str, str], *, is_daily: bool = False) -> str:
+    f = escape
+    code = item["code"]
+    title = item["title"]
+    show_code = code.lower() not in title.lower()
+    display_heading = f"{code} — {title}" if show_code else title
+
+    badges = [f'<span class="fresh-kind">{f(item["kind"])}</span>']
+    if item.get("objectClass"):
+        badges.append(f'<span class="fresh-class">{f(item["objectClass"].capitalize())}</span>')
+
+    right_meta: list[str] = []
+    if item.get("score") is not None:
+        right_meta.append(f'<span class="fresh-score">+{int(item["score"])}</span>')
+    if item.get("date") and not is_daily:
+        right_meta.append(f'<time datetime="{f(item["date"])}">{f(item["date"])}</time>')
+
+    tags_html = ""
+    if item.get("tags"):
+        chips = "".join(f"<span>{f(tag)}</span>" for tag in item["tags"][:3])
+        tags_html = f'<div class="fresh-tags">{chips}</div>'
+
+    return f"""            <article class="fresh-card{' fresh-card-daily' if is_daily else ''}">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges">{"".join(badges)}</div>
+                <div class="fresh-stats">{"".join(right_meta)}</div>
+              </div>
+              <h3 class="fresh-card-title"><a href="{f(item['url'])}" target="_blank" rel="noopener noreferrer">{f(display_heading)}</a></h3>
+              {tags_html}
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="{f(item['openUrl'])}">{f(ui['open_app'])}</a>
+                <a class="fresh-action-wiki" href="{f(item['url'])}" target="_blank" rel="noopener noreferrer">{f(ui['read_wiki'])} ↗</a>
+              </div>
+            </article>"""
+
+
+def render_fresh_feed_section(lang: str) -> str:
+    feed_doc = _load_feed()
+    locale_data = feed_doc.get("locales", {}).get(lang)
+    if not locale_data:
+        return ""
+    ui = UI_STRINGS.get(lang, UI_STRINGS["en"])
+    f = escape
+    updated_date = locale_data.get("updatedDate") or feed_doc.get("updatedDate") or ""
+    date_badge = f" · {f(updated_date)}" if updated_date else ""
+
+    rss_link = ""
+    if ui.get("rss_href"):
+        rss_link = f'<a class="fresh-rss-link" href="{f(ui["rss_href"])}">RSS</a>'
+
+    new_cards = "\n".join(_render_card(item, ui) for item in locale_data.get("new", []))
+    trend_cards = "\n".join(_render_card(item, ui) for item in locale_data.get("trending", []))
+    daily_cards = "\n".join(_render_card(item, ui, is_daily=True) for item in locale_data.get("daily", []))
+
+    return f"""      <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
+        <div class="fresh-feed-head">
+          <div>
+            <p class="section-label">{f(ui['kicker'])}{date_badge}</p>
+            <h2 id="fresh-feed-title" class="section-title-lg">{f(ui['title'])}</h2>
+            <p class="fresh-feed-lede">{f(ui['lede'])}</p>
+          </div>
+          <div class="fresh-feed-links">
+            {rss_link}
+            <a class="fresh-more-link" href="{f(ui['more_href'])}">{f(ui['more_link'])}</a>
+          </div>
+        </div>
+        <div class="fresh-tabs" role="tablist" aria-label="{f(ui['title'])}">
+          <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">{f(ui['tab_new'])}</button>
+          <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">{f(ui['tab_trending'])}</button>
+          <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">{f(ui['tab_daily'])}</button>
+        </div>
+        <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
+          <div class="fresh-grid">
+{new_cards}
+          </div>
+        </div>
+        <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
+          <div class="fresh-grid">
+{trend_cards}
+          </div>
+        </div>
+        <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
+          <p class="fresh-daily-note">{f(ui['daily_note'])} ({f(updated_date)})</p>
+          <div class="fresh-grid fresh-grid-daily">
+{daily_cards}
+          </div>
+        </div>
+      </section>"""

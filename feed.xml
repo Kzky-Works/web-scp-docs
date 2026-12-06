@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SCP Docs — New &amp; Daily SCP Picks</title>
+    <link>https://scpdocs.link/</link>
+    <atom:link href="https://scpdocs.link/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Daily updated new arrivals and featured SCP articles from SCP Docs.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 07 Dec 2026 08:10:15 +0900</lastBuildDate>
+    <item>
+      <title>SCP-9496 — Up Helly Aa: You Know You Want It</title>
+      <link>https://scpdocs.link/open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng</link>
+      <guid isPermaLink="false">en:scp-9496</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate>
+      <description>SCP · +18 — https://scp-wiki.wikidot.com/scp-9496</description>
+    </item>
+    <item>
+      <title>SCP-9488 — Time Out</title>
+      <link>https://scpdocs.link/open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA</link>
+      <guid isPermaLink="false">en:scp-9488</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0900</pubDate>
+      <description>SCP · +5 — https://scp-wiki.wikidot.com/scp-9488</description>
+    </item>
+    <item>
+      <title>SCP-9362 — When It Reaches</title>
+      <link>https://scpdocs.link/open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg</link>
+      <guid isPermaLink="false">en:scp-9362</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0900</pubDate>
+      <description>SCP · +8 — https://scp-wiki.wikidot.com/scp-9362</description>
+    </item>
+    <item>
+      <title>SCP-9420 — That Was Not the Wind</title>
+      <link>https://scpdocs.link/open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA</link>
+      <guid isPermaLink="false">en:scp-9420</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0900</pubDate>
+      <description>SCP · +14 — https://scp-wiki.wikidot.com/scp-9420</description>
+    </item>
+    <item>
+      <title>bistro-bundle — Bistro Bundle</title>
+      <link>https://scpdocs.link/open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl</link>
+      <guid isPermaLink="false">en:bistro-bundle</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0900</pubDate>
+      <description>Tale · +7 · doctor-kondraki, draven-kondraki, researcher-talloran — https://scp-wiki.wikidot.com/bistro-bundle</description>
+    </item>
+    <item>
+      <title>holy-fire — Holy Fire</title>
+      <link>https://scpdocs.link/open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU</link>
+      <guid isPermaLink="false">en:holy-fire</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0900</pubDate>
+      <description>Tale · +12 · doctor-everwood, researcher-rex, samara-maclear — https://scp-wiki.wikidot.com/holy-fire</description>
+    </item>
+    <item>
+      <title>SCP-2095 — The Siege of Gyaros</title>
+      <link>https://scpdocs.link/open/?id=a55fcdcd03094550302f422a&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtMjA5NQ</link>
+      <guid isPermaLink="false">en:scp-2095</guid>
+      <pubDate>Wed, 15 Apr 2026 00:00:00 +0900</pubDate>
+      <description>SCP · Safe · +485 · archaeological, biological, building — https://scp-wiki.wikidot.com/scp-2095</description>
+    </item>
+    <item>
+      <title>SCP-9766 — Jesus Christ Without Arms.</title>
+      <link>https://scpdocs.link/open/?id=ccfbf3e38b5d823f098d41df&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTc2Ng</link>
+      <guid isPermaLink="false">en:scp-9766</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 +0900</pubDate>
+      <description>SCP · Esoteric-class · +30 · artistic, autonomous, extraterrestrial — https://scp-wiki.wikidot.com/scp-9766</description>
+    </item>
+    <item>
+      <title>dead-thing — There's a dead thing at the end of the hall.</title>
+      <link>https://scpdocs.link/open/?id=d07470b6828d8a97a24a55cb&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9kZWFkLXRoaW5n</link>
+      <guid isPermaLink="false">en:dead-thing</guid>
+      <pubDate>Thu, 28 Mar 2024 00:00:00 +0900</pubDate>
+      <description>Tale · +81 · creepypasta, horror — https://scp-wiki.wikidot.com/dead-thing</description>
+    </item>
+  </channel>
+</rss>
