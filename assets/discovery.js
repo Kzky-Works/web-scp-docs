@@ -150,6 +150,47 @@ if (typeof document !== "undefined") {
     const form = document.querySelector("#catalog-search");
     if (!form) return;
 
+    const main = document.querySelector("main[data-discovery-locale]") || document.documentElement;
+    const rawLocale = String(main.dataset?.discoveryLocale || document.documentElement.lang || "ja").toLowerCase();
+    const locale = rawLocale.startsWith("en") ? "en" : "ja";
+    const catalogPath = main.dataset?.discoveryCatalog || (locale === "en" ? "assets/discovery-en.json" : "assets/discovery-ja.json");
+    const numberLocale = locale === "en" ? "en-US" : "ja-JP";
+
+    const UI = {
+      ja: {
+        chars: count => `${count.toLocaleString("ja-JP")}文字`,
+        noTags: "一致するタグがありません。",
+        tagsPartial: (total, visible) => `${total.toLocaleString("ja-JP")}タグ中、${visible.toLocaleString("ja-JP")}タグを表示`,
+        tagsAll: total => `${total.toLocaleString("ja-JP")}タグを表示`,
+        showMoreTags: "さらに表示",
+        showAllTags: "すべてのタグを見る",
+        openApp: "SCP Docsで開く",
+        openOfficial: "公式Wikiで読む ↗",
+        prev: "前へ",
+        next: "次へ",
+        noResults: "条件に合う記事が見つかりませんでした。検索語や条件を減らしてみてください。",
+        resultsRange: (total, first, last) => `${total.toLocaleString("ja-JP")}件中 ${first.toLocaleString("ja-JP")}〜${last.toLocaleString("ja-JP")}件を表示`,
+        loadError: "記事カタログを読み込めませんでした。時間をおいて再読み込みしてください。",
+        tagLoadError: "タグ一覧を読み込めませんでした。時間をおいて再読み込みしてください。",
+      },
+      en: {
+        chars: count => `${count.toLocaleString("en-US")} chars`,
+        noTags: "No matching tags found.",
+        tagsPartial: (total, visible) => `Showing ${visible.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} tags`,
+        tagsAll: total => `Showing ${total.toLocaleString("en-US")} tags`,
+        showMoreTags: "Show more",
+        showAllTags: "Show all tags",
+        openApp: "Open in SCP Docs",
+        openOfficial: "Read on Official Wiki ↗",
+        prev: "Previous",
+        next: "Next",
+        noResults: "No matching articles found. Try broadening your search or clearing a filter.",
+        resultsRange: (total, first, last) => `Showing ${first.toLocaleString("en-US")}–${last.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} articles`,
+        loadError: "Could not load the article catalog. Please reload and try again.",
+        tagLoadError: "Could not load the tag directory. Please reload and try again.",
+      },
+    }[locale];
+
     const query = document.querySelector("#catalog-query");
     const kind = document.querySelector("#filter-kind");
     const objectClass = document.querySelector("#filter-object-class");
@@ -206,7 +247,7 @@ if (typeof document !== "undefined") {
     function detail(article) {
       const parts = [article.kind];
       if (article.objectClass) parts.push(article.objectClass);
-      if (article.characters) parts.push(`${Number(article.characters).toLocaleString("ja-JP")}文字`);
+      if (article.characters) parts.push(UI.chars(Number(article.characters)));
       parts.push(formatScore(article.score));
       return parts.join(" · ");
     }
@@ -224,8 +265,8 @@ if (typeof document !== "undefined") {
       const needle = SCPDocsSearch.normalize(tagFilter.value);
       const filtered = tags.filter(tag => !needle || SCPDocsSearch.normalize(tag.label).includes(needle));
       const sorted = [...filtered].sort((left, right) => {
-        if (!showAllTags && !needle) return right.count - left.count || left.label.localeCompare(right.label, "ja");
-        return left.label.localeCompare(right.label, "ja");
+        if (!showAllTags && !needle) return right.count - left.count || left.label.localeCompare(right.label, locale);
+        return left.label.localeCompare(right.label, locale);
       });
       const visible = sorted.slice(0, tagLimit);
       const chips = visible.map(tag => {
@@ -237,21 +278,21 @@ if (typeof document !== "undefined") {
         label.textContent = tag.label;
         const count = document.createElement("span");
         count.className = "tag-directory-count";
-        count.textContent = tag.count.toLocaleString("ja-JP");
+        count.textContent = tag.count.toLocaleString(numberLocale);
         button.append(label, count);
         button.addEventListener("click", () => applyTag(tag.label));
         return button;
       });
       tagList.replaceChildren(...chips);
       if (filtered.length === 0) {
-        tagStatus.textContent = "一致するタグがありません。";
+        tagStatus.textContent = UI.noTags;
       } else if (visible.length < filtered.length) {
-        tagStatus.textContent = `${filtered.length.toLocaleString("ja-JP")}タグ中、${visible.length.toLocaleString("ja-JP")}タグを表示`;
+        tagStatus.textContent = UI.tagsPartial(filtered.length, visible.length);
       } else {
-        tagStatus.textContent = `${filtered.length.toLocaleString("ja-JP")}タグを表示`;
+        tagStatus.textContent = UI.tagsAll(filtered.length);
       }
       tagShowAll.hidden = visible.length >= filtered.length;
-      tagShowAll.textContent = showAllTags || needle ? "さらに表示" : "すべてのタグを見る";
+      tagShowAll.textContent = showAllTags || needle ? UI.showMoreTags : UI.showAllTags;
       activeTag.hidden = !state.tag;
       activeTagName.textContent = state.tag;
     }
@@ -292,7 +333,7 @@ if (typeof document !== "undefined") {
         const app = document.createElement("a");
         app.className = "pill pill-primary";
         app.href = appURL(article);
-        app.textContent = "SCP Docsで開く";
+        app.textContent = UI.openApp;
         app.addEventListener("click", event => openInstalledApp(event, article));
         actions.append(app);
       }
@@ -301,7 +342,7 @@ if (typeof document !== "undefined") {
       official.href = article.url;
       official.target = "_blank";
       official.rel = "noopener noreferrer";
-      official.textContent = "公式Wikiで読む ↗";
+      official.textContent = UI.openOfficial;
       actions.append(official);
 
       card.append(heading, title, tags, actions);
@@ -327,13 +368,13 @@ if (typeof document !== "undefined") {
         pagination.replaceChildren();
         return;
       }
-      const items = [pageButton("前へ", Math.max(1, state.page - 1), state.page === 1)];
+      const items = [pageButton(UI.prev, Math.max(1, state.page - 1), state.page === 1)];
       const start = Math.max(1, Math.min(state.page - 2, totalPages - 4));
       const end = Math.min(totalPages, start + 4);
       for (let page = start; page <= end; page += 1) {
         items.push(pageButton(String(page), page, false, page === state.page));
       }
-      items.push(pageButton("次へ", Math.min(totalPages, state.page + 1), state.page === totalPages));
+      items.push(pageButton(UI.next, Math.min(totalPages, state.page + 1), state.page === totalPages));
       pagination.replaceChildren(...items);
     }
 
@@ -368,12 +409,12 @@ if (typeof document !== "undefined") {
       updateURL(push);
 
       if (matched.length === 0) {
-        status.textContent = "条件に合う記事が見つかりませんでした。検索語や条件を減らしてみてください。";
+        status.textContent = UI.noResults;
         return;
       }
       const first = start + 1;
       const last = start + visible.length;
-      status.textContent = `${matched.length.toLocaleString("ja-JP")}件中 ${first.toLocaleString("ja-JP")}〜${last.toLocaleString("ja-JP")}件を表示`;
+      status.textContent = UI.resultsRange(matched.length, first, last);
     }
 
     function readControls() {
@@ -392,7 +433,7 @@ if (typeof document !== "undefined") {
 
     async function start() {
       try {
-        const response = await fetch("assets/discovery-ja.json", { cache: "no-cache" });
+        const response = await fetch(catalogPath, { cache: "no-cache" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
         catalog = (Array.isArray(payload.articles) ? payload.articles : []).map(article => ({
@@ -406,8 +447,8 @@ if (typeof document !== "undefined") {
         presetButtons.forEach(button => { button.disabled = false; });
         render();
       } catch (_) {
-        status.textContent = "記事カタログを読み込めませんでした。時間をおいて再読み込みしてください。";
-        tagStatus.textContent = "タグ一覧を読み込めませんでした。時間をおいて再読み込みしてください。";
+        status.textContent = UI.loadError;
+        tagStatus.textContent = UI.tagLoadError;
       }
     }
 

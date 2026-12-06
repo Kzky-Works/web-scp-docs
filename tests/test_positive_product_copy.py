@@ -12,10 +12,11 @@ class PositiveProductCopyTests(unittest.TestCase):
             *ROOT.glob("features*.html"),
             *ROOT.glob("terms*.html"),
             *ROOT.glob("rating-safety*.html"),
+            ROOT / "discover.html",
             ROOT / "discover-ja.html",
         ]
         self.assertEqual(len(list(ROOT.glob("index*.html"))), 17)
-        self.assertEqual(len(pages), 40)
+        self.assertEqual(len(pages), 41)
 
         banned = (
             "unofficial", "not an official", "not provided or endorsed", "not affiliated",

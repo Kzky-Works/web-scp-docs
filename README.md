@@ -20,7 +20,7 @@
 | 機能紹介（韓国語） | `.../features-ko.html` | 韓国語版機能紹介 |
 | 機能紹介（スペイン語） | `.../features-es.html` | スペイン語版機能紹介 |
 | 機能紹介（ポーランド語） | `.../features-pl.html` | ポーランド語版機能紹介 |
-| App Store | `https://apps.apple.com/jp/app/scp-docs/id6765882660` | 公開中の iOS アプリページ |
+| App Store | `https://apps.apple.com/app/scp-docs/id6765882660` | 公開中の iOS アプリページ（地域中立URL） |
 | プライバシー（英語・既定） | `.../privacy.html` | **App Store Connect の Privacy Policy URL** 候補 |
 | プライバシー（日本語） | `.../privacy-ja.html` | 日本語版プライバシーポリシー |
 | プライバシー（フランス語） | `.../privacy-fr.html` | フランス語版プライバシーポリシー |
@@ -80,10 +80,10 @@
 python3 scripts/generate_pages.py --product-only
 ```
 
-日本語の「記事を探す」は、隣接する公開データリポジトリの JP カタログから軽量スナップショットを生成する。本文は含めず、タイトル、公式URL、タグ、文字数、Wiki評価だけを利用する。
+日英の「記事を探す（`discover.html` / `discover-ja.html`）」は、隣接する公開データリポジトリの EN・JP カタログから軽量スナップショット（`assets/discovery-en.json` / `assets/discovery-ja.json`）を生成する。本文は含めず、タイトル、公式URL、タグ、文字数、Wiki評価だけを利用する。
 
 ```bash
-python3 scripts/build_discovery_catalog.py
+python3 scripts/build_discovery_catalog.py --lang all
 ```
 
 「テーマで読む」は全17言語に独立ページを持つ。日本語以外の選集データは、隣接する `data-scp-docs/list/*` の各支部カタログから生成し、言語ごとに異なるテーマ順・原創作・翻訳・Tales・Canon・GoI・新着を使う。1テーマは10〜20件に収める。
@@ -156,8 +156,8 @@ GitHub **Settings → Pages → Build and deployment → Source**: **GitHub Acti
 
 `scpdocs_admin@proton.me` または `@SCPdocs` を変えるときは、各 HTML のフッターと `support.html` を置換後、`git push`。
 
-## 6.0.2 紹介文と編集選書（2026-10-10）
+## 6.2.0 紹介文・英語版記事検索・メディア刷新（2026-12-06）
 
-公開紹介文は `scripts/released_product_copy.{py,json}` に集約する。17 UI/サイト言語と19地域別ASC文面を区別し、開発中の6.1.0機械翻訳を公開機能へ加えない。`--product-only` は独立して更新されたprivacy/termsを保持する。共有の説明は5内容項目、プレビュー、4共有方法、カード・投稿編集入口を扱う。無料保存上限はお気に入り20／後で読む100、Premiumに購読上限なし（安全上限各10,000）。
+公開紹介文は `scripts/released_product_copy.{py,json}` と `scripts/release_620_copy.json` に集約する。17 UI/サイト言語すべてで 6.2.0 の内容（24,000+記事、全17支部のアプリ内翻訳、5種類のスキン［ライト・ダーク・セピア・Sigma-9・機密書類］、ホーム画面カスタマイズ、初回チュートリアル）、6.2.0 スクリーンショット（全17言語のホーム＋主要7言語の4画面）、`press/` のツアー動画・翻訳比較画像、地域中立 App Store URL、および `@SCPdocs` X Spotlight 導線を反映した。英語版の記事検索ページ（`discover.html` / `assets/discovery-en.json`）を追加し、日英相互切替に対応している。`--product-only` は独立して更新された privacy/terms を保持する。無料保存上限はお気に入り20／後で読む100、Premiumに購読上限なし（安全上限各10,000）。
 
 日本語の編集選書は `assets/recommendations-ja.json` を直接更新して既存readingページへ公開する。新テーマ「食べもの・飲みもの」は10件、既存テーマとの作品重複0。任意の `articleNotes` はネタバレを避けた推薦理由・確認済み原作者・原作URL・本文ライセンスを表示する。カタログや本文の大量再収集は不要。他言語の自動選書や毎朝Spotlightとは別運用。正規の既存main push→Pagesを利用する。

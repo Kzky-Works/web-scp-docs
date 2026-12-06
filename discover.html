@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Search 20,000+ English SCP articles, SCP-INT translations, Tales, Canons, and GoIs by number, title, tag, Object Class, length, and Wiki score." />
+  <meta name="theme-color" content="#f4f0e6" />
+  <link rel="icon" href="assets/images/app-icon-6.0.0.png" />
+  <title>Search SCP Articles — SCP Docs</title>
+  <link rel="canonical" href="https://scpdocs.link/discover.html" />
+  <link rel="alternate" hreflang="en" href="https://scpdocs.link/discover.html" />
+  <link rel="alternate" hreflang="ja" href="https://scpdocs.link/discover-ja.html" />
+  <link rel="alternate" hreflang="x-default" href="https://scpdocs.link/discover.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SCP Docs" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:title" content="Search SCP Articles — SCP Docs" />
+  <meta property="og:description" content="Search 20,000+ English SCP articles, SCP-INT translations, Tales, Canons, and GoIs by number, title, tag, Object Class, length, and Wiki score." />
+  <meta property="og:url" content="https://scpdocs.link/discover.html" />
+  <meta property="og:image" content="https://scpdocs.link/assets/images/home-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://scpdocs.link/assets/images/home-en.png" />
+  <meta name="twitter:title" content="Search SCP Articles — SCP Docs" />
+  <meta name="twitter:description" content="Search 20,000+ English SCP articles, SCP-INT translations, Tales, Canons, and GoIs by number, title, tag, Object Class, length, and Wiki score." />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/analytics.js?v=20260831-1" defer></script>
+  <script src="assets/discovery.js" defer></script>
+</head>
+
+<body>
+  <div class="layout-wide">
+    <header class="terminal-header">
+      <div class="terminal-header-inner">
+        <div class="site-brand-block">
+          <a class="site-brand" href="index.html" aria-label="SCP Docs">
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="48" height="48" />
+            <span class="site-brand-copy">
+              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
+              <span class="site-brand-tagline">READER / CATALOG</span>
+            </span>
+          </a>
+          <h1 class="visually-hidden">SCP Docs</h1>
+        </div>
+        <div class="terminal-header-actions">
+          <details class="language-menu">
+            <summary>Language</summary>
+            <div class="language-options" aria-label="Language switcher">
+            <a href="discover.html" aria-current="true" lang="en">EN</a>
+            <a href="discover-ja.html" lang="ja">日本語</a>
+            </div>
+          </details>
+          <nav class="nav" aria-label="Primary navigation">
+            <a href="index.html">Home</a>
+            <a href="discover.html" aria-current="page">Search</a>
+            <a href="reading.html">Collections</a>
+            <a href="features.html">Features</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="support.html">Support</a>
+            <a href="terms.html">Terms</a>
+            <a href="rating-safety.html">Safety</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
+              rel="noopener noreferrer">App Store</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="main-pad discovery-page" data-discovery-locale="en" data-discovery-catalog="assets/discovery-en.json">
+      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
+        <p class="section-label">SCP article search / English</p>
+        <h2 id="discovery-title" class="hero-title">Find your next <span class="accent">SCP article.</span></h2>
+        <p class="hero-lede">Search across 20,000+ English SCP reports, SCP-INT translations, Tales, Canons, GoI formats, Joke SCPs, and SCP-001 proposals by number, title, tag, Object Class, length, and Wiki score.</p>
+        <div class="discovery-principles" aria-label="Searchable archives">
+          <span>SCP</span><span>SCP-INT</span><span>Tales</span><span>Canons</span><span>GoI</span>
+        </div>
+        <div class="home-search-actions">
+          <a class="home-route-entry" href="#search-title"><span><strong>Filter the full catalog</strong><small>Combine tags, document type, Object Class, length &amp; Wiki score</small></span><b>↓</b></a>
+          <a class="home-route-entry" href="reading.html"><span><strong>Collections</strong><small>Curated SCP picks for horror, short reads, sci-fi &amp; more</small></span><b>→</b></a>
+        </div>
+      </section>
+
+      <section class="discovery-console search-console" aria-labelledby="search-title">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-label">Search catalog</p>
+            <h2 id="search-title" class="section-title-lg">Search by number, title, or tag</h2>
+          </div>
+          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
+        </div>
+
+        <form id="catalog-search" class="discovery-search catalog-search" role="search">
+          <label for="catalog-query">Number, title, or keyword</label>
+          <div class="catalog-query-row">
+            <input id="catalog-query" name="q" type="search" placeholder="e.g. 173, Plague Doctor, antimemetic" autocomplete="off" disabled />
+            <button type="submit" disabled>Search</button>
+          </div>
+          <div class="catalog-filter-grid">
+            <label>Document type
+              <select id="filter-kind" disabled>
+                <option value="">All</option>
+                <option>SCP</option><option>SCP-INT</option><option>Tale</option>
+                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+                <option>SCP-001 Proposal</option><option>Collaboration</option>
+              </select>
+            </label>
+            <label>Object Class
+              <select id="filter-object-class" disabled>
+                <option value="">All</option>
+                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+                <option value="esoteric-class">Esoteric Class</option>
+              </select>
+            </label>
+            <label>Length
+              <select id="filter-length" disabled>
+                <option value="">All</option><option value="short">Under 5,000 chars</option>
+                <option value="medium">5,000–15,000 chars</option><option value="long">15,000+ chars</option>
+              </select>
+            </label>
+            <label>Wiki score
+              <select id="filter-score" disabled>
+                <option value="">Any</option><option value="20">+20 or higher</option><option value="50">+50 or higher</option>
+                <option value="100">+100 or higher</option><option value="300">+300 or higher</option>
+              </select>
+            </label>
+            <label>Sort by
+              <select id="filter-sort" disabled>
+                <option value="relevance">Relevance</option><option value="score">Wiki score</option>
+                <option value="newest">Newest</option><option value="shortest">Shortest</option><option value="longest">Longest</option>
+              </select>
+            </label>
+          </div>
+          <button id="search-reset" class="search-reset" type="button" disabled>Clear filters</button>
+        </form>
+
+        <section class="tag-directory" aria-labelledby="tag-directory-title">
+          <div class="tag-directory-heading">
+            <div>
+              <p class="section-label">Tag directory</p>
+              <h3 id="tag-directory-title">Browse by tag</h3>
+              <p>Pick any official tag to narrow down the catalog. You can combine a tag with keywords, Object Class, length, and score filters.</p>
+            </div>
+            <label for="tag-filter">Filter tags
+              <input id="tag-filter" type="search" placeholder="e.g. horror, antimemetic, extradimensional" autocomplete="off" disabled />
+            </label>
+          </div>
+          <div id="active-tag" class="active-tag" hidden>
+            <span>Selected tag: <strong id="active-tag-name"></strong></span>
+            <button id="clear-tag" type="button" disabled>Clear tag</button>
+          </div>
+          <p id="tag-status" class="tag-status" role="status" aria-live="polite">Loading tag directory…</p>
+          <div id="tag-list" class="tag-directory-list" aria-label="Article tags"></div>
+          <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Show all tags</button>
+        </section>
+
+        <div class="discovery-modes" aria-label="Quick presets">
+          <button type="button" data-search-preset="popular" aria-pressed="false" disabled>Top rated</button>
+          <button type="button" data-search-preset="short" aria-pressed="false" disabled>Short reads</button>
+          <button type="button" data-search-preset="long" aria-pressed="false" disabled>Long reads</button>
+          <button type="button" data-search-preset="eerie" aria-pressed="false" disabled>Horror</button>
+          <button type="button" data-search-preset="strange" aria-pressed="false" disabled>Antimemetic &amp; Reality</button>
+          <button type="button" data-search-preset="world" aria-pressed="false" disabled>Tales &amp; GoI</button>
+          <button type="button" data-search-preset="recent" aria-pressed="false" disabled>Recent</button>
+        </div>
+
+        <div class="discovery-result-bar">
+          <p id="search-status" role="status" aria-live="polite">Loading article catalog…</p>
+        </div>
+        <div id="search-results" class="search-results-grid"></div>
+        <nav id="search-pagination" class="search-pagination" aria-label="Search results pages"></nav>
+        <noscript><p class="card">JavaScript is required to search the catalog.</p></noscript>
+      </section>
+
+      <section class="discovery-about" aria-labelledby="about-discovery-title">
+        <p class="section-label">How it works</p>
+        <h2 id="about-discovery-title" class="section-title-lg">Search the public catalog, read the source page.</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>What is indexed</h3>
+            <p>This browser index uses public metadata from the SCP Docs catalog: item numbers, titles, tags, Object Classes, character length, Wiki scores, and publication timestamps. Full article bodies are not bundled into the search index.</p>
+          </div>
+          <div class="card">
+            <h3>Open on iPhone &amp; iPad</h3>
+            <p>On iPhone or iPad, tap any result to open it directly in SCP Docs with 5 skins and built-in cross-branch translation, or read the original page on the SCP Wiki.</p>
+          </div>
+        </div>
+        <p class="ft-muted">Wiki scores are snapshots from the SCP Wiki and SCP-INT. Source pages, author credits, and licenses remain authoritative.</p>
+      </section>
+      <section class="x-spotlight-section" aria-label="X @SCPdocs">
+        <div class="card-invert x-spotlight-banner">
+          <div class="x-spotlight-copy">
+            <p class="store-cta-kicker" style="margin:0 0 6px;">DAILY SCP SPOTLIGHT · X (@SCPdocs)</p>
+            <h2 class="x-spotlight-title">Daily SCP picks &amp; multi-branch discoveries on X</h2>
+            <p style="margin:0;color:#deddd7;">Follow @SCPdocs for daily visual SCP Spotlight cards, cross-branch gems from all 17 SCP archives, and app release updates.</p>
+          </div>
+          <a class="store-cta-link" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
+            <span class="store-cta-link-main">Follow @SCPdocs on X ↗</span>
+            <span class="store-cta-link-sub">Daily cards &amp; updates</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <strong>SCP Docs</strong> — Search
+        </div>
+        <div>
+          Contact: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
+          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
+          <span class="ft-muted"><a href="index.html">Back to home</a></span><br />
+          <span class="ft-muted">&copy; 2026 NutsWorks</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>

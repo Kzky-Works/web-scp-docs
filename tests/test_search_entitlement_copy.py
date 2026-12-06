@@ -34,10 +34,19 @@ class SearchEntitlementCopyTests(unittest.TestCase):
 
     def test_share_content_and_methods_are_named(self):
         html = (ROOT / "features-ja.html").read_text()
-        for text in ("6.0.2", "記事URL・タイトル・本文・メモ・ハイライト", "標準の共有", "コピー", "ファイル保存", "登録済みの共有先", "次回も設定を保持"):
+        for text in ("6.2.0", "記事URL・タイトル・本文・メモ・ハイライト", "標準の共有", "コピー", "ファイル保存", "登録済みの共有先", "次回も設定を保持"):
             self.assertIn(text, html)
 
     def test_japanese_discovery_keeps_tag_directory(self):
         html = (ROOT / "discover-ja.html").read_text()
-        for text in ('id="tag-filter"', 'id="tag-list"', 'id="tag-show-all"', "タグから探す"):
+        for text in ('id="tag-filter"', 'id="tag-list"', 'id="tag-show-all"', "タグから探す", 'data-discovery-catalog="assets/discovery-ja.json"'):
             self.assertIn(text, html)
+
+    def test_english_discovery_and_620_media_are_present(self):
+        discover_en = (ROOT / "discover.html").read_text(encoding="utf-8")
+        for text in ('id="tag-filter"', 'id="tag-list"', 'id="tag-show-all"', 'data-discovery-locale="en"', 'data-discovery-catalog="assets/discovery-en.json"', 'https://apps.apple.com/app/scp-docs/id6765882660'):
+            self.assertIn(text, discover_en)
+        index_en = (ROOT / "index.html").read_text(encoding="utf-8")
+        for text in ('href="discover.html"', 'press/scp-docs-6-2-0-tour.mp4', 'press/scp-docs-translation-comparison.png', 'https://x.com/SCPdocs', 'https://apps.apple.com/app/scp-docs/id6765882660'):
+            self.assertIn(text, index_en)
+        self.assertNotIn("apps.apple.com/jp/app/", index_en)

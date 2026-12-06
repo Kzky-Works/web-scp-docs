@@ -17,7 +17,7 @@ from reading_locale_copy import READING_LOCALES
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://scpdocs.link"
-APP_STORE_URL = "https://apps.apple.com/jp/app/scp-docs/id6765882660"
+APP_STORE_URL = "https://apps.apple.com/app/scp-docs/id6765882660"
 CONTACT_EMAIL = "scpdocs_admin@proton.me"
 X_URL = "https://x.com/SCPdocs"
 COPYRIGHT_HOLDER = "NutsWorks"
@@ -198,6 +198,8 @@ ADDED_LOCALIZED_PAGES = {"index", "privacy", "support"}
 def page_available(page: str, lang_code: str) -> bool:
     if page == "reading":
         return True
+    if page == "discover":
+        return lang_code in {"en", "ja"}
     return lang_code in FULL_PAGE_LANGS or page in ADDED_LOCALIZED_PAGES
 
 
@@ -217,9 +219,15 @@ def page_url(page: str, lang_code: str) -> str:
 
 
 def screenshot_path(lang_code: str, kind: str) -> str:
-    # Localized site screenshots currently exist for the original five
-    # languages. Other localized pages intentionally show the English screens.
-    shot_lang = lang_code if lang_code in {"en", "ja", "fr", "ru", "ko"} else "en"
+    # 6.2.0 Home screenshots exist for all 17 site locales; feature screens exist
+    # for the 7 full-page locales and fall back to English for added locales.
+    normalized = lang_code.lower()
+    if kind == "home":
+        return f"assets/images/home-{normalized}.png"
+    if kind in {"reader", "dossier", "search", "downloads"}:
+        shot_lang = normalized if lang_code in FULL_PAGE_LANGS else "en"
+        return f"assets/images/{kind}-{shot_lang}.png"
+    shot_lang = normalized if lang_code in {"en", "ja", "fr", "ru", "ko"} else "en"
     return f"assets/images/{kind}-{shot_lang}.png"
 
 
@@ -261,12 +269,13 @@ def nav(page: str, active_lang: str) -> str:
     lang = LANGS[active_lang]
     if active_lang == "ja":
         index_current = ' aria-current="page"' if page == "index" else ""
+        discover_current = ' aria-current="page"' if page == "discover" else ""
         features_current = ' aria-current="page"' if page == "features" else ""
         support_current = ' aria-current="page"' if page == "support" else ""
         reading_current = ' aria-current="page"' if page == "reading" else ""
         rows = [
             f'            <a href="index-ja.html"{index_current}>ホーム</a>',
-            '            <a href="discover-ja.html">記事を探す</a>',
+            f'            <a href="discover-ja.html"{discover_current}>記事を探す</a>',
             f'            <a href="reading-ja.html"{reading_current}>テーマで読む</a>',
             f'            <a href="features-ja.html"{features_current}>アプリの機能</a>',
             f'            <a href="support-ja.html"{support_current}>サポート</a>',
@@ -281,6 +290,9 @@ def nav(page: str, active_lang: str) -> str:
         current = ' aria-current="page"' if item == page else ""
         rows.append(f'            <a href="{page_file(item, active_lang)}"{current}>{lang.nav[item]}</a>')
         if item == "index":
+            if active_lang == "en":
+                discover_current = ' aria-current="page"' if page == "discover" else ""
+                rows.append(f'            <a href="discover.html"{discover_current}>Search</a>')
             reading_current = ' aria-current="page"' if page == "reading" else ""
             rows.append(f'            <a href="{page_file("reading", active_lang)}"{reading_current}>{READING_LOCALES[active_lang]["nav_reading"]}</a>')
     rows.append(
@@ -416,20 +428,20 @@ def layout(
 
 INDEX_STRINGS: dict[str, dict[str, object]] = {
     "en": {
-        "title": "SCP Docs — Foundation Archive Reader for iPhone",
-        "description": "SCP Docs is a native iOS reader for SCP Wiki archives with branch directories, guided archive browsing, Library organization, saved searches, sharing, and premium reading tools.",
-        "lede": "SCP Docs is a <strong>native iOS reader</strong> for SCP Wiki and branch-site articles. It turns public source pages into a native archive workspace: browse branch directories, search by number or title, save important files, organize them in your Library, and return to the exact reports you were reading.",
-        "hero_alt": "English SCP Docs home screen with continue reading, archive routes, and search filters",
+        "title": "SCP Docs — 24,000+ SCP Articles & Multi-Branch Reader for iPhone",
+        "description": "Search 24,000+ SCP articles, Tales, Canons, and GoIs in your browser, or read all 17 SCP branches in your own language in SCP Docs for iPhone and iPad.",
+        "lede": "SCP Docs is a <strong>native iOS reader</strong> for <strong>24,000+ SCP articles across 17 branches</strong>. Browse SCPs, Tales, Canons, and GoIs with clear tags, read other branches translated right in the app, customize your Home screen, and switch between 5 skins including Sigma-9 and Dossier.",
+        "hero_alt": "English SCP Docs 6.2.0 home screen with continue reading, recommended articles, archive routes, and search",
         "cta_main": "Get on the App Store",
-        "cta_sub": "iPhone · iOS 17+",
+        "cta_sub": "iPhone / iPad · iOS 17+",
         "cta2_main": "Explore the features",
-        "cta2_sub": "Field guide",
-        "badges": ["SCP Wiki reader", "Free + Premium", "Rated 16+", "No account needed"],
+        "cta2_sub": "What's new in 6.2.0",
+        "badges": ["24,000+ articles", "In-app translation", "5 skins", "No account needed"],
         "stats": [
             ("17", "archive branches"),
-            ("10+", "directory routes"),
+            ("24k+", "SCP articles"),
+            ("5", "reader skins"),
             ("0", "accounts required"),
-            ("17+", "built for iOS"),
         ],
         "screens_title": "Screens that match the workflow",
         "screens": [
@@ -2976,12 +2988,308 @@ def current_support_copy(data: dict[str, object], lang: str) -> dict[str, object
     return current
 
 
+def build_discover_page(lang: str) -> str:
+    from released_product_copy import x_spotlight_card
+
+    x_card = x_spotlight_card(lang, X_URL)
+    if lang == "ja":
+        body = f"""
+    <main class="main-pad discovery-page" data-discovery-locale="ja" data-discovery-catalog="assets/discovery-ja.json">
+      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
+        <p class="section-label">SCP article search / Japanese</p>
+        <h2 id="discovery-title" class="hero-title"><span class="accent">次に読むSCP記事</span>を探す。</h2>
+        <p class="hero-lede">SCP-JP、翻訳SCP、SCP-INT、Tales、Canon、GoIなどを横断。番号・タイトル・タグで検索し、文書種別、Object Class、長さ、Wiki評価で絞り込めます。</p>
+        <div class="discovery-principles" aria-label="検索対象">
+          <span>SCP-JP</span><span>翻訳SCP</span><span>Tales</span><span>Canon</span><span>GoI</span>
+        </div>
+        <div class="home-search-actions">
+          <a class="home-route-entry" href="#search-title"><span><strong>条件を指定して詳しく探す</strong><small>タグ、文書種別、Object Class、長さ、評価で絞り込む</small></span><b>↓</b></a>
+          <a class="home-route-entry" href="reading-ja.html"><span><strong>テーマで読む</strong><small>ホラー、短編、SFなどから選ぶ</small></span><b>→</b></a>
+        </div>
+      </section>
+
+      <section class="discovery-console search-console" aria-labelledby="search-title">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-label">Search catalog</p>
+            <h2 id="search-title" class="section-title-lg">番号・キーワードから探す</h2>
+          </div>
+          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
+        </div>
+
+        <form id="catalog-search" class="discovery-search catalog-search" role="search">
+          <label for="catalog-query">番号・キーワード</label>
+          <div class="catalog-query-row">
+            <input id="catalog-query" name="q" type="search" placeholder="番号・キーワード" autocomplete="off" disabled />
+            <button type="submit" disabled>検索</button>
+          </div>
+          <div class="catalog-filter-grid">
+            <label>文書種別
+              <select id="filter-kind" disabled>
+                <option value="">すべて</option>
+                <option>SCP-JP</option><option>翻訳SCP</option><option>SCP-INT</option><option>Tale</option>
+                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+                <option>SCP-001提言</option><option>共同制作</option>
+              </select>
+            </label>
+            <label>Object Class
+              <select id="filter-object-class" disabled>
+                <option value="">すべて</option>
+                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+                <option value="esoteric-class">その他のクラス</option>
+              </select>
+            </label>
+            <label>長さ
+              <select id="filter-length" disabled>
+                <option value="">すべて</option><option value="short">5,000文字未満</option>
+                <option value="medium">5,000〜15,000文字</option><option value="long">15,000文字以上</option>
+              </select>
+            </label>
+            <label>Wiki評価
+              <select id="filter-score" disabled>
+                <option value="">指定なし</option><option value="20">+20以上</option><option value="50">+50以上</option>
+                <option value="100">+100以上</option><option value="300">+300以上</option>
+              </select>
+            </label>
+            <label>並べ替え
+              <select id="filter-sort" disabled>
+                <option value="relevance">関連度順</option><option value="score">Wiki評価順</option>
+                <option value="newest">新しい順</option><option value="shortest">短い順</option><option value="longest">長い順</option>
+              </select>
+            </label>
+          </div>
+          <button id="search-reset" class="search-reset" type="button" disabled>条件をクリア</button>
+        </form>
+
+        <section class="tag-directory" aria-labelledby="tag-directory-title">
+          <div class="tag-directory-heading">
+            <div>
+              <p class="section-label">Tag directory</p>
+              <h3 id="tag-directory-title">タグから探す</h3>
+              <p>タグを選ぶと、そのタグが付いた記事だけに絞り込めます。キーワードやほかの条件との組み合わせも可能です。</p>
+            </div>
+            <label for="tag-filter">タグ名で絞り込む
+              <input id="tag-filter" type="search" placeholder="例：ホラー、反ミーム、財団製" autocomplete="off" disabled />
+            </label>
+          </div>
+          <div id="active-tag" class="active-tag" hidden>
+            <span>選択中：<strong id="active-tag-name"></strong></span>
+            <button id="clear-tag" type="button" disabled>タグを解除</button>
+          </div>
+          <p id="tag-status" class="tag-status" role="status" aria-live="polite">タグ一覧を読み込んでいます…</p>
+          <div id="tag-list" class="tag-directory-list" aria-label="記事タグ一覧"></div>
+          <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>すべてのタグを見る</button>
+        </section>
+
+        <div class="discovery-modes" aria-label="すぐに探す">
+          <button type="button" data-search-preset="popular" aria-pressed="false" disabled>高評価</button>
+          <button type="button" data-search-preset="short" aria-pressed="false" disabled>短く読める</button>
+          <button type="button" data-search-preset="long" aria-pressed="false" disabled>長編</button>
+          <button type="button" data-search-preset="eerie" aria-pressed="false" disabled>ホラー</button>
+          <button type="button" data-search-preset="strange" aria-pressed="false" disabled>反ミーム・現実改変</button>
+          <button type="button" data-search-preset="world" aria-pressed="false" disabled>Tales・GoI</button>
+          <button type="button" data-search-preset="recent" aria-pressed="false" disabled>新着</button>
+        </div>
+
+        <div class="discovery-result-bar">
+          <p id="search-status" role="status" aria-live="polite">記事カタログを読み込んでいます…</p>
+        </div>
+        <div id="search-results" class="search-results-grid"></div>
+        <nav id="search-pagination" class="search-pagination" aria-label="検索結果のページ"></nav>
+        <noscript><p class="card">記事検索にはJavaScriptが必要です。</p></noscript>
+      </section>
+
+      <section class="discovery-about" aria-labelledby="about-discovery-title">
+        <p class="section-label">How it works</p>
+        <h2 id="about-discovery-title" class="section-title-lg">カタログから探し、公式記事を読む。</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>検索に使う情報</h3>
+            <p>SCP Docsの公開カタログから、タイトル、番号、タグ、Object Class、文字数、Wiki評価、公開時期を検索用に整えています。記事本文は検索インデックスへ収録しません。</p>
+          </div>
+          <div class="card">
+            <h3>iPhone・iPadで開く</h3>
+            <p>iPhoneまたはiPadでは、検索結果からインストール済みのSCP Docsを直接開けます。開けない場合は同じ記事の公式Wikiへ進みます。</p>
+          </div>
+        </div>
+        <p class="ft-muted">表示する評価はSCP-JP Wiki上の投票差分を収集したスナップショットです。最新の本文、著者表示、ライセンス、評価はリンク先の公式ページを確認してください。</p>
+      </section>
+{x_card}
+    </main>"""
+        return layout(
+            "discover",
+            "ja",
+            title="面白いSCP記事を探す — SCP Docs",
+            description="SCP-JP、翻訳SCP、Tales、Canon、GoIを、番号、タイトル、タグ、Object Class、長さ、Wiki評価から検索できます。",
+            brand_line="SCP記事検索",
+            h1="SCP Docs",
+            page_title="記事を探す",
+            body=body,
+            og_type="website",
+            image=True,
+            script="assets/discovery.js",
+        )
+
+    body = f"""
+    <main class="main-pad discovery-page" data-discovery-locale="en" data-discovery-catalog="assets/discovery-en.json">
+      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
+        <p class="section-label">SCP article search / English</p>
+        <h2 id="discovery-title" class="hero-title">Find your next <span class="accent">SCP article.</span></h2>
+        <p class="hero-lede">Search across 20,000+ English SCP reports, SCP-INT translations, Tales, Canons, GoI formats, Joke SCPs, and SCP-001 proposals by number, title, tag, Object Class, length, and Wiki score.</p>
+        <div class="discovery-principles" aria-label="Searchable archives">
+          <span>SCP</span><span>SCP-INT</span><span>Tales</span><span>Canons</span><span>GoI</span>
+        </div>
+        <div class="home-search-actions">
+          <a class="home-route-entry" href="#search-title"><span><strong>Filter the full catalog</strong><small>Combine tags, document type, Object Class, length &amp; Wiki score</small></span><b>↓</b></a>
+          <a class="home-route-entry" href="reading.html"><span><strong>Collections</strong><small>Curated SCP picks for horror, short reads, sci-fi &amp; more</small></span><b>→</b></a>
+        </div>
+      </section>
+
+      <section class="discovery-console search-console" aria-labelledby="search-title">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-label">Search catalog</p>
+            <h2 id="search-title" class="section-title-lg">Search by number, title, or tag</h2>
+          </div>
+          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
+        </div>
+
+        <form id="catalog-search" class="discovery-search catalog-search" role="search">
+          <label for="catalog-query">Number, title, or keyword</label>
+          <div class="catalog-query-row">
+            <input id="catalog-query" name="q" type="search" placeholder="e.g. 173, Plague Doctor, antimemetic" autocomplete="off" disabled />
+            <button type="submit" disabled>Search</button>
+          </div>
+          <div class="catalog-filter-grid">
+            <label>Document type
+              <select id="filter-kind" disabled>
+                <option value="">All</option>
+                <option>SCP</option><option>SCP-INT</option><option>Tale</option>
+                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+                <option>SCP-001 Proposal</option><option>Collaboration</option>
+              </select>
+            </label>
+            <label>Object Class
+              <select id="filter-object-class" disabled>
+                <option value="">All</option>
+                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+                <option value="esoteric-class">Esoteric Class</option>
+              </select>
+            </label>
+            <label>Length
+              <select id="filter-length" disabled>
+                <option value="">All</option><option value="short">Under 5,000 chars</option>
+                <option value="medium">5,000–15,000 chars</option><option value="long">15,000+ chars</option>
+              </select>
+            </label>
+            <label>Wiki score
+              <select id="filter-score" disabled>
+                <option value="">Any</option><option value="20">+20 or higher</option><option value="50">+50 or higher</option>
+                <option value="100">+100 or higher</option><option value="300">+300 or higher</option>
+              </select>
+            </label>
+            <label>Sort by
+              <select id="filter-sort" disabled>
+                <option value="relevance">Relevance</option><option value="score">Wiki score</option>
+                <option value="newest">Newest</option><option value="shortest">Shortest</option><option value="longest">Longest</option>
+              </select>
+            </label>
+          </div>
+          <button id="search-reset" class="search-reset" type="button" disabled>Clear filters</button>
+        </form>
+
+        <section class="tag-directory" aria-labelledby="tag-directory-title">
+          <div class="tag-directory-heading">
+            <div>
+              <p class="section-label">Tag directory</p>
+              <h3 id="tag-directory-title">Browse by tag</h3>
+              <p>Pick any official tag to narrow down the catalog. You can combine a tag with keywords, Object Class, length, and score filters.</p>
+            </div>
+            <label for="tag-filter">Filter tags
+              <input id="tag-filter" type="search" placeholder="e.g. horror, antimemetic, extradimensional" autocomplete="off" disabled />
+            </label>
+          </div>
+          <div id="active-tag" class="active-tag" hidden>
+            <span>Selected tag: <strong id="active-tag-name"></strong></span>
+            <button id="clear-tag" type="button" disabled>Clear tag</button>
+          </div>
+          <p id="tag-status" class="tag-status" role="status" aria-live="polite">Loading tag directory…</p>
+          <div id="tag-list" class="tag-directory-list" aria-label="Article tags"></div>
+          <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Show all tags</button>
+        </section>
+
+        <div class="discovery-modes" aria-label="Quick presets">
+          <button type="button" data-search-preset="popular" aria-pressed="false" disabled>Top rated</button>
+          <button type="button" data-search-preset="short" aria-pressed="false" disabled>Short reads</button>
+          <button type="button" data-search-preset="long" aria-pressed="false" disabled>Long reads</button>
+          <button type="button" data-search-preset="eerie" aria-pressed="false" disabled>Horror</button>
+          <button type="button" data-search-preset="strange" aria-pressed="false" disabled>Antimemetic &amp; Reality</button>
+          <button type="button" data-search-preset="world" aria-pressed="false" disabled>Tales &amp; GoI</button>
+          <button type="button" data-search-preset="recent" aria-pressed="false" disabled>Recent</button>
+        </div>
+
+        <div class="discovery-result-bar">
+          <p id="search-status" role="status" aria-live="polite">Loading article catalog…</p>
+        </div>
+        <div id="search-results" class="search-results-grid"></div>
+        <nav id="search-pagination" class="search-pagination" aria-label="Search results pages"></nav>
+        <noscript><p class="card">JavaScript is required to search the catalog.</p></noscript>
+      </section>
+
+      <section class="discovery-about" aria-labelledby="about-discovery-title">
+        <p class="section-label">How it works</p>
+        <h2 id="about-discovery-title" class="section-title-lg">Search the public catalog, read the source page.</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>What is indexed</h3>
+            <p>This browser index uses public metadata from the SCP Docs catalog: item numbers, titles, tags, Object Classes, character length, Wiki scores, and publication timestamps. Full article bodies are not bundled into the search index.</p>
+          </div>
+          <div class="card">
+            <h3>Open on iPhone &amp; iPad</h3>
+            <p>On iPhone or iPad, tap any result to open it directly in SCP Docs with 5 skins and built-in cross-branch translation, or read the original page on the SCP Wiki.</p>
+          </div>
+        </div>
+        <p class="ft-muted">Wiki scores are snapshots from the SCP Wiki and SCP-INT. Source pages, author credits, and licenses remain authoritative.</p>
+      </section>
+{x_card}
+    </main>"""
+    return layout(
+        "discover",
+        "en",
+        title="Search SCP Articles — SCP Docs",
+        description="Search 20,000+ English SCP articles, SCP-INT translations, Tales, Canons, and GoIs by number, title, tag, Object Class, length, and Wiki score.",
+        brand_line="SCP Article Search",
+        h1="SCP Docs",
+        page_title="Search",
+        body=body,
+        og_type="website",
+        image=True,
+        script="assets/discovery.js",
+    )
+
+
 def build_reading_page(lang: str) -> str:
+    from released_product_copy import x_spotlight_card
+
     copy = READING_LOCALES[lang]
     home = page_file("index", lang)
-    back_href = "discover-ja.html" if lang == "ja" else home
-    back_label = copy["back"] if lang == "ja" else f"{LANGS[lang].footer_back} →"
+    if lang == "ja":
+        back_href = "discover-ja.html"
+        back_label = copy["back"]
+    elif lang == "en":
+        back_href = "discover.html"
+        back_label = "Search the full English catalog →"
+    else:
+        back_href = home
+        back_label = f"{LANGS[lang].footer_back} →"
     asset_locale = lang.lower()
+    x_card = x_spotlight_card(lang, X_URL)
     body = f"""
     <main class="main-pad reading-page" data-reading-locale="{lang}" data-reading-assets="{asset_locale}">
       <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
@@ -3010,6 +3318,7 @@ def build_reading_page(lang: str) -> str:
           <div id="reading-list-references" class="reading-list-references"></div>
         </details>
       </section>
+{x_card}
     </main>"""
     return layout(
         "reading", lang, title=copy["title"], description=copy["description"],
@@ -3025,6 +3334,10 @@ def write_pages() -> None:
         for pattern in ("privacy*.html", "terms*.html")
         for path in ROOT.glob(pattern)
     } if "--product-only" in sys.argv else {}
+    for discover_lang in ("en", "ja"):
+        (ROOT / page_file("discover", discover_lang)).write_text(
+            build_discover_page(discover_lang), encoding="utf-8"
+        )
     for lang in LANGS:
         index = INDEX[lang]
         (ROOT / page_file("index", lang)).write_text(

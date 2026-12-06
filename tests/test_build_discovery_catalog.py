@@ -71,6 +71,41 @@ class DiscoveryCatalogTests(unittest.TestCase):
         self.assertEqual(catalog["articles"][0]["modes"], [])
         self.assertEqual(catalog["articles"][0]["objectClass"], "safe")
 
+    def test_english_catalog_supports_scp_wiki_and_scp_int(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            branch_dir = Path(directory)
+            for filename in subject.EN_MANIFESTS:
+                entries = []
+                metadata = {}
+                if filename == "manifest_scp-foundation.json":
+                    entries = [
+                        {"i": "scp-173", "t": "The Sculpture", "u": "https://scp-wiki.wikidot.com/scp-173"},
+                    ]
+                    metadata = {
+                        "scp-173": {"os": 1000, "cc": 2500, "ct": 1_200_000_000, "g": ["euclid", "scp", "horror", "_cc"]},
+                    }
+                elif filename == "manifest_scp-international.json":
+                    entries = [
+                        {"i": "scp-040-jp", "t": "There is a cat.", "u": "http://scp-int.wikidot.com/scp-040-jp"},
+                    ]
+                    metadata = {
+                        "scp-040-jp": {"os": 120, "cc": 3100, "g": ["safe", "cognitohazard"]},
+                    }
+                (branch_dir / filename).write_text(
+                    json.dumps({"generatedAt": "2026-12-06T00:00:00Z", "entries": entries, "metadata": metadata}),
+                    encoding="utf-8",
+                )
+
+            catalog = subject.build_catalog(branch_dir, locale="en")
+
+        self.assertEqual(catalog["articleCount"], 2)
+        by_id = {article["id"]: article for article in catalog["articles"]}
+        self.assertEqual(by_id["scp-173"]["kind"], "SCP")
+        self.assertEqual(by_id["scp-173"]["tags"], ["euclid", "horror"])
+        self.assertIn("eerie", by_id["scp-173"]["modes"])
+        self.assertEqual(by_id["scp-040-jp"]["url"], "https://scp-int.wikidot.com/scp-040-jp")
+        self.assertEqual(by_id["scp-040-jp"]["kind"], "SCP-INT")
+
 
 if __name__ == "__main__":
     unittest.main()

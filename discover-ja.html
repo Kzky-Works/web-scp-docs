@@ -6,16 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="SCP-JP、翻訳SCP、Tales、Canon、GoIを、番号、タイトル、タグ、Object Class、長さ、Wiki評価から検索できます。" />
   <meta name="theme-color" content="#f4f0e6" />
-  <title>面白いSCP記事を探す — SCP Docs</title>
   <link rel="icon" href="assets/images/app-icon-6.0.0.png" />
+  <title>面白いSCP記事を探す — SCP Docs</title>
   <link rel="canonical" href="https://scpdocs.link/discover-ja.html" />
+  <link rel="alternate" hreflang="en" href="https://scpdocs.link/discover.html" />
+  <link rel="alternate" hreflang="ja" href="https://scpdocs.link/discover-ja.html" />
+  <link rel="alternate" hreflang="x-default" href="https://scpdocs.link/discover.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SCP Docs" />
   <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="面白いSCP記事を探す — SCP Docs" />
   <meta property="og:description" content="SCP-JP、翻訳SCP、Tales、Canon、GoIを、番号、タイトル、タグ、Object Class、長さ、Wiki評価から検索できます。" />
   <meta property="og:url" content="https://scpdocs.link/discover-ja.html" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://scpdocs.link/assets/images/home-ja.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://scpdocs.link/assets/images/home-ja.png" />
+  <meta name="twitter:title" content="面白いSCP記事を探す — SCP Docs" />
+  <meta name="twitter:description" content="SCP-JP、翻訳SCP、Tales、Canon、GoIを、番号、タイトル、タグ、Object Class、長さ、Wiki評価から検索できます。" />
   <link rel="stylesheet" href="assets/styles.css" />
   <script src="assets/analytics.js?v=20260831-1" defer></script>
   <script src="assets/discovery.js" defer></script>
@@ -26,7 +34,7 @@
     <header class="terminal-header">
       <div class="terminal-header-inner">
         <div class="site-brand-block">
-          <a class="site-brand" href="index-ja.html" aria-label="SCP Docs ホーム">
+          <a class="site-brand" href="index-ja.html" aria-label="SCP Docs">
             <img src="assets/images/app-icon-6.0.0.png" alt="" width="48" height="48" />
             <span class="site-brand-copy">
               <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
@@ -36,22 +44,28 @@
           <h1 class="visually-hidden">SCP Docs</h1>
         </div>
         <div class="terminal-header-actions">
-          <div class="language-switch" aria-label="言語">
-            <span class="language-switch-label">Language</span>
-            <span aria-current="true">日本語</span>
-          </div>
-          <nav class="nav" aria-label="主要ナビゲーション">
+          <details class="language-menu">
+            <summary>Language</summary>
+            <div class="language-options" aria-label="言語切り替え">
+            <a href="discover.html" lang="en">EN</a>
+            <a href="discover-ja.html" aria-current="true" lang="ja">日本語</a>
+            </div>
+          </details>
+          <nav class="nav" aria-label="Primary navigation">
             <a href="index-ja.html">ホーム</a>
             <a href="discover-ja.html" aria-current="page">記事を探す</a>
-            <a href="features-ja.html">機能</a>
+            <a href="reading-ja.html">テーマで読む</a>
+            <a href="features-ja.html">アプリの機能</a>
             <a href="support-ja.html">サポート</a>
-            <a class="nav-store" href="https://apps.apple.com/jp/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
+              rel="noopener noreferrer">App Store</a>
           </nav>
         </div>
       </div>
     </header>
 
-    <main class="main-pad discovery-page">
+
+    <main class="main-pad discovery-page" data-discovery-locale="ja" data-discovery-catalog="assets/discovery-ja.json">
       <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
         <p class="section-label">SCP article search / Japanese</p>
         <h2 id="discovery-title" class="hero-title"><span class="accent">次に読むSCP記事</span>を探す。</h2>
@@ -174,13 +188,34 @@
         </div>
         <p class="ft-muted">表示する評価はSCP-JP Wiki上の投票差分を収集したスナップショットです。最新の本文、著者表示、ライセンス、評価はリンク先の公式ページを確認してください。</p>
       </section>
+      <section class="x-spotlight-section" aria-label="X @SCPdocs">
+        <div class="card-invert x-spotlight-banner">
+          <div class="x-spotlight-copy">
+            <p class="store-cta-kicker" style="margin:0 0 6px;">DAILY SCP SPOTLIGHT · X (@SCPdocs)</p>
+            <h2 class="x-spotlight-title">毎日のSCP Spotlightと最新アップデートをXで配信中</h2>
+            <p style="margin:0;color:#deddd7;">世界17支部から選んだ毎日のSCP紹介カード、未翻訳の注目記事、アプリのアップデート情報を @SCPdocs で発信しています。</p>
+          </div>
+          <a class="store-cta-link" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
+            <span class="store-cta-link-main">@SCPdocs をXでフォロー ↗</span>
+            <span class="store-cta-link-sub">毎日のSCP紹介カード・更新情報</span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div><strong>SCP Docs</strong> — 記事を探す</div>
+        <div>
+          <strong>SCP Docs</strong> — 記事を探す
+          <div class="footer-site-links">
+          <a href="privacy-ja.html">プライバシー</a>
+          <a href="terms-ja.html">利用規約</a>
+          <a href="rating-safety-ja.html">安全方針</a>
+        </div>
+        </div>
         <div>
           連絡先: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
+          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
           <span class="ft-muted"><a href="index-ja.html">ホームへ戻る</a></span><br />
           <span class="ft-muted">&copy; 2026 NutsWorks</span>
         </div>

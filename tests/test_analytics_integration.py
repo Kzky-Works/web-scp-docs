@@ -12,7 +12,7 @@ class AnalyticsIntegrationTests(unittest.TestCase):
         pages += sorted(ROOT.glob("privacy*.html"))
         pages += sorted(ROOT.glob("support*.html"))
         pages += sorted(ROOT.glob("features*.html"))
-        pages += [ROOT / "discover-ja.html"]
+        pages += [ROOT / "discover.html", ROOT / "discover-ja.html"]
 
         redirects = {"privacy-en.html"}
         checked = 0
