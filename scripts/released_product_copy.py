@@ -50,6 +50,40 @@ def english_discovery_promo(g) -> str:
       </section>"""
 
 
+def interactive_tools_promo(lang: str) -> str:
+    if lang == "ja":
+        return """      <section class="tools-promo-section" aria-label="インタラクティブツール">
+        <div class="tools-promo-grid">
+          <a class="tools-promo-card" href="recommend-ja.html">
+            <p class="section-label" style="margin:0 0 6px;">3-QUESTION PICKER</p>
+            <strong>迷ったら、3問でおすすめ診断 →</strong>
+            <span>気分・長さ・定番/穴場の3タップで、次に読むSCPを3本提案します。</span>
+          </a>
+          <a class="tools-promo-card" href="card-maker-ja.html">
+            <p class="section-label" style="margin:0 0 6px;">FAVORITE SCP CARD MAKER</p>
+            <strong>推しSCPまとめカード生成（4選・6選・9選） →</strong>
+            <span>私を構成するSCP 9選を財団デザインでPNG画像化してXでシェア。</span>
+          </a>
+        </div>
+      </section>"""
+    if lang == "en":
+        return """      <section class="tools-promo-section" aria-label="Interactive tools">
+        <div class="tools-promo-grid">
+          <a class="tools-promo-card" href="recommend.html">
+            <p class="section-label" style="margin:0 0 6px;">3-QUESTION PICKER</p>
+            <strong>Not sure what to read? 3-Question Picker →</strong>
+            <span>Pick mood, length, and classics vs. hidden gems for 3 instant SCP picks.</span>
+          </a>
+          <a class="tools-promo-card" href="card-maker.html">
+            <p class="section-label" style="margin:0 0 6px;">FAVORITE SCP CARD MAKER</p>
+            <strong>Build your Top 4 / 6 / 9 SCP Share Card →</strong>
+            <span>Create a Foundation Dossier or Terminal PNG card ready to share on X.</span>
+          </a>
+        </div>
+      </section>"""
+    return ""
+
+
 def install(g):
     """Reuse the site's layout, hero, brand, screenshots and language routing."""
     for lang in g["LANGS"]:
@@ -82,34 +116,67 @@ def install(g):
           </div>
         </section>"""
 
-        current = f"""<section aria-labelledby="released-title" style="margin-top:48px;">
-          <p class="section-label">SCP docs · 6.2.0 · 2026-12-08</p>
-          <h2 id="released-title" class="section-title-lg">{f(title)}</h2>
-          <div class="grid-2">
+        use_sidebar = lang in g.get("SIDEBAR_LOCALES", set())
+        if use_sidebar and lang == "ja":
+            plan_grid = f"""<div class="plan-bento-grid">
+            <article class="plan-card">
+              <div class="plan-card-head"><h3>Free</h3><span class="plan-badge">無料</span></div>
+              <ul class="plan-chips">
+                <li>基本検索・タグ絞り込み</li>
+                <li>4種スキン・ホームカスタマイズ</li>
+                <li>お気に入り20 / 後で読む100</li>
+              </ul>
+              <p>{f(free)}</p>
+            </article>
+            <article class="plan-card plan-card-premium">
+              <div class="plan-card-head"><h3>Premium</h3><span class="plan-badge">月額・年額</span></div>
+              <ul class="plan-chips">
+                <li>広告非表示・機密書類スキン</li>
+                <li>ハイライト・メモ・オフライン・読み上げ</li>
+                <li>フォルダ・保存検索・購読上限なし</li>
+              </ul>
+              <p>{f(premium)}</p>
+            </article>
+          </div>"""
+            share_card = f'<div class="card share-bento-card"><h3>{f(share_title)}</h3><p>{f(share)}</p></div>'
+            scope_html = f'<p class="scope-note">{f(scope)}</p>'
+            mid_ad = g["ad_slot_html"]("mid", variant="banner", name="本文間・横長広告", size="レスポンシブ横長")
+            bottom_ad = g["ad_slot_html"]("bottom", variant="banner", name="フッター直前・横長広告", size="レスポンシブ横長")
+        else:
+            plan_grid = f"""<div class="grid-2">
             <article class="card"><h3>Free</h3><p>{f(free)}</p></article>
             <article class="card"><h3>Premium</h3><p>{f(premium)}</p></article>
-          </div>
-          <div class="card" style="margin-top:24px;"><h3>{f(share_title)}</h3><p>{f(share)}</p></div>
-          <p>{f(scope)}</p>
+          </div>"""
+            share_card = f'<div class="card" style="margin-top:24px;"><h3>{f(share_title)}</h3><p>{f(share)}</p></div>'
+            scope_html = f"<p>{f(scope)}</p>"
+            mid_ad = ""
+            bottom_ad = ""
+
+        current = f"""<section class="released-section" aria-labelledby="released-title">
+          <p class="section-label">SCP docs · 6.2.0 · 2026-12-08</p>
+          <h2 id="released-title" class="section-title-lg">{f(title)}</h2>
+          {plan_grid}
+          {share_card}
+          {scope_html}
           <a class="btn-primary" href="{g['APP_STORE_URL']}" target="_blank" rel="noopener noreferrer">
             <span class="btn-main">App Store</span>
             <span class="btn-sub">iPhone / iPad · iOS 17+</span>
           </a>
         </section>"""
 
-        x_card = x_spotlight_card(lang, g["X_URL"])
+        x_card = "" if use_sidebar else x_spotlight_card(lang, g["X_URL"])
 
         old = g["INDEX"][lang]["body"]
         # Keep the existing search console in JA and existing hero in other locales.
         hero = old[: old.index("</section>") + len("</section>")]
         hero = hero.replace("13+", "16+")
         if lang == "ja":
-            promo = ""
+            promo = interactive_tools_promo("ja")
         elif lang == "en":
-            promo = english_discovery_promo(g)
+            promo = english_discovery_promo(g) + interactive_tools_promo("en")
         else:
             promo = g["reading_home_promo"](lang)
-        g["INDEX"][lang]["body"] = hero + promo + media_showcase + current + x_card + "</main>"
+        g["INDEX"][lang]["body"] = hero + promo + media_showcase + mid_ad + current + bottom_ad + x_card + "</main>"
 
         if lang in g["FEATURES"]:
             kinds = ["home", "reader", "dossier", "search"]
@@ -121,8 +188,10 @@ def install(g):
             g["FEATURES"][lang]["body"] = (
                 '<main class="main-pad">'
                 + media_showcase
+                + mid_ad
                 + current
-                + f'<section style="margin-top:48px;"><p class="section-label">6.2.0 Screens · Home / Reader / Dossier / Search</p><div class="feature-shot-grid">{screens}</div></section>'
+                + f'<section style="margin-top:40px;"><p class="section-label">6.2.0 Screens · Home / Reader / Dossier / Search</p><div class="feature-shot-grid">{screens}</div></section>'
+                + bottom_ad
                 + x_card
                 + "</main>"
             )

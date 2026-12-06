@@ -158,6 +158,6 @@ GitHub **Settings → Pages → Build and deployment → Source**: **GitHub Acti
 
 ## 6.2.0 紹介文・英語版記事検索・メディア刷新（2026-12-06）
 
-公開紹介文は `scripts/released_product_copy.{py,json}` と `scripts/release_620_copy.json` に集約する。17 UI/サイト言語すべてで 6.2.0 の内容（24,000+記事、全17支部のアプリ内翻訳、5種類のスキン［ライト・ダーク・セピア・Sigma-9・機密書類］、ホーム画面カスタマイズ、初回チュートリアル）、6.2.0 スクリーンショット（全17言語のホーム＋主要7言語の4画面）、`press/` のツアー動画・翻訳比較画像、地域中立 App Store URL、および `@SCPdocs` X Spotlight 導線を反映した。英語版の記事検索ページ（`discover.html` / `assets/discovery-en.json`）を追加し、日英相互切替に対応している。`--product-only` は独立して更新された privacy/terms を保持する。無料保存上限はお気に入り20／後で読む100、Premiumに購読上限なし（安全上限各10,000）。
+公開紹介文は `scripts/released_product_copy.{py,json}` と `scripts/release_620_copy.json` に集約する。17 UI/サイト言語すべてで 6.2.0 の内容（24,000+記事、全17支部のアプリ内翻訳、5種類のスキン［ライト・ダーク・セピア・Sigma-9・機密書類］、ホーム画面カスタマイズ、初回チュートリアル）、6.2.0 スクリーンショット（全17言語のホーム＋主要7言語の4画面）、`press/` のツアー動画・翻訳比較画像、地域中立 App Store URL、および `@SCPdocs` X Spotlight 導線を反映した。英語版の記事検索ページ（`discover.html` / `assets/discovery-en.json`）に加え、日英のインタラクティブツール「3問でおすすめ診断（`recommend.html` / `recommend-ja.html`）」および「推しSCPまとめカード生成（`card-maker.html` / `card-maker-ja.html`）」を追加した。`--product-only` は独立して更新された privacy/terms を保持する。無料保存上限はお気に入り20／後で読む100、Premiumに購読上限なし（安全上限各10,000）。
 
 日本語の編集選書は `assets/recommendations-ja.json` を直接更新して既存readingページへ公開する。新テーマ「食べもの・飲みもの」は10件、既存テーマとの作品重複0。任意の `articleNotes` はネタバレを避けた推薦理由・確認済み原作者・原作URL・本文ライセンスを表示する。カタログや本文の大量再収集は不要。他言語の自動選書や毎朝Spotlightとは別運用。正規の既存main push→Pagesを利用する。
