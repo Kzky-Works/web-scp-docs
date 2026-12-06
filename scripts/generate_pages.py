@@ -26,12 +26,35 @@ COPYRIGHT_YEAR = 2026
 # Google AdSense & 2-column editorial sidebar configuration.
 ADSENSE_CLIENT = "ca-pub-6247409434954317"
 ADSENSE_SLOTS: dict[str, str] = {
-    "sidebar": "",
-    "mid": "",
-    "bottom": "",
+    "sidebar": "8208148022",
+    "mid": "6344402014",
+    "bottom": "8233692049",
 }
 SIDEBAR_PAGES = {"index", "discover", "reading", "features", "support"}
-SIDEBAR_LOCALES = {"ja"}
+SIDEBAR_LOCALES = {
+    "en", "ja", "fr", "ru", "ko", "es", "pl",
+    "cs", "de", "it", "pt-BR", "th", "vi", "zh-Hans", "zh-Hant", "tr", "id",
+}
+
+SIDEBAR_APP_CTA: dict[str, str] = {
+    "en": "Get SCP Docs on App Store",
+    "ja": "iPhone・iPadアプリを見る",
+    "fr": "Voir SCP Docs sur l’App Store",
+    "ru": "SCP Docs в App Store",
+    "ko": "App Store에서 앱 보기",
+    "es": "Ver SCP Docs en App Store",
+    "pl": "Zobacz SCP Docs w App Store",
+    "cs": "Zobrazit SCP Docs v App Store",
+    "de": "SCP Docs im App Store ansehen",
+    "it": "Scopri SCP Docs su App Store",
+    "pt-BR": "Ver SCP Docs na App Store",
+    "th": "ดู SCP Docs บน App Store",
+    "vi": "Xem SCP Docs trên App Store",
+    "zh-Hans": "在 App Store 查看应用",
+    "zh-Hant": "在 App Store 查看 App",
+    "tr": "App Store’da SCP Docs’u gör",
+    "id": "Lihat SCP Docs di App Store",
+}
 
 X_LOGO_SVG = (
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">'
@@ -407,15 +430,14 @@ def right_sidebar(lang_code: str) -> str:
 
     h = RELEASE_620.get(lang_code, RELEASE_620["en"])
     f = escape
+    app_cta = SIDEBAR_APP_CTA.get(lang_code, SIDEBAR_APP_CTA["en"])
     if lang_code == "ja":
         aside_label = "X公式アカウントと広告"
-        app_cta = "iPhone・iPadアプリを見る"
         ad_name = "追従サイドバー広告"
         ad_size = "300×250"
         ad_aria = "広告"
     else:
         aside_label = "Official X & Advertisement"
-        app_cta = "Get SCP Docs on App Store"
         ad_name = "Sticky Sidebar Ad"
         ad_size = "300×250"
         ad_aria = "Advertisement"
@@ -3032,7 +3054,13 @@ def support_body(data: dict[str, object], lang: str) -> str:
     faq_list_class = "dl-flat faq-list" if lang == "ja" else "dl-flat"
     mid_ad = (
         "\n      "
-        + ad_slot_html("mid", variant="banner", name="サポート中盤・横長広告", size="レスポンシブ横長")
+        + ad_slot_html(
+            "mid",
+            variant="banner",
+            name="サポート中盤・横長広告" if lang == "ja" else "Support Mid-Page Ad",
+            size="レスポンシブ横長" if lang == "ja" else "Responsive Horizontal",
+            aria_label="広告" if lang == "ja" else "Advertisement",
+        )
         if lang in SIDEBAR_LOCALES
         else ""
     )
@@ -3323,24 +3351,31 @@ def build_discover_page(lang: str) -> str:
           <button id="search-reset" class="search-reset" type="button" disabled>Clear filters</button>
         </form>
 
-        <section class="tag-directory" aria-labelledby="tag-directory-title">
-          <div class="tag-directory-heading">
-            <div>
-              <p class="section-label">Tag directory</p>
-              <h3 id="tag-directory-title">Browse by tag</h3>
-              <p>Pick any official tag to narrow down the catalog. You can combine a tag with keywords, Object Class, length, and score filters.</p>
+        <section class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title">
+          <details class="tag-directory-drawer">
+            <summary>
+              <div class="tag-directory-summary-copy">
+                <p class="section-label" style="margin-bottom:2px;">Tag directory</p>
+                <strong id="tag-directory-title">Browse by tag</strong>
+                <span>Pick any official tag and combine it with keywords, Object Class, length, or score filters.</span>
+              </div>
+              <span class="tag-directory-toggle">Open tag list</span>
+            </summary>
+            <div class="tag-directory-drawer-body">
+              <div class="tag-directory-heading">
+                <label for="tag-filter">Filter tags
+                  <input id="tag-filter" type="search" placeholder="e.g. horror, antimemetic, extradimensional" autocomplete="off" disabled />
+                </label>
+              </div>
+              <p id="tag-status" class="tag-status" role="status" aria-live="polite">Loading tag directory…</p>
+              <div id="tag-list" class="tag-directory-list" aria-label="Article tags"></div>
+              <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Show all tags</button>
             </div>
-            <label for="tag-filter">Filter tags
-              <input id="tag-filter" type="search" placeholder="e.g. horror, antimemetic, extradimensional" autocomplete="off" disabled />
-            </label>
-          </div>
+          </details>
           <div id="active-tag" class="active-tag" hidden>
             <span>Selected tag: <strong id="active-tag-name"></strong></span>
             <button id="clear-tag" type="button" disabled>Clear tag</button>
           </div>
-          <p id="tag-status" class="tag-status" role="status" aria-live="polite">Loading tag directory…</p>
-          <div id="tag-list" class="tag-directory-list" aria-label="Article tags"></div>
-          <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Show all tags</button>
         </section>
 
         <div class="discovery-modes" aria-label="Quick presets">
@@ -3361,6 +3396,8 @@ def build_discover_page(lang: str) -> str:
         <noscript><p class="card">JavaScript is required to search the catalog.</p></noscript>
       </section>
 
+      {ad_slot_html("mid", variant="banner", name="Search Results Footer Ad", size="Responsive Horizontal", aria_label="Advertisement")}
+
       <section class="discovery-about" aria-labelledby="about-discovery-title">
         <p class="section-label">How it works</p>
         <h2 id="about-discovery-title" class="section-title-lg">Search the public catalog, read the source page.</h2>
@@ -3376,7 +3413,6 @@ def build_discover_page(lang: str) -> str:
         </div>
         <p class="ft-muted">Wiki scores are snapshots from the SCP Wiki and SCP-INT. Source pages, author credits, and licenses remain authoritative.</p>
       </section>
-{x_card}
     </main>"""
     return layout(
         "discover",
@@ -3409,7 +3445,14 @@ def build_reading_page(lang: str) -> str:
         back_label = f"{LANGS[lang].footer_back} →"
     asset_locale = lang.lower()
     tail_block = (
-        "      " + ad_slot_html("bottom", variant="banner", name="記事リスト下・横長広告", size="レスポンシブ横長")
+        "      "
+        + ad_slot_html(
+            "bottom",
+            variant="banner",
+            name="記事リスト下・横長広告" if lang == "ja" else "Collection Footer Ad",
+            size="レスポンシブ横長" if lang == "ja" else "Responsive Horizontal",
+            aria_label="広告" if lang == "ja" else "Advertisement",
+        )
         if lang in SIDEBAR_LOCALES
         else x_spotlight_card(lang, X_URL)
     )

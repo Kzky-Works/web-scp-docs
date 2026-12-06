@@ -117,31 +117,63 @@ def install(g):
         </section>"""
 
         use_sidebar = lang in g.get("SIDEBAR_LOCALES", set())
-        if use_sidebar and lang == "ja":
+        if use_sidebar:
+            if lang == "ja":
+                free_badge, prem_badge = "無料", "月額・年額"
+                free_chips = (
+                    "              <ul class=\"plan-chips\">\n"
+                    "                <li>基本検索・タグ絞り込み</li>\n"
+                    "                <li>4種スキン・ホームカスタマイズ</li>\n"
+                    "                <li>お気に入り20 / 後で読む100</li>\n"
+                    "              </ul>"
+                )
+                prem_chips = (
+                    "              <ul class=\"plan-chips\">\n"
+                    "                <li>広告非表示・機密書類スキン</li>\n"
+                    "                <li>ハイライト・メモ・オフライン・読み上げ</li>\n"
+                    "                <li>フォルダ・保存検索・購読上限なし</li>\n"
+                    "              </ul>"
+                )
+                mid_name, bottom_name, ad_size, ad_aria = "本文間・横長広告", "フッター直前・横長広告", "レスポンシブ横長", "広告"
+            elif lang == "en":
+                free_badge, prem_badge = "FREE", "MONTHLY / YEARLY"
+                free_chips = (
+                    "              <ul class=\"plan-chips\">\n"
+                    "                <li>Search &amp; tag filters</li>\n"
+                    "                <li>4 skins &amp; custom Home</li>\n"
+                    "                <li>20 favorites / 100 read-later</li>\n"
+                    "              </ul>"
+                )
+                prem_chips = (
+                    "              <ul class=\"plan-chips\">\n"
+                    "                <li>Ad-free &amp; Dossier skin</li>\n"
+                    "                <li>Highlights, notes, offline &amp; TTS</li>\n"
+                    "                <li>Folders, saved searches &amp; no tier cap</li>\n"
+                    "              </ul>"
+                )
+                mid_name, bottom_name, ad_size, ad_aria = "In-Content Ad", "Footer Ad", "Responsive Horizontal", "Advertisement"
+            else:
+                free_badge, prem_badge = "FREE", "PREMIUM"
+                free_chips = ""
+                prem_chips = ""
+                mid_name, bottom_name, ad_size, ad_aria = "In-Content Ad", "Footer Ad", "Responsive Horizontal", "Advertisement"
+
             plan_grid = f"""<div class="plan-bento-grid">
             <article class="plan-card">
-              <div class="plan-card-head"><h3>Free</h3><span class="plan-badge">無料</span></div>
-              <ul class="plan-chips">
-                <li>基本検索・タグ絞り込み</li>
-                <li>4種スキン・ホームカスタマイズ</li>
-                <li>お気に入り20 / 後で読む100</li>
-              </ul>
+              <div class="plan-card-head"><h3>Free</h3><span class="plan-badge">{free_badge}</span></div>
+{free_chips}
               <p>{f(free)}</p>
             </article>
             <article class="plan-card plan-card-premium">
-              <div class="plan-card-head"><h3>Premium</h3><span class="plan-badge">月額・年額</span></div>
-              <ul class="plan-chips">
-                <li>広告非表示・機密書類スキン</li>
-                <li>ハイライト・メモ・オフライン・読み上げ</li>
-                <li>フォルダ・保存検索・購読上限なし</li>
-              </ul>
+              <div class="plan-card-head"><h3>Premium</h3><span class="plan-badge">{prem_badge}</span></div>
+{prem_chips}
               <p>{f(premium)}</p>
             </article>
           </div>"""
             share_card = f'<div class="card share-bento-card"><h3>{f(share_title)}</h3><p>{f(share)}</p></div>'
             scope_html = f'<p class="scope-note">{f(scope)}</p>'
-            mid_ad = g["ad_slot_html"]("mid", variant="banner", name="本文間・横長広告", size="レスポンシブ横長")
-            bottom_ad = g["ad_slot_html"]("bottom", variant="banner", name="フッター直前・横長広告", size="レスポンシブ横長")
+            mid_ad = g["ad_slot_html"]("mid", variant="banner", name=mid_name, size=ad_size, aria_label=ad_aria)
+            bottom_ad = g["ad_slot_html"]("bottom", variant="banner", name=bottom_name, size=ad_size, aria_label=ad_aria)
         else:
             plan_grid = f"""<div class="grid-2">
             <article class="card"><h3>Free</h3><p>{f(free)}</p></article>
