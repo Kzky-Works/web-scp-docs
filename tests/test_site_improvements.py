@@ -1,0 +1,67 @@
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SiteImprovementsTests(unittest.TestCase):
+    def test_a1_smart_app_banner_on_all_root_html_and_launch(self) -> None:
+        meta = '<meta name="apple-itunes-app" content="app-id=6765882660" />'
+        root_pages = sorted(ROOT.glob("*.html"))
+        self.assertGreaterEqual(len(root_pages), 90)
+        for path in [*root_pages, ROOT / "launch" / "index.html"]:
+            with self.subTest(page=path.relative_to(ROOT).as_posix()):
+                self.assertIn(meta, path.read_text(encoding="utf-8"))
+
+    def test_a2_mobile_store_cta_present_outside_nav(self) -> None:
+        for name, label in [
+            ("index-ja.html", "アプリを入手"),
+            ("links-ja.html", "アプリを入手"),
+            ("index.html", "Get the app"),
+            ("links.html", "Get the app"),
+            ("index-de.html", "App Store"),
+        ]:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                self.assertIn(f'class="mobile-store-cta"', html)
+                self.assertIn(f">{label}</a>", html)
+
+    def test_a3_unfilled_adsense_slots_hidden_cleanly(self) -> None:
+        css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
+        js = (ROOT / "assets" / "ads.js").read_text(encoding="utf-8")
+        self.assertIn('.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"])', css)
+        self.assertIn("MutationObserver", js)
+        self.assertIn('"unfilled"', js)
+
+    def test_a5_links_pages_include_app_showcase_blocks_and_existing_screenshots(self) -> None:
+        for name, shots in [
+            ("links-ja.html", ("assets/images/home-ja.png", "assets/images/reader-ja.png")),
+            ("links.html", ("assets/images/home-en.png", "assets/images/reader-en.png")),
+        ]:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                self.assertIn("links-app-showcase-inline", html)
+                self.assertIn("links-app-showcase-sidebar", html)
+                for shot in shots:
+                    self.assertIn(shot, html)
+                    self.assertTrue((ROOT / shot).exists())
+
+    def test_b4_b6_b7_links_layout_polish(self) -> None:
+        css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".links-grid>.link-card:last-child:nth-child(odd){grid-column:1/-1}", css)
+        self.assertIn("word-break:auto-phrase", css)
+        ja = (ROOT / "links-ja.html").read_text(encoding="utf-8")
+        self.assertLess(ja.index('id="links-site-ja"'), ja.index('id="links-official-ja"'))
+
+    def test_press_assets_remain_intact(self) -> None:
+        for filename in (
+            "scp-docs-6-2-0-tour.mp4",
+            "scp-docs-fact-sheet.pdf",
+            "scp-docs-new-in-6-2-0.png",
+            "scp-docs-translation-comparison.png",
+        ):
+            self.assertTrue((ROOT / "press" / filename).is_file(), f"missing press/{filename}")
+
+
+if __name__ == "__main__":
+    unittest.main()
