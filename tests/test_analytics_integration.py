@@ -37,6 +37,16 @@ class AnalyticsIntegrationTests(unittest.TestCase):
         for page in pages:
             self.assertIn("Google Analytics", page.read_text(encoding="utf-8"), page.name)
 
+    def test_every_localized_privacy_page_discloses_app_firebase_analytics(self) -> None:
+        pages = [page for page in sorted(ROOT.glob("privacy*.html")) if page.name != "privacy-en.html"]
+        self.assertEqual(len(pages), 17)
+        for page in pages:
+            html = page.read_text(encoding="utf-8")
+            self.assertEqual(html.count('id="app-usage-analytics"'), 1, page.name)
+            self.assertIn("Google Analytics for Firebase", html, page.name)
+            self.assertIn("IDFA", html, page.name)
+            self.assertIn("App Tracking Transparency", html, page.name)
+
 
 if __name__ == "__main__":
     unittest.main()
