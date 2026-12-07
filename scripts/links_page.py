@@ -3,9 +3,35 @@ from __future__ import annotations
 
 from html import escape
 
+APP_STORE_URL = "https://apps.apple.com/app/scp-docs/id6765882660"
+
+
+def build_links_app_showcase(lang: str, *, placement: str) -> str:
+    cls = f"links-app-showcase links-app-showcase-{placement}"
+    if lang == "ja":
+        return f"""      <section class="{cls}" aria-label="SCP Docs iOSアプリ紹介">
+        <div class="links-app-shots">
+          <img src="assets/images/home-ja.png" alt="SCP Docs ホーム画面（日本語）" loading="lazy" />
+          <img src="assets/images/reader-ja.png" alt="SCP Docs リーダー画面（日本語）" loading="lazy" />
+        </div>
+        <h3 class="links-app-title">解説で概要をつかんだら、本文は SCP Docs で。</h3>
+        <p class="links-app-desc">全支部の記事を読みやすく整えて表示／明快なタグで探せる</p>
+        <a class="links-app-btn" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">App Store で見る ↗</a>
+      </section>"""
+    return f"""      <section class="{cls}" aria-label="SCP Docs iOS app preview">
+        <div class="links-app-shots">
+          <img src="assets/images/home-en.png" alt="SCP Docs Home screen" loading="lazy" />
+          <img src="assets/images/reader-en.png" alt="SCP Docs Reader screen" loading="lazy" />
+        </div>
+        <h3 class="links-app-title">Got the breakdown? Read the full file in SCP Docs.</h3>
+        <p class="links-app-desc">Clean reading across all 17 branches, with clear tags and search.</p>
+        <a class="links-app-btn" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">View on App Store ↗</a>
+      </section>"""
+
 
 def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
     f = escape
+    inline_app_card = build_links_app_showcase(lang, placement="inline")
     if lang == "ja":
         return f"""
     <main class="main-pad links-page">
@@ -30,6 +56,8 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
           <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
         </form>
       </section>
+
+{inline_app_card}
 
       <section class="links-section" aria-labelledby="links-explainers-ja">
         <p class="section-label">Japanese Explainers &amp; Video Channels</p>
@@ -205,6 +233,8 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
           <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
         </form>
       </section>
+
+{inline_app_card}
 
       <section class="links-section" aria-labelledby="links-explainers-en">
         <p class="section-label">Community Explainers &amp; Deep Dives</p>

@@ -427,7 +427,7 @@ def ad_slot_html(
       </aside>"""
 
 
-def right_sidebar(lang_code: str) -> str:
+def right_sidebar(lang_code: str, *, page: str = "") -> str:
     from released_product_copy import RELEASE_620
 
     h = RELEASE_620.get(lang_code, RELEASE_620["en"])
@@ -443,6 +443,10 @@ def right_sidebar(lang_code: str) -> str:
         ad_name = "Sticky Sidebar Ad"
         ad_size = "300×250"
         ad_aria = "Advertisement"
+    sidebar_app_block = ""
+    if page == "links" and lang_code in {"ja", "en"}:
+        from links_page import build_links_app_showcase
+        sidebar_app_block = "\n" + build_links_app_showcase(lang_code, placement="sidebar")
     sidebar_ad = ad_slot_html(
         "sidebar",
         variant="sidebar",
@@ -469,7 +473,7 @@ def right_sidebar(lang_code: str) -> str:
           <span>{f(app_cta)}</span>
           <span aria-hidden="true">↗</span>
         </a>
-      </div>
+      </div>{sidebar_app_block}
       {sidebar_ad}
     </aside>"""
 
@@ -521,7 +525,7 @@ def layout(
 
     wrapper_class = "layout-wide has-sidebar" if use_sidebar else "layout-wide"
     content_block = (
-        f'    <div class="site-shell">\n{body}\n\n{right_sidebar(lang_code)}\n    </div>'
+        f'    <div class="site-shell">\n{body}\n\n{right_sidebar(lang_code, page=page)}\n    </div>'
         if use_sidebar
         else body
     )
