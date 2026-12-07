@@ -44,8 +44,10 @@ def english_discovery_promo(g) -> str:
           </div>
         </form>
         <div class="home-search-actions">
-          <a class="home-route-entry" href="discover.html"><span><strong>Search English catalog</strong><small>Filter SCPs, SCP-INT, Tales, Canons &amp; GoIs by tag, Object Class, length &amp; score</small></span><b>→</b></a>
-          <a class="home-route-entry" href="reading.html"><span><strong>Collections</strong><small>Curated SCP articles for horror, short reads, science fiction, Foundation stories &amp; more</small></span><b>→</b></a>
+          <a class="home-route-entry" href="discover.html"><span><strong>Search English catalog</strong><small>Filter by tag, Object Class, length &amp; score</small></span><b>→</b></a>
+          <a class="home-route-entry" href="reading.html"><span><strong>Themed collections</strong><small>Curated lists for horror, short reads &amp; sci-fi</small></span><b>→</b></a>
+          <a class="home-route-entry-sub" href="recommend.html"><span><strong>3-Question Picker</strong><small>Get 3 tailored SCP picks in 3 taps</small></span><b>→</b></a>
+          <a class="home-route-entry-sub" href="links.html"><span><strong>Links &amp; Explainers</strong><small>2,300+ direct explainer &amp; video links</small></span><b>→</b></a>
         </div>
       </section>"""
 
@@ -206,15 +208,45 @@ def install(g):
 
         fresh_feed = render_fresh_feed_section(lang)
         if lang == "ja":
-            promo = interactive_tools_promo("ja")
-            lead_sections = hero + fresh_feed + promo
+            lead_sections = hero + fresh_feed
+            features_link = '<a class="home-app-summary-link" href="features-ja.html">アプリの機能を見る →</a>'
+            drawer_label = "6.2.0 紹介動画・Free / Premium の詳細を見る"
         elif lang == "en":
-            promo = english_discovery_promo(g) + interactive_tools_promo("en")
+            promo = english_discovery_promo(g)
             lead_sections = hero + promo + fresh_feed
+            features_link = '<a class="home-app-summary-link" href="features.html">Explore all features →</a>'
+            drawer_label = "View 6.2.0 tour video & Free / Premium details"
         else:
             promo = g["reading_home_promo"](lang)
             lead_sections = hero + fresh_feed + promo
-        g["INDEX"][lang]["body"] = lead_sections + media_showcase + mid_ad + current + bottom_ad + x_card + "</main>"
+            features_link = (
+                f'<a class="home-app-summary-link" href="{g["page_file"]("features", lang)}">{f(g["LANGS"][lang].nav["features"])} →</a>'
+                if lang in g["FULL_PAGE_LANGS"]
+                else ""
+            )
+            drawer_label = f"6.2.0 · {f(title)}"
+
+        app_summary_section = f"""      <section class="home-app-summary" aria-labelledby="home-app-summary-title">
+        <div class="home-app-summary-head">
+          <div>
+            <p class="section-label">SCP DOCS FOR IPHONE &amp; IPAD · 6.2.0</p>
+            <h2 id="home-app-summary-title" class="section-title-lg">{f(h['whats_new_title'])}</h2>
+            <p>{f(h['promo'])}</p>
+          </div>
+          <div class="home-app-summary-cta">
+            <a class="btn-primary" href="{g['APP_STORE_URL']}" target="_blank" rel="noopener noreferrer"><span class="btn-main">App Store ↗</span></a>
+            {features_link}
+          </div>
+        </div>
+        <details class="home-details-drawer">
+          <summary>{drawer_label}</summary>
+          <div class="home-details-drawer-body">
+            {media_showcase}
+            {current}
+          </div>
+        </details>
+      </section>"""
+        g["INDEX"][lang]["body"] = lead_sections + mid_ad + app_summary_section + bottom_ad + x_card + "</main>"
 
         if lang in g["FEATURES"]:
             kinds = ["home", "reader", "dossier", "search"]

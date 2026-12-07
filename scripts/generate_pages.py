@@ -1202,11 +1202,11 @@ def build_japanese_index() -> dict[str, str]:
       <section class="hero home-search-hero" aria-labelledby="hero-title">
         <p class="hero-kicker"><span class="blink">●</span> THIS SITE / SCP ARTICLE SEARCH</p>
         <h1 id="hero-title" class="hero-title">読みたい<br /><span class="accent">SCP記事を探す。</span></h1>
-        <p class="hero-lede">SCP-JP、翻訳SCP、Tales、Canon、GoIを、番号・タイトル・タグから検索できます。文書種別、Object Class、長さ、Wiki評価を使った絞り込みにも対応しています。</p>
+        <p class="hero-lede">SCP-JP・翻訳SCP・Tale・Canon・GoIを番号やタグで横断検索。気になる記事はそのまま iPhone / iPad アプリでも読めます。</p>
         <form class="hero-catalog-search" action="discover-ja.html" method="get" role="search">
           <label for="home-catalog-query">SCP記事を検索</label>
           <div class="hero-catalog-search-row">
-            <input id="home-catalog-query" name="q" type="search" placeholder="番号・キーワード" autocomplete="off" />
+            <input id="home-catalog-query" name="q" type="search" placeholder="番号・キーワード（例：173）" autocomplete="off" />
             <button type="submit">検索</button>
           </div>
           <div class="hero-search-links" aria-label="すぐに探す">
@@ -1216,8 +1216,10 @@ def build_japanese_index() -> dict[str, str]:
           </div>
         </form>
         <div class="home-search-actions">
-          <a class="home-route-entry" href="discover-ja.html"><span><strong>条件を指定して詳しく探す</strong><small>タグ、文書種別、Object Class、長さ、評価で絞り込む</small></span><b>→</b></a>
-          <a class="home-route-entry" href="reading-ja.html"><span><strong>テーマで読む</strong><small>ホラー、短編、SFなどから選ぶ</small></span><b>→</b></a>
+          <a class="home-route-entry" href="discover-ja.html"><span><strong>条件を指定して詳しく探す</strong><small>タグ・クラス・文字数・評価で絞り込む</small></span><b>→</b></a>
+          <a class="home-route-entry" href="reading-ja.html"><span><strong>テーマで読む</strong><small>ホラー、短編、SFなど気分から選ぶ</small></span><b>→</b></a>
+          <a class="home-route-entry-sub" href="recommend-ja.html"><span><strong>3問でおすすめ診断</strong><small>3タップで今読むべき3本を提案</small></span><b>→</b></a>
+          <a class="home-route-entry-sub" href="links-ja.html"><span><strong>SCP解説・リンク集</strong><small>2,300件超の解説ページ・動画へ直行</small></span><b>→</b></a>
         </div>
       </section>
 

@@ -506,6 +506,104 @@ html[lang="en"] .search-catalog-hero::after{content:"EN CATALOG / ARTICLE SEARCH
   .mobile-sheet-top{border:1px solid var(--line-strong);background:var(--sheet);color:var(--navy)}
   .mobile-sheet-store{border:1px solid var(--navy);background:var(--navy);color:#fff}
 }
+
+/* ==========================================================================
+   2026-12-08 Visual Simplification & Calm Hierarchy Pass
+   Strip decorative noise, reduce heavy dark blocks, clarify visual focal points.
+   ========================================================================== */
+.hero::before,.hero::after,.discovery-hero::after,.search-catalog-hero::after,.home-search-hero::before,.site-footer::before,.hero-title .accent::after,.card::before,.feature-card::before,.discovery-result::before,.search-result-card::before{display:none!important}
+.section-label{color:var(--muted);font:750 11px/1.3 var(--font-mono);letter-spacing:.1em;margin:0 0 6px}
+.section-label::before{content:none}
+.hero,.discovery-hero,.search-catalog-hero,.has-sidebar .hero,.has-sidebar .discovery-hero,.has-sidebar .search-catalog-hero{padding:clamp(22px,3vw,34px);background:var(--sheet);border:1px solid var(--line);box-shadow:none}
+.hero-kicker{margin:0 0 10px;padding:0;border:0;background:transparent;color:var(--accent-strong);font:750 11px/1.3 var(--font-mono);letter-spacing:.08em}
+.blink{display:none}
+.has-sidebar .hero-title,.has-sidebar .search-catalog-hero .hero-title{margin:0 0 12px;font-size:clamp(30px,3.8vw,44px);line-height:1.14;letter-spacing:-.03em}
+.has-sidebar .hero-lede,.has-sidebar .lede{margin:0 0 18px;font-size:clamp(15px,1.4vw,16.5px);line-height:1.72;color:var(--ink-soft)}
+.has-sidebar .hero-catalog-search{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);background:var(--sheet-soft)}
+.hero-search-links{margin-top:10px;gap:6px 12px}
+.hero-search-links a{color:var(--muted);font:650 12.5px/1.4 var(--font-sans);text-decoration:none}
+.hero-search-links a::before{content:"#";color:var(--accent);margin-right:2px}
+.hero-search-links a:hover{color:var(--navy);text-decoration:underline}
+
+/* Calm white archival entry cards instead of heavy solid-black slabs */
+.has-sidebar .home-search-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.home-route-entry,.home-route-entry-sub,.has-sidebar .home-route-entry,.has-sidebar .home-route-entry-sub{display:flex;min-width:0;min-height:72px;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;color:var(--navy);border:1px solid var(--line-strong);border-left:3px solid var(--accent);border-radius:var(--radius);background:var(--sheet);text-decoration:none;transition:border-color 140ms ease,background-color 140ms ease,transform 140ms ease}
+.home-route-entry span,.home-route-entry-sub span{display:grid;gap:3px;min-width:0}
+.home-route-entry strong,.home-route-entry-sub strong{color:var(--navy);font-family:var(--font-serif);font-size:16.5px;line-height:1.3}
+.home-route-entry small,.home-route-entry-sub small{color:var(--muted);font-size:12.5px;line-height:1.45}
+.home-route-entry b,.home-route-entry-sub b{color:var(--accent);font-size:17px;flex:0 0 auto}
+.home-route-entry:hover,.home-route-entry-sub:hover{border-color:var(--navy);background:var(--sheet-soft);color:var(--navy);transform:translateY(-1px)}
+@media(max-width:620px){.has-sidebar .home-search-actions{grid-template-columns:1fr}}
+
+/* Calm right sidebar X card (warm paper, never stealing focus from left main column) */
+.sidebar-x-card{padding:16px;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:var(--radius);background:var(--sheet);color:var(--ink-soft)}
+.sidebar-x-icon{width:28px;height:28px;border:1px solid var(--line);background:var(--paper);color:var(--navy)}
+.sidebar-x-kicker{color:var(--accent-strong);font-size:10px}
+.sidebar-x-handle{color:var(--navy);font-size:14px}
+.sidebar-x-title{color:var(--navy);font-size:15.5px;margin-bottom:5px}
+.sidebar-x-desc{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:12px}
+.sidebar-x-cta{padding:9px 12px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-size:13px}
+.sidebar-x-cta:hover{border-color:var(--accent-strong);background:var(--accent-strong);color:#fff}
+.sidebar-x-cta-sub{margin-top:7px;padding:8px 12px;border:1px solid var(--line-strong);background:var(--sheet-soft);color:var(--navy);font-size:12.5px}
+.sidebar-x-cta-sub:hover{border-color:var(--navy);background:var(--paper);color:var(--navy)}
+
+/* Lighter, scannable Fresh SCP Feed & cards */
+.fresh-feed-section{margin-top:26px;padding:clamp(18px,2.5vw,24px);border:1px solid var(--line);border-top:2px solid var(--navy);background:var(--sheet);box-shadow:none}
+.fresh-feed-head{margin-bottom:12px}
+.fresh-feed-lede{font-size:14px;line-height:1.6;color:var(--muted)}
+.fresh-tabs{gap:4px;margin-bottom:14px;padding-bottom:0;border-bottom:1px solid var(--line)}
+.fresh-tabs button{min-height:40px;padding:8px 14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);font:700 14px/1.3 var(--font-sans);margin-bottom:-1px}
+.fresh-tabs button:hover{background:transparent;color:var(--navy);border-bottom-color:var(--line-strong)}
+.fresh-tabs button[aria-selected="true"]{background:transparent;color:var(--accent-strong);border-bottom-color:var(--accent)}
+.fresh-branch-tabs{gap:6px;margin:0 0 14px}
+.fresh-branch-tabs button{min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--sheet-soft);color:var(--muted);font:650 12px/1.3 var(--font-sans)}
+.fresh-branch-tabs button[aria-selected="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.fresh-card{gap:7px;padding:14px 16px;border:1px solid var(--line);border-top:1px solid var(--line);background:var(--sheet)}
+.fresh-card:hover{border-color:var(--line-strong);border-top-color:var(--line-strong);background:var(--sheet-soft)}
+.fresh-card-daily{border-left:3px solid var(--accent);border-top:1px solid var(--line);background:var(--sheet)}
+.fresh-kind{padding:1px 6px;border:1px solid var(--line);background:var(--paper);color:var(--navy);font:700 11px/1.35 var(--font-mono)}
+.fresh-class{padding:1px 6px;border:0;background:transparent;color:var(--muted);font:650 11px/1.35 var(--font-mono)}
+.fresh-card-title{font-size:17px;line-height:1.38}
+.fresh-tags{gap:4px 8px}
+.fresh-tags span{padding:0;border:0;background:transparent;color:var(--muted);font-size:12px}
+.fresh-tags span::before{content:"#";opacity:.6}
+.fresh-card-actions{gap:10px;padding-top:2px;align-items:center}
+.fresh-action-app{padding:4px 10px;border:1px solid rgba(183,45,45,.32);background:rgba(183,45,45,.07);color:var(--accent-strong);font:700 12px/1.3 var(--font-sans)}
+.fresh-action-app:hover{border-color:var(--accent);background:var(--accent);color:#fff}
+.fresh-action-wiki{padding:4px 2px;border:0;background:transparent;color:var(--muted);font:650 12px/1.3 var(--font-sans)}
+.fresh-action-wiki:hover{background:transparent;color:var(--navy);text-decoration:underline}
+
+/* Compact lookup & calmer link cards */
+.explainer-lookup{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--sheet-soft)}
+.explainer-lookup>label{margin-bottom:6px;font-size:12px;text-transform:none;letter-spacing:.02em}
+.lookup-presets{margin-top:8px}
+.lookup-results{margin-top:10px;padding-top:10px}
+.links-section{margin-top:28px}
+.links-section .lede{margin:0 0 14px;font-size:14.5px;color:var(--muted)}
+.link-card{gap:6px;padding:15px 17px;border:1px solid var(--line);border-top:1px solid var(--line);background:var(--sheet)}
+.link-card:hover{border-color:var(--navy);border-top-color:var(--navy);transform:none;background:var(--sheet-soft)}
+.link-card-featured{border-left:3px solid var(--accent);border-top:1px solid var(--line);background:var(--sheet)}
+.link-card-tag{padding:1px 7px;background:var(--paper);color:var(--muted);font-size:11px}
+.link-card h3{font-size:17.5px}
+.link-card p{font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
+
+/* Compact Home App summary + collapsible 6.2.0 / Free-Premium drawer */
+.home-app-summary{margin-top:26px;padding:clamp(18px,2.5vw,24px);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);background:var(--sheet);display:grid;gap:14px}
+.home-app-summary-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.home-app-summary-head .section-title-lg{margin:0 0 4px;font-size:clamp(20px,2.4vw,26px)}
+.home-app-summary-head p{margin:0;max-width:56ch;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
+.home-app-summary-cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.home-app-summary-cta .btn-primary{min-height:44px;min-width:0;padding:8px 16px;flex-direction:row;align-items:center;gap:6px}
+.home-app-summary-link{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:2px;background:var(--sheet-soft);color:var(--navy);font:700 13px/1.2 var(--font-sans);text-decoration:none}
+.home-app-summary-link:hover{border-color:var(--navy);background:var(--paper)}
+.home-details-drawer{border-top:1px solid var(--line);padding-top:12px}
+.home-details-drawer>summary{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:2px;background:var(--sheet-soft);color:var(--navy);font:700 13px/1.3 var(--font-sans);cursor:pointer;list-style:none}
+.home-details-drawer>summary::-webkit-details-marker{display:none}
+.home-details-drawer>summary::after{content:"＋";color:var(--accent);font-weight:900}
+.home-details-drawer[open]>summary::after{content:"−"}
+.home-details-drawer-body{margin-top:16px}
+.home-details-drawer-body .release-showcase,.home-details-drawer-body .released-section{margin-top:16px}
+.home-details-drawer-body .release-showcase:first-child{margin-top:0}
 .links-app-showcase{padding:16px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);background:var(--sheet);display:grid;gap:10px}
 .links-app-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .links-app-shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}

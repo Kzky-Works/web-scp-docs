@@ -38,7 +38,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
       <section class="hero search-catalog-hero" aria-labelledby="links-title">
         <p class="section-label">SCP Portal / Directory</p>
         <h1 id="links-title" class="hero-title">SCP<span class="accent">解説・リンク集。</span></h1>
-        <p class="hero-lede">SCP財団の公式Wiki・初心者ガイドから、わかりやすいと評判の外部解説サイト（アニヲタWiki・ピクシブ百科事典・ニコニコ大百科）、英語圏の考察リソースまで1ページに整理しました。</p>
+        <p class="hero-lede">公式Wiki・入門ガイドから、評判の高い外部解説サイト・定番動画まで1ページにまとめました。</p>
         <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="ja" role="search">
           <label for="explainer-lookup-query">SCP番号から解説ページ・解説動画へダイレクトに移動（確認済み2,300件超）</label>
           <div class="hero-catalog-search-row">
@@ -216,7 +216,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
       <section class="hero search-catalog-hero" aria-labelledby="links-title">
         <p class="section-label">SCP Portal / Directory</p>
         <h1 id="links-title" class="hero-title">SCP <span class="accent">Links &amp; Explainers.</span></h1>
-        <p class="hero-lede">A curated portal to official SCP Wiki archives, newcomer guides, trusted community explainers like r/SCPDeclassified and The Exploring Series, and SCP Docs discovery tools.</p>
+        <p class="hero-lede">Official SCP Wiki archives, newcomer guides, and trusted community explainers in one directory.</p>
         <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="en" role="search">
           <label for="explainer-lookup-query">Jump directly to verified SCPDeclassified &amp; YouTube breakdowns (2,300+ SCPs indexed)</label>
           <div class="hero-catalog-search-row">
