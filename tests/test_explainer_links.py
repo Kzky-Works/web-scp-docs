@@ -9,18 +9,25 @@ class ExplainerLinksTests(unittest.TestCase):
     def test_explainer_index_has_only_verified_direct_urls(self) -> None:
         doc = json.loads((ROOT / "assets" / "explainer-index.json").read_text(encoding="utf-8"))
         entries = doc["entries"]
-        self.assertGreaterEqual(len(entries), 1000)
+        self.assertGreaterEqual(len(entries), 1500)
         self.assertIn("aniwota", entries["scp-173"])
         self.assertIn("pixiv", entries["scp-173"])
+        self.assertIn("namuwiki", entries["scp-173"])
+        self.assertIn("moegirl", entries["scp-173"])
         self.assertIn("aniwota", entries["scp-040-jp"])
         self.assertIn("pixiv", entries["scp-040-jp"])
         self.assertIn("scpdeclassified", entries["scp-3001"])
+        self.assertIn("yt_exploring", entries["scp-3001"])
+        self.assertIn("yt_404studio", entries["scp-3001"])
+        self.assertIn("yt_volgun", entries["scp-093"])
 
         for aid, record in entries.items():
-            for source, url in record.items():
-                self.assertTrue(url.startswith("https://"), f"{aid}:{source}")
-                self.assertNotIn("/search?", url, f"search URL forbidden: {aid}:{source}:{url}")
-                self.assertNotIn("dic.nicovideo.jp/s/", url, f"search URL forbidden: {aid}:{source}:{url}")
+            for source, value in record.items():
+                urls = [item["url"] for item in value] if source == "curated" else [value]
+                for url in urls:
+                    self.assertTrue(url.startswith("https://"), f"{aid}:{source}")
+                    self.assertNotIn("/search?", url, f"search URL forbidden: {aid}:{source}:{url}")
+                    self.assertNotIn("dic.nicovideo.jp/s/", url, f"search URL forbidden: {aid}:{source}:{url}")
 
     def test_no_search_explainer_urls_in_pages_or_helper(self) -> None:
         forbidden = (
@@ -55,6 +62,11 @@ class ExplainerLinksTests(unittest.TestCase):
                     "dic.nicovideo.jp/a/SCP+Foundation",
                     "reddit.com/r/SCPDeclassified/",
                     "youtube.com/@TheExploringSeries",
+                    "youtube.com/@404studio_scp",
+                    "youtube.com/@SallySCP",
+                    "namu.wiki/w/SCP",
+                    "zh.moegirl.org.cn/SCP",
+                    "links-submit-box",
                     'data-ad-slot="8208148022"',
                 ],
             ),
@@ -67,6 +79,9 @@ class ExplainerLinksTests(unittest.TestCase):
                     "reddit.com/r/SCPDeclassified/",
                     "youtube.com/@TheExploringSeries",
                     "youtube.com/@TheVolgun",
+                    "namu.wiki/w/SCP",
+                    "zh.moegirl.org.cn/SCP",
+                    "links-submit-box",
                     "scp-wiki.wikidot.com/guide-for-newcomers",
                     'data-ad-slot="8208148022"',
                 ],
@@ -81,6 +96,7 @@ class ExplainerLinksTests(unittest.TestCase):
         for filename in (
             "discover-ja.html", "discover.html",
             "reading-ja.html", "reading.html",
+            "reading-ko.html", "reading-zh-hans.html", "reading-zh-hant.html",
             "recommend-ja.html", "recommend.html",
         ):
             html = (ROOT / filename).read_text(encoding="utf-8")

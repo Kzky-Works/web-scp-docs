@@ -26,6 +26,17 @@ const SCPDocsExplainerLinks = (() => {
     return SCP_CODE_RE.test(norm) ? norm.toUpperCase() : norm;
   }
 
+  function appendCurated(out, record, allowedLangs) {
+    if (!Array.isArray(record.curated)) return;
+    for (const item of record.curated) {
+      if (!item || !item.url || !item.label) continue;
+      const itemLang = String(item.lang || "").toLowerCase();
+      if (allowedLangs.includes(itemLang)) {
+        out.push({ id: "curated", label: item.label, url: item.url });
+      }
+    }
+  }
+
   function linksForArticle(article, locale, entriesMap = cachedEntries) {
     if (!article || !entriesMap) return [];
     const id = normalizeId(typeof article === "string" ? article : article.id);
@@ -40,6 +51,9 @@ const SCPDocsExplainerLinks = (() => {
       if (record.aniwota) out.push({ id: "aniwota", label: "アニヲタWiki", url: record.aniwota });
       if (record.pixiv) out.push({ id: "pixiv", label: "ピクシブ百科事典", url: record.pixiv });
       if (record.nicopedia) out.push({ id: "nicopedia", label: "ニコニコ大百科", url: record.nicopedia });
+      if (record.yt_404studio) out.push({ id: "yt_404studio", label: "404studio (YouTube)", url: record.yt_404studio });
+      if (record.yt_sally) out.push({ id: "yt_sally", label: "サリーの部屋 (YouTube)", url: record.yt_sally });
+      appendCurated(out, record, ["ja"]);
       return out;
     }
 
@@ -47,10 +61,38 @@ const SCPDocsExplainerLinks = (() => {
       if (record.scpdeclassified) {
         out.push({ id: "scpdeclassified", label: "r/SCPDeclassified", url: record.scpdeclassified });
       }
+      if (record.yt_exploring) {
+        out.push({ id: "yt_exploring", label: "The Exploring Series (YouTube)", url: record.yt_exploring });
+      }
+      if (record.yt_volgun) {
+        out.push({ id: "yt_volgun", label: "The Volgun (YouTube)", url: record.yt_volgun });
+      }
+      appendCurated(out, record, ["en"]);
+      return out;
+    }
+
+    if (loc === "ko" || loc.startsWith("ko-")) {
+      if (record.namuwiki) out.push({ id: "namuwiki", label: "나무위키", url: record.namuwiki });
+      appendCurated(out, record, ["ko"]);
+      return out;
+    }
+
+    if (loc === "zh-hans" || loc === "zh-cn" || loc === "zh-hant" || loc === "zh-tw" || loc === "zh") {
+      if (record.moegirl) out.push({ id: "moegirl", label: "萌娘百科", url: record.moegirl });
+      appendCurated(out, record, ["zh", loc]);
       return out;
     }
 
     return [];
+  }
+
+  function labelForLocale(locale) {
+    const loc = String(locale || "").toLowerCase();
+    if (loc.startsWith("ja")) return "解説:";
+    if (loc.startsWith("ko")) return "해설:";
+    if (loc === "zh-hant" || loc === "zh-tw") return "解說:";
+    if (loc.startsWith("zh")) return "解说:";
+    return "Explainer:";
   }
 
   function loadIndex() {
@@ -72,13 +114,12 @@ const SCPDocsExplainerLinks = (() => {
 
   function buildRowElement(links, locale) {
     if (typeof document === "undefined" || !links || links.length === 0) return null;
-    const isJa = String(locale || "").toLowerCase().startsWith("ja");
     const row = document.createElement("div");
     row.className = "explainer-links";
 
     const label = document.createElement("span");
     label.className = "explainer-links-label";
-    label.textContent = isJa ? "解説ページ:" : "Explainer:";
+    label.textContent = labelForLocale(locale);
     row.append(label);
 
     links.forEach((item, index) => {

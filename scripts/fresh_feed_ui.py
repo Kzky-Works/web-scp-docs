@@ -31,10 +31,10 @@ BRANCH_LABELS: dict[str, tuple[str, str, str]] = {
     "id": ("Cabang ID", "Cabang Utama EN", "Cabang Lainnya"),
 }
 
-_EXPLAINER_CACHE: dict[str, dict[str, str]] | None = None
+_EXPLAINER_CACHE: dict[str, dict[str, Any]] | None = None
 
 
-def _load_explainer_entries() -> dict[str, dict[str, str]]:
+def _load_explainer_entries() -> dict[str, dict[str, Any]]:
     global _EXPLAINER_CACHE
     if _EXPLAINER_CACHE is not None:
         return _EXPLAINER_CACHE
@@ -280,8 +280,22 @@ def _load_feed() -> dict[str, Any]:
     return json.loads(FEED_PATH.read_text(encoding="utf-8"))
 
 
+def _append_curated(links: list[tuple[str, str]], record: dict[str, Any], allowed_langs: set[str]) -> None:
+    curated = record.get("curated")
+    if not isinstance(curated, list):
+        return
+    for item in curated:
+        if not isinstance(item, dict):
+            continue
+        url = str(item.get("url", ""))
+        label = str(item.get("label", ""))
+        item_lang = str(item.get("lang", "")).lower()
+        if url.startswith("https://") and label and item_lang in allowed_langs:
+            links.append((label, url))
+
+
 def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
-    if lang not in {"ja", "en"}:
+    if lang not in {"ja", "en", "ko", "zh-Hans", "zh-Hant"}:
         return ""
     raw_id = str(item.get("id", "")).strip().lower()
     record = _load_explainer_entries().get(raw_id)
@@ -296,11 +310,31 @@ def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
             links.append(("ピクシブ百科事典", record["pixiv"]))
         if record.get("nicopedia"):
             links.append(("ニコニコ大百科", record["nicopedia"]))
-        label = "解説ページ:"
-    else:
+        if record.get("yt_404studio"):
+            links.append(("404studio (YouTube)", record["yt_404studio"]))
+        if record.get("yt_sally"):
+            links.append(("サリーの部屋 (YouTube)", record["yt_sally"]))
+        _append_curated(links, record, {"ja"})
+        label = "解説:"
+    elif lang == "en":
         if record.get("scpdeclassified"):
             links.append(("r/SCPDeclassified", record["scpdeclassified"]))
+        if record.get("yt_exploring"):
+            links.append(("The Exploring Series (YouTube)", record["yt_exploring"]))
+        if record.get("yt_volgun"):
+            links.append(("The Volgun (YouTube)", record["yt_volgun"]))
+        _append_curated(links, record, {"en"})
         label = "Explainer:"
+    elif lang == "ko":
+        if record.get("namuwiki"):
+            links.append(("나무위키", record["namuwiki"]))
+        _append_curated(links, record, {"ko"})
+        label = "해설:"
+    else:
+        if record.get("moegirl"):
+            links.append(("萌娘百科", record["moegirl"]))
+        _append_curated(links, record, {"zh", lang.lower()})
+        label = "解說:" if lang == "zh-Hant" else "解说:"
     if not links:
         return ""
     parts = '<span class="explainer-links-sep" aria-hidden="true">·</span>'.join(

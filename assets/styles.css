@@ -456,5 +456,13 @@ html[lang="en"] .search-catalog-hero::after{content:"EN CATALOG / ARTICLE SEARCH
 .link-card-tag{display:inline-flex;width:max-content;padding:2px 8px;border-radius:2px;background:var(--paper);color:var(--accent-strong);font:750 11px/1.35 var(--font-mono);letter-spacing:.04em}
 .link-card h3{margin:0;color:var(--navy);font-family:var(--font-serif);font-size:19px;line-height:1.3}
 .link-card p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink-soft)}
+.links-submit-box{margin-top:32px;padding:22px 24px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);background:var(--sheet-soft)}
+.links-submit-title{margin:4px 0 8px;color:var(--navy);font-family:var(--font-serif);font-size:21px;line-height:1.35}
+.links-submit-box p:not(.section-label){margin:0 0 14px;max-width:64ch;font-size:15px;line-height:1.72;color:var(--ink-soft)}
+.links-submit-actions{display:flex;flex-wrap:wrap;gap:10px}
+.links-submit-btn{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet);color:var(--navy);font:700 13.5px/1.3 var(--font-sans);text-decoration:none}
+.links-submit-btn:hover{border-color:var(--navy);color:var(--accent-strong)}
+.links-submit-btn-primary{border-color:var(--navy);background:var(--navy);color:#fff}
+.links-submit-btn-primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
 @media(min-width:680px){.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 

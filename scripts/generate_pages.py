@@ -492,7 +492,8 @@ def layout(
     page_script_tag = f'\n  <script src="{script}" defer></script>' if script else ""
     explainer_script_tag = (
         '\n  <script src="assets/explainer-links.js" defer></script>'
-        if lang_code in {"en", "ja"} and page in {"discover", "reading", "recommend", "links"}
+        if (lang_code in {"en", "ja"} and page in {"discover", "reading", "recommend", "links"})
+        or (lang_code in {"ko", "zh-Hans", "zh-Hant"} and page == "reading")
         else ""
     )
     rss_link_tag = ""

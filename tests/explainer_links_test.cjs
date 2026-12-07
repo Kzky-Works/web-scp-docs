@@ -12,14 +12,22 @@ const sampleEntries = {
     aniwota: "https://w.atwiki.jp/aniwotawiki/pages/35330.html",
     pixiv: "https://dic.pixiv.net/a/SCP-173",
     nicopedia: "https://dic.nicovideo.jp/a/SCP-173",
+    namuwiki: "https://namu.wiki/w/SCP-173",
+    moegirl: "https://zh.moegirl.org.cn/SCP-173",
+    yt_exploring: "https://www.youtube.com/watch?v=wxPTvT18UZg",
   },
   "scp-040-jp": {
     aniwota: "https://w.atwiki.jp/aniwotawiki/pages/35603.html",
     pixiv: "https://dic.pixiv.net/a/SCP-040-JP",
+    curated: [
+      { lang: "ja", label: "note考察記事", url: "https://note.com/example/n/n1234567890" },
+    ],
   },
   "scp-3001": {
     aniwota: "https://w.atwiki.jp/aniwotawiki/pages/36825.html",
-    scpdeclassified: "https://www.reddit.com/r/SCPDeclassified/comments/7i2xx3/scp3001_red_reality_part_2/",
+    scpdeclassified: "https://redd.it/7i2xwl",
+    yt_exploring: "https://www.youtube.com/watch?v=BEjb6irNNX4",
+    yt_404studio: "https://www.youtube.com/watch?v=Et9wlOapnms",
   },
 };
 
@@ -29,27 +37,49 @@ test("normalizes bare SCP numbers and full-width hyphens", () => {
   assert.equal(Explainers.formatCode("040-jp"), "SCP-040-JP");
 });
 
-test("returns ONLY verified direct explainer URLs in JA and nothing when missing", () => {
+test("returns verified JA wikis, trusted YouTube channels, and curated notes only when present", () => {
   const ja173 = Explainers.linksForArticle({ id: "scp-173" }, "ja", sampleEntries);
   assert.equal(ja173.length, 3);
   assert.equal(ja173[0].url, "https://w.atwiki.jp/aniwotawiki/pages/35330.html");
   assert.equal(ja173[1].url, "https://dic.pixiv.net/a/SCP-173");
   assert.equal(ja173[2].url, "https://dic.nicovideo.jp/a/SCP-173");
 
+  const ja3001 = Explainers.linksForArticle({ id: "scp-3001" }, "ja", sampleEntries);
+  assert.equal(ja3001.length, 2);
+  assert.equal(ja3001[1].id, "yt_404studio");
+  assert.equal(ja3001[1].url, "https://www.youtube.com/watch?v=Et9wlOapnms");
+
   const ja040 = Explainers.linksForArticle({ id: "scp-040-jp" }, "ja", sampleEntries);
-  assert.equal(ja040.length, 2);
+  assert.equal(ja040.length, 3);
+  assert.equal(ja040[2].label, "note考察記事");
 
   const missing = Explainers.linksForArticle({ id: "scp-9999-jp" }, "ja", sampleEntries);
   assert.equal(missing.length, 0);
 });
 
-test("returns ONLY verified direct r/SCPDeclassified URL in EN and nothing when missing", () => {
+test("returns verified EN SCPDeclassified and YouTube links only when present", () => {
   const en3001 = Explainers.linksForArticle({ id: "scp-3001" }, "en", sampleEntries);
-  assert.equal(en3001.length, 1);
-  assert.equal(en3001[0].url, "https://www.reddit.com/r/SCPDeclassified/comments/7i2xx3/scp3001_red_reality_part_2/");
+  assert.equal(en3001.length, 2);
+  assert.equal(en3001[0].url, "https://redd.it/7i2xwl");
+  assert.equal(en3001[1].id, "yt_exploring");
 
-  const en173 = Explainers.linksForArticle({ id: "scp-173" }, "en", sampleEntries);
-  assert.equal(en173.length, 0);
+  const en040 = Explainers.linksForArticle({ id: "scp-040-jp" }, "en", sampleEntries);
+  assert.equal(en040.length, 0);
+});
+
+test("returns localized Namuwiki for ko and Moegirlpedia for zh-Hans/zh-Hant", () => {
+  const ko173 = Explainers.linksForArticle({ id: "scp-173" }, "ko", sampleEntries);
+  assert.equal(ko173.length, 1);
+  assert.equal(ko173[0].label, "나무위키");
+  assert.equal(ko173[0].url, "https://namu.wiki/w/SCP-173");
+
+  const zhHans173 = Explainers.linksForArticle({ id: "scp-173" }, "zh-Hans", sampleEntries);
+  assert.equal(zhHans173.length, 1);
+  assert.equal(zhHans173[0].label, "萌娘百科");
+
+  const zhHant173 = Explainers.linksForArticle({ id: "scp-173" }, "zh-Hant", sampleEntries);
+  assert.equal(zhHant173.length, 1);
+  assert.equal(zhHant173[0].url, "https://zh.moegirl.org.cn/SCP-173");
 });
 
 test("returns empty list for unsupported locales", () => {

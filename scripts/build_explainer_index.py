@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Build a verified direct-URL explainer index (assets/explainer-index.json).
 
-Collects ONLY real, existing direct explainer article URLs (never search pages!)
-from public index pages:
-  - AniWota Wiki (JP): https://w.atwiki.jp/aniwotawiki/tag/SCP%E8%B2%A1%E5%9B%A3 (all tag pages)
-  - Pixiv Encyclopedia (JP): SCPオブジェクト / 日本支部 / 韓国支部 / 中国支部 (excluding text-dlink-none redlinks)
-  - Niconico Pedia (JP): SCP Foundation index (excluding non-existent links)
-  - r/SCPDeclassified (EN): https://scp-wiki.wikidot.com/scpdeclassified
+Collects ONLY real, existing direct explainer URLs (never search pages!)
+across multiple languages and trusted formats:
+  - JP: AniWota Wiki, Pixiv Encyclopedia, Niconico Pedia, 404studio (YouTube),
+        Sally's Room (YouTube), plus optional assets/curated-explainers.json (note / blogs)
+  - EN: r/SCPDeclassified, The Exploring Series (YouTube), The Volgun (YouTube)
+  - KO: Namuwiki (나무위키, excluding not-exist redlinks)
+  - ZH: Moegirlpedia (萌娘百科, excluding redlinks)
 """
 from __future__ import annotations
 
@@ -14,7 +15,6 @@ import argparse
 import json
 import re
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -23,8 +23,13 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "assets" / "explainer-index.json"
+CURATED_PATH = ROOT / "assets" / "curated-explainers.json"
 JST = timezone(timedelta(hours=9))
 USER_AGENT = "SCPDocsLinkVerifier/1.0 (+https://scpdocs.link)"
+YT_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9,ja;q=0.8",
+}
 
 SCP_CODE_FINDALL_RE = re.compile(
     r"\bSCP-(?:[A-Z]{2,3}-)?\d{3,4}(?:-[A-Z0-9]{1,4})*\b",
@@ -35,6 +40,13 @@ SCP_CODE_EXACT_RE = re.compile(
     re.IGNORECASE,
 )
 
+ANIWOTA_TAG_URLS = [
+    "https://w.atwiki.jp/aniwotawiki/tag/SCP%E8%B2%A1%E5%9B%A3",
+    "https://w.atwiki.jp/aniwotawiki/tag/SCP",
+    "https://w.atwiki.jp/aniwotawiki/tag/SCP-JP",
+    "https://w.atwiki.jp/aniwotawiki/tag/SCP%20Foundation",
+]
+
 PIXIV_INDEX_PAGES = [
     "SCPオブジェクト",
     "SCPオブジェクト(日本支部)",
@@ -43,9 +55,61 @@ PIXIV_INDEX_PAGES = [
     "SCP財団",
 ]
 
+NAMUWIKI_CATEGORIES = [
+    "분류:SCP",
+    "분류:SCP-001~999",
+    "분류:SCP-1000~1999",
+    "분류:SCP-2000~2999",
+    "분류:SCP-3000~3999",
+    "분류:SCP-4000~4999",
+    "분류:SCP-5000~5999",
+    "분류:SCP-6000~6999",
+    "분류:SCP-7000~7999",
+    "분류:SCP-8000~8999",
+    "분류:SCP-KO",
+    "분류:SCP-JP",
+    "SCP 재단",
+]
 
-def _fetch(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+YT_SOURCES: list[tuple[str, list[str]]] = [
+    (
+        "yt_exploring",
+        [
+            "https://www.youtube.com/playlist?list=PL-aprpylMuCdmFGRXxvwAgu3gc491RzIL",
+            "https://www.youtube.com/playlist?list=PL-aprpylMuCduBKq0NJGoQtq7toyEvePb",
+            "https://www.youtube.com/playlist?list=PL-aprpylMuCfGXPSueyKveDR9IkYelWiD",
+            "https://www.youtube.com/playlist?list=PL-aprpylMuCfkKuq1Sew11jtgwk4_5ADi",
+            "https://www.youtube.com/playlist?list=PL-aprpylMuCfjzn0lWlxU3i8ht4YIZn04",
+            "https://www.youtube.com/@TheExploringSeries/videos",
+        ],
+    ),
+    (
+        "yt_volgun",
+        [
+            "https://www.youtube.com/playlist?list=PLn1zQHoepHMLmhrHSKsRDQg8my2-GsW3x",
+            "https://www.youtube.com/playlist?list=PLn1zQHoepHMKwVg5RyvweElUsE_Af1dce",
+            "https://www.youtube.com/playlist?list=PLn1zQHoepHMJZxjGwcPedjRFlwJB0rvXZ",
+            "https://www.youtube.com/@TheVolgun/videos",
+        ],
+    ),
+    (
+        "yt_404studio",
+        [
+            "https://www.youtube.com/@404studio_scp/videos",
+            "https://www.youtube.com/@404studio_scp/playlists",
+        ],
+    ),
+    (
+        "yt_sally",
+        [
+            "https://www.youtube.com/@SallySCP/videos",
+        ],
+    ),
+]
+
+
+def _fetch(url: str, *, headers: dict[str, str] | None = None) -> str:
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=15) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
@@ -54,23 +118,18 @@ def _normalize_id(code: str) -> str:
     return re.sub(r"\s+", "-", code.strip()).lower()
 
 
-def _add_entry(entries: dict[str, dict[str, str]], article_id: str, source: str, url: str) -> None:
+def _add_entry(entries: dict[str, dict[str, Any]], article_id: str, source: str, url: str) -> bool:
     aid = _normalize_id(article_id)
     if not aid or not url.startswith("https://"):
-        return
+        return False
     bucket = entries.setdefault(aid, {})
-    bucket.setdefault(source, url)
+    if source in bucket:
+        return False
+    bucket[source] = url
+    return True
 
 
-ANIWOTA_TAG_URLS = [
-    "https://w.atwiki.jp/aniwotawiki/tag/SCP%E8%B2%A1%E5%9B%A3",
-    "https://w.atwiki.jp/aniwotawiki/tag/SCP",
-    "https://w.atwiki.jp/aniwotawiki/tag/SCP-JP",
-    "https://w.atwiki.jp/aniwotawiki/tag/SCP%20Foundation",
-]
-
-
-def collect_aniwota(entries: dict[str, dict[str, str]]) -> int:
+def collect_aniwota(entries: dict[str, dict[str, Any]]) -> int:
     added = 0
     for base_tag_url in ANIWOTA_TAG_URLS:
         seen_pages: set[int] = set()
@@ -102,12 +161,9 @@ def collect_aniwota(entries: dict[str, dict[str, str]]) -> int:
                 else:
                     full_url = href.replace("http://", "https://", 1)
 
-                codes = SCP_CODE_FINDALL_RE.findall(text)
-                for code in codes:
-                    aid = _normalize_id(code)
-                    if "aniwota" not in entries.get(aid, {}):
+                for code in SCP_CODE_FINDALL_RE.findall(text):
+                    if _add_entry(entries, code, "aniwota", full_url):
                         added += 1
-                    _add_entry(entries, aid, "aniwota", full_url)
 
             to_visit.sort()
             if to_visit:
@@ -115,7 +171,7 @@ def collect_aniwota(entries: dict[str, dict[str, str]]) -> int:
     return added
 
 
-def collect_pixiv(entries: dict[str, dict[str, str]]) -> int:
+def collect_pixiv(entries: dict[str, dict[str, Any]]) -> int:
     added = 0
     for title in PIXIV_INDEX_PAGES:
         url = "https://dic.pixiv.net/a/" + urllib.parse.quote(title)
@@ -123,24 +179,20 @@ def collect_pixiv(entries: dict[str, dict[str, str]]) -> int:
             html = _fetch(url)
         except Exception:
             continue
-        # Inspect full <a ...> tags to strictly exclude redlinks (text-dlink-none).
         for m in re.finditer(r'<a\b([^>]*href="/a/([^"\'#?<>]+)"[^>]*)>', html):
-            attrs = m.group(1)
-            if "text-dlink-none" in attrs:
+            if "text-dlink-none" in m.group(1):
                 continue
             slug = urllib.parse.unquote(m.group(2)).strip()
             if not SCP_CODE_EXACT_RE.match(slug):
                 continue
-            aid = _normalize_id(slug)
             direct_url = "https://dic.pixiv.net/a/" + urllib.parse.quote(slug)
-            if "pixiv" not in entries.get(aid, {}):
+            if _add_entry(entries, slug, "pixiv", direct_url):
                 added += 1
-            _add_entry(entries, aid, "pixiv", direct_url)
         time.sleep(0.15)
     return added
 
 
-def collect_nicopedia(entries: dict[str, dict[str, str]]) -> int:
+def collect_nicopedia(entries: dict[str, dict[str, Any]]) -> int:
     added = 0
     for title in ("SCP+Foundation",):
         url = f"https://dic.nicovideo.jp/a/{title}"
@@ -149,21 +201,18 @@ def collect_nicopedia(entries: dict[str, dict[str, str]]) -> int:
         except Exception:
             continue
         for m in re.finditer(r'<a\b([^>]*href="/a/([^"\'#?<>]+)"[^>]*)>', html):
-            attrs = m.group(1)
-            if "auto-hdn" in attrs:
+            if "auto-hdn" in m.group(1):
                 continue
             slug = urllib.parse.unquote(m.group(2)).strip()
             if not SCP_CODE_EXACT_RE.match(slug):
                 continue
-            aid = _normalize_id(slug)
             direct_url = "https://dic.nicovideo.jp/a/" + urllib.parse.quote(slug.upper())
-            if "nicopedia" not in entries.get(aid, {}):
+            if _add_entry(entries, slug, "nicopedia", direct_url):
                 added += 1
-            _add_entry(entries, aid, "nicopedia", direct_url)
     return added
 
 
-def collect_scpdeclassified(entries: dict[str, dict[str, str]]) -> int:
+def collect_scpdeclassified(entries: dict[str, dict[str, Any]]) -> int:
     try:
         html = _fetch("https://scp-wiki.wikidot.com/scpdeclassified")
     except Exception:
@@ -194,30 +243,167 @@ def collect_scpdeclassified(entries: dict[str, dict[str, str]]) -> int:
 
     added = 0
     for aid, url in {**multi, **dedicated}.items():
-        if "scpdeclassified" not in entries.get(aid, {}):
+        if _add_entry(entries, aid, "scpdeclassified", url):
             added += 1
-        _add_entry(entries, aid, "scpdeclassified", url)
+    return added
+
+
+def collect_namuwiki(entries: dict[str, dict[str, Any]]) -> int:
+    added = 0
+    for title in NAMUWIKI_CATEGORIES:
+        url = "https://namu.wiki/w/" + urllib.parse.quote(title)
+        try:
+            html = _fetch(url)
+        except Exception:
+            continue
+        for m in re.finditer(r"<a\b([^>]*href=['\"]/w/([^'\"#?<>]+)['\"][^>]*)>", html):
+            if "not-exist" in m.group(1):
+                continue
+            slug = urllib.parse.unquote(m.group(2)).strip()
+            if not SCP_CODE_EXACT_RE.match(slug):
+                continue
+            direct_url = "https://namu.wiki/w/" + urllib.parse.quote(slug.upper())
+            if _add_entry(entries, slug, "namuwiki", direct_url):
+                added += 1
+        time.sleep(0.15)
+    return added
+
+
+def collect_moegirl(entries: dict[str, dict[str, Any]]) -> int:
+    added = 0
+    for title in ("SCP基金会",):
+        url = "https://zh.moegirl.org.cn/" + urllib.parse.quote(title)
+        try:
+            html = _fetch(url)
+        except Exception:
+            continue
+        for m in re.finditer(r'<a\b([^>]*href="/(SCP-[A-Za-z0-9-]+)"[^>]*)>', html, re.IGNORECASE):
+            if 'class="new"' in m.group(1) or "redlink=1" in m.group(1):
+                continue
+            slug = urllib.parse.unquote(m.group(2)).strip()
+            if not SCP_CODE_EXACT_RE.match(slug):
+                continue
+            direct_url = "https://zh.moegirl.org.cn/" + urllib.parse.quote(slug.upper())
+            if _add_entry(entries, slug, "moegirl", direct_url):
+                added += 1
+    return added
+
+
+def _extract_yt_lockups(obj: Any, videos: list[tuple[str, str]], playlists: list[str]) -> None:
+    if isinstance(obj, dict):
+        if "lockupViewModel" in obj:
+            l = obj["lockupViewModel"]
+            cid = str(l.get("contentId", ""))
+            title = str(l.get("metadata", {}).get("lockupMetadataViewModel", {}).get("title", {}).get("content", ""))
+            if len(cid) == 11 and title:
+                videos.append((cid, title))
+            elif cid.startswith("PL") and "scp" in title.lower():
+                playlists.append(cid)
+        if "playlistVideoRenderer" in obj:
+            r = obj["playlistVideoRenderer"]
+            vid = str(r.get("videoId", ""))
+            title = "".join(str(x.get("text", "")) for x in r.get("title", {}).get("runs", []))
+            if len(vid) == 11 and title:
+                videos.append((vid, title))
+        if "videoRenderer" in obj:
+            r = obj["videoRenderer"]
+            vid = str(r.get("videoId", ""))
+            title = "".join(str(x.get("text", "")) for x in r.get("title", {}).get("runs", []))
+            if len(vid) == 11 and title:
+                videos.append((vid, title))
+        for v in obj.values():
+            _extract_yt_lockups(v, videos, playlists)
+    elif isinstance(obj, list):
+        for v in obj:
+            _extract_yt_lockups(v, videos, playlists)
+
+
+def collect_youtube_source(entries: dict[str, dict[str, Any]], source_key: str, urls: list[str]) -> int:
+    videos: list[tuple[str, str]] = []
+    extra_playlists: list[str] = []
+    seen_urls: set[str] = set()
+
+    def scan(url: str) -> None:
+        if url in seen_urls:
+            return
+        seen_urls.add(url)
+        try:
+            html = _fetch(url, headers=YT_HEADERS)
+        except Exception:
+            return
+        m = re.search(r"var ytInitialData\s*=\s*(\{.*?\});\s*</script>", html, re.DOTALL)
+        if not m:
+            return
+        try:
+            data = json.loads(m.group(1))
+        except json.JSONDecodeError:
+            return
+        _extract_yt_lockups(data, videos, extra_playlists)
+        time.sleep(0.15)
+
+    for url in urls:
+        scan(url)
+    # Also scan up to 6 discovered SCP playlists (e.g., from @404studio_scp/playlists)
+    for pid in dict.fromkeys(extra_playlists):
+        if len(seen_urls) >= len(urls) + 6:
+            break
+        scan(f"https://www.youtube.com/playlist?list={pid}")
+
+    # Prefer dedicated single-SCP videos over multi-SCP compilations (総集編 / 4選).
+    dedicated: dict[str, str] = {}
+    for vid, title in dict.fromkeys(videos):
+        if any(marker in title for marker in ("総集編", "選】", "まとめ")):
+            continue
+        codes = list(dict.fromkeys(_normalize_id(c) for c in SCP_CODE_FINDALL_RE.findall(title)))
+        if len(codes) == 1:
+            dedicated.setdefault(codes[0], f"https://www.youtube.com/watch?v={vid}")
+
+    added = 0
+    for aid, video_url in dedicated.items():
+        if _add_entry(entries, aid, source_key, video_url):
+            added += 1
+    return added
+
+
+def merge_curated(entries: dict[str, dict[str, Any]]) -> int:
+    if not CURATED_PATH.exists():
+        return 0
+    curated = json.loads(CURATED_PATH.read_text(encoding="utf-8"))
+    added = 0
+    for aid, links in curated.get("entries", {}).items():
+        norm_id = _normalize_id(aid)
+        if not norm_id or not isinstance(links, list):
+            continue
+        valid = [
+            {"lang": str(item.get("lang", "ja")), "label": str(item["label"]), "url": str(item["url"])}
+            for item in links
+            if isinstance(item, dict) and str(item.get("url", "")).startswith("https://") and item.get("label")
+        ]
+        if valid:
+            entries.setdefault(norm_id, {})["curated"] = valid
+            added += len(valid)
     return added
 
 
 def build_index(output_path: Path) -> dict[str, Any]:
-    entries: dict[str, dict[str, str]] = {}
-    aniwota_count = collect_aniwota(entries)
-    pixiv_count = collect_pixiv(entries)
-    nico_count = collect_nicopedia(entries)
-    declass_count = collect_scpdeclassified(entries)
+    entries: dict[str, dict[str, Any]] = {}
+    counts: dict[str, int] = {}
+    counts["aniwota"] = collect_aniwota(entries)
+    counts["pixiv"] = collect_pixiv(entries)
+    counts["nicopedia"] = collect_nicopedia(entries)
+    counts["scpdeclassified"] = collect_scpdeclassified(entries)
+    counts["namuwiki"] = collect_namuwiki(entries)
+    counts["moegirl"] = collect_moegirl(entries)
+    for source_key, urls in YT_SOURCES:
+        counts[source_key] = collect_youtube_source(entries, source_key, urls)
+    counts["curated"] = merge_curated(entries)
 
     sorted_entries = {k: entries[k] for k in sorted(entries)}
+    counts["total"] = len(sorted_entries)
     payload = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "generatedAt": datetime.now(JST).strftime("%Y-%m-%d"),
-        "counts": {
-            "total": len(sorted_entries),
-            "aniwota": aniwota_count,
-            "pixiv": pixiv_count,
-            "nicopedia": nico_count,
-            "scpdeclassified": declass_count,
-        },
+        "counts": counts,
         "entries": sorted_entries,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)

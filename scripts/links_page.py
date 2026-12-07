@@ -14,17 +14,17 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <h2 id="links-title" class="hero-title">SCP<span class="accent">解説・リンク集。</span></h2>
         <p class="hero-lede">SCP財団の公式Wiki・初心者ガイドから、わかりやすいと評判の外部解説サイト（アニヲタWiki・ピクシブ百科事典・ニコニコ大百科）、英語圏の考察リソースまで1ページに整理しました。</p>
         <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="ja" role="search">
-          <label for="explainer-lookup-query">SCP番号から解説ページへダイレクトに移動（確認済み1,500件超）</label>
+          <label for="explainer-lookup-query">SCP番号から解説ページ・解説動画へダイレクトに移動（確認済み2,100件超）</label>
           <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="例：173、SCP-040-JP、SCP-3000" autocomplete="off" />
+            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="例：173、SCP-040-JP、SCP-3001" autocomplete="off" />
             <button type="submit">解説ページを確認</button>
           </div>
           <div class="lookup-presets" aria-label="定番SCPの例">
             <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
             <button type="button" data-lookup-preset="SCP-040-JP">SCP-040-JP</button>
+            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
             <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
-            <button type="button" data-lookup-preset="SCP-682">SCP-682</button>
-            <button type="button" data-lookup-preset="SCP-3000">SCP-3000</button>
             <button type="button" data-lookup-preset="SCP-2000">SCP-2000</button>
           </div>
           <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
@@ -32,9 +32,9 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
       </section>
 
       <section class="links-section" aria-labelledby="links-explainers-ja">
-        <p class="section-label">Japanese Explainers</p>
-        <h2 id="links-explainers-ja" class="section-title-lg">わかりやすい日本語のSCP解説サイト</h2>
-        <p class="lede">「本文が難解で意味がつかめない」「背景設定や元ネタを知りたい」というときに頼りになる代表的な解説サイトです。</p>
+        <p class="section-label">Japanese Explainers &amp; Video Channels</p>
+        <h2 id="links-explainers-ja" class="section-title-lg">わかりやすい日本語のSCP解説サイト・定番動画</h2>
+        <p class="lede">「本文が難解で意味がつかめない」「背景設定や元ネタを知りたい」というときに頼りになる、評判の高い解説サイトと定番YouTubeチャンネルです。</p>
         <div class="links-grid">
           <a class="link-card link-card-featured" href="https://w.atwiki.jp/aniwotawiki/pages/28674.html" target="_blank" rel="noopener noreferrer">
             <span class="link-card-tag">総合解説 · 評判高</span>
@@ -55,6 +55,16 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <span class="link-card-tag">大百科 · ネット文化</span>
             <h3>ニコニコ大百科 — SCP Foundation ↗</h3>
             <p>基本ルールや定番SCPの概要、動画・コミュニティ文脈での人気記事を網羅した解説ページです。</p>
+          </a>
+          <a class="link-card link-card-featured" href="https://www.youtube.com/@404studio_scp" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">YouTube · 定番ゆっくり解説</span>
+            <h3>404studio_ゆっくりSCP解説（よんすた） ↗</h3>
+            <p>長編・難解SCPや日本支部作品を丁寧な構成と聞きやすいテンポで噛み砕く、日本語圏の定番SCP解説チャンネルです。</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@SallySCP" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">YouTube · 朗読・解説</span>
+            <h3>サリーの部屋（SCP解説） ↗</h3>
+            <p>SCP-JPの話題作や隠れた名作を落ち着いて追える人気解説チャンネル。対応記事は各SCPカードからも直接開けます。</p>
           </a>
         </div>
       </section>
@@ -94,25 +104,45 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
       </section>
 
       <section class="links-section" aria-labelledby="links-overseas-ja">
-        <p class="section-label">English Deep-Dive Explainers</p>
-        <h2 id="links-overseas-ja" class="section-title-lg">海外（英語圏）の定番解説・考察リソース</h2>
-        <p class="lede">英語圏でも「難解SCPの解説」に特化した有名コミュニティ・チャンネルが親しまれています。未翻訳記事の背景を知りたいときにも役立ちます。</p>
+        <p class="section-label">Global &amp; Overseas Explainers</p>
+        <h2 id="links-overseas-ja" class="section-title-lg">海外（英語・韓国・中国語圏）の定番解説リソース</h2>
+        <p class="lede">英語圏・韓国語圏・中国語圏でも、難解SCPの考察や百科事典解説が盛んです。未翻訳記事の背景や海外の受け止め方を知りたいときに役立ちます。</p>
         <div class="links-grid">
           <a class="link-card" href="https://www.reddit.com/r/SCPDeclassified/" target="_blank" rel="noopener noreferrer">
-            <span class="link-card-tag">Reddit · 構造考察</span>
+            <span class="link-card-tag">英語 · Reddit構造考察</span>
             <h3>r/SCPDeclassified ↗</h3>
             <p>英語圏で最も評価の高いテキスト解説コミュニティ。長編・難解SCPの伏線や隠された構造を丁寧に解体してくれます。</p>
           </a>
           <a class="link-card" href="https://www.youtube.com/@TheExploringSeries" target="_blank" rel="noopener noreferrer">
-            <span class="link-card-tag">YouTube · ストーリー解説</span>
+            <span class="link-card-tag">英語 · YouTube解説</span>
             <h3>The Exploring Series ↗</h3>
             <p>複雑なカノン・GoI・SCP-001提言などを物語としてわかりやすく解説する英語圏屈指の人気チャンネル。</p>
           </a>
           <a class="link-card" href="https://www.youtube.com/@TheVolgun" target="_blank" rel="noopener noreferrer">
-            <span class="link-card-tag">YouTube · 朗読アーカイブ</span>
+            <span class="link-card-tag">英語 · YouTube朗読</span>
             <h3>The Volgun ↗</h3>
             <p>財団の音声記録のような演出で報告書を朗読する、海外ファンの定番チャンネルです。</p>
           </a>
+          <a class="link-card" href="https://namu.wiki/w/SCP%20%EC%9E%AC%EB%8B%A8" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">韓国語 · 나무위키</span>
+            <h3>ナムウィキ（Namuwiki）— SCP財団 ↗</h3>
+            <p>韓国語圏最大のサブカル百科事典。本家・KO支部・JP支部の主要SCPまで550件以上の詳細な個別解説が揃います。</p>
+          </a>
+          <a class="link-card" href="https://zh.moegirl.org.cn/SCP%E5%9F%BA%E9%87%91%E4%BC%9A" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">中国語 · 萌娘百科</span>
+            <h3>萌娘百科（Moegirlpedia）— SCP基金会 ↗</h3>
+            <p>中国語圏で定番のサブカル百科事典。主要SCPや世界観設定、中国語圏でのミーム・関連知識を整理しています。</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="links-submit-box" aria-labelledby="links-submit-ja">
+        <p class="section-label">Community Curation</p>
+        <h2 id="links-submit-ja" class="links-submit-title">note・個人ブログのおすすめ解説記事を募集中</h2>
+        <p>「このSCPの考察記事（note・個人ブログ・解説動画など）がとてもわかりやすかった！」というリンクがあればぜひ教えてください。内容を確認のうえ、該当SCPの直接解説リンクとして順次追加します。</p>
+        <div class="links-submit-actions">
+          <a class="links-submit-btn links-submit-btn-primary" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X (@SCPdocs) で推薦する ↗</a>
+          <a class="links-submit-btn" href="mailto:scpdocs_admin@proton.me?subject=SCP%E8%A7%A3%E8%AA%AC%E3%83%AA%E3%83%B3%E3%82%AF%E6%8E%A8%E8%96%A6">メールで推薦する</a>
         </div>
       </section>
 
@@ -159,12 +189,12 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <h2 id="links-title" class="hero-title">SCP <span class="accent">Links &amp; Explainers.</span></h2>
         <p class="hero-lede">A curated portal to official SCP Wiki archives, newcomer guides, trusted community explainers like r/SCPDeclassified and The Exploring Series, and SCP Docs discovery tools.</p>
         <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="en" role="search">
-          <label for="explainer-lookup-query">Jump directly to verified SCPDeclassified breakdowns</label>
+          <label for="explainer-lookup-query">Jump directly to verified SCPDeclassified &amp; YouTube breakdowns (2,100+ SCPs indexed)</label>
           <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-3001" placeholder="e.g. 3001, SCP-2317, SCP-3999" autocomplete="off" />
-            <button type="submit">Check direct link</button>
+            <input id="explainer-lookup-query" type="search" value="SCP-3001" placeholder="e.g. 3001, SCP-5000, SCP-093" autocomplete="off" />
+            <button type="submit">Check direct links</button>
           </div>
-          <div class="lookup-presets" aria-label="Verified SCPDeclassified examples">
+          <div class="lookup-presets" aria-label="Verified SCP explainer examples">
             <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
             <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
             <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
@@ -196,6 +226,31 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <h3>The Volgun ↗</h3>
             <p>Immersive, in-universe readings of classic and modern SCP reports with archival sound design.</p>
           </a>
+          <a class="link-card" href="https://w.atwiki.jp/aniwotawiki/pages/28674.html" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Japanese · AniWota Wiki</span>
+            <h3>AniWota Wiki — SCP Foundation ↗</h3>
+            <p>Japan's widely praised SCP encyclopedia with 860+ direct article breakdowns across EN and SCP-JP.</p>
+          </a>
+          <a class="link-card" href="https://namu.wiki/w/SCP%20%EC%9E%AC%EB%8B%A8" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Korean · Namuwiki</span>
+            <h3>Namuwiki — SCP Foundation ↗</h3>
+            <p>Korea's major community encyclopedia covering 550+ individual SCP entries across EN, KO, and JP branches.</p>
+          </a>
+          <a class="link-card" href="https://zh.moegirl.org.cn/SCP%E5%9F%BA%E9%87%91%E4%BC%9A" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Chinese · Moegirlpedia</span>
+            <h3>Moegirlpedia — SCP Foundation ↗</h3>
+            <p>Chinese-language community encyclopedia indexing classic SCP entries, lore overviews, and branch context.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="links-submit-box" aria-labelledby="links-submit-en">
+        <p class="section-label">Community Curation</p>
+        <h2 id="links-submit-en" class="links-submit-title">Recommend a great SCP essay, blog post, or explainer</h2>
+        <p>Know a thoughtful blog breakdown, deep-dive essay, or clear explainer page for a specific SCP? Send us the link — after review, we add verified direct links straight to that SCP's cards.</p>
+        <div class="links-submit-actions">
+          <a class="links-submit-btn links-submit-btn-primary" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">Recommend via X (@SCPdocs) ↗</a>
+          <a class="links-submit-btn" href="mailto:scpdocs_admin@proton.me?subject=SCP%20Explainer%20Recommendation">Email a link</a>
         </div>
       </section>
 
