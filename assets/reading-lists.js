@@ -184,7 +184,7 @@ if (typeof document !== "undefined") {
         const catalogPayload = await catalogResponse.json();
         render(recommendations, Array.isArray(catalogPayload.articles) ? catalogPayload.articles : []);
       } catch (_) {
-        status.textContent = ui.error;
+        if (status) status.textContent = ui.error;
       }
     }
 

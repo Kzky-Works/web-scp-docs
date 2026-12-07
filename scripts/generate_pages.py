@@ -3470,6 +3470,7 @@ def build_discover_page(lang: str) -> str:
 
 
 def build_reading_page(lang: str) -> str:
+    from reading_ssr import render_reading_ssr
     from released_product_copy import x_spotlight_card
 
     copy = READING_LOCALES[lang]
@@ -3484,6 +3485,7 @@ def build_reading_page(lang: str) -> str:
         back_href = home
         back_label = f"{LANGS[lang].footer_back} →"
     asset_locale = lang.lower()
+    ssr = render_reading_ssr(lang, asset_locale, fallback_loading=copy["loading"])
     tail_block = (
         "      "
         + ad_slot_html(
@@ -3512,16 +3514,20 @@ def build_reading_page(lang: str) -> str:
             <h2 id="reading-lists-title" class="section-title-lg">{copy['choose']}</h2>
             <p>{copy['choose_copy']}</p>
           </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">—</strong><br />{copy['lists']}</span>
+          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">{ssr['total']}</strong><br />{copy['lists']}</span>
         </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="{escape(copy['choose'], quote=True)}"></div>
+        <div id="reading-theme-list" class="reading-theme-list" aria-label="{escape(copy['choose'], quote=True)}">
+{ssr['buttons_html']}
+        </div>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
-          <p id="reading-list-status" class="reading-list-status" role="status">{copy['loading']}</p>
+{ssr['panel_html']}
         </div>
         <details class="reading-list-sources">
           <summary>{copy['source_summary']}</summary>
           <p>{copy['source_copy']}</p>
-          <div id="reading-list-references" class="reading-list-references"></div>
+          <div id="reading-list-references" class="reading-list-references">
+{ssr['references_html']}
+          </div>
         </details>
       </section>
 {tail_block}
@@ -3530,6 +3536,7 @@ def build_reading_page(lang: str) -> str:
         "reading", lang, title=copy["title"], description=copy["description"],
         brand_line="Reading collections", h1="SCP Docs", page_title=copy["footer"],
         body=body, og_type="website", image=True, script="assets/reading-lists.js",
+        reading_themes=ssr["themes"],
     )
 
 

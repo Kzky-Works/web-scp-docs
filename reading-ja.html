@@ -55,7 +55,7 @@
   <meta name="twitter:image" content="https://scpdocs.link/assets/images/home-ja.png" />
   <meta name="twitter:title" content="テーマで読むSCP — SCP Docs" />
   <meta name="twitter:description" content="ホラー、心に残る記事、短編、SFなど、テーマごとに選んだSCP記事を紹介します。" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"テーマで読むSCP — SCP Docs","description":"ホラー、心に残る記事、短編、SFなど、テーマごとに選んだSCP記事を紹介します。","url":"https://scpdocs.link/reading-ja.html","inLanguage":"ja"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"テーマで読むSCP — SCP Docs","description":"ホラー、心に残る記事、短編、SFなど、テーマごとに選んだSCP記事を紹介します。","url":"https://scpdocs.link/reading-ja.html","inLanguage":"ja","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"食卓から始まる異常、10の報告書","description":"水筒、土、自販機、菓子、ピザ、野菜、食器。身近な食と飲みものを入口に、収容手順と実験記録の違いを読み比べる選集です。日本語で読める英語原作の翻訳10件を、既存選集と重複しない順に並べました。暴力・身体損傷の描写を含む作品があります。"},{"@type":"ListItem","position":2,"name":"初めて読むなら、ここから","description":"仕組みがつかみやすく、SCP報告書の面白さを素直に味わえる入口です。翻訳記事とSCP-JPを織り交ぜました。"},{"@type":"ListItem","position":3,"name":"じわじわ怖い、しっかり怖い","description":"閉じた場所、映像記録、民俗、知覚への干渉。怖さの作り方が異なる記事を集めました。"},{"@type":"ListItem","position":4,"name":"読後に余韻が残る記事","description":"家族、別れ、孤独、誰かを思うこと。怖さとは別の方向から心に残る作品です。"},{"@type":"ListItem","position":5,"name":"肩の力を抜いて読めるSCP","description":"困ったロボット、ゴリラ戦、ドーナツ税。発想の楽しさや会話の可笑しさが光る記事です。"},{"@type":"ListItem","position":6,"name":"時間をとって読みたい長編","description":"探索記録、長い補遺、大きな物語。休日や夜に腰を据えて読みたい記事を選びました。"},{"@type":"ListItem","position":7,"name":"短いのに、忘れにくい","description":"数分で読めるものを中心に、ひとつの仕掛けや鮮やかな着地を楽しめる記事を並べました。"},{"@type":"ListItem","position":8,"name":"記憶と認識を揺さぶる記事","description":"反ミーム、認識災害、情報災害。文書を読む行為そのものが仕掛けになる作品です。"},{"@type":"ListItem","position":9,"name":"時間と空間を越えるSCP","description":"宇宙、過去改変、未来、別の世界。SCPの設定で読むSFとして面白い記事を集めました。"},{"@type":"ListItem","position":10,"name":"日本支部から選ぶ","description":"日本の題材や語り口を活かした作品から、個人の推薦リストでも挙げられてきた記事を選びました。"},{"@type":"ListItem","position":11,"name":"Tale・GoI・Canonから読む","description":"SCP報告書とは違う形式で広がる読み物です。新聞、掲示板、記録、長編の入口を横断します。"},{"@type":"ListItem","position":12,"name":"生きものと向き合う","description":"かわいい、頼もしい、少し困る。人と生きものの距離が印象に残る記事を集めました。"},{"@type":"ListItem","position":13,"name":"ページの仕掛けに驚く","description":"文章だけでは終わらない、表示や構成そのものを活かした記事です。初見の体験を大切に選びました。"}]}}</script>
   <link rel="stylesheet" href="assets/styles.css" />
   <script src="assets/header-compact.js" defer></script>
   <script src="assets/analytics.js?v=20260831-1" defer></script>
@@ -134,16 +134,155 @@
             <h2 id="reading-lists-title" class="section-title-lg">テーマを選ぶ</h2>
             <p>テーマを選ぶと記事の一覧が切り替わります。</p>
           </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">—</strong><br />LISTS</span>
+          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">13</strong><br />LISTS</span>
         </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="テーマを選ぶ"></div>
+        <div id="reading-theme-list" class="reading-theme-list" aria-label="テーマを選ぶ">
+          <button type="button" data-reading-theme="food-and-drink" aria-pressed="true"><strong>食べもの・飲みもの</strong><span>10 記事</span></button>
+          <button type="button" data-reading-theme="first-steps" aria-pressed="false"><strong>最初の一歩</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="horror" aria-pressed="false"><strong>ホラー</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="emotional" aria-pressed="false"><strong>心に残る</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="funny-warm" aria-pressed="false"><strong>笑える・楽しい</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="long-reads" aria-pressed="false"><strong>読み応え</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="short-reads" aria-pressed="false"><strong>短く読める</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="mind-bending" aria-pressed="false"><strong>認識・情報</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="time-space" aria-pressed="false"><strong>時間・宇宙・SF</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="jp-picks" aria-pressed="false"><strong>SCP-JP選集</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="beyond-reports" aria-pressed="false"><strong>報告書の外へ</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="creatures" aria-pressed="false"><strong>生きもの・共存</strong><span>18 記事</span></button>
+          <button type="button" data-reading-theme="format-surprises" aria-pressed="false"><strong>形式を楽しむ</strong><span>18 記事</span></button>
+        </div>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
-          <p id="reading-list-status" class="reading-list-status" role="status">テーマ別の記事を読み込んでいます…</p>
+          <div class="reading-list-header">
+            <div>
+              <p class="section-label">食べもの・飲みもの</p>
+              <h3>食卓から始まる異常、10の報告書</h3>
+              <p>水筒、土、自販機、菓子、ピザ、野菜、食器。身近な食と飲みものを入口に、収容手順と実験記録の違いを読み比べる選集です。日本語で読める英語原作の翻訳10件を、既存選集と重複しない順に並べました。暴力・身体損傷の描写を含む作品があります。</p>
+            </div>
+            <p class="reading-list-count">10 記事</p>
+          </div>
+          <ol class="reading-list-articles">
+            <li class="reading-list-article">
+              <span class="reading-list-number">01</span>
+              <div>
+                <p class="reading-list-file">scp-109</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-109" target="_blank" rel="noopener noreferrer">無限水筒</a></h4>
+                <p class="reading-list-meta">翻訳SCP · euclid · 1,647 文字 · Wiki +33</p>
+                <p>まずは身近な水筒から。水の扱いと試験記録に注目して読める一本。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-109" target="_blank" rel="noopener noreferrer">原作: Proxtown</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+                <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://dic.pixiv.net/a/SCP-109" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
+              </div>
+            </li>
+            <li class="reading-list-article">
+              <span class="reading-list-number">02</span>
+              <div>
+                <p class="reading-list-file">scp-124</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-124" target="_blank" rel="noopener noreferrer">肥沃な土</a></h4>
+                <p class="reading-list-meta">翻訳SCP · euclid · 1,036 文字 · Wiki +25</p>
+                <p>食材を育てる土の報告書。投入物と結果を並べた実験記録を読み比べたい。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-124" target="_blank" rel="noopener noreferrer">原作: Unknown Author</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+              </div>
+            </li>
+            <li class="reading-list-article">
+              <span class="reading-list-number">03</span>
+              <div>
+                <p class="reading-list-file">scp-261</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-261" target="_blank" rel="noopener noreferrer">異次元自販機</a></h4>
+                <p class="reading-list-meta">翻訳SCP · safe · 3,231 文字 · Wiki +62</p>
+                <p>自販機の購入ログを楽しむ入口。商品と調査手順の取り合わせに注目。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-261" target="_blank" rel="noopener noreferrer">原作: Dr Gears</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+                <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://w.atwiki.jp/aniwotawiki/pages/38077.html" target="_blank" rel="noopener noreferrer">アニヲタWiki ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://dic.pixiv.net/a/SCP-261" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
+              </div>
+            </li>
+            <li class="reading-list-article">
+              <span class="reading-list-number">04</span>
+              <div>
+                <p class="reading-list-file">scp-294</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-294" target="_blank" rel="noopener noreferrer">コーヒー自動販売機</a></h4>
+                <p class="reading-list-meta">翻訳SCP · euclid · 4,833 文字 · Wiki +142</p>
+                <p>注文を書く自販機。入力と実験記録を追って読むのに向いた一本。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-294" target="_blank" rel="noopener noreferrer">原作: Arcibi</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+                <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://w.atwiki.jp/aniwotawiki/pages/38056.html" target="_blank" rel="noopener noreferrer">アニヲタWiki ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://dic.pixiv.net/a/SCP-294" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
+              </div>
+            </li>
+            <li class="reading-list-article">
+              <span class="reading-list-number">05</span>
+              <div>
+                <p class="reading-list-file">scp-330</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-330" target="_blank" rel="noopener noreferrer">君に2つだけ</a></h4>
+                <p class="reading-list-meta">翻訳SCP · safe · 1,764 文字 · Wiki +41</p>
+                <p>菓子のボウルに添えられた短い注意書き。収容文書のルールを味わう一本。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-330" target="_blank" rel="noopener noreferrer">原作: Dr Kondraki</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+                <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://dic.pixiv.net/a/SCP-330" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
+              </div>
+            </li>
+            <li class="reading-list-article">
+              <span class="reading-list-number">06</span>
+              <div>
+                <p class="reading-list-file">scp-458</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-458" target="_blank" rel="noopener noreferrer">はてしないピザボックス</a></h4>
+                <p class="reading-list-meta">翻訳SCP · safe · 2,996 文字 · Wiki +115</p>
+                <p>ピザボックスを扱う報告書。身近な好みを調査する語り口を楽しみたい。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-458" target="_blank" rel="noopener noreferrer">原作: Palhinuk</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+                <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://w.atwiki.jp/aniwotawiki/pages/35418.html" target="_blank" rel="noopener noreferrer">アニヲタWiki ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://dic.pixiv.net/a/SCP-458" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
+              </div>
+            </li>
+            <li class="reading-list-article">
+              <span class="reading-list-number">07</span>
+              <div>
+                <p class="reading-list-file">scp-504</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-504" target="_blank" rel="noopener noreferrer">批判的なトマト</a></h4>
+                <p class="reading-list-meta">翻訳SCP · safe · 4,232 文字 · Wiki +174</p>
+                <p>トマトと発話を扱う実験記録。会話の調子と記録形式を読み比べたい。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-504" target="_blank" rel="noopener noreferrer">原作: BlastYoBoots</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+                <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://w.atwiki.jp/aniwotawiki/pages/36075.html" target="_blank" rel="noopener noreferrer">アニヲタWiki ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://dic.pixiv.net/a/SCP-504" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
+              </div>
+            </li>
+            <li class="reading-list-article">
+              <span class="reading-list-number">08</span>
+              <div>
+                <p class="reading-list-file">scp-807</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-807" target="_blank" rel="noopener noreferrer">心臓直撃ディナープレート</a></h4>
+                <p class="reading-list-meta">翻訳SCP · euclid · 974 文字 · Wiki +29</p>
+                <p>食器を入口に食の変化を記録する一本。食品ごとの記述に注目。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-807" target="_blank" rel="noopener noreferrer">原作: DrClef</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+                <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://dic.pixiv.net/a/SCP-807" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
+              </div>
+            </li>
+            <li class="reading-list-article">
+              <span class="reading-list-number">09</span>
+              <div>
+                <p class="reading-list-file">scp-871</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-871" target="_blank" rel="noopener noreferrer">景気のいいケーキ</a></h4>
+                <p class="reading-list-meta">翻訳SCP · keter · 1,565 文字 · Wiki +178</p>
+                <p>ケーキを管理する収容手順から読む一本。日常的な食品と管理の対比に注目。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-871" target="_blank" rel="noopener noreferrer">原作: Seibai</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+                <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://w.atwiki.jp/aniwotawiki/pages/35127.html" target="_blank" rel="noopener noreferrer">アニヲタWiki ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://dic.pixiv.net/a/SCP-871" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
+              </div>
+            </li>
+            <li class="reading-list-article">
+              <span class="reading-list-number">10</span>
+              <div>
+                <p class="reading-list-file">scp-1689</p>
+                <h4><a href="https://scp-jp.wikidot.com/scp-1689" target="_blank" rel="noopener noreferrer">ジャガイモ入れの袋</a></h4>
+                <p class="reading-list-meta">翻訳SCP · safe · 1,339 文字 · Wiki +80</p>
+                <p>食材の袋から広がる調査の入口。探査記録へのリンクも続けて読める。</p>
+                <p class="reading-list-meta"><a href="https://scp-wiki.wikidot.com/scp-1689" target="_blank" rel="noopener noreferrer">原作: llama66613</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+                <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://w.atwiki.jp/aniwotawiki/pages/36478.html" target="_blank" rel="noopener noreferrer">アニヲタWiki ↗</a></div>
+              </div>
+            </li>
+          </ol>
         </div>
         <details class="reading-list-sources">
           <summary>選定について</summary>
           <p>公式の読書ガイド、コミュニティの選定リスト、個人の推薦記事を参考にしています。</p>
-          <div id="reading-list-references" class="reading-list-references"></div>
+          <div id="reading-list-references" class="reading-list-references">
+            <a href="https://scp-jp.wikidot.com/arukikata-kai" target="_blank" rel="noopener noreferrer">「SCP財団」の歩き方 改 ↗</a>
+            <a href="https://scp-jp.wikidot.com/unofficial-scp-starter-picks" target="_blank" rel="noopener noreferrer">非公式SCP初心者向けリスト ↗</a>
+            <a href="https://scp-jp.wikidot.com/user-curated-lists" target="_blank" rel="noopener noreferrer">ユーザー選定リスト ↗</a>
+            <a href="https://scp-jp.wikidot.com/top-rated-pages" target="_blank" rel="noopener noreferrer">評価の高い記事 ↗</a>
+            <a href="https://kainokikaede.hatenablog.com/entry/2015/03/18/220319" target="_blank" rel="noopener noreferrer">おすすめの SCP-JP まとめ ↗</a>
+            <a href="https://moemee.jp/post/14437/" target="_blank" rel="noopener noreferrer">心が切なくなる…涙を誘うおすすめの泣ける感動系SCP3選 ↗</a>
+          </div>
         </details>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="広告" data-ad-name="記事リスト下・横長広告" data-ad-size="レスポンシブ横長" data-ad-slot-id="8233692049">
