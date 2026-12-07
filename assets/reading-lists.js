@@ -101,6 +101,10 @@ if (typeof document !== "undefined") {
         credit.append(original, " · ", license);
         content.append(reason, credit);
       }
+      if (typeof SCPDocsExplainerLinks !== "undefined") {
+        const explainers = SCPDocsExplainerLinks.createExplainerRow(article, locale);
+        if (explainers) content.append(explainers);
+      }
 
       item.append(number, content);
       return item;

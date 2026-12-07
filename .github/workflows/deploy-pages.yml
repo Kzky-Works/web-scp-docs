@@ -39,6 +39,7 @@ jobs:
           node --check open/router.js
           node --check launch/launcher.js
           node --check assets/fresh-feed.js
+          node --check assets/explainer-links.js
           node --check assets/ads.js
           node --test tests/*_test.cjs
 

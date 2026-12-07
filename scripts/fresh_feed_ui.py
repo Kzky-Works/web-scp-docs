@@ -2,12 +2,21 @@
 from __future__ import annotations
 
 import json
+import re
 from html import escape
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED_PATH = ROOT / "assets" / "fresh-feed.json"
+SCP_CODE_RE = re.compile(r"^scp-[a-z0-9-]+$", re.IGNORECASE)
+VERIFIED_DIRECT_JA: dict[str, dict[str, str]] = {
+    "scp-173": {
+        "aniwota": "https://w.atwiki.jp/aniwotawiki/pages/36585.html",
+        "pixiv": "https://dic.pixiv.net/a/SCP-173",
+    },
+}
 
 UI_STRINGS: dict[str, dict[str, str]] = {
     "en": {
@@ -244,7 +253,37 @@ def _load_feed() -> dict[str, Any]:
     return json.loads(FEED_PATH.read_text(encoding="utf-8"))
 
 
-def _render_card(item: dict[str, Any], ui: dict[str, str], *, is_daily: bool = False) -> str:
+def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
+    if lang not in {"ja", "en"}:
+        return ""
+    raw_id = str(item.get("id", "")).strip()
+    query = raw_id.upper() if SCP_CODE_RE.match(raw_id) else str(item.get("title", raw_id)).strip()[:48]
+    if not query:
+        return ""
+    encoded = quote(query, safe="")
+    f = escape
+    if lang == "ja":
+        direct = VERIFIED_DIRECT_JA.get(query.lower(), {})
+        links = [
+            ("アニヲタWiki", direct.get("aniwota") or f"https://w.atwiki.jp/aniwotawiki/search?keyword={encoded}"),
+            ("ピクシブ百科事典", direct.get("pixiv") or f"https://dic.pixiv.net/search?query={encoded}"),
+            ("ニコニコ大百科", f"https://dic.nicovideo.jp/s/{encoded}"),
+        ]
+        label = "解説を探す:"
+    else:
+        links = [
+            ("r/SCPDeclassified", f"https://www.reddit.com/r/SCPDeclassified/search/?q={encoded}&restrict_sr=1"),
+            ("The Exploring Series", f"https://www.youtube.com/@TheExploringSeries/search?query={encoded}"),
+        ]
+        label = "Explainers:"
+    parts = '<span class="explainer-links-sep" aria-hidden="true">·</span>'.join(
+        f'<a href="{f(url)}" target="_blank" rel="noopener noreferrer">{f(name)} ↗</a>'
+        for name, url in links
+    )
+    return f'<div class="explainer-links"><span class="explainer-links-label">{label}</span>{parts}</div>'
+
+
+def _render_card(item: dict[str, Any], ui: dict[str, str], lang: str, *, is_daily: bool = False) -> str:
     f = escape
     code = item["code"]
     title = item["title"]
@@ -266,6 +305,8 @@ def _render_card(item: dict[str, Any], ui: dict[str, str], *, is_daily: bool = F
         chips = "".join(f"<span>{f(tag)}</span>" for tag in item["tags"][:3])
         tags_html = f'<div class="fresh-tags">{chips}</div>'
 
+    explainers_html = _explainer_links_html(item, lang)
+
     return f"""            <article class="fresh-card{' fresh-card-daily' if is_daily else ''}">
               <div class="fresh-card-meta">
                 <div class="fresh-badges">{"".join(badges)}</div>
@@ -277,6 +318,7 @@ def _render_card(item: dict[str, Any], ui: dict[str, str], *, is_daily: bool = F
                 <a class="fresh-action-app" href="{f(item['openUrl'])}">{f(ui['open_app'])}</a>
                 <a class="fresh-action-wiki" href="{f(item['url'])}" target="_blank" rel="noopener noreferrer">{f(ui['read_wiki'])} ↗</a>
               </div>
+              {explainers_html}
             </article>"""
 
 
@@ -293,10 +335,15 @@ def render_fresh_feed_section(lang: str) -> str:
     rss_link = ""
     if ui.get("rss_href"):
         rss_link = f'<a class="fresh-rss-link" href="{f(ui["rss_href"])}">RSS</a>'
+    links_portal = ""
+    if lang == "ja":
+        links_portal = '<a class="fresh-rss-link" href="links-ja.html">解説リンク集</a>'
+    elif lang == "en":
+        links_portal = '<a class="fresh-rss-link" href="links.html">Explainer Links</a>'
 
-    new_cards = "\n".join(_render_card(item, ui) for item in locale_data.get("new", []))
-    trend_cards = "\n".join(_render_card(item, ui) for item in locale_data.get("trending", []))
-    daily_cards = "\n".join(_render_card(item, ui, is_daily=True) for item in locale_data.get("daily", []))
+    new_cards = "\n".join(_render_card(item, ui, lang) for item in locale_data.get("new", []))
+    trend_cards = "\n".join(_render_card(item, ui, lang) for item in locale_data.get("trending", []))
+    daily_cards = "\n".join(_render_card(item, ui, lang, is_daily=True) for item in locale_data.get("daily", []))
 
     return f"""      <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
         <div class="fresh-feed-head">
@@ -306,6 +353,7 @@ def render_fresh_feed_section(lang: str) -> str:
             <p class="fresh-feed-lede">{f(ui['lede'])}</p>
           </div>
           <div class="fresh-feed-links">
+            {links_portal}
             {rss_link}
             <a class="fresh-more-link" href="{f(ui['more_href'])}">{f(ui['more_link'])}</a>
           </div>

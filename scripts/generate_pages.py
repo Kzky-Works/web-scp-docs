@@ -30,7 +30,7 @@ ADSENSE_SLOTS: dict[str, str] = {
     "mid": "6344402014",
     "bottom": "8233692049",
 }
-SIDEBAR_PAGES = {"index", "discover", "reading", "features", "support"}
+SIDEBAR_PAGES = {"index", "discover", "reading", "features", "support", "links"}
 SIDEBAR_LOCALES = {
     "en", "ja", "fr", "ru", "ko", "es", "pl",
     "cs", "de", "it", "pt-BR", "th", "vi", "zh-Hans", "zh-Hant", "tr", "id",
@@ -237,7 +237,7 @@ ADDED_LOCALIZED_PAGES = {"index", "privacy", "support"}
 def page_available(page: str, lang_code: str) -> bool:
     if page == "reading":
         return True
-    if page in {"discover", "recommend", "card-maker"}:
+    if page in {"discover", "recommend", "card-maker", "links"}:
         return lang_code in {"en", "ja"}
     return lang_code in FULL_PAGE_LANGS or page in ADDED_LOCALIZED_PAGES
 
@@ -314,12 +314,14 @@ def nav(page: str, active_lang: str) -> str:
         features_current = ' aria-current="page"' if page == "features" else ""
         support_current = ' aria-current="page"' if page == "support" else ""
         reading_current = ' aria-current="page"' if page == "reading" else ""
+        links_current = ' aria-current="page"' if page == "links" else ""
         rows = [
             f'            <a href="index-ja.html"{index_current}>ホーム</a>',
             f'            <a href="discover-ja.html"{discover_current}>記事を探す</a>',
             f'            <a href="recommend-ja.html"{recommend_current}>3問診断</a>',
             f'            <a href="card-maker-ja.html"{card_current}>推しカード</a>',
             f'            <a href="reading-ja.html"{reading_current}>テーマで読む</a>',
+            f'            <a href="links-ja.html"{links_current}>リンク集</a>',
             f'            <a href="features-ja.html"{features_current}>アプリの機能</a>',
             f'            <a href="support-ja.html"{support_current}>サポート</a>',
         ]
@@ -337,9 +339,11 @@ def nav(page: str, active_lang: str) -> str:
                 discover_current = ' aria-current="page"' if page == "discover" else ""
                 recommend_current = ' aria-current="page"' if page == "recommend" else ""
                 card_current = ' aria-current="page"' if page == "card-maker" else ""
+                links_current = ' aria-current="page"' if page == "links" else ""
                 rows.append(f'            <a href="discover.html"{discover_current}>Search</a>')
                 rows.append(f'            <a href="recommend.html"{recommend_current}>3-Q Picker</a>')
                 rows.append(f'            <a href="card-maker.html"{card_current}>Card Maker</a>')
+                rows.append(f'            <a href="links.html"{links_current}>Links</a>')
             reading_current = ' aria-current="page"' if page == "reading" else ""
             rows.append(f'            <a href="{page_file("reading", active_lang)}"{reading_current}>{READING_LOCALES[active_lang]["nav_reading"]}</a>')
     rows.append(
@@ -490,6 +494,11 @@ def layout(
     favicon = "assets/images/app-icon-6.0.0.png"
     use_sidebar = lang_code in SIDEBAR_LOCALES and page in SIDEBAR_PAGES
     page_script_tag = f'\n  <script src="{script}" defer></script>' if script else ""
+    explainer_script_tag = (
+        '\n  <script src="assets/explainer-links.js" defer></script>'
+        if lang_code in {"en", "ja"} and page in {"discover", "reading", "recommend", "links"}
+        else ""
+    )
     rss_link_tag = ""
     if page == "index" and lang_code == "en":
         rss_link_tag = f'\n  <link rel="alternate" type="application/rss+xml" title="SCP Docs — New &amp; Daily SCP Picks" href="{BASE_URL}/feed.xml" />'
@@ -540,7 +549,7 @@ def layout(
   <meta name="twitter:title" content="{escape(title, quote=True)}" />
   <meta name="twitter:description" content="{escape(description, quote=True)}" />
   <link rel="stylesheet" href="assets/styles.css" />
-  <script src="assets/analytics.js?v=20260831-1" defer></script>{ads_head_tags}{page_script_tag}
+  <script src="assets/analytics.js?v=20260831-1" defer></script>{ads_head_tags}{explainer_script_tag}{page_script_tag}
 </head>
 
 <body>
@@ -3770,6 +3779,52 @@ def build_card_maker_page(lang: str) -> str:
     )
 
 
+def build_links_page(lang: str) -> str:
+    from links_page import build_links_body
+
+    is_ja = lang == "ja"
+    mid_ad = ad_slot_html(
+        "mid",
+        variant="banner",
+        name="リンク集・中盤横長広告" if is_ja else "Links Directory Mid Ad",
+        size="レスポンシブ横長" if is_ja else "Responsive Horizontal",
+        aria_label="広告" if is_ja else "Advertisement",
+    )
+    bottom_ad = ad_slot_html(
+        "bottom",
+        variant="banner",
+        name="リンク集・下部横長広告" if is_ja else "Links Directory Bottom Ad",
+        size="レスポンシブ横長" if is_ja else "Responsive Horizontal",
+        aria_label="広告" if is_ja else "Advertisement",
+    )
+    body = build_links_body(lang, mid_ad=mid_ad, bottom_ad=bottom_ad)
+    if is_ja:
+        return layout(
+            "links",
+            "ja",
+            title="SCP解説・リンク集（アニヲタWiki・ピクシブ百科事典・公式ガイド） — SCP Docs",
+            description="SCP財団の公式Wiki・初心者ガイドに加え、アニヲタWiki(仮)・ピクシブ百科事典・ニコニコ大百科・r/SCPDeclassifiedなど評判の高い解説サイトを1ページにまとめたリンク集です。",
+            brand_line="SCP Portal / Links",
+            h1="SCP Docs",
+            page_title="解説・リンク集",
+            body=body,
+            og_type="website",
+            image=True,
+        )
+    return layout(
+        "links",
+        "en",
+        title="SCP Links & Explainers Directory (r/SCPDeclassified, Exploring Series, Guides) — SCP Docs",
+        description="Curated SCP Foundation link directory: official SCP Wiki hubs, newcomer guides, r/SCPDeclassified, The Exploring Series, The Volgun, and SCP Docs discovery tools.",
+        brand_line="SCP Portal / Links",
+        h1="SCP Docs",
+        page_title="Links & Explainers",
+        body=body,
+        og_type="website",
+        image=True,
+    )
+
+
 def write_pages() -> None:
     import sys
     preserved = {
@@ -3786,6 +3841,9 @@ def write_pages() -> None:
         )
         (ROOT / page_file("card-maker", tool_lang)).write_text(
             build_card_maker_page(tool_lang), encoding="utf-8"
+        )
+        (ROOT / page_file("links", tool_lang)).write_text(
+            build_links_page(tool_lang), encoding="utf-8"
         )
     for lang in LANGS:
         index = INDEX[lang]

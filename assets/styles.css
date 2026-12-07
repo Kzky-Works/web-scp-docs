@@ -422,3 +422,33 @@ html[lang="en"] .search-catalog-hero::after{content:"EN CATALOG / ARTICLE SEARCH
 @media(min-width:680px){.fresh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fresh-grid-daily{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.fresh-feed-section{margin-top:24px;padding:18px 15px}.fresh-tabs button{flex:1 1 auto;text-align:center}}
 
+/* External explainer links strip inside SCP cards */
+.explainer-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font:650 12px/1.45 var(--font-sans)}
+.explainer-links-label{color:var(--ink-soft);font:750 11.5px/1.4 var(--font-mono);letter-spacing:.03em}
+.explainer-links-sep{color:var(--line-strong)}
+.explainer-links a{color:var(--ink-soft);text-decoration:underline;text-decoration-color:rgba(183,45,45,.4);text-underline-offset:3px}
+.explainer-links a:hover{color:var(--accent-strong);text-decoration-color:var(--accent)}
+.reading-list-article .explainer-links{margin-top:7px;padding-top:6px}
+
+/* Dedicated SCP Links & Explainers directory page */
+.explainer-lookup{margin-top:22px;padding:18px;border:1px solid var(--line-strong);border-left:5px solid var(--accent);border-radius:var(--radius);background:var(--sheet-soft)}
+.explainer-lookup>label{display:block;margin-bottom:8px;color:var(--accent-strong);font:800 12px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.lookup-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lookup-presets button{appearance:none;padding:4px 9px;border:1px solid var(--line-strong);border-radius:2px;background:var(--sheet);color:var(--ink-soft);font:700 12px/1.3 var(--font-mono);cursor:pointer}
+.lookup-presets button:hover{border-color:var(--navy);background:var(--navy);color:var(--sheet)}
+.lookup-results{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.lookup-chip{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--line-strong);border-radius:2px;background:var(--sheet);color:var(--navy);font:700 13px/1.3 var(--font-sans);text-decoration:none;transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}
+.lookup-chip:hover{border-color:var(--navy);background:var(--navy);color:var(--sheet)}
+.lookup-chip-primary{border-color:var(--accent);background:var(--accent);color:var(--sheet)}
+.lookup-chip-primary:hover{border-color:var(--accent-strong);background:var(--accent-strong);color:var(--sheet)}
+.links-section{margin-top:36px}
+.links-section .lede{margin:0 0 18px;max-width:64ch}
+.links-grid{display:grid;gap:14px}
+.link-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px 20px;border:1px solid var(--line);border-top:3px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet);color:var(--ink-soft);text-decoration:none;transition:border-color 150ms ease,transform 150ms ease}
+.link-card:hover{border-color:var(--navy);border-top-color:var(--accent);transform:translateY(-1px)}
+.link-card-featured{border-top-color:var(--accent);background:linear-gradient(180deg,rgba(183,45,45,.03) 0,var(--sheet) 64px)}
+.link-card-tag{display:inline-flex;width:max-content;padding:2px 8px;border-radius:2px;background:var(--paper);color:var(--accent-strong);font:750 11px/1.35 var(--font-mono);letter-spacing:.04em}
+.link-card h3{margin:0;color:var(--navy);font-family:var(--font-serif);font-size:19px;line-height:1.3}
+.link-card p{margin:0;font-size:14.5px;line-height:1.68;color:var(--ink-soft)}
+@media(min-width:680px){.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
