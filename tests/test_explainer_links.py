@@ -9,7 +9,7 @@ class ExplainerLinksTests(unittest.TestCase):
     def test_explainer_index_has_only_verified_direct_urls(self) -> None:
         doc = json.loads((ROOT / "assets" / "explainer-index.json").read_text(encoding="utf-8"))
         entries = doc["entries"]
-        self.assertGreaterEqual(len(entries), 1500)
+        self.assertGreaterEqual(len(entries), 2000)
         self.assertIn("aniwota", entries["scp-173"])
         self.assertIn("pixiv", entries["scp-173"])
         self.assertIn("namuwiki", entries["scp-173"])
@@ -20,6 +20,11 @@ class ExplainerLinksTests(unittest.TestCase):
         self.assertIn("yt_exploring", entries["scp-3001"])
         self.assertIn("yt_404studio", entries["scp-3001"])
         self.assertIn("yt_volgun", entries["scp-093"])
+        self.assertIn("yt_de_official", entries["scp-001"])
+        self.assertIn("yt_it_ferdinand", entries["scp-001"])
+        self.assertIn("yt_fr_archives", entries["scp-001"])
+        self.assertIn("yt_ru_protocols", entries["scp-001"])
+        self.assertIn("yt_pl_piofli", entries["scp-001"])
 
         for aid, record in entries.items():
             for source, value in record.items():
@@ -97,6 +102,7 @@ class ExplainerLinksTests(unittest.TestCase):
             "discover-ja.html", "discover.html",
             "reading-ja.html", "reading.html",
             "reading-ko.html", "reading-zh-hans.html", "reading-zh-hant.html",
+            "reading-de.html", "reading-it.html", "reading-fr.html", "reading-ru.html", "reading-pl.html",
             "recommend-ja.html", "recommend.html",
         ):
             html = (ROOT / filename).read_text(encoding="utf-8")

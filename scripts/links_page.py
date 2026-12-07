@@ -14,7 +14,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <h2 id="links-title" class="hero-title">SCP<span class="accent">解説・リンク集。</span></h2>
         <p class="hero-lede">SCP財団の公式Wiki・初心者ガイドから、わかりやすいと評判の外部解説サイト（アニヲタWiki・ピクシブ百科事典・ニコニコ大百科）、英語圏の考察リソースまで1ページに整理しました。</p>
         <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="ja" role="search">
-          <label for="explainer-lookup-query">SCP番号から解説ページ・解説動画へダイレクトに移動（確認済み2,100件超）</label>
+          <label for="explainer-lookup-query">SCP番号から解説ページ・解説動画へダイレクトに移動（確認済み2,300件超）</label>
           <div class="hero-catalog-search-row">
             <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="例：173、SCP-040-JP、SCP-3001" autocomplete="off" />
             <button type="submit">解説ページを確認</button>
@@ -189,7 +189,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <h2 id="links-title" class="hero-title">SCP <span class="accent">Links &amp; Explainers.</span></h2>
         <p class="hero-lede">A curated portal to official SCP Wiki archives, newcomer guides, trusted community explainers like r/SCPDeclassified and The Exploring Series, and SCP Docs discovery tools.</p>
         <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="en" role="search">
-          <label for="explainer-lookup-query">Jump directly to verified SCPDeclassified &amp; YouTube breakdowns (2,100+ SCPs indexed)</label>
+          <label for="explainer-lookup-query">Jump directly to verified SCPDeclassified &amp; YouTube breakdowns (2,300+ SCPs indexed)</label>
           <div class="hero-catalog-search-row">
             <input id="explainer-lookup-query" type="search" value="SCP-3001" placeholder="e.g. 3001, SCP-5000, SCP-093" autocomplete="off" />
             <button type="submit">Check direct links</button>

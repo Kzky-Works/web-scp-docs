@@ -295,7 +295,7 @@ def _append_curated(links: list[tuple[str, str]], record: dict[str, Any], allowe
 
 
 def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
-    if lang not in {"ja", "en", "ko", "zh-Hans", "zh-Hant"}:
+    if lang not in {"ja", "en", "ko", "zh-Hans", "zh-Hant", "de", "it", "fr", "ru", "pl"}:
         return ""
     raw_id = str(item.get("id", "")).strip().lower()
     record = _load_explainer_entries().get(raw_id)
@@ -330,11 +330,36 @@ def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
             links.append(("나무위키", record["namuwiki"]))
         _append_curated(links, record, {"ko"})
         label = "해설:"
-    else:
+    elif lang in {"zh-Hans", "zh-Hant"}:
         if record.get("moegirl"):
             links.append(("萌娘百科", record["moegirl"]))
         _append_curated(links, record, {"zh", lang.lower()})
         label = "解說:" if lang == "zh-Hant" else "解说:"
+    elif lang == "de":
+        if record.get("yt_de_official"):
+            links.append(("SCP Foundation DE (YouTube)", record["yt_de_official"]))
+        _append_curated(links, record, {"de"})
+        label = "Erklärung / Audio:"
+    elif lang == "it":
+        if record.get("yt_it_ferdinand"):
+            links.append(("Dr. D. Ferdinand (YouTube)", record["yt_it_ferdinand"]))
+        _append_curated(links, record, {"it"})
+        label = "Spiegazione:"
+    elif lang == "fr":
+        if record.get("yt_fr_archives"):
+            links.append(("Archives Fondation SCP (YouTube)", record["yt_fr_archives"]))
+        _append_curated(links, record, {"fr"})
+        label = "Audio / Explication:"
+    elif lang == "ru":
+        if record.get("yt_ru_protocols"):
+            links.append(("Протоколы SCP (YouTube)", record["yt_ru_protocols"]))
+        _append_curated(links, record, {"ru"})
+        label = "Разбор:"
+    else:
+        if record.get("yt_pl_piofli"):
+            links.append(("piofli (YouTube)", record["yt_pl_piofli"]))
+        _append_curated(links, record, {"pl"})
+        label = "Omówienie:"
     if not links:
         return ""
     parts = '<span class="explainer-links-sep" aria-hidden="true">·</span>'.join(

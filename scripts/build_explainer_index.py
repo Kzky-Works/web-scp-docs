@@ -8,6 +8,11 @@ across multiple languages and trusted formats:
   - EN: r/SCPDeclassified, The Exploring Series (YouTube), The Volgun (YouTube)
   - KO: Namuwiki (나무위키, excluding not-exist redlinks)
   - ZH: Moegirlpedia (萌娘百科, excluding redlinks)
+  - DE: SCP Foundation DE (Official YouTube)
+  - IT: L'Archivio SCP del Dr. D. Ferdinand (YouTube)
+  - FR: Archives Fondation SCP (YouTube)
+  - RU: Протоколы SCP / SCP Protocols (YouTube)
+  - PL: piofli (YouTube)
 """
 from __future__ import annotations
 
@@ -102,7 +107,61 @@ YT_SOURCES: list[tuple[str, list[str]]] = [
     (
         "yt_sally",
         [
+            "https://www.youtube.com/playlist?list=PLUCyZaflqyRKdbcqtophwvYjaysWw-28q",
             "https://www.youtube.com/@SallySCP/videos",
+        ],
+    ),
+    (
+        "yt_de_official",
+        [
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyQ6xlaDI5GhFofMzPr4eQts",
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyQJw6Jp6dp7boASyrZbBGs_",
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyRgsHs9w7bB4RyCT8unpQjd",
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyQwhOTf1lwjsur76zguSnbX",
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyQ5ktGdWJclvlHFjA6AGuMU",
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyQ8cVIRIvjKX60QXbulSMtF",
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyQ0MvpiMO2OJ91jSp55rcSr",
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyRiZ9Yj-sToa1PqWW8X4Q3Q",
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyQ33lYnKWsJ3-0zxBJUes5d",
+            "https://www.youtube.com/playlist?list=PL1njPWtjyXyRXFhjdbUCrp7spg598OuyH",
+            "https://www.youtube.com/@SCPFoundationDE/videos",
+        ],
+    ),
+    (
+        "yt_it_ferdinand",
+        [
+            "https://www.youtube.com/playlist?list=PLm-wV1TLncDeGeM8mS6uFruIqFzaRYvNs",
+            "https://www.youtube.com/playlist?list=PLm-wV1TLncDeZ9YGFOcV1wpliYOf4aKy5",
+            "https://www.youtube.com/playlist?list=PLm-wV1TLncDd_uu9UiM0NEarDIPQGWs95",
+            "https://www.youtube.com/playlist?list=PLm-wV1TLncDcZfAqugEWDfJnOJ63JlEC8",
+            "https://www.youtube.com/playlist?list=PLm-wV1TLncDe1RIB2jGYtFQkSzYD5-Cfq",
+            "https://www.youtube.com/@ArchivioDDF/videos",
+        ],
+    ),
+    (
+        "yt_fr_archives",
+        [
+            "https://www.youtube.com/playlist?list=PLgxz6GBtFUJOEJktPnoDK-yr7kcXv8pBR",
+            "https://www.youtube.com/playlist?list=PLgxz6GBtFUJMLRA3QnPwVlTP3XM0PzmvE",
+            "https://www.youtube.com/@ArchivesFondationSCP/videos",
+        ],
+    ),
+    (
+        "yt_ru_protocols",
+        [
+            "https://www.youtube.com/playlist?list=PL4tSt0DzzuTwMJb3K0lDFQiW4ct7B2HYe",
+            "https://www.youtube.com/playlist?list=PL4tSt0DzzuTyfWvJ191DAnaiyS0gCj19x",
+            "https://www.youtube.com/playlist?list=PL4tSt0DzzuTwtqYyJRJPiuD4EpOLfPc1a",
+            "https://www.youtube.com/@SCPprotocols/videos",
+        ],
+    ),
+    (
+        "yt_pl_piofli",
+        [
+            "https://www.youtube.com/playlist?list=PLw7mGWsRc0umSuVr_qHIEFSt_RqHGK5du",
+            "https://www.youtube.com/playlist?list=PLw7mGWsRc0ukFL6UJhJ4_t4-NvIx-WJIo",
+            "https://www.youtube.com/playlist?list=PLw7mGWsRc0ungFh1ZzfO4koLqcvAzbKaM",
+            "https://www.youtube.com/@piofli/videos",
         ],
     ),
 ]
@@ -349,10 +408,13 @@ def collect_youtube_source(entries: dict[str, dict[str, Any]], source_key: str, 
             break
         scan(f"https://www.youtube.com/playlist?list={pid}")
 
-    # Prefer dedicated single-SCP videos over multi-SCP compilations (総集編 / 4選).
+    # Prefer dedicated single-SCP videos over multi-SCP compilations or reactions.
     dedicated: dict[str, str] = {}
     for vid, title in dict.fromkeys(videos):
-        if any(marker in title for marker in ("総集編", "選】", "まとめ")):
+        low = title.lower()
+        if any(marker in title for marker in ("総集編", "選】", "まとめ")) or any(
+            marker in low for marker in ("tier list", "compilation", "reacción")
+        ):
             continue
         codes = list(dict.fromkeys(_normalize_id(c) for c in SCP_CODE_FINDALL_RE.findall(title)))
         if len(codes) == 1:

@@ -15,6 +15,11 @@ const sampleEntries = {
     namuwiki: "https://namu.wiki/w/SCP-173",
     moegirl: "https://zh.moegirl.org.cn/SCP-173",
     yt_exploring: "https://www.youtube.com/watch?v=wxPTvT18UZg",
+    yt_de_official: "https://www.youtube.com/watch?v=era6I-fScJY",
+    yt_it_ferdinand: "https://www.youtube.com/watch?v=AhsW87WT2VQ",
+    yt_fr_archives: "https://www.youtube.com/watch?v=Ni7Fy9OzYf0",
+    yt_ru_protocols: "https://www.youtube.com/watch?v=eSIyzRRmmJ8",
+    yt_pl_piofli: "https://www.youtube.com/watch?v=qMPm_HaRUe0",
   },
   "scp-040-jp": {
     aniwota: "https://w.atwiki.jp/aniwotawiki/pages/35603.html",
@@ -82,6 +87,28 @@ test("returns localized Namuwiki for ko and Moegirlpedia for zh-Hans/zh-Hant", (
   assert.equal(zhHant173[0].url, "https://zh.moegirl.org.cn/SCP-173");
 });
 
+test("returns verified European YouTube explainer links for de, it, fr, ru, pl", () => {
+  const de = Explainers.linksForArticle({ id: "scp-173" }, "de", sampleEntries);
+  assert.equal(de.length, 1);
+  assert.equal(de[0].label, "SCP Foundation DE (YouTube)");
+
+  const it = Explainers.linksForArticle({ id: "scp-173" }, "it", sampleEntries);
+  assert.equal(it.length, 1);
+  assert.equal(it[0].label, "Dr. D. Ferdinand (YouTube)");
+
+  const fr = Explainers.linksForArticle({ id: "scp-173" }, "fr", sampleEntries);
+  assert.equal(fr.length, 1);
+  assert.equal(fr[0].label, "Archives Fondation SCP (YouTube)");
+
+  const ru = Explainers.linksForArticle({ id: "scp-173" }, "ru", sampleEntries);
+  assert.equal(ru.length, 1);
+  assert.equal(ru[0].label, "Протоколы SCP (YouTube)");
+
+  const pl = Explainers.linksForArticle({ id: "scp-173" }, "pl", sampleEntries);
+  assert.equal(pl.length, 1);
+  assert.equal(pl[0].label, "piofli (YouTube)");
+});
+
 test("returns empty list for unsupported locales", () => {
-  assert.equal(Explainers.linksForArticle({ id: "scp-173" }, "fr", sampleEntries).length, 0);
+  assert.equal(Explainers.linksForArticle({ id: "scp-173" }, "tr", sampleEntries).length, 0);
 });

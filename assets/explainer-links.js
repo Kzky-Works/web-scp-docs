@@ -83,6 +83,46 @@ const SCPDocsExplainerLinks = (() => {
       return out;
     }
 
+    if (loc === "de" || loc.startsWith("de-")) {
+      if (record.yt_de_official) {
+        out.push({ id: "yt_de_official", label: "SCP Foundation DE (YouTube)", url: record.yt_de_official });
+      }
+      appendCurated(out, record, ["de"]);
+      return out;
+    }
+
+    if (loc === "it" || loc.startsWith("it-")) {
+      if (record.yt_it_ferdinand) {
+        out.push({ id: "yt_it_ferdinand", label: "Dr. D. Ferdinand (YouTube)", url: record.yt_it_ferdinand });
+      }
+      appendCurated(out, record, ["it"]);
+      return out;
+    }
+
+    if (loc === "fr" || loc.startsWith("fr-")) {
+      if (record.yt_fr_archives) {
+        out.push({ id: "yt_fr_archives", label: "Archives Fondation SCP (YouTube)", url: record.yt_fr_archives });
+      }
+      appendCurated(out, record, ["fr"]);
+      return out;
+    }
+
+    if (loc === "ru" || loc.startsWith("ru-")) {
+      if (record.yt_ru_protocols) {
+        out.push({ id: "yt_ru_protocols", label: "Протоколы SCP (YouTube)", url: record.yt_ru_protocols });
+      }
+      appendCurated(out, record, ["ru"]);
+      return out;
+    }
+
+    if (loc === "pl" || loc.startsWith("pl-")) {
+      if (record.yt_pl_piofli) {
+        out.push({ id: "yt_pl_piofli", label: "piofli (YouTube)", url: record.yt_pl_piofli });
+      }
+      appendCurated(out, record, ["pl"]);
+      return out;
+    }
+
     return [];
   }
 
@@ -92,6 +132,11 @@ const SCPDocsExplainerLinks = (() => {
     if (loc.startsWith("ko")) return "해설:";
     if (loc === "zh-hant" || loc === "zh-tw") return "解說:";
     if (loc.startsWith("zh")) return "解说:";
+    if (loc.startsWith("de")) return "Erklärung / Audio:";
+    if (loc.startsWith("it")) return "Spiegazione:";
+    if (loc.startsWith("fr")) return "Audio / Explication:";
+    if (loc.startsWith("ru")) return "Разбор:";
+    if (loc.startsWith("pl")) return "Omówienie:";
     return "Explainer:";
   }
 
