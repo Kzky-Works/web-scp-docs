@@ -165,11 +165,12 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <button type="submit">Check direct link</button>
           </div>
           <div class="lookup-presets" aria-label="Verified SCPDeclassified examples">
+            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
             <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
-            <button type="button" data-lookup-preset="SCP-1714">SCP-1714</button>
-            <button type="button" data-lookup-preset="SCP-1929">SCP-1929</button>
-            <button type="button" data-lookup-preset="SCP-2678">SCP-2678</button>
-            <button type="button" data-lookup-preset="SCP-3000">SCP-3000</button>
+            <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
+            <button type="button" data-lookup-preset="SCP-2317">SCP-2317</button>
+            <button type="button" data-lookup-preset="SCP-3999">SCP-3999</button>
+            <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
           </div>
           <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
         </form>

@@ -164,22 +164,39 @@ def collect_nicopedia(entries: dict[str, dict[str, str]]) -> int:
 
 
 def collect_scpdeclassified(entries: dict[str, dict[str, str]]) -> int:
-    added = 0
     try:
         html = _fetch("https://scp-wiki.wikidot.com/scpdeclassified")
     except Exception:
         return 0
-    for href, text in re.findall(
-        r'href="(https?://(?:www\.|old\.)?reddit\.com/r/SCPDeclassified/comments/[^"]+)"[^>]*>([^<]*)</a>',
-        html,
-    ):
+    start_idx = html.find('id="page-content"')
+    content = html[start_idx:] if start_idx != -1 else html
+
+    dedicated: dict[str, str] = {}
+    multi: dict[str, str] = {}
+    pattern = re.compile(
+        r'href="(https?://(?:www\.|old\.)?(?:reddit\.com/r/SCPDeclassified/comments/[^"]+|redd\.it/[a-z0-9]+)|https?://scp-wiki\.wikidot\.com/[^"]*declass[^"]*)"[^>]*>(.*?)</a>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    for href, inner in pattern.findall(content):
+        plain = re.sub(r"<[^>]+>", " ", inner)
         clean_url = href.replace("http://", "https://", 1).replace("old.reddit.com", "www.reddit.com", 1)
-        codes = SCP_CODE_FINDALL_RE.findall(text)
-        for code in codes:
-            aid = _normalize_id(code)
-            if "scpdeclassified" not in entries.get(aid, {}):
-                added += 1
-            _add_entry(entries, aid, "scpdeclassified", clean_url)
+        codes = SCP_CODE_FINDALL_RE.findall(plain)
+        if not codes:
+            m = re.search(r"scp(\d{3,4})declass", clean_url, re.IGNORECASE)
+            if m:
+                codes = [f"SCP-{m.group(1)}"]
+        unique_ids = list(dict.fromkeys(_normalize_id(c) for c in codes))
+        if len(unique_ids) == 1:
+            dedicated.setdefault(unique_ids[0], clean_url)
+        elif 1 < len(unique_ids) <= 4:
+            for aid in unique_ids:
+                multi.setdefault(aid, clean_url)
+
+    added = 0
+    for aid, url in {**multi, **dedicated}.items():
+        if "scpdeclassified" not in entries.get(aid, {}):
+            added += 1
+        _add_entry(entries, aid, "scpdeclassified", url)
     return added
 
 
