@@ -47,7 +47,7 @@ class SearchEntitlementCopyTests(unittest.TestCase):
         for text in ('id="tag-filter"', 'id="tag-list"', 'id="tag-show-all"', 'data-discovery-locale="en"', 'data-discovery-catalog="assets/discovery-en.json"', 'https://apps.apple.com/app/scp-docs/id6765882660'):
             self.assertIn(text, discover_en)
         index_en = (ROOT / "index.html").read_text(encoding="utf-8")
-        for text in ('href="discover.html"', 'href="recommend.html"', 'href="card-maker.html"', 'press/scp-docs-6-2-0-tour.mp4', 'press/scp-docs-translation-comparison.png', 'https://x.com/SCPdocs', 'https://apps.apple.com/app/scp-docs/id6765882660'):
+        for text in ('href="discover.html"', 'href="recommend.html"', 'href="links.html"', 'press/scp-docs-6-2-0-tour.mp4', 'press/scp-docs-translation-comparison.png', 'https://x.com/SCPdocs', 'https://apps.apple.com/app/scp-docs/id6765882660'):
             self.assertIn(text, index_en)
         self.assertNotIn("apps.apple.com/jp/app/", index_en)
 
@@ -55,8 +55,8 @@ class SearchEntitlementCopyTests(unittest.TestCase):
         for filename, marker in (
             ("recommend.html", 'src="assets/recommend.js"'),
             ("recommend-ja.html", 'src="assets/recommend.js"'),
-            ("card-maker.html", 'id="card-maker-canvas"'),
-            ("card-maker-ja.html", 'id="card-maker-canvas"'),
+            ("links.html", 'id="explainer-lookup-form"'),
+            ("links-ja.html", 'id="explainer-lookup-form"'),
         ):
             html = (ROOT / filename).read_text(encoding="utf-8")
             with self.subTest(page=filename):

@@ -237,7 +237,7 @@ ADDED_LOCALIZED_PAGES = {"index", "privacy", "support"}
 def page_available(page: str, lang_code: str) -> bool:
     if page == "reading":
         return True
-    if page in {"discover", "recommend", "card-maker", "links"}:
+    if page in {"discover", "recommend", "links"}:
         return lang_code in {"en", "ja"}
     return lang_code in FULL_PAGE_LANGS or page in ADDED_LOCALIZED_PAGES
 
@@ -310,7 +310,6 @@ def nav(page: str, active_lang: str) -> str:
         index_current = ' aria-current="page"' if page == "index" else ""
         discover_current = ' aria-current="page"' if page == "discover" else ""
         recommend_current = ' aria-current="page"' if page == "recommend" else ""
-        card_current = ' aria-current="page"' if page == "card-maker" else ""
         features_current = ' aria-current="page"' if page == "features" else ""
         support_current = ' aria-current="page"' if page == "support" else ""
         reading_current = ' aria-current="page"' if page == "reading" else ""
@@ -319,7 +318,6 @@ def nav(page: str, active_lang: str) -> str:
             f'            <a href="index-ja.html"{index_current}>ホーム</a>',
             f'            <a href="discover-ja.html"{discover_current}>記事を探す</a>',
             f'            <a href="recommend-ja.html"{recommend_current}>3問診断</a>',
-            f'            <a href="card-maker-ja.html"{card_current}>推しカード</a>',
             f'            <a href="reading-ja.html"{reading_current}>テーマで読む</a>',
             f'            <a href="links-ja.html"{links_current}>リンク集</a>',
             f'            <a href="features-ja.html"{features_current}>アプリの機能</a>',
@@ -338,11 +336,9 @@ def nav(page: str, active_lang: str) -> str:
             if active_lang == "en":
                 discover_current = ' aria-current="page"' if page == "discover" else ""
                 recommend_current = ' aria-current="page"' if page == "recommend" else ""
-                card_current = ' aria-current="page"' if page == "card-maker" else ""
                 links_current = ' aria-current="page"' if page == "links" else ""
                 rows.append(f'            <a href="discover.html"{discover_current}>Search</a>')
                 rows.append(f'            <a href="recommend.html"{recommend_current}>3-Q Picker</a>')
-                rows.append(f'            <a href="card-maker.html"{card_current}>Card Maker</a>')
                 rows.append(f'            <a href="links.html"{links_current}>Links</a>')
             reading_current = ' aria-current="page"' if page == "reading" else ""
             rows.append(f'            <a href="{page_file("reading", active_lang)}"{reading_current}>{READING_LOCALES[active_lang]["nav_reading"]}</a>')
@@ -3520,7 +3516,7 @@ def build_recommend_page(lang: str) -> str:
         <p class="hero-lede">「次にどのSCPを読もう？」を10秒で解決。気分・長さ・定番/穴場の3つを選ぶだけで、16,900本以上のSCP-JP・翻訳SCP・Tale・Canon・GoIから今のあなたに合う3本を提案します。</p>
         <div class="hero-secondary-links">
           <a href="discover-ja.html">条件を指定して詳しく探す →</a>
-          <a href="card-maker-ja.html">推しSCPまとめカードを作る →</a>
+          <a href="links-ja.html">SCP解説・リンク集を見る →</a>
         </div>
       </section>
 
@@ -3552,7 +3548,7 @@ def build_recommend_page(lang: str) -> str:
         <p class="hero-lede">Answer three quick taps — mood, length, and classics vs. hidden gems — and get 3 tailored recommendations drawn from 20,000+ English SCP reports, SCP-INT translations, Tales, Canons, and GoIs.</p>
         <div class="hero-secondary-links">
           <a href="discover.html">Search the full catalog →</a>
-          <a href="card-maker.html">Make a Favorite SCP Card →</a>
+          <a href="links.html">Browse SCP Links &amp; Explainers →</a>
         </div>
       </section>
 
@@ -3574,208 +3570,6 @@ def build_recommend_page(lang: str) -> str:
         og_type="website",
         image=True,
         script="assets/recommend.js",
-    )
-
-
-def build_card_maker_page(lang: str) -> str:
-    from released_product_copy import x_spotlight_card
-
-    x_card = x_spotlight_card(lang, X_URL)
-    if lang == "ja":
-        body = f"""
-    <main class="main-pad tool-page" data-card-locale="ja" data-card-catalog="assets/discovery-ja.json">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="maker-title">
-        <p class="section-label">FAVORITE SCP CARD MAKER / JAPANESE</p>
-        <h2 id="maker-title" class="hero-title"><span class="accent">推しSCPまとめカード</span><br />ジェネレーター。</h2>
-        <p class="hero-lede">「私を構成するSCP 9選」や「初心者におすすめ4選」をブラウザ上でそのまま画像化。番号・タイトルから選ぶだけで、財団端末・機密書類風のPNGカードを生成してXにすぐ投稿できます。</p>
-        <div class="hero-secondary-links">
-          <a href="recommend-ja.html">迷ったら3問でおすすめ診断 →</a>
-          <a href="discover-ja.html">記事カタログを検索する →</a>
-        </div>
-      </section>
-
-      <section class="maker-workspace" aria-label="推しSCPカード作成">
-        <div class="maker-controls">
-          <div class="card">
-            <p class="section-label">1. レイアウトとテーマ</p>
-            <div class="maker-field">
-              <label for="card-title-input">カードのタイトル</label>
-              <input id="card-title-input" type="text" maxlength="40" placeholder="私を構成するSCP 9選" />
-            </div>
-            <div class="maker-field">
-              <label for="card-handle-input">あなたの名前 / X ID（任意）</label>
-              <input id="card-handle-input" type="text" maxlength="24" placeholder="@your_id" />
-            </div>
-            <div class="maker-field">
-              <span class="maker-field-label">件数</span>
-              <div class="maker-btn-row">
-                <button type="button" class="pill" data-card-count="4" aria-pressed="false">4選 (2×2)</button>
-                <button type="button" class="pill" data-card-count="6" aria-pressed="false">6選 (2×3)</button>
-                <button type="button" class="pill" data-card-count="9" aria-pressed="true">9選 (3×3)</button>
-              </div>
-            </div>
-            <div class="maker-field">
-              <span class="maker-field-label">デザインテーマ</span>
-              <div class="maker-btn-row">
-                <button type="button" class="pill" data-card-theme="dossier" aria-pressed="true">機密書類</button>
-                <button type="button" class="pill" data-card-theme="terminal" aria-pressed="false">ダーク端末</button>
-                <button type="button" class="pill" data-card-theme="sigma9" aria-pressed="false">Sigma-9</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="maker-slot-head">
-              <div>
-                <p class="section-label" style="margin:0 0 4px;">2. 推しSCPを選ぶ</p>
-                <p id="card-slot-count" class="ft-muted" style="margin:0;">0 / 9 本選択中</p>
-              </div>
-              <div class="maker-btn-row">
-                <button type="button" class="pill" id="card-random-fill">おまかせ補完</button>
-                <button type="button" class="pill" id="card-clear-all">全クリア</button>
-              </div>
-            </div>
-            <div id="card-selected-list" class="maker-selected-list"></div>
-            <div class="maker-field" style="margin-top:16px;">
-              <label for="card-search-input">番号・タイトル・タグで検索して追加</label>
-              <input id="card-search-input" type="search" placeholder="例：173、040-JP、反ミーム、不死身" autocomplete="off" />
-            </div>
-            <div id="card-search-results" class="maker-search-results"></div>
-          </div>
-        </div>
-
-        <div class="maker-preview-col">
-          <div class="card maker-preview-card">
-            <p class="section-label">3. プレビューと保存・シェア</p>
-            <canvas id="card-maker-canvas" class="maker-canvas" width="1200" height="1500" aria-label="生成された推しSCPカード"></canvas>
-            <p id="card-maker-status" class="ft-muted" role="status" aria-live="polite" style="margin:12px 0 0;"></p>
-            <div class="maker-export-actions">
-              <button type="button" class="btn-primary" id="card-download-png">
-                <span class="btn-main">PNG画像を保存</span>
-                <span class="btn-sub">1200 × 1500 · X最適サイズ</span>
-              </button>
-              <a class="btn-ghost" id="card-share-x" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-                <span class="btn-main">Xで投稿文を開く ↗</span>
-                <span class="btn-sub">保存した画像を添付して投稿</span>
-              </a>
-              <button type="button" class="pill" id="card-copy-post">投稿テキストをコピー</button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <noscript><p class="card">推しSCPカード生成にはJavaScriptが必要です。</p></noscript>
-{x_card}
-    </main>"""
-        return layout(
-            "card-maker",
-            "ja",
-            title="推しSCPまとめカード生成（4選・6選・9選） — SCP Docs",
-            description="「私を構成するSCP 9選」や「おすすめSCP 4選」をブラウザで簡単にPNGカード化。機密書類・ダーク端末・Sigma-9の3テーマでそのままXにシェアできます。",
-            brand_line="推しSCPカード生成",
-            h1="SCP Docs",
-            page_title="推しカード",
-            body=body,
-            og_type="website",
-            image=True,
-            script="assets/card-maker.js",
-        )
-
-    body = f"""
-    <main class="main-pad tool-page" data-card-locale="en" data-card-catalog="assets/discovery-en.json">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="maker-title">
-        <p class="section-label">FAVORITE SCP CARD MAKER / ENGLISH</p>
-        <h2 id="maker-title" class="hero-title">Build your <span class="accent">Top SCP</span><br />share card.</h2>
-        <p class="hero-lede">Pick 4, 6, or 9 favorite SCPs from 20,000+ English catalog entries and render a crisp Foundation Dossier, Dark Terminal, or Sigma-9 PNG card ready to post on X.</p>
-        <div class="hero-secondary-links">
-          <a href="recommend.html">Need ideas? Try the 3-Question Picker →</a>
-          <a href="discover.html">Search the full catalog →</a>
-        </div>
-      </section>
-
-      <section class="maker-workspace" aria-label="Favorite SCP card maker">
-        <div class="maker-controls">
-          <div class="card">
-            <p class="section-label">1. Layout &amp; theme</p>
-            <div class="maker-field">
-              <label for="card-title-input">Card title</label>
-              <input id="card-title-input" type="text" maxlength="44" placeholder="My Top 9 SCPs" />
-            </div>
-            <div class="maker-field">
-              <label for="card-handle-input">Your name or @handle (optional)</label>
-              <input id="card-handle-input" type="text" maxlength="24" placeholder="@your_handle" />
-            </div>
-            <div class="maker-field">
-              <span class="maker-field-label">Grid size</span>
-              <div class="maker-btn-row">
-                <button type="button" class="pill" data-card-count="4" aria-pressed="false">Top 4 (2×2)</button>
-                <button type="button" class="pill" data-card-count="6" aria-pressed="false">Top 6 (2×3)</button>
-                <button type="button" class="pill" data-card-count="9" aria-pressed="true">Top 9 (3×3)</button>
-              </div>
-            </div>
-            <div class="maker-field">
-              <span class="maker-field-label">Visual skin</span>
-              <div class="maker-btn-row">
-                <button type="button" class="pill" data-card-theme="dossier" aria-pressed="true">Dossier</button>
-                <button type="button" class="pill" data-card-theme="terminal" aria-pressed="false">Dark Terminal</button>
-                <button type="button" class="pill" data-card-theme="sigma9" aria-pressed="false">Sigma-9</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="maker-slot-head">
-              <div>
-                <p class="section-label" style="margin:0 0 4px;">2. Pick your SCPs</p>
-                <p id="card-slot-count" class="ft-muted" style="margin:0;">0 / 9 selected</p>
-              </div>
-              <div class="maker-btn-row">
-                <button type="button" class="pill" id="card-random-fill">Auto-fill</button>
-                <button type="button" class="pill" id="card-clear-all">Clear all</button>
-              </div>
-            </div>
-            <div id="card-selected-list" class="maker-selected-list"></div>
-            <div class="maker-field" style="margin-top:16px;">
-              <label for="card-search-input">Search by number, title, or tag</label>
-              <input id="card-search-input" type="search" placeholder="e.g. 173, Plague Doctor, 5000, antimemetic" autocomplete="off" />
-            </div>
-            <div id="card-search-results" class="maker-search-results"></div>
-          </div>
-        </div>
-
-        <div class="maker-preview-col">
-          <div class="card maker-preview-card">
-            <p class="section-label">3. Preview, download &amp; share</p>
-            <canvas id="card-maker-canvas" class="maker-canvas" width="1200" height="1500" aria-label="Generated Favorite SCP share card"></canvas>
-            <p id="card-maker-status" class="ft-muted" role="status" aria-live="polite" style="margin:12px 0 0;"></p>
-            <div class="maker-export-actions">
-              <button type="button" class="btn-primary" id="card-download-png">
-                <span class="btn-main">Download PNG</span>
-                <span class="btn-sub">1200 × 1500 · Ready for X</span>
-              </button>
-              <a class="btn-ghost" id="card-share-x" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-                <span class="btn-main">Compose post on X ↗</span>
-                <span class="btn-sub">Attach your downloaded PNG</span>
-              </a>
-              <button type="button" class="pill" id="card-copy-post">Copy post text</button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <noscript><p class="card">JavaScript is required to generate your share card.</p></noscript>
-{x_card}
-    </main>"""
-    return layout(
-        "card-maker",
-        "en",
-        title="Favorite SCP Card Maker (Top 4 / 6 / 9) — SCP Docs",
-        description="Build a shareable Top 4, Top 6, or Top 9 SCP card in your browser with Dossier, Dark Terminal, and Sigma-9 themes. Download as PNG and share on X.",
-        brand_line="Favorite SCP Card Maker",
-        h1="SCP Docs",
-        page_title="Card Maker",
-        body=body,
-        og_type="website",
-        image=True,
-        script="assets/card-maker.js",
     )
 
 
@@ -3838,9 +3632,6 @@ def write_pages() -> None:
         )
         (ROOT / page_file("recommend", tool_lang)).write_text(
             build_recommend_page(tool_lang), encoding="utf-8"
-        )
-        (ROOT / page_file("card-maker", tool_lang)).write_text(
-            build_card_maker_page(tool_lang), encoding="utf-8"
         )
         (ROOT / page_file("links", tool_lang)).write_text(
             build_links_page(tool_lang), encoding="utf-8"

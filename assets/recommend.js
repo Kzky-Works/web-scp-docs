@@ -113,7 +113,6 @@ if (typeof document !== "undefined") {
     const main = document.querySelector("main[data-recommend-locale]") || document.documentElement;
     const locale = String(main.dataset?.recommendLocale || document.documentElement.lang || "en").toLowerCase().startsWith("ja") ? "ja" : "en";
     const catalogPath = main.dataset?.recommendCatalog || (locale === "ja" ? "assets/discovery-ja.json" : "assets/discovery-en.json");
-    const cardMakerHref = locale === "ja" ? "card-maker-ja.html" : "card-maker.html";
     const pageCanonical = locale === "ja" ? "https://scpdocs.link/recommend-ja.html" : "https://scpdocs.link/recommend.html";
     const numLocale = locale === "ja" ? "ja-JP" : "en-US";
 
@@ -204,7 +203,6 @@ if (typeof document !== "undefined") {
         redraw: "別の3本を引き直す",
         restart: "もう一度診断する",
         shareX: "結果をXでシェア ↗",
-        toCardMaker: "この3本で推しカードを作る →",
       }
       : {
         loading: "Loading SCP catalog…",
@@ -220,7 +218,6 @@ if (typeof document !== "undefined") {
         redraw: "Draw 3 more",
         restart: "Start over",
         shareX: "Share picks on X ↗",
-        toCardMaker: "Turn into a Share Card →",
       };
 
     let catalog = [];
@@ -299,7 +296,6 @@ if (typeof document !== "undefined") {
       const { picks, totalPool, relaxationLevel } = currentResult;
       const shareText = SCPDocsRecommendCore.buildShareText(picks, locale, pageCanonical);
       const xIntent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
-      const cardIds = picks.map(a => a.id).join(",");
 
       const shell = document.createElement("div");
       shell.className = "quiz-shell";
@@ -402,11 +398,6 @@ if (typeof document !== "undefined") {
       shareLink.rel = "noopener noreferrer";
       shareLink.innerHTML = `<span class="btn-main">${UI.shareX}</span><span class="btn-sub">@SCPdocs · #SCP</span>`;
 
-      const cardMakerLink = document.createElement("a");
-      cardMakerLink.className = "pill";
-      cardMakerLink.href = `${cardMakerHref}?ids=${encodeURIComponent(cardIds)}`;
-      cardMakerLink.textContent = UI.toCardMaker;
-
       const restartBtn = document.createElement("button");
       restartBtn.type = "button";
       restartBtn.className = "pill";
@@ -417,7 +408,7 @@ if (typeof document !== "undefined") {
         renderStep();
       });
 
-      footerActions.append(redrawBtn, shareLink, cardMakerLink, restartBtn);
+      footerActions.append(redrawBtn, shareLink, restartBtn);
       shell.append(footerActions);
 
       root.replaceChildren(shell);

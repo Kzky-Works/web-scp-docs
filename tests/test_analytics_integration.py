@@ -15,7 +15,7 @@ class AnalyticsIntegrationTests(unittest.TestCase):
         pages += [
             ROOT / "discover.html", ROOT / "discover-ja.html",
             ROOT / "recommend.html", ROOT / "recommend-ja.html",
-            ROOT / "card-maker.html", ROOT / "card-maker-ja.html",
+            ROOT / "links.html", ROOT / "links-ja.html",
         ]
 
         redirects = {"privacy-en.html"}

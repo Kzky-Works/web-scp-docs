@@ -16,8 +16,8 @@ class PositiveProductCopyTests(unittest.TestCase):
             ROOT / "discover-ja.html",
             ROOT / "recommend.html",
             ROOT / "recommend-ja.html",
-            ROOT / "card-maker.html",
-            ROOT / "card-maker-ja.html",
+            ROOT / "links.html",
+            ROOT / "links-ja.html",
         ]
         self.assertEqual(len(list(ROOT.glob("index*.html"))), 17)
         self.assertEqual(len(pages), 45)

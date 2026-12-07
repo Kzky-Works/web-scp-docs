@@ -52,32 +52,32 @@ def english_discovery_promo(g) -> str:
 
 def interactive_tools_promo(lang: str) -> str:
     if lang == "ja":
-        return """      <section class="tools-promo-section" aria-label="インタラクティブツール">
+        return """      <section class="tools-promo-section" aria-label="おすすめツール・リンク集">
         <div class="tools-promo-grid">
           <a class="tools-promo-card" href="recommend-ja.html">
             <p class="section-label" style="margin:0 0 6px;">3-QUESTION PICKER</p>
             <strong>迷ったら、3問でおすすめ診断 →</strong>
             <span>気分・長さ・定番/穴場の3タップで、次に読むSCPを3本提案します。</span>
           </a>
-          <a class="tools-promo-card" href="card-maker-ja.html">
-            <p class="section-label" style="margin:0 0 6px;">FAVORITE SCP CARD MAKER</p>
-            <strong>推しSCPまとめカード生成（4選・6選・9選） →</strong>
-            <span>私を構成するSCP 9選を財団デザインでPNG画像化してXでシェア。</span>
+          <a class="tools-promo-card" href="links-ja.html">
+            <p class="section-label" style="margin:0 0 6px;">SCP EXPLAINERS &amp; LINKS</p>
+            <strong>SCP解説・リンク集（1,500件超の直リンク） →</strong>
+            <span>アニヲタWiki・ピクシブ百科事典・公式ガイド・海外考察へのダイレクト導線。</span>
           </a>
         </div>
       </section>"""
     if lang == "en":
-        return """      <section class="tools-promo-section" aria-label="Interactive tools">
+        return """      <section class="tools-promo-section" aria-label="Discovery tools and links">
         <div class="tools-promo-grid">
           <a class="tools-promo-card" href="recommend.html">
             <p class="section-label" style="margin:0 0 6px;">3-QUESTION PICKER</p>
             <strong>Not sure what to read? 3-Question Picker →</strong>
             <span>Pick mood, length, and classics vs. hidden gems for 3 instant SCP picks.</span>
           </a>
-          <a class="tools-promo-card" href="card-maker.html">
-            <p class="section-label" style="margin:0 0 6px;">FAVORITE SCP CARD MAKER</p>
-            <strong>Build your Top 4 / 6 / 9 SCP Share Card →</strong>
-            <span>Create a Foundation Dossier or Terminal PNG card ready to share on X.</span>
+          <a class="tools-promo-card" href="links.html">
+            <p class="section-label" style="margin:0 0 6px;">SCP EXPLAINERS &amp; LINKS</p>
+            <strong>SCP Links &amp; Explainers Directory →</strong>
+            <span>Direct links to official SCP Wiki guides, r/SCPDeclassified, and The Exploring Series.</span>
           </a>
         </div>
       </section>"""

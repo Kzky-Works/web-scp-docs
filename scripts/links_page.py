@@ -140,11 +140,6 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <h3>3問SCPおすすめ診断 →</h3>
             <p>気分・長さ・定番/穴場の3問から、今読むべき3本を提案します。</p>
           </a>
-          <a class="link-card" href="card-maker-ja.html">
-            <span class="link-card-tag">画像生成</span>
-            <h3>推しSCPまとめカードメーカー →</h3>
-            <p>お気に入りSCPの4選・6選・9選を財団デザインPNGにしてシェア。</p>
-          </a>
           <a class="link-card" href="feed-ja.xml">
             <span class="link-card-tag">RSS 2.0</span>
             <h3>新着・日替わりピックアップ RSSフィード →</h3>
@@ -265,11 +260,6 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <span class="link-card-tag">3-Tap Quiz</span>
             <h3>3-Question SCP Picker →</h3>
             <p>Pick mood, length, and classic vs. hidden gem for 3 tailored recommendations.</p>
-          </a>
-          <a class="link-card" href="card-maker.html">
-            <span class="link-card-tag">PNG Generator</span>
-            <h3>Favorite SCP Card Maker →</h3>
-            <p>Build a Foundation-styled 4, 6, or 9 favorite SCP card to share on X.</p>
           </a>
           <a class="link-card" href="feed.xml">
             <span class="link-card-tag">RSS 2.0</span>
