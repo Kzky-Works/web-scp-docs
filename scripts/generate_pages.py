@@ -352,6 +352,7 @@ def nav(page: str, active_lang: str) -> str:
 def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
     lang = LANGS[active_lang]
     home = page_file("index", active_lang)
+    mobile_cta_label = "アプリを入手" if active_lang == "ja" else ("Get the app" if active_lang == "en" else "App Store")
     brand = f"""        <div class="site-brand-block">
           <a class="site-brand" href="{home}" aria-label="SCP Docs">
             <img src="assets/images/app-icon-6.0.0.png" alt="" width="48" height="48" />
@@ -360,6 +361,7 @@ def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
               <span class="site-brand-tagline">READER / CATALOG</span>
             </span>
           </a>
+          <a class="mobile-store-cta" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">{mobile_cta_label}</a>
           <h1 class="visually-hidden">{title}</h1>
         </div>"""
     language_control = f"""          <details class="language-menu">

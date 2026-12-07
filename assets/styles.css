@@ -464,5 +464,12 @@ html[lang="en"] .search-catalog-hero::after{content:"EN CATALOG / ARTICLE SEARCH
 .links-submit-btn:hover{border-color:var(--navy);color:var(--accent-strong)}
 .links-submit-btn-primary{border-color:var(--navy);background:var(--navy);color:#fff}
 .links-submit-btn-primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.mobile-store-cta{display:none}
+@media(max-width:720px){
+  .site-brand-block{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+  .site-brand{min-width:0}
+  .mobile-store-cta{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:0 12px;border:1px solid var(--navy);border-radius:var(--radius);background:var(--navy);color:var(--sheet);font:700 12.5px/1.2 var(--font-sans);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+  .mobile-store-cta:hover{border-color:var(--accent);background:var(--accent);color:var(--sheet)}
+}
 @media(min-width:680px){.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
