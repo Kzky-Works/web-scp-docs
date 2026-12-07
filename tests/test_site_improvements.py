@@ -57,7 +57,10 @@ class SiteImprovementsTests(unittest.TestCase):
         css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
         js = (ROOT / "assets" / "header-compact.js").read_text(encoding="utf-8")
         self.assertIn(".terminal-header.is-compact .terminal-header-actions{display:none}", css)
+        self.assertIn(".mobile-fab{", css)
+        self.assertIn(".mobile-sheet{", css)
         self.assertIn("is-compact", js)
+        self.assertIn("mobile-fab-sheet", js)
         for name in ("index-ja.html", "links-ja.html", "index.html", "links.html"):
             self.assertIn('<script src="assets/header-compact.js" defer></script>', (ROOT / name).read_text(encoding="utf-8"))
 
