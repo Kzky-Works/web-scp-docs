@@ -99,6 +99,38 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
 
       {mid_ad}
 
+      <section class="links-section" aria-labelledby="links-site-ja">
+        <p class="section-label">SCP Docs Tools</p>
+        <h2 id="links-site-ja" class="section-title-lg">SCP Docs のツール＆毎日更新</h2>
+        <div class="links-grid">
+          <a class="link-card" href="index-ja.html#fresh-feed-title">
+            <span class="link-card-tag">毎朝自動更新</span>
+            <h3>新着・話題のSCP＆今日のピックアップ →</h3>
+            <p>新着記事・最近話題の高評価作・日替わり3選を毎朝自動で更新しています。</p>
+          </a>
+          <a class="link-card" href="discover-ja.html">
+            <span class="link-card-tag">全16,900+件</span>
+            <h3>詳細カタログ検索（タグ・長さ・評価） →</h3>
+            <p>番号・タグ・Object Class・文字数・Wiki評価で細かく絞り込めます。</p>
+          </a>
+          <a class="link-card" href="reading-ja.html">
+            <span class="link-card-tag">テーマ選書</span>
+            <h3>テーマで読むSCP →</h3>
+            <p>ホラー、短編、心に残る記事、SF、食べものなど気分から選べます。</p>
+          </a>
+          <a class="link-card" href="recommend-ja.html">
+            <span class="link-card-tag">3タップ診断</span>
+            <h3>3問SCPおすすめ診断 →</h3>
+            <p>気分・長さ・定番/穴場の3問から、今読むべき3本を提案します。</p>
+          </a>
+          <a class="link-card" href="feed-ja.xml">
+            <span class="link-card-tag">RSS 2.0</span>
+            <h3>新着・日替わりピックアップ RSSフィード →</h3>
+            <p>RSSリーダーやDiscord Botで毎日の新着SCPを受け取れます。</p>
+          </a>
+        </div>
+      </section>
+
       <section class="links-section" aria-labelledby="links-official-ja">
         <p class="section-label">Official Archives &amp; Guides</p>
         <h2 id="links-official-ja" class="section-title-lg">公式Wiki・入門ガイド</h2>
@@ -133,7 +165,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
 
       <section class="links-section" aria-labelledby="links-overseas-ja">
         <p class="section-label">Global &amp; Overseas Explainers</p>
-        <h2 id="links-overseas-ja" class="section-title-lg">海外（英語・韓国・中国語圏）の定番解説リソース</h2>
+        <h2 id="links-overseas-ja" class="section-title-lg">海外の定番解説・考察リソース</h2>
         <p class="lede">英語圏・韓国語圏・中国語圏でも、難解SCPの考察や百科事典解説が盛んです。未翻訳記事の背景や海外の受け止め方を知りたいときに役立ちます。</p>
         <div class="links-grid">
           <a class="link-card" href="https://www.reddit.com/r/SCPDeclassified/" target="_blank" rel="noopener noreferrer">
@@ -174,38 +206,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         </div>
       </section>
 
-      <section class="links-section" aria-labelledby="links-site-ja">
-        <p class="section-label">SCP Docs Tools</p>
-        <h2 id="links-site-ja" class="section-title-lg">当サイト（SCP Docs）のツール＆毎日更新フィード</h2>
-        <div class="links-grid">
-          <a class="link-card" href="index-ja.html#fresh-feed-title">
-            <span class="link-card-tag">毎朝自動更新</span>
-            <h3>新着・話題のSCP＆今日のピックアップ →</h3>
-            <p>新着記事・最近話題の高評価作・日替わり3選を毎朝自動で更新しています。</p>
-          </a>
-          <a class="link-card" href="discover-ja.html">
-            <span class="link-card-tag">全16,900+件</span>
-            <h3>詳細カタログ検索（タグ・長さ・評価） →</h3>
-            <p>番号・タグ・Object Class・文字数・Wiki評価で細かく絞り込めます。</p>
-          </a>
-          <a class="link-card" href="reading-ja.html">
-            <span class="link-card-tag">テーマ選書</span>
-            <h3>テーマで読むSCP →</h3>
-            <p>ホラー、短編、心に残る記事、SF、食べものなど気分から選べます。</p>
-          </a>
-          <a class="link-card" href="recommend-ja.html">
-            <span class="link-card-tag">3タップ診断</span>
-            <h3>3問SCPおすすめ診断 →</h3>
-            <p>気分・長さ・定番/穴場の3問から、今読むべき3本を提案します。</p>
-          </a>
-          <a class="link-card" href="feed-ja.xml">
-            <span class="link-card-tag">RSS 2.0</span>
-            <h3>新着・日替わりピックアップ RSSフィード →</h3>
-            <p>RSSリーダーやDiscord Botで毎日の新着SCPを受け取れます。</p>
-          </a>
-        </div>
-        <p class="scope-note">※ 各外部解説サイトは第三者が運営する独立したウェブサイトです。記事本文・著者表示・CC BY-SA 3.0ライセンスの正本は各SCP公式Wikiをご参照ください。</p>
-      </section>
+      <p class="scope-note">※ 各外部解説サイトは第三者が運営する独立したウェブサイトです。記事本文・著者表示・CC BY-SA 3.0ライセンスの正本は各SCP公式Wikiをご参照ください。</p>
 
       {bottom_ad}
     </main>"""
@@ -286,6 +287,38 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
 
       {mid_ad}
 
+      <section class="links-section" aria-labelledby="links-site-en">
+        <p class="section-label">SCP Docs Tools</p>
+        <h2 id="links-site-en" class="section-title-lg">SCP Docs discovery tools &amp; daily feed</h2>
+        <div class="links-grid">
+          <a class="link-card" href="index.html#fresh-feed-title">
+            <span class="link-card-tag">Updated Daily</span>
+            <h3>New &amp; Trending SCPs + Daily Pick →</h3>
+            <p>Automatically refreshed every day from the public catalog.</p>
+          </a>
+          <a class="link-card" href="discover.html">
+            <span class="link-card-tag">20,000+ Articles</span>
+            <h3>Full English Catalog Search →</h3>
+            <p>Filter by tag, document type, Object Class, character length, and Wiki score.</p>
+          </a>
+          <a class="link-card" href="reading.html">
+            <span class="link-card-tag">Curated</span>
+            <h3>Themed Reading Collections →</h3>
+            <p>Hand-picked lists for horror, short reads, sci-fi, and more.</p>
+          </a>
+          <a class="link-card" href="recommend.html">
+            <span class="link-card-tag">3-Tap Quiz</span>
+            <h3>3-Question SCP Picker →</h3>
+            <p>Pick mood, length, and classic vs. hidden gem for 3 tailored recommendations.</p>
+          </a>
+          <a class="link-card" href="feed.xml">
+            <span class="link-card-tag">RSS 2.0</span>
+            <h3>Daily SCP RSS Feed →</h3>
+            <p>Subscribe in any RSS reader or Discord feed bot for daily SCP picks.</p>
+          </a>
+        </div>
+      </section>
+
       <section class="links-section" aria-labelledby="links-official-en">
         <p class="section-label">Official Archives &amp; Guides</p>
         <h2 id="links-official-en" class="section-title-lg">Official SCP Wiki &amp; newcomer guides</h2>
@@ -319,38 +352,6 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <span class="link-card-tag">Official · Japanese Branch</span>
             <h3>SCP-JP Archive ↗</h3>
             <p>One of the largest international SCP branches — readable in English right inside SCP Docs with in-app translation.</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="links-section" aria-labelledby="links-site-en">
-        <p class="section-label">SCP Docs Tools</p>
-        <h2 id="links-site-en" class="section-title-lg">SCP Docs discovery tools &amp; daily feed</h2>
-        <div class="links-grid">
-          <a class="link-card" href="index.html#fresh-feed-title">
-            <span class="link-card-tag">Updated Daily</span>
-            <h3>New &amp; Trending SCPs + Daily Pick →</h3>
-            <p>Automatically refreshed every day from the public catalog.</p>
-          </a>
-          <a class="link-card" href="discover.html">
-            <span class="link-card-tag">20,000+ Articles</span>
-            <h3>Full English Catalog Search →</h3>
-            <p>Filter by tag, document type, Object Class, character length, and Wiki score.</p>
-          </a>
-          <a class="link-card" href="reading.html">
-            <span class="link-card-tag">Curated</span>
-            <h3>Themed Reading Collections →</h3>
-            <p>Hand-picked lists for horror, short reads, sci-fi, and more.</p>
-          </a>
-          <a class="link-card" href="recommend.html">
-            <span class="link-card-tag">3-Tap Quiz</span>
-            <h3>3-Question SCP Picker →</h3>
-            <p>Pick mood, length, and classic vs. hidden gem for 3 tailored recommendations.</p>
-          </a>
-          <a class="link-card" href="feed.xml">
-            <span class="link-card-tag">RSS 2.0</span>
-            <h3>Daily SCP RSS Feed →</h3>
-            <p>Subscribe in any RSS reader or Discord feed bot for daily SCP picks.</p>
           </a>
         </div>
         <p class="scope-note">External explainer websites and channels are independently operated third-party resources. Official article text, author credits, and CC BY-SA 3.0 licensing remain authoritative on the official SCP Wikis.</p>
