@@ -530,6 +530,7 @@ def layout(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-itunes-app" content="app-id=6765882660" />
   <meta name="description" content="{escape(description, quote=True)}" />
   <meta name="theme-color" content="#f4f0e6" />
   <link rel="icon" href="{favicon}" />
