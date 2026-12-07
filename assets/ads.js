@@ -65,6 +65,22 @@
       return;
     }
 
+    function watchAdStatus(slotEl, ins) {
+      const sync = () => {
+        const status = ins.getAttribute("data-ad-status");
+        if (status === "unfilled") {
+          slotEl.hidden = true;
+        } else if (status === "filled") {
+          slotEl.hidden = false;
+        }
+      };
+      sync();
+      if (typeof MutationObserver === "function") {
+        const observer = new MutationObserver(sync);
+        observer.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+      }
+    }
+
     for (const slotEl of slots) {
       const ins = slotEl.querySelector("ins.adsbygoogle");
       const slotId = ins?.getAttribute("data-ad-slot") || "";
@@ -72,6 +88,7 @@
         slotEl.hidden = true;
         continue;
       }
+      watchAdStatus(slotEl, ins);
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       } catch (_) {
