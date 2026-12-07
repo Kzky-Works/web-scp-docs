@@ -18,6 +18,9 @@ class FreshFeedTests(unittest.TestCase):
             data = doc["locales"][locale]
             with self.subTest(locale=locale):
                 self.assertEqual(len(data["new"]), 6)
+                self.assertEqual(set(data["newByBranch"]), {"local", "en_main", "other"})
+                for branch_key in ("local", "en_main", "other"):
+                    self.assertGreaterEqual(len(data["newByBranch"][branch_key]), 6)
                 self.assertEqual(len(data["trending"]), 6)
                 self.assertEqual(len(data["daily"]), 3)
                 for bucket in ("new", "trending", "daily"):
@@ -37,8 +40,11 @@ class FreshFeedTests(unittest.TestCase):
                 self.assertIn('id="fresh-tab-new"', html)
                 self.assertIn('id="fresh-tab-trending"', html)
                 self.assertIn('id="fresh-tab-daily"', html)
+                self.assertIn('id="fresh-branch-local"', html)
+                self.assertIn('id="fresh-branch-en"', html)
+                self.assertIn('id="fresh-branch-other"', html)
                 self.assertIn('<script src="assets/fresh-feed.js" defer></script>', html)
-                self.assertGreaterEqual(html.count('class="fresh-card'), 15)
+                self.assertGreaterEqual(html.count('class="fresh-card'), 27)
 
     def test_rss_feeds_are_valid_xml_and_linked(self) -> None:
         for rss_name, page_name in [("feed.xml", "index.html"), ("feed-ja.xml", "index-ja.html")]:

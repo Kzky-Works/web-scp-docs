@@ -364,59 +364,204 @@ def _compact_item(item: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def _select_locale_feed(
-    branch_dir: Path,
+def _pick_branch_new_items(
+    pool: dict[str, dict[str, Any]],
+    recent_entries: list[dict[str, Any]],
+    *,
     locale: str,
     branch: str,
-    today_str: str,
-) -> dict[str, Any]:
-    pool, recent_entries, generated_at = _load_branch_pool(branch_dir, locale, branch)
+    branch_only: bool = False,
+) -> list[dict[str, Any]]:
     all_items = list(pool.values())
+    branch_tag = f"-{branch}" if branch != "en" else ""
+    branch_kind_prefix = f"SCP-{branch.upper()}"
 
-    # 1. New Arrivals (6 items)
+    def is_local_original(item: dict[str, Any]) -> bool:
+        if branch == "en":
+            return item["kind"] in {"SCP", "Tale", "GoI", "SCP-EX", "Joke SCP"}
+        if item.get("isOriginal"):
+            return True
+        if item["kind"] == branch_kind_prefix:
+            return True
+        if branch_tag and item["id"].endswith(branch_tag):
+            return True
+        return False
+
     new_items: list[dict[str, Any]] = []
-    seen_new: set[str] = set()
+    seen: set[str] = set()
 
     if locale == "ja":
-        # JP has rich createdAt + scores directly in manifests.
-        jp_dated = [a for a in all_items if a.get("createdAt") and (a.get("score") or 0) >= 10]
+        jp_dated = [
+            a for a in all_items
+            if a.get("createdAt")
+            and (a.get("score") or 0) >= 10
+            and (not branch_only or is_local_original(a))
+        ]
         jp_dated.sort(key=lambda x: (x["createdAt"], x["score"]), reverse=True)
         for item in jp_dated:
-            if item["id"] in seen_new:
+            if item["id"] in seen:
                 continue
-            seen_new.add(item["id"])
+            seen.add(item["id"])
             new_items.append(item)
             if len(new_items) >= 6:
                 break
     else:
-        # Prefer recent_entries that exist in pool with positive score, then clean recent SCP/Tale entries.
-        scored_recent = [e for e in recent_entries if (e.get("score") or 0) >= 5]
-        other_recent = [e for e in recent_entries if e.get("score") is None or 0 <= e["score"] < 5]
+        filtered_recent = [
+            e for e in recent_entries
+            if (not branch_only or is_local_original(e))
+        ]
+        scored_recent = [e for e in filtered_recent if (e.get("score") or 0) >= 5]
+        other_recent = [e for e in filtered_recent if e.get("score") is None or 0 <= e["score"] < 5]
         for bucket in (scored_recent, other_recent):
             for item in bucket:
-                if item["id"] in seen_new:
+                if item["id"] in seen:
                     continue
-                seen_new.add(item["id"])
+                seen.add(item["id"])
                 new_items.append(item)
                 if len(new_items) >= 6:
                     break
             if len(new_items) >= 6:
                 break
 
-    # Fallback fill by createdAt / lastUpdated if fewer than 6
     if len(new_items) < 6:
         dated_fallback = sorted(
-            [a for a in all_items if (a.get("createdAt") or a.get("lastUpdated")) and (a.get("score") or 0) >= 5],
+            [
+                a for a in all_items
+                if (a.get("createdAt") or a.get("lastUpdated"))
+                and (a.get("score") or 0) >= 5
+                and (not branch_only or is_local_original(a))
+            ],
             key=lambda x: (x.get("createdAt") or x.get("lastUpdated") or 0, x.get("score") or 0),
             reverse=True,
         )
         for item in dated_fallback:
-            if item["id"] in seen_new:
+            if item["id"] in seen:
                 continue
-            seen_new.add(item["id"])
+            seen.add(item["id"])
             new_items.append(item)
             if len(new_items) >= 6:
                 break
+
+    if len(new_items) < 6 and branch_only:
+        # Fill from top-scored local originals if dates are scarce (e.g. small branches)
+        local_fallback = sorted(
+            [a for a in all_items if is_local_original(a) and (a.get("score") or 0) >= 1],
+            key=lambda x: (x.get("createdAt") or x.get("lastUpdated") or 0, x.get("score") or 0),
+            reverse=True,
+        )
+        for item in local_fallback:
+            if item["id"] in seen:
+                continue
+            seen.add(item["id"])
+            new_items.append(item)
+            if len(new_items) >= 6:
+                break
+
+    return new_items[:6]
+
+
+def _select_locale_feed(
+    branch_dir: Path,
+    locale: str,
+    branch: str,
+    today_str: str,
+    *,
+    en_main_new: list[dict[str, Any]] | None = None,
+    global_branch_new: dict[str, list[dict[str, Any]]] | None = None,
+) -> dict[str, Any]:
+    pool, recent_entries, generated_at = _load_branch_pool(branch_dir, locale, branch)
+    all_items = list(pool.values())
+
+    # 1. New Arrivals by 3 branch tabs: local (自支部), en_main (英語本家), other (その他海外)
+    local_new = _pick_branch_new_items(pool, recent_entries, locale=locale, branch=branch, branch_only=True)
+    if len(local_new) < 6:
+        any_new = _pick_branch_new_items(pool, recent_entries, locale=locale, branch=branch, branch_only=False)
+        seen_local = {a["id"] for a in local_new}
+        for item in any_new:
+            if item["id"] not in seen_local:
+                seen_local.add(item["id"])
+                local_new.append(item)
+                if len(local_new) >= 6:
+                    break
+
+    # EN Main bucket (on EN itself, this second tab showcases fresh SCP-JP branch originals)
+    if locale == "en":
+        en_bucket = list((global_branch_new or {}).get("ja", []))[:6]
+        if len(en_bucket) < 6:
+            int_pool = [a for a in all_items if a["kind"] == "SCP-INT" and (a.get("score") or 0) >= 5 and _has_descriptive_title(a)]
+            int_pool.sort(key=lambda x: (x.get("createdAt") or x.get("lastUpdated") or 0, x.get("score") or 0), reverse=True)
+            en_bucket = (en_bucket + int_pool)[:6]
+    else:
+        # Prefer freshly translated EN SCPs in this locale, then fill with freshest EN main-branch SCPs.
+        translated_en = [
+            a for a in all_items
+            if (a["kind"] in {"翻訳SCP", "SCP"} and not a.get("isOriginal") and not re.search(r"-[a-z]{2,3}$", a["id"]))
+            and (a.get("score") or 0) >= 5
+            and (a.get("createdAt") or a.get("lastUpdated"))
+        ]
+        translated_en.sort(key=lambda x: (x.get("createdAt") or x.get("lastUpdated") or 0, x.get("score") or 0), reverse=True)
+        en_bucket: list[dict[str, Any]] = []
+        seen_en: set[str] = set()
+        # Mix newest EN main originals first so dates stay super fresh, plus recent local translations.
+        for src in (en_main_new or [], translated_en):
+            for item in src:
+                if item["id"] in seen_en:
+                    continue
+                seen_en.add(item["id"])
+                en_bucket.append({**item, "kind": "SCP-EN" if src is (en_main_new or []) else item["kind"]})
+                if len(en_bucket) >= 6:
+                    break
+            if len(en_bucket) >= 6:
+                break
+
+    # Other Overseas bucket (SCP-INT in this locale + freshest originals from other non-local/non-EN branches)
+    other_bucket: list[dict[str, Any]] = []
+    seen_other: set[str] = set()
+    local_int = [
+        a for a in all_items
+        if a["kind"] == "SCP-INT"
+        and (a.get("score") or 0) >= 5
+        and _has_descriptive_title(a)
+        and (a.get("createdAt") or a.get("lastUpdated"))
+    ]
+    local_int.sort(key=lambda x: (x.get("createdAt") or x.get("lastUpdated") or 0, x.get("score") or 0), reverse=True)
+    for item in local_int[:3]:
+        if item["id"] not in seen_other:
+            seen_other.add(item["id"])
+            other_bucket.append(item)
+
+    if global_branch_new:
+        # Interleave freshest originals across other overseas branches (JP, KO, FR, CN, RU, DE, etc.)
+        excluded_locs = {locale, "en", "ja"} if locale == "en" else {locale, "en"}
+        foreign_candidates: list[dict[str, Any]] = []
+        for other_loc, items in global_branch_new.items():
+            if other_loc in excluded_locs:
+                continue
+            for item in items[:2]:
+                if (item.get("createdAt") or item.get("lastUpdated")) and _has_descriptive_title(item):
+                    foreign_candidates.append(item)
+        foreign_candidates.sort(
+            key=lambda x: (x.get("createdAt") or x.get("lastUpdated") or 0, x.get("score") or 0),
+            reverse=True,
+        )
+        for item in foreign_candidates:
+            if item["id"] in seen_other:
+                continue
+            seen_other.add(item["id"])
+            other_bucket.append(item)
+            if len(other_bucket) >= 6:
+                break
+
+    if len(other_bucket) < 6:
+        for item in local_int[3:]:
+            if item["id"] not in seen_other:
+                seen_other.add(item["id"])
+                other_bucket.append(item)
+                if len(other_bucket) >= 6:
+                    break
+
+    new_items = local_new[:6]
+    seen_new: set[str] = {a["id"] for a in new_items}
 
     # 2. Trending (6 items — high score among recent window, deduplicated from New when possible)
     trending_items: list[dict[str, Any]] = []
@@ -507,6 +652,11 @@ def _select_locale_feed(
         "updatedDate": today_str,
         "catalogGeneratedAt": generated_at,
         "new": [_compact_item(a) for a in new_items[:6]],
+        "newByBranch": {
+            "local": [_compact_item(a) for a in local_new[:6]],
+            "en_main": [_compact_item(a) for a in en_bucket[:6]],
+            "other": [_compact_item(a) for a in other_bucket[:6]],
+        },
         "trending": [_compact_item(a) for a in trending_items[:6]],
         "daily": [_compact_item(a) for a in daily_items[:3]],
     }
@@ -562,12 +712,34 @@ def _write_rss(output_path: Path, *, title: str, link: str, description: str, la
 def build_all_feeds(data_root: Path, output_path: Path, *, today: str | None = None) -> dict[str, Any]:
     now = datetime.now(JST)
     today_str = today or now.strftime("%Y-%m-%d")
+
+    # Pass 1: Collect fresh local originals per branch so every locale can also browse EN Main & Other Overseas.
+    global_branch_new: dict[str, list[dict[str, Any]]] = {}
+    for locale, branch in LOCALE_BRANCHES.items():
+        branch_dir = data_root / branch
+        if not branch_dir.exists():
+            continue
+        pool, recent_entries, _ = _load_branch_pool(branch_dir, locale, branch)
+        global_branch_new[locale] = _pick_branch_new_items(
+            pool, recent_entries, locale=locale, branch=branch, branch_only=True
+        )
+
+    en_main_new = global_branch_new.get("en", [])
+
+    # Pass 2: Build complete per-locale feeds with 3-branch New Arrivals + Trending + Daily Pick.
     locales_out: dict[str, Any] = {}
     for locale, branch in LOCALE_BRANCHES.items():
         branch_dir = data_root / branch
         if not branch_dir.exists():
             continue
-        locales_out[locale] = _select_locale_feed(branch_dir, locale, branch, today_str)
+        locales_out[locale] = _select_locale_feed(
+            branch_dir,
+            locale,
+            branch,
+            today_str,
+            en_main_new=en_main_new,
+            global_branch_new=global_branch_new,
+        )
 
     payload = {
         "schemaVersion": 1,

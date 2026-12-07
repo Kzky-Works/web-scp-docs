@@ -1,101 +1,84 @@
 const SCPDocsExplainerLinks = (() => {
   "use strict";
 
-  const SCP_CODE_RE = /^scp-[a-z0-9-]+$/i;
+  const SCP_CODE_RE = /^scp-(?:[a-z]{2,3}-)?\d{3,4}(?:-[a-z0-9]{1,4})*$/i;
+  let cachedEntries = null;
+  let loadPromise = null;
 
-  // Verified direct explainer URLs for iconic entries; all other entries use site search (zero 404).
-  const VERIFIED_DIRECT_JA = {
-    "scp-173": {
-      aniwota: "https://w.atwiki.jp/aniwotawiki/pages/36585.html",
-      pixiv: "https://dic.pixiv.net/a/SCP-173",
-    },
-  };
-
-  function normalizeQuery(raw) {
+  function normalizeId(raw) {
     const cleaned = String(raw || "")
       .normalize("NFKC")
       .replace(/[‐‑–—−]/g, "-")
       .replace(/\s+/g, " ")
       .trim();
     if (!cleaned) return "";
-    if (/^\d{3,4}(?:-jp|-ex|-j)?$/i.test(cleaned)) {
-      return `SCP-${cleaned.toUpperCase()}`;
+    if (/^\d{3,4}(?:-[a-z0-9]{1,4})*$/i.test(cleaned)) {
+      return `scp-${cleaned.toLowerCase()}`;
     }
     if (SCP_CODE_RE.test(cleaned)) {
-      return cleaned.toUpperCase();
+      return cleaned.toLowerCase();
     }
-    return cleaned.slice(0, 48);
+    return cleaned.toLowerCase();
   }
 
-  function queryForArticle(article) {
-    if (!article) return "";
-    const id = String(article.id || "").trim();
-    if (SCP_CODE_RE.test(id)) return id.toUpperCase();
-    return normalizeQuery(article.title || id);
+  function formatCode(id) {
+    const norm = normalizeId(id);
+    return SCP_CODE_RE.test(norm) ? norm.toUpperCase() : norm;
   }
 
-  function linksForQuery(query, locale) {
-    const q = normalizeQuery(query);
-    if (!q) return [];
+  function linksForArticle(article, locale, entriesMap = cachedEntries) {
+    if (!article || !entriesMap) return [];
+    const id = normalizeId(typeof article === "string" ? article : article.id);
+    if (!id) return [];
+    const record = entriesMap[id];
+    if (!record) return [];
+
     const loc = String(locale || "").toLowerCase();
-    const key = q.toLowerCase();
-    const encoded = encodeURIComponent(q);
+    const out = [];
 
     if (loc === "ja" || loc.startsWith("ja-")) {
-      const direct = VERIFIED_DIRECT_JA[key] || {};
-      return [
-        {
-          id: "aniwota",
-          label: "アニヲタWiki",
-          url: direct.aniwota || `https://w.atwiki.jp/aniwotawiki/search?keyword=${encoded}`,
-        },
-        {
-          id: "pixiv",
-          label: "ピクシブ百科事典",
-          url: direct.pixiv || `https://dic.pixiv.net/search?query=${encoded}`,
-        },
-        {
-          id: "nicopedia",
-          label: "ニコニコ大百科",
-          url: `https://dic.nicovideo.jp/s/${encoded}`,
-        },
-      ];
+      if (record.aniwota) out.push({ id: "aniwota", label: "アニヲタWiki", url: record.aniwota });
+      if (record.pixiv) out.push({ id: "pixiv", label: "ピクシブ百科事典", url: record.pixiv });
+      if (record.nicopedia) out.push({ id: "nicopedia", label: "ニコニコ大百科", url: record.nicopedia });
+      return out;
     }
 
     if (loc === "en" || loc.startsWith("en-")) {
-      return [
-        {
-          id: "scpdeclassified",
-          label: "r/SCPDeclassified",
-          url: `https://www.reddit.com/r/SCPDeclassified/search/?q=${encoded}&restrict_sr=1`,
-        },
-        {
-          id: "exploring",
-          label: "The Exploring Series",
-          url: `https://www.youtube.com/@TheExploringSeries/search?query=${encoded}`,
-        },
-      ];
+      if (record.scpdeclassified) {
+        out.push({ id: "scpdeclassified", label: "r/SCPDeclassified", url: record.scpdeclassified });
+      }
+      return out;
     }
 
     return [];
   }
 
-  function linksForArticle(article, locale) {
-    return linksForQuery(queryForArticle(article), locale);
+  function loadIndex() {
+    if (cachedEntries) return Promise.resolve(cachedEntries);
+    if (loadPromise) return loadPromise;
+    if (typeof fetch !== "function") return Promise.resolve({});
+    loadPromise = fetch("assets/explainer-index.json", { cache: "default" })
+      .then(res => (res.ok ? res.json() : null))
+      .then(payload => {
+        cachedEntries = (payload && payload.entries) || {};
+        return cachedEntries;
+      })
+      .catch(() => {
+        cachedEntries = {};
+        return cachedEntries;
+      });
+    return loadPromise;
   }
 
-  function createExplainerRow(article, locale) {
-    if (typeof document === "undefined") return null;
-    const links = linksForArticle(article, locale);
-    if (links.length === 0) return null;
-
+  function buildRowElement(links, locale) {
+    if (typeof document === "undefined" || !links || links.length === 0) return null;
     const isJa = String(locale || "").toLowerCase().startsWith("ja");
     const row = document.createElement("div");
     row.className = "explainer-links";
 
     const label = document.createElement("span");
     label.className = "explainer-links-label";
-    label.textContent = isJa ? "解説を探す:" : "Explainers:";
+    label.textContent = isJa ? "解説ページ:" : "Explainer:";
     row.append(label);
 
     links.forEach((item, index) => {
@@ -117,22 +100,43 @@ const SCPDocsExplainerLinks = (() => {
     return row;
   }
 
+  function createExplainerRow(article, locale, entriesMap = cachedEntries) {
+    return buildRowElement(linksForArticle(article, locale, entriesMap), locale);
+  }
+
+  function attachExplainers(container, article, locale) {
+    if (!container || typeof document === "undefined") return;
+    const apply = entriesMap => {
+      if (!container.isConnected && !container.parentNode && container.tagName !== "ARTICLE" && container.tagName !== "DIV") {
+        // Still allow attaching while container is being constructed off-DOM.
+      }
+      if (container.querySelector(":scope > .explainer-links")) return;
+      const row = buildRowElement(linksForArticle(article, locale, entriesMap), locale);
+      if (row) container.append(row);
+    };
+    if (cachedEntries) {
+      apply(cachedEntries);
+    } else {
+      loadIndex().then(apply);
+    }
+  }
+
   return {
+    attachExplainers,
     createExplainerRow,
+    formatCode,
     linksForArticle,
-    linksForQuery,
-    normalizeQuery,
-    queryForArticle,
+    loadIndex,
+    normalizeId,
   };
 })();
-
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = SCPDocsExplainerLinks;
-}
 
 if (typeof document !== "undefined") {
   (() => {
     "use strict";
+
+    // Preload index once on pages that include this helper.
+    SCPDocsExplainerLinks.loadIndex();
 
     function initLookupWidget() {
       const form = document.querySelector("#explainer-lookup-form");
@@ -144,33 +148,38 @@ if (typeof document !== "undefined") {
       const locale = String(form.dataset.lookupLocale || document.documentElement.lang || "en").toLowerCase();
       const isJa = locale.startsWith("ja");
 
-      function renderLinks(rawValue) {
-        const query = SCPDocsExplainerLinks.normalizeQuery(rawValue) || "SCP-173";
-        const encoded = encodeURIComponent(query);
-        const siteLinks = SCPDocsExplainerLinks.linksForQuery(query, locale);
-        const allLinks = isJa
-          ? [
-              { label: "SCP Docs 記事検索", url: `discover-ja.html?q=${encoded}`, internal: true },
-              ...siteLinks,
-              { label: "SCP-JP 公式検索", url: `https://scp-jp.wikidot.com/search:site/q/${encoded}`, internal: false },
-            ]
-          : [
-              { label: "SCP Docs Search", url: `discover.html?q=${encoded}`, internal: true },
-              ...siteLinks,
-              { label: "SCP Wiki Search", url: `https://scp-wiki.wikidot.com/search:site/q/${encoded}`, internal: false },
-            ];
+      async function renderLinks(rawValue) {
+        const entries = await SCPDocsExplainerLinks.loadIndex();
+        const normId = SCPDocsExplainerLinks.normalizeId(rawValue || "SCP-173");
+        const code = SCPDocsExplainerLinks.formatCode(normId) || "SCP-173";
+        const directLinks = SCPDocsExplainerLinks.linksForArticle(normId, locale, entries);
 
-        const nodes = allLinks.map(item => {
-          const a = document.createElement("a");
-          a.className = item.internal ? "lookup-chip lookup-chip-primary" : "lookup-chip";
-          a.href = item.url;
-          if (!item.internal) {
+        const nodes = [];
+        const appSearch = document.createElement("a");
+        appSearch.className = "lookup-chip lookup-chip-primary";
+        appSearch.href = `${isJa ? "discover-ja.html" : "discover.html"}?q=${encodeURIComponent(code)}`;
+        appSearch.textContent = isJa ? `${code} — SCP Docs で見る →` : `${code} — View in SCP Docs →`;
+        nodes.push(appSearch);
+
+        if (directLinks.length > 0) {
+          for (const item of directLinks) {
+            const a = document.createElement("a");
+            a.className = "lookup-chip";
+            a.href = item.url;
             a.target = "_blank";
             a.rel = "noopener noreferrer";
+            a.textContent = `${code} — ${item.label} ↗`;
+            nodes.push(a);
           }
-          a.textContent = item.internal ? `${query} — ${item.label} →` : `${query} — ${item.label} ↗`;
-          return a;
-        });
+        } else {
+          const empty = document.createElement("span");
+          empty.className = "lookup-empty";
+          empty.textContent = isJa
+            ? `${code} の直接解説ページは未収録です`
+            : `No direct explainer page indexed for ${code} yet`;
+          nodes.push(empty);
+        }
+
         results.replaceChildren(...nodes);
       }
 

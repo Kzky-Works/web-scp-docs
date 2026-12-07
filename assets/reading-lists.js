@@ -102,8 +102,7 @@ if (typeof document !== "undefined") {
         content.append(reason, credit);
       }
       if (typeof SCPDocsExplainerLinks !== "undefined") {
-        const explainers = SCPDocsExplainerLinks.createExplainerRow(article, locale);
-        if (explainers) content.append(explainers);
+        SCPDocsExplainerLinks.attachExplainers(content, article, locale);
       }
 
       item.append(number, content);

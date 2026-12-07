@@ -6,17 +6,44 @@ import re
 from html import escape
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED_PATH = ROOT / "assets" / "fresh-feed.json"
-SCP_CODE_RE = re.compile(r"^scp-[a-z0-9-]+$", re.IGNORECASE)
-VERIFIED_DIRECT_JA: dict[str, dict[str, str]] = {
-    "scp-173": {
-        "aniwota": "https://w.atwiki.jp/aniwotawiki/pages/36585.html",
-        "pixiv": "https://dic.pixiv.net/a/SCP-173",
-    },
+EXPLAINER_INDEX_PATH = ROOT / "assets" / "explainer-index.json"
+
+BRANCH_LABELS: dict[str, tuple[str, str, str]] = {
+    "en": ("EN Main", "JP Branch (SCP-JP)", "Other Overseas"),
+    "ja": ("日本支部 (SCP-JP)", "英語本家 (EN)", "その他海外"),
+    "fr": ("Branche FR", "Branche EN", "Autres branches"),
+    "ru": ("Филиал RU", "Английский (EN)", "Другие филиалы"),
+    "ko": ("한국 지부 (KO)", "영어 본부 (EN)", "기타 해외"),
+    "es": ("Rama ES", "Rama EN", "Otras ramas"),
+    "pl": ("Filia PL", "Filia EN", "Inne filie"),
+    "cs": ("Větev CS", "Anglická (EN)", "Ostatní větve"),
+    "de": ("DE-Zweig", "EN-Hauptzweig", "Weitere Zweige"),
+    "it": ("Branca IT", "Branca EN", "Altre branche"),
+    "pt-BR": ("Filial PT", "Filial EN", "Outras filiais"),
+    "th": ("สาขา TH", "สาขาหลัก EN", "สาขาต่างประเทศอื่น"),
+    "vi": ("Nhánh VN", "Nhánh chính EN", "Các nhánh khác"),
+    "zh-Hans": ("中文分部 (CN)", "英文主站 (EN)", "其他海外分部"),
+    "zh-Hant": ("繁中分部 (ZH)", "英文主站 (EN)", "其他海外分部"),
+    "tr": ("TR Şubesi", "EN Ana Şube", "Diğer Şubeler"),
+    "id": ("Cabang ID", "Cabang Utama EN", "Cabang Lainnya"),
 }
+
+_EXPLAINER_CACHE: dict[str, dict[str, str]] | None = None
+
+
+def _load_explainer_entries() -> dict[str, dict[str, str]]:
+    global _EXPLAINER_CACHE
+    if _EXPLAINER_CACHE is not None:
+        return _EXPLAINER_CACHE
+    if not EXPLAINER_INDEX_PATH.exists():
+        _EXPLAINER_CACHE = {}
+        return _EXPLAINER_CACHE
+    data = json.loads(EXPLAINER_INDEX_PATH.read_text(encoding="utf-8"))
+    _EXPLAINER_CACHE = data.get("entries", {})
+    return _EXPLAINER_CACHE
 
 UI_STRINGS: dict[str, dict[str, str]] = {
     "en": {
@@ -256,26 +283,26 @@ def _load_feed() -> dict[str, Any]:
 def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
     if lang not in {"ja", "en"}:
         return ""
-    raw_id = str(item.get("id", "")).strip()
-    query = raw_id.upper() if SCP_CODE_RE.match(raw_id) else str(item.get("title", raw_id)).strip()[:48]
-    if not query:
+    raw_id = str(item.get("id", "")).strip().lower()
+    record = _load_explainer_entries().get(raw_id)
+    if not record:
         return ""
-    encoded = quote(query, safe="")
     f = escape
+    links: list[tuple[str, str]] = []
     if lang == "ja":
-        direct = VERIFIED_DIRECT_JA.get(query.lower(), {})
-        links = [
-            ("アニヲタWiki", direct.get("aniwota") or f"https://w.atwiki.jp/aniwotawiki/search?keyword={encoded}"),
-            ("ピクシブ百科事典", direct.get("pixiv") or f"https://dic.pixiv.net/search?query={encoded}"),
-            ("ニコニコ大百科", f"https://dic.nicovideo.jp/s/{encoded}"),
-        ]
-        label = "解説を探す:"
+        if record.get("aniwota"):
+            links.append(("アニヲタWiki", record["aniwota"]))
+        if record.get("pixiv"):
+            links.append(("ピクシブ百科事典", record["pixiv"]))
+        if record.get("nicopedia"):
+            links.append(("ニコニコ大百科", record["nicopedia"]))
+        label = "解説ページ:"
     else:
-        links = [
-            ("r/SCPDeclassified", f"https://www.reddit.com/r/SCPDeclassified/search/?q={encoded}&restrict_sr=1"),
-            ("The Exploring Series", f"https://www.youtube.com/@TheExploringSeries/search?query={encoded}"),
-        ]
-        label = "Explainers:"
+        if record.get("scpdeclassified"):
+            links.append(("r/SCPDeclassified", record["scpdeclassified"]))
+        label = "Explainer:"
+    if not links:
+        return ""
     parts = '<span class="explainer-links-sep" aria-hidden="true">·</span>'.join(
         f'<a href="{f(url)}" target="_blank" rel="noopener noreferrer">{f(name)} ↗</a>'
         for name, url in links
@@ -341,7 +368,12 @@ def render_fresh_feed_section(lang: str) -> str:
     elif lang == "en":
         links_portal = '<a class="fresh-rss-link" href="links.html">Explainer Links</a>'
 
-    new_cards = "\n".join(_render_card(item, ui, lang) for item in locale_data.get("new", []))
+    by_branch = locale_data.get("newByBranch") or {}
+    local_cards = "\n".join(_render_card(item, ui, lang) for item in (by_branch.get("local") or locale_data.get("new", [])))
+    en_cards = "\n".join(_render_card(item, ui, lang) for item in by_branch.get("en_main", []))
+    other_cards = "\n".join(_render_card(item, ui, lang) for item in by_branch.get("other", []))
+    b_local, b_en, b_other = BRANCH_LABELS.get(lang, BRANCH_LABELS["en"])
+
     trend_cards = "\n".join(_render_card(item, ui, lang) for item in locale_data.get("trending", []))
     daily_cards = "\n".join(_render_card(item, ui, lang, is_daily=True) for item in locale_data.get("daily", []))
 
@@ -364,8 +396,25 @@ def render_fresh_feed_section(lang: str) -> str:
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">{f(ui['tab_daily'])}</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-grid">
-{new_cards}
+          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
+            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">{f(b_local)}</button>
+            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">{f(b_en)}</button>
+            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">{f(b_other)}</button>
+          </div>
+          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
+            <div class="fresh-grid">
+{local_cards}
+            </div>
+          </div>
+          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
+            <div class="fresh-grid">
+{en_cards}
+            </div>
+          </div>
+          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
+            <div class="fresh-grid">
+{other_cards}
+            </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>

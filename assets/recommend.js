@@ -378,14 +378,9 @@ if (typeof document !== "undefined") {
         wikiBtn.textContent = UI.openOfficial;
         actions.append(wikiBtn);
 
-        const explainers =
-          typeof SCPDocsExplainerLinks !== "undefined"
-            ? SCPDocsExplainerLinks.createExplainerRow(article, locale)
-            : null;
-        if (explainers) {
-          card.append(heading, titleEl, tagsEl, actions, explainers);
-        } else {
-          card.append(heading, titleEl, tagsEl, actions);
+        card.append(heading, titleEl, tagsEl, actions);
+        if (typeof SCPDocsExplainerLinks !== "undefined") {
+          SCPDocsExplainerLinks.attachExplainers(card, article, locale);
         }
         grid.append(card);
       }

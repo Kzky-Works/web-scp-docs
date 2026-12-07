@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -5,6 +6,42 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ExplainerLinksTests(unittest.TestCase):
+    def test_explainer_index_has_only_verified_direct_urls(self) -> None:
+        doc = json.loads((ROOT / "assets" / "explainer-index.json").read_text(encoding="utf-8"))
+        entries = doc["entries"]
+        self.assertGreaterEqual(len(entries), 1000)
+        self.assertIn("aniwota", entries["scp-173"])
+        self.assertIn("pixiv", entries["scp-173"])
+        self.assertIn("aniwota", entries["scp-040-jp"])
+        self.assertIn("pixiv", entries["scp-040-jp"])
+        self.assertIn("scpdeclassified", entries["scp-3001"])
+
+        for aid, record in entries.items():
+            for source, url in record.items():
+                self.assertTrue(url.startswith("https://"), f"{aid}:{source}")
+                self.assertNotIn("/search?", url, f"search URL forbidden: {aid}:{source}:{url}")
+                self.assertNotIn("dic.nicovideo.jp/s/", url, f"search URL forbidden: {aid}:{source}:{url}")
+
+    def test_no_search_explainer_urls_in_pages_or_helper(self) -> None:
+        forbidden = (
+            "aniwotawiki/search?keyword=",
+            "dic.pixiv.net/search?query=",
+            "dic.nicovideo.jp/s/",
+            "r/SCPDeclassified/search/",
+            "@TheExploringSeries/search?query=",
+        )
+        for path in [
+            ROOT / "assets" / "explainer-links.js",
+            ROOT / "index-ja.html",
+            ROOT / "index.html",
+            ROOT / "links-ja.html",
+            ROOT / "links.html",
+        ]:
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(path=path.name):
+                for needle in forbidden:
+                    self.assertNotIn(needle, text)
+
     def test_links_directory_pages_exist_with_sidebar_adsense_and_lookup(self) -> None:
         for filename, expected_markers in [
             (
@@ -39,20 +76,6 @@ class ExplainerLinksTests(unittest.TestCase):
             with self.subTest(page=filename):
                 for marker in expected_markers:
                     self.assertIn(marker, html)
-
-    def test_ja_and_en_home_cards_embed_explainer_links(self) -> None:
-        ja = (ROOT / "index-ja.html").read_text(encoding="utf-8")
-        self.assertIn('class="explainer-links"', ja)
-        self.assertIn("w.atwiki.jp/aniwotawiki/", ja)
-        self.assertIn("dic.pixiv.net/", ja)
-        self.assertIn("dic.nicovideo.jp/s/", ja)
-        self.assertIn('href="links-ja.html"', ja)
-
-        en = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="explainer-links"', en)
-        self.assertIn("reddit.com/r/SCPDeclassified/search/", en)
-        self.assertIn("youtube.com/@TheExploringSeries/search", en)
-        self.assertIn('href="links.html"', en)
 
     def test_interactive_pages_load_explainer_links_helper(self) -> None:
         for filename in (

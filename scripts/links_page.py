@@ -14,10 +14,10 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <h2 id="links-title" class="hero-title">SCP<span class="accent">解説・リンク集。</span></h2>
         <p class="hero-lede">SCP財団の公式Wiki・初心者ガイドから、わかりやすいと評判の外部解説サイト（アニヲタWiki・ピクシブ百科事典・ニコニコ大百科）、英語圏の考察リソースまで1ページに整理しました。</p>
         <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="ja" role="search">
-          <label for="explainer-lookup-query">SCP番号・キーワードで各解説サイトを一括検索</label>
+          <label for="explainer-lookup-query">SCP番号から解説ページへダイレクトに移動（確認済み1,500件超）</label>
           <div class="hero-catalog-search-row">
             <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="例：173、SCP-040-JP、SCP-3000" autocomplete="off" />
-            <button type="submit">リンクを更新</button>
+            <button type="submit">解説ページを確認</button>
           </div>
           <div class="lookup-presets" aria-label="定番SCPの例">
             <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
@@ -164,18 +164,17 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <h2 id="links-title" class="hero-title">SCP <span class="accent">Links &amp; Explainers.</span></h2>
         <p class="hero-lede">A curated portal to official SCP Wiki archives, newcomer guides, trusted community explainers like r/SCPDeclassified and The Exploring Series, and SCP Docs discovery tools.</p>
         <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="en" role="search">
-          <label for="explainer-lookup-query">Look up any SCP across explainer hubs</label>
+          <label for="explainer-lookup-query">Jump directly to verified SCPDeclassified breakdowns</label>
           <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="e.g. 173, SCP-3000, SCP-096" autocomplete="off" />
-            <button type="submit">Update links</button>
+            <input id="explainer-lookup-query" type="search" value="SCP-3001" placeholder="e.g. 3001, SCP-2317, SCP-3999" autocomplete="off" />
+            <button type="submit">Check direct link</button>
           </div>
-          <div class="lookup-presets" aria-label="Popular SCP examples">
-            <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
-            <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
-            <button type="button" data-lookup-preset="SCP-682">SCP-682</button>
+          <div class="lookup-presets" aria-label="Verified SCPDeclassified examples">
+            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+            <button type="button" data-lookup-preset="SCP-1714">SCP-1714</button>
+            <button type="button" data-lookup-preset="SCP-1929">SCP-1929</button>
+            <button type="button" data-lookup-preset="SCP-2678">SCP-2678</button>
             <button type="button" data-lookup-preset="SCP-3000">SCP-3000</button>
-            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
-            <button type="button" data-lookup-preset="SCP-7000">SCP-7000</button>
           </div>
           <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
         </form>

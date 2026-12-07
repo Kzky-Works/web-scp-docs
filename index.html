@@ -203,7 +203,13 @@
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">Today&#x27;s Pick</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-grid">
+          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
+            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">EN Main</button>
+            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">JP Branch (SCP-JP)</button>
+            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">Other Overseas</button>
+          </div>
+          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
+            <div class="fresh-grid">
             <article class="fresh-card">
               <div class="fresh-card-meta">
                 <div class="fresh-badges"><span class="fresh-kind">SCP</span></div>
@@ -215,7 +221,7 @@
                 <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-9496&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-9496" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -228,7 +234,7 @@
                 <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-9488&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-9488" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -241,7 +247,7 @@
                 <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-9362&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-9362" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -254,7 +260,7 @@
                 <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-9420&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-9420" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -267,7 +273,7 @@
                 <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=Bistro%20Bundle&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=Bistro%20Bundle" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -280,8 +286,173 @@
                 <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=Holy%20Fire&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=Holy%20Fire" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
+            </div>
+          </div>
+          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
+            <div class="fresh-grid">
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+29</span><time datetime="2026-11-28">2026-11-28</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">SCP-3630-JP — 四十九手</a></h3>
+              <div class="fresh-tags"><span>中毒</span><span>性的</span><span>生殖</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=e845cd484f97421973c0f3d9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTM2MzAtanA">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+25</span><time datetime="2026-11-23">2026-11-23</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4158-jp" target="_blank" rel="noopener noreferrer">SCP-4158-JP — カエデの仔</a></h3>
+              <div class="fresh-tags"><span>xmas2026</span><span>樹木</span><span>生殖</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=a9c0c189722f695399a33007&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQxNTgtanA">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4158-jp" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+15</span><time datetime="2026-11-23">2026-11-23</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4526-jp" target="_blank" rel="noopener noreferrer">SCP-4526-JP — 月見の爬虫類</a></h3>
+              <div class="fresh-tags"><span>動物</span><span>変容</span><span>月</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=06d900359c7c3aac5a892a8f&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQ1MjYtanA">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4526-jp" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+43</span><time datetime="2026-11-23">2026-11-23</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4051-jp" target="_blank" rel="noopener noreferrer">SCP-4051-JP — 現代のコンプライアンスに適応したサンタクロース</a></h3>
+              <div class="fresh-tags"><span>xmas2026</span><span>サイト-81kk</span><span>交換</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=4ff3100ac92c8eeec875a872&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQwNTEtanA">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4051-jp" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Safe</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+33</span><time datetime="2026-11-21">2026-11-21</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4210-jp" target="_blank" rel="noopener noreferrer">SCP-4210-JP — えがお まみれる おもいでアルバム</a></h3>
+              <div class="fresh-tags"><span>写真</span><span>精神影響</span><span>視覚</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=4881efc9ebf2a6de2a9e7af2&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQyMTAtanA">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4210-jp" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+31</span><time datetime="2026-11-21">2026-11-21</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4273-jp" target="_blank" rel="noopener noreferrer">SCP-4273-JP — 生命の鎖</a></h3>
+              
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=f776eb2b42a88a2feea3ba3c&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQyNzMtanA">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4273-jp" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            </div>
+          </div>
+          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
+            <div class="fresh-grid">
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Thaumiel</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+25</span><time datetime="2026-10-05">2026-10-05</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-int.wikidot.com/scp-cn-3000" target="_blank" rel="noopener noreferrer">SCP-CN-3000 — Eternal Glory to all Nodes</a></h3>
+              <div class="fresh-tags"><span>cn3000</span><span>extradimensional</span><span>extraterrestrial</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=dee6763a5bf78c333827d807&amp;source=aHR0cHM6Ly9zY3AtaW50Lndpa2lkb3QuY29tL3NjcC1jbi0zMDAw">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-int.wikidot.com/scp-cn-3000" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Safe</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-10-04">2026-10-04</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-int.wikidot.com/scp-123-cs" target="_blank" rel="noopener noreferrer">SCP-123-CS — One rib less</a></h3>
+              <div class="fresh-tags"><span>able</span><span>abnormalities</span><span>o</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=ce30dcc69a9a4574415ad965&amp;source=aHR0cHM6Ly9zY3AtaW50Lndpa2lkb3QuY29tL3NjcC0xMjMtY3M">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-int.wikidot.com/scp-123-cs" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Esoteric-class</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+6</span><time datetime="2026-10-04">2026-10-04</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-int.wikidot.com/scp-109-cs" target="_blank" rel="noopener noreferrer">SCP-109-CS — Peanut again</a></h3>
+              <div class="fresh-tags"><span>cs-revival2025</span><span>document</span><span>meta</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=0d4b6f0c11fe248827846b11&amp;source=aHR0cHM6Ly9zY3AtaW50Lndpa2lkb3QuY29tL3NjcC0xMDktY3M">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-int.wikidot.com/scp-109-cs" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
+              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
+              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            <article class="fresh-card">
+              <div class="fresh-card-meta">
+                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
+                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
+              </div>
+              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
+              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
+              <div class="fresh-card-actions">
+                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">Open in SCP Docs</a>
+                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
+              </div>
+              
+            </article>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
@@ -297,7 +468,7 @@
                 <a class="fresh-action-app" href="open/?id=02fcc8de20550cadccfafb87&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtNDg1NS1leA">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-4855-ex" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-4855-EX&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-4855-EX" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -310,7 +481,7 @@
                 <a class="fresh-action-app" href="open/?id=ee048acd0b7d4d8396c2e72a&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtNjk3Mw">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-6973" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-6973&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-6973" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -323,7 +494,7 @@
                 <a class="fresh-action-app" href="open/?id=d364960e00fc7e651facadcc&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtNjE5Nw">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-6197" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-6197&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-6197" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -336,7 +507,7 @@
                 <a class="fresh-action-app" href="open/?id=b81ab3239116e5d217fd0260&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9hbnRocm9wb2xvZ2ljYWwtYXBwcm9hY2gtcmVkLWFycm93">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/anthropological-approach-red-arrow" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=An%20Anthropological%20Approach%20to%20Sarkicism%20-%20Case%20&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=An%20Anthropological%20Approach%20to%20Sarkicism%20-%20Case%20" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -349,7 +520,7 @@
                 <a class="fresh-action-app" href="open/?id=c5a1caa3655983f32ede25b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9mcmVzaC1tZWF0">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/fresh-meat" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=Fresh%20Meat&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=Fresh%20Meat" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card">
               <div class="fresh-card-meta">
@@ -362,7 +533,7 @@
                 <a class="fresh-action-app" href="open/?id=2eb7da77bd63fd1742266464&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM3Mw">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9373" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-9373&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-9373" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
           </div>
         </div>
@@ -380,7 +551,7 @@
                 <a class="fresh-action-app" href="open/?id=a55fcdcd03094550302f422a&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtMjA5NQ">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-2095" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-2095&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-2095" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card fresh-card-daily">
               <div class="fresh-card-meta">
@@ -393,7 +564,7 @@
                 <a class="fresh-action-app" href="open/?id=ccfbf3e38b5d823f098d41df&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTc2Ng">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9766" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=SCP-9766&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=SCP-9766" target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
             <article class="fresh-card fresh-card-daily">
               <div class="fresh-card-meta">
@@ -406,7 +577,7 @@
                 <a class="fresh-action-app" href="open/?id=d07470b6828d8a97a24a55cb&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9kZWFkLXRoaW5n">Open in SCP Docs</a>
                 <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/dead-thing" target="_blank" rel="noopener noreferrer">Official Wiki ↗</a>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Explainers:</span><a href="https://www.reddit.com/r/SCPDeclassified/search/?q=There%27s%20a%20dead%20thing%20at%20the%20end%20of%20the%20hall.&amp;restrict_sr=1" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/@TheExploringSeries/search?query=There%27s%20a%20dead%20thing%20at%20the%20end%20of%20the%20hall." target="_blank" rel="noopener noreferrer">The Exploring Series ↗</a></div>
+              
             </article>
           </div>
         </div>

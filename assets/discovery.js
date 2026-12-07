@@ -345,14 +345,9 @@ if (typeof document !== "undefined") {
       official.textContent = UI.openOfficial;
       actions.append(official);
 
-      const explainers =
-        typeof SCPDocsExplainerLinks !== "undefined"
-          ? SCPDocsExplainerLinks.createExplainerRow(article, locale)
-          : null;
-      if (explainers) {
-        card.append(heading, title, tags, actions, explainers);
-      } else {
-        card.append(heading, title, tags, actions);
+      card.append(heading, title, tags, actions);
+      if (typeof SCPDocsExplainerLinks !== "undefined") {
+        SCPDocsExplainerLinks.attachExplainers(card, article, locale);
       }
       return card;
     }
