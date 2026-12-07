@@ -53,6 +53,14 @@ class SiteImprovementsTests(unittest.TestCase):
         ja = (ROOT / "links-ja.html").read_text(encoding="utf-8")
         self.assertLess(ja.index('id="links-site-ja"'), ja.index('id="links-official-ja"'))
 
+    def test_b2_compact_mobile_header_wired(self) -> None:
+        css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
+        js = (ROOT / "assets" / "header-compact.js").read_text(encoding="utf-8")
+        self.assertIn(".terminal-header.is-compact .terminal-header-actions{display:none}", css)
+        self.assertIn("is-compact", js)
+        for name in ("index-ja.html", "links-ja.html", "index.html", "links.html"):
+            self.assertIn('<script src="assets/header-compact.js" defer></script>', (ROOT / name).read_text(encoding="utf-8"))
+
     def test_press_assets_remain_intact(self) -> None:
         for filename in (
             "scp-docs-6-2-0-tour.mp4",

@@ -468,10 +468,24 @@ html[lang="en"] .search-catalog-hero::after{content:"EN CATALOG / ARTICLE SEARCH
 .links-submit-btn-primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
 .mobile-store-cta{display:none}
 @media(max-width:720px){
+  .terminal-header,.has-sidebar .terminal-header{padding:max(6px,env(safe-area-inset-top)) 14px 6px}
+  .terminal-header-inner,.has-sidebar .terminal-header-inner{gap:6px}
   .site-brand-block{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
-  .site-brand{min-width:0}
+  .site-brand,.has-sidebar .site-brand{min-width:0;grid-template-columns:34px auto;gap:8px}
+  .site-brand img,.has-sidebar .site-brand img{width:34px;height:34px;border-radius:7px}
+  .site-wordmark strong{font-size:21px}
+  .site-wordmark span{font-size:19px}
+  .site-brand-tagline{display:none}
   .mobile-store-cta{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:0 12px;border:1px solid var(--navy);border-radius:var(--radius);background:var(--navy);color:var(--sheet);font:700 12.5px/1.2 var(--font-sans);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
   .mobile-store-cta:hover{border-color:var(--accent);background:var(--accent);color:var(--sheet)}
+  .terminal-header-actions,.has-sidebar .terminal-header-actions{display:flex;align-items:center;gap:8px;width:100%}
+  .language-menu{flex:0 0 auto}
+  .language-menu summary{padding:4px 8px;font-size:12px;line-height:1.25}
+  .nav{flex:1 1 auto;min-width:0;gap:4px 12px}
+  html[lang="ja"] .nav a{padding-block:4px;font-size:13px}
+  .nav a.nav-store{display:none}
+  .terminal-header.is-compact .terminal-header-actions{display:none}
+  .terminal-header.is-compact,.has-sidebar .terminal-header.is-compact{padding-bottom:6px}
 }
 .links-app-showcase{padding:16px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);background:var(--sheet);display:grid;gap:10px}
 .links-app-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

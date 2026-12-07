@@ -553,6 +553,7 @@ def layout(
   <meta name="twitter:title" content="{escape(title, quote=True)}" />
   <meta name="twitter:description" content="{escape(description, quote=True)}" />
   <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/header-compact.js" defer></script>
   <script src="assets/analytics.js?v=20260831-1" defer></script>{ads_head_tags}{explainer_script_tag}{page_script_tag}
 </head>
 

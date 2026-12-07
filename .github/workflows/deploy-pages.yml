@@ -41,6 +41,7 @@ jobs:
           node --check assets/fresh-feed.js
           node --check assets/explainer-links.js
           node --check assets/ads.js
+          node --check assets/header-compact.js
           node --test tests/*_test.cjs
 
       - name: Assemble static site and route shards
