@@ -353,6 +353,11 @@ def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
     lang = LANGS[active_lang]
     home = page_file("index", active_lang)
     mobile_cta_label = "アプリを入手" if active_lang == "ja" else ("Get the app" if active_lang == "en" else "App Store")
+    hidden_h1 = (
+        f'\n          <h1 class="visually-hidden">{title}</h1>'
+        if page not in {"index", "features", "support", "discover", "reading", "recommend", "links"}
+        else ""
+    )
     brand = f"""        <div class="site-brand-block">
           <a class="site-brand" href="{home}" aria-label="SCP Docs">
             <img src="assets/images/app-icon-6.0.0.png" alt="" width="48" height="48" />
@@ -361,8 +366,7 @@ def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
               <span class="site-brand-tagline">READER / CATALOG</span>
             </span>
           </a>
-          <a class="mobile-store-cta" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">{mobile_cta_label}</a>
-          <h1 class="visually-hidden">{title}</h1>
+          <a class="mobile-store-cta" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">{mobile_cta_label}</a>{hidden_h1}
         </div>"""
     language_control = f"""          <details class="language-menu">
             <summary>{lang.switch_label}</summary>
@@ -491,7 +495,11 @@ def layout(
     og_type: str = "article",
     image: bool = False,
     script: str | None = None,
+    faqs: list[tuple[str, str]] | None = None,
+    reading_themes: list[dict[str, object]] | None = None,
 ) -> str:
+    from seo_structured_data import build_json_ld
+
     lang = LANGS[lang_code]
     favicon = "assets/images/app-icon-6.0.0.png"
     use_sidebar = lang_code in SIDEBAR_LOCALES and page in SIDEBAR_PAGES
@@ -513,15 +521,28 @@ def layout(
         if use_sidebar
         else ""
     )
-    image_tags = ""
+    image_url = screenshot_url(lang_code, "home")
     if image:
-        image_url = screenshot_url(lang_code, "home")
         image_tags = f"""
   <meta property="og:image" content="{image_url}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="{image_url}" />"""
     else:
         image_tags = '\n  <meta name="twitter:card" content="summary" />'
+
+    json_ld_tag = build_json_ld(
+        page,
+        lang_code,
+        url=page_url(page, lang_code),
+        html_lang=lang.html_lang,
+        title=title,
+        description=description,
+        image_url=image_url,
+        app_store_url=APP_STORE_URL,
+        base_url=BASE_URL,
+        faqs=faqs,
+        reading_themes=reading_themes,
+    )
 
     wrapper_class = "layout-wide has-sidebar" if use_sidebar else "layout-wide"
     content_block = (
@@ -551,7 +572,7 @@ def layout(
   <meta property="og:description" content="{escape(description, quote=True)}" />
   <meta property="og:url" content="{page_url(page, lang_code)}" />{image_tags}
   <meta name="twitter:title" content="{escape(title, quote=True)}" />
-  <meta name="twitter:description" content="{escape(description, quote=True)}" />
+  <meta name="twitter:description" content="{escape(description, quote=True)}" />{json_ld_tag}
   <link rel="stylesheet" href="assets/styles.css" />
   <script src="assets/header-compact.js" defer></script>
   <script src="assets/analytics.js?v=20260831-1" defer></script>{ads_head_tags}{explainer_script_tag}{page_script_tag}
@@ -1180,7 +1201,7 @@ def build_japanese_index() -> dict[str, str]:
     <main class="main-pad home-ja">
       <section class="hero home-search-hero" aria-labelledby="hero-title">
         <p class="hero-kicker"><span class="blink">●</span> THIS SITE / SCP ARTICLE SEARCH</p>
-        <h2 id="hero-title" class="hero-title">読みたい<br /><span class="accent">SCP記事を探す。</span></h2>
+        <h1 id="hero-title" class="hero-title">読みたい<br /><span class="accent">SCP記事を探す。</span></h1>
         <p class="hero-lede">SCP-JP、翻訳SCP、Tales、Canon、GoIを、番号・タイトル・タグから検索できます。文書種別、Object Class、長さ、Wiki評価を使った絞り込みにも対応しています。</p>
         <form class="hero-catalog-search" action="discover-ja.html" method="get" role="search">
           <label for="home-catalog-query">SCP記事を検索</label>
@@ -1324,7 +1345,7 @@ def build_index(lang: str) -> dict[str, str]:
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="hero-kicker"><span class="blink">●</span> {hero_kicker}</p>
-            <h2 id="hero-title" class="hero-title">{HERO_HEADINGS[lang]}</h2>
+            <h1 id="hero-title" class="hero-title">{HERO_HEADINGS[lang]}</h1>
             <p class="hero-lede">{s['lede']}</p>
 {hero_actions}
             <ul class="hero-badges">
@@ -1430,7 +1451,7 @@ def build_added_index(lang: str) -> dict[str, str]:
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="hero-kicker"><span class="blink">●</span> PERSONAL ARCHIVE ACCESS · <span class="accent">IOS READER</span></p>
-            <h2 id="hero-title" class="hero-title">{HERO_HEADINGS[lang]}</h2>
+            <h1 id="hero-title" class="hero-title">{HERO_HEADINGS[lang]}</h1>
             <p class="hero-lede">{s["lede"]}</p>
             <div class="hero-cta">
               <a class="btn-primary" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">
@@ -2211,7 +2232,7 @@ def translated_feature(lang: str) -> dict[str, str]:
     <main class="main-pad">
       <section aria-labelledby="feature-title">
         <p class="section-label">{ui['overview_label']}</p>
-        <h2 id="feature-title" class="section-title-lg">{h2}</h2>
+        <h1 id="feature-title" class="section-title-lg">{h2}</h1>
         <div class="feature-hero">
           <div>
             <p class="lede">{lede}</p>
@@ -3087,7 +3108,7 @@ def support_body(data: dict[str, object], lang: str) -> str:
     <main class="main-pad layout" style="padding-top:12px;">
       <section aria-labelledby="contact-title">
         <p class="section-label">Contact</p>
-        <h2 id="contact-title" class="section-title-lg">{data["contact_title"]}</h2>
+        <h1 id="contact-title" class="section-title-lg">{data["contact_title"]}</h1>
         <div class="card-invert">
           <p class="lede" style="margin-top:0;">{data["contact_copy"]}</p>
           <p style="margin-bottom:0;">
@@ -3155,7 +3176,7 @@ def build_discover_page(lang: str) -> str:
     <main class="main-pad discovery-page" data-discovery-locale="ja" data-discovery-catalog="assets/discovery-ja.json">
       <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
         <p class="section-label">SCP article search / Japanese</p>
-        <h2 id="discovery-title" class="hero-title"><span class="accent">次に読むSCP記事</span>を探す。</h2>
+        <h1 id="discovery-title" class="hero-title"><span class="accent">次に読むSCP記事</span>を探す。</h1>
         <p class="hero-lede">SCP-JP、翻訳SCP、SCP-INT、Tales、Canon、GoIなどを横断。番号・タイトル・タグで検索し、文書種別、Object Class、長さ、Wiki評価で絞り込めます。</p>
         <div class="discovery-principles" aria-label="検索対象">
           <span>SCP-JP</span><span>翻訳SCP</span><span>Tales</span><span>Canon</span><span>GoI</span>
@@ -3303,7 +3324,7 @@ def build_discover_page(lang: str) -> str:
     <main class="main-pad discovery-page" data-discovery-locale="en" data-discovery-catalog="assets/discovery-en.json">
       <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
         <p class="section-label">SCP article search / English</p>
-        <h2 id="discovery-title" class="hero-title">Find your next <span class="accent">SCP article.</span></h2>
+        <h1 id="discovery-title" class="hero-title">Find your next <span class="accent">SCP article.</span></h1>
         <p class="hero-lede">Search across 20,000+ English SCP reports, SCP-INT translations, Tales, Canons, GoI formats, Joke SCPs, and SCP-001 proposals by number, title, tag, Object Class, length, and Wiki score.</p>
         <div class="discovery-principles" aria-label="Searchable archives">
           <span>SCP</span><span>SCP-INT</span><span>Tales</span><span>Canons</span><span>GoI</span>
@@ -3479,7 +3500,7 @@ def build_reading_page(lang: str) -> str:
     <main class="main-pad reading-page" data-reading-locale="{lang}" data-reading-assets="{asset_locale}">
       <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
         <p class="section-label">{copy['eyebrow']}</p>
-        <h2 id="reading-page-title" class="hero-title"><span class="accent">{copy['hero']}</span></h2>
+        <h1 id="reading-page-title" class="hero-title"><span class="accent">{copy['hero']}</span></h1>
         <p class="hero-lede">{copy['lede']}</p>
         <a class="home-text-link" href="{back_href}">{back_label}</a>
       </section>
@@ -3508,7 +3529,7 @@ def build_reading_page(lang: str) -> str:
     return layout(
         "reading", lang, title=copy["title"], description=copy["description"],
         brand_line="Reading collections", h1="SCP Docs", page_title=copy["footer"],
-        body=body, og_type="website", script="assets/reading-lists.js",
+        body=body, og_type="website", image=True, script="assets/reading-lists.js",
     )
 
 
@@ -3521,7 +3542,7 @@ def build_recommend_page(lang: str) -> str:
     <main class="main-pad tool-page" data-recommend-locale="ja" data-recommend-catalog="assets/discovery-ja.json">
       <section class="discovery-hero search-catalog-hero" aria-labelledby="recommend-title">
         <p class="section-label">3-QUESTION SCP PICKER / JAPANESE</p>
-        <h2 id="recommend-title" class="hero-title">迷ったら、<br /><span class="accent">3問でおすすめ診断。</span></h2>
+        <h1 id="recommend-title" class="hero-title">迷ったら、<br /><span class="accent">3問でおすすめ診断。</span></h1>
         <p class="hero-lede">「次にどのSCPを読もう？」を10秒で解決。気分・長さ・定番/穴場の3つを選ぶだけで、16,900本以上のSCP-JP・翻訳SCP・Tale・Canon・GoIから今のあなたに合う3本を提案します。</p>
         <div class="hero-secondary-links">
           <a href="discover-ja.html">条件を指定して詳しく探す →</a>
@@ -3553,7 +3574,7 @@ def build_recommend_page(lang: str) -> str:
     <main class="main-pad tool-page" data-recommend-locale="en" data-recommend-catalog="assets/discovery-en.json">
       <section class="discovery-hero search-catalog-hero" aria-labelledby="recommend-title">
         <p class="section-label">3-QUESTION SCP PICKER / ENGLISH</p>
-        <h2 id="recommend-title" class="hero-title">Not sure what to read?<br /><span class="accent">3 questions, 3 picks.</span></h2>
+        <h1 id="recommend-title" class="hero-title">Not sure what to read?<br /><span class="accent">3 questions, 3 picks.</span></h1>
         <p class="hero-lede">Answer three quick taps — mood, length, and classics vs. hidden gems — and get 3 tailored recommendations drawn from 20,000+ English SCP reports, SCP-INT translations, Tales, Canons, and GoIs.</p>
         <div class="hero-secondary-links">
           <a href="discover.html">Search the full catalog →</a>
@@ -3711,6 +3732,8 @@ def write_pages() -> None:
                 h1=support["heading"],
                 page_title=LANGS[lang].nav["support"],
                 body=support_body(support, lang),
+                image=True,
+                faqs=support["faqs"],
             ),
             encoding="utf-8",
         )

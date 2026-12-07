@@ -223,9 +223,14 @@ def install(g):
                 f'<figure class="screen-frame"><img src="{g["screenshot_path"](lang, kind)}" alt="SCP docs · {f(cap)}" loading="lazy" /><figcaption>{f(cap)}</figcaption></figure>'
                 for kind, cap in zip(kinds, captions)
             )
+            feature_showcase = media_showcase.replace(
+                '<h2 id="whats-new-title"', '<h1 id="whats-new-title"', 1
+            ).replace(
+                f"{f(h['whats_new_title'])}</h2>", f"{f(h['whats_new_title'])}</h1>", 1
+            )
             g["FEATURES"][lang]["body"] = (
                 '<main class="main-pad">'
-                + media_showcase
+                + feature_showcase
                 + mid_ad
                 + current
                 + f'<section style="margin-top:40px;"><p class="section-label">6.2.0 Screens · Home / Reader / Dossier / Search</p><div class="feature-shot-grid">{screens}</div></section>'
