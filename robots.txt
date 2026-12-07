@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /open/
+Disallow: /launch/
+
+Sitemap: https://scpdocs.link/sitemap.xml
