@@ -353,6 +353,9 @@ html[lang="en"] .search-catalog-hero::after{content:"EN CATALOG / ARTICLE SEARCH
 .ad-slot{margin:0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--sheet-soft);display:grid;gap:8px}
 .ad-slot[hidden]{display:none!important}
 .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}
+.ad-slot.ad-slot-pending{padding:0!important;margin:0!important;border:0!important;background:transparent!important;max-height:0!important;overflow:hidden!important;gap:0!important}
+.ad-slot.ad-slot-pending .ad-slot-label{display:none!important}
+.ad-slot.ad-slot-pending .ad-slot-frame{min-height:0!important}
 .ad-slot-banner{margin-top:32px}
 .ad-slot-label{display:flex;align-items:center;justify-content:flex-start;gap:6px;color:var(--muted);font:700 10px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
 .ad-slot-label::before{content:"●";color:var(--line-strong);font-size:8px}
