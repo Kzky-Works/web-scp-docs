@@ -35,6 +35,22 @@ class SiteImprovementsTests(unittest.TestCase):
         self.assertIn("MutationObserver", js)
         self.assertIn('"unfilled"', js)
 
+    def test_a4_release_notice_bar_on_all_index_and_links_pages(self) -> None:
+        index_pages = sorted(ROOT.glob("index*.html"))
+        links_pages = sorted(ROOT.glob("links*.html"))
+        self.assertEqual(len(index_pages), 17)
+        self.assertEqual(len(links_pages), 2)
+        for path in [*index_pages, *links_pages]:
+            html = path.read_text(encoding="utf-8")
+            with self.subTest(page=path.name):
+                self.assertIn('class="release-notice-bar"', html)
+                if path.name.endswith("-ja.html"):
+                    self.assertIn('href="features-ja.html"', html)
+                    self.assertIn("6.2.0 公開：新しいスキンとホームのカスタマイズ", html)
+                else:
+                    self.assertIn('href="features.html"', html)
+                    self.assertIn("6.2.0 is out: new skins and a customizable Home", html)
+
     def test_a5_links_pages_include_app_showcase_blocks_and_existing_screenshots(self) -> None:
         for name, shots in [
             ("links-ja.html", ("assets/images/home-ja.png", "assets/images/reader-ja.png")),

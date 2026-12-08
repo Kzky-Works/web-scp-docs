@@ -6,6 +6,22 @@ from html import escape
 APP_STORE_URL = "https://apps.apple.com/app/scp-docs/id6765882660"
 
 
+def build_release_notice(lang: str) -> str:
+    if lang == "ja":
+        href = "features-ja.html"
+        text = "6.2.0 公開：新しいスキンとホームのカスタマイズ"
+    else:
+        href = "features.html"
+        text = "6.2.0 is out: new skins and a customizable Home"
+    return (
+        f'      <a class="release-notice-bar" href="{href}">'
+        '<span class="release-notice-tag">NEW</span>'
+        f'<span class="release-notice-text">{text}</span>'
+        '<span class="release-notice-arrow" aria-hidden="true">→</span>'
+        "</a>"
+    )
+
+
 def build_links_app_showcase(lang: str, *, placement: str) -> str:
     cls = f"links-app-showcase links-app-showcase-{placement}"
     if lang == "ja":
@@ -31,10 +47,12 @@ def build_links_app_showcase(lang: str, *, placement: str) -> str:
 
 def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
     f = escape
+    release_notice = build_release_notice(lang)
     inline_app_card = build_links_app_showcase(lang, placement="inline")
     if lang == "ja":
         return f"""
     <main class="main-pad links-page">
+{release_notice}
       <section class="hero search-catalog-hero" aria-labelledby="links-title">
         <p class="section-label">SCP Portal / Directory</p>
         <h1 id="links-title" class="hero-title">SCP<span class="accent">解説・リンク集。</span></h1>
@@ -248,6 +266,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
 
     return f"""
     <main class="main-pad links-page">
+{release_notice}
       <section class="hero search-catalog-hero" aria-labelledby="links-title">
         <p class="section-label">SCP Portal / Directory</p>
         <h1 id="links-title" class="hero-title">SCP <span class="accent">Links &amp; Explainers.</span></h1>

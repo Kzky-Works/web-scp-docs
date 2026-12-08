@@ -1196,9 +1196,13 @@ def capability_showcase(lang: str) -> str:
 
 
 def build_japanese_index() -> dict[str, str]:
+    from links_page import build_release_notice
+
     s = INDEX_STRINGS["ja"]
+    release_notice = build_release_notice("ja")
     body = f"""
     <main class="main-pad home-ja">
+{release_notice}
       <section class="hero home-search-hero" aria-labelledby="hero-title">
         <p class="hero-kicker"><span class="blink">●</span> THIS SITE / SCP ARTICLE SEARCH</p>
         <h1 id="hero-title" class="hero-title">読みたい<br /><span class="accent">SCP記事を探す。</span></h1>
@@ -1340,9 +1344,13 @@ def build_index(lang: str) -> dict[str, str]:
                 <span class="btn-sub">{s['cta2_sub']}</span>
               </a>
             </div>"""
+    from links_page import build_release_notice
+
     hero_kicker = "PERSONAL ARCHIVE ACCESS · <span class=\"accent\">IOS READER</span>"
+    release_notice = build_release_notice(lang)
     body = f"""
     <main class="main-pad">
+{release_notice}
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div class="hero-copy">
@@ -1445,10 +1453,14 @@ def build_index(lang: str) -> dict[str, str]:
 
 
 def build_added_index(lang: str) -> dict[str, str]:
+    from links_page import build_release_notice
+
     s = ADDED_INDEX_TEXT[lang]
     l = LANGS[lang]
+    release_notice = build_release_notice(lang)
     body = f"""
     <main class="main-pad">
+{release_notice}
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-grid">
           <div class="hero-copy">
