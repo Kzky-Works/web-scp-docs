@@ -65,9 +65,9 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "kicker": "DAILY ARCHIVE FEED · 毎朝自動更新",
         "title": "新着・話題のSCP",
         "lede": "SCP-JP・翻訳SCP・SCP-INTの公開カタログから毎日自動更新。新着記事、最近評価が伸びている話題作、日替わりピックアップをすぐチェックできます。",
-        "tab_new": "新着SCP",
-        "tab_trending": "最近話題",
-        "tab_daily": "今日のピックアップ",
+        "tab_new": "新着",
+        "tab_trending": "話題",
+        "tab_daily": "ピックアップ",
         "open_app": "SCP Docsで開く",
         "read_wiki": "公式Wikiで読む",
         "more_link": "新着をすべて見る →",
@@ -460,11 +460,6 @@ def render_fresh_feed_section(lang: str) -> str:
             <h2 id="fresh-feed-title" class="section-title-lg">{f(ui['title'])}</h2>
             <p class="fresh-feed-lede">{f(ui['lede'])}</p>
           </div>
-          <div class="fresh-feed-links">
-            {links_portal}
-            {rss_link}
-            <a class="fresh-more-link" href="{f(ui['more_href'])}">{f(ui['more_link'])}</a>
-          </div>
         </div>
         <div class="fresh-tabs" role="tablist" aria-label="{f(ui['title'])}">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">{f(ui['tab_new'])}</button>
@@ -503,5 +498,10 @@ def render_fresh_feed_section(lang: str) -> str:
           <div class="fresh-grid fresh-grid-daily">
 {daily_cards}
           </div>
+        </div>
+        <div class="fresh-feed-links fresh-feed-footer">
+          {links_portal}
+          {rss_link}
+          <a class="fresh-more-link" href="{f(ui['more_href'])}">{f(ui['more_link'])}</a>
         </div>
       </section>"""

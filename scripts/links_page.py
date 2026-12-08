@@ -14,7 +14,7 @@ def build_links_app_showcase(lang: str, *, placement: str) -> str:
           <img src="assets/images/home-ja.png" alt="SCP Docs ホーム画面（日本語）" loading="lazy" />
           <img src="assets/images/reader-ja.png" alt="SCP Docs リーダー画面（日本語）" loading="lazy" />
         </div>
-        <h3 class="links-app-title">解説で概要をつかんだら、本文は SCP Docs で。</h3>
+        <h3 class="links-app-title">解説で概要をつかんだら、本文は <span class="nowrap">SCP Docs</span> で。</h3>
         <p class="links-app-desc">全支部の記事を読みやすく整えて表示／明快なタグで探せる</p>
         <a class="links-app-btn" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">App Store で見る ↗</a>
       </section>"""

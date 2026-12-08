@@ -23,9 +23,10 @@
     return UI[base] || UI.en;
   }
 
-  function buildFloatingMenu(header, mq) {
+  function buildHeaderDrawer(header, mq) {
+    const brandBlock = header.querySelector(".site-brand-block");
     const nav = header.querySelector("nav.nav");
-    if (!nav) return null;
+    if (!brandBlock || !nav) return null;
 
     const links = [...nav.querySelectorAll("a")];
     if (links.length === 0) return null;
@@ -34,18 +35,23 @@
     const storeLink = links.find(a => a.classList.contains("nav-store"));
     const navLinks = links.filter(a => !a.classList.contains("nav-store"));
 
-    const fab = document.createElement("button");
-    fab.type = "button";
-    fab.className = "mobile-fab";
-    fab.hidden = true;
-    fab.setAttribute("aria-expanded", "false");
-    fab.setAttribute("aria-controls", "mobile-fab-sheet");
-    fab.setAttribute("aria-label", labels.menu);
-    fab.innerHTML =
-      '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">' +
+    const menuBtn = document.createElement("button");
+    menuBtn.type = "button";
+    menuBtn.className = "mobile-header-menu-btn";
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-controls", "mobile-fab-sheet");
+    menuBtn.setAttribute("aria-label", labels.menu);
+    menuBtn.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">' +
       '<path fill="currentColor" d="M2 3.25h12v1.5H2zm0 4h12v1.5H2zm0 4h12v1.5H2z"/>' +
-      "</svg>" +
-      `<span>${labels.menu}</span>`;
+      "</svg>";
+
+    const mobileCta = brandBlock.querySelector(".mobile-store-cta");
+    if (mobileCta) {
+      mobileCta.insertAdjacentElement("afterend", menuBtn);
+    } else {
+      brandBlock.append(menuBtn);
+    }
 
     const backdrop = document.createElement("div");
     backdrop.className = "mobile-sheet-backdrop";
@@ -109,23 +115,23 @@
 
     sheet.append(head, list, actions);
     backdrop.append(sheet);
-    document.body.append(fab, backdrop);
+    document.body.append(backdrop);
 
     let open = false;
     function setOpen(next) {
       if (open === next) return;
       open = next;
       backdrop.hidden = !open;
-      fab.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-expanded", String(open));
       document.body.style.overflow = open ? "hidden" : "";
       if (open) {
         closeBtn.focus();
-      } else if (!fab.hidden) {
-        fab.focus();
+      } else {
+        menuBtn.focus();
       }
     }
 
-    fab.addEventListener("click", () => setOpen(!open));
+    menuBtn.addEventListener("click", () => setOpen(!open));
     closeBtn.addEventListener("click", () => setOpen(false));
     backdrop.addEventListener("click", event => {
       if (event.target === backdrop) setOpen(false);
@@ -134,14 +140,11 @@
       if (open && event.key === "Escape") setOpen(false);
     });
 
-    function syncVisibility(isCompact) {
-      const consentVisible = Boolean(document.querySelector("#analytics-consent"));
-      const shouldShow = mq.matches && isCompact && !consentVisible;
-      fab.hidden = !shouldShow;
+    function syncViewport() {
       if (!mq.matches && open) setOpen(false);
     }
 
-    return { syncVisibility };
+    return { syncViewport };
   }
 
   function initCompactHeader() {
@@ -150,7 +153,7 @@
 
     const mq = window.matchMedia("(max-width: 720px)");
     const langMenu = header.querySelector(".language-menu");
-    const floating = buildFloatingMenu(header, mq);
+    const drawer = buildHeaderDrawer(header, mq);
     let compact = false;
 
     function update() {
@@ -159,13 +162,10 @@
           compact = false;
           header.classList.remove("is-compact");
         }
-        if (floating) floating.syncVisibility(false);
+        if (drawer) drawer.syncViewport();
         return;
       }
-      if (langMenu && langMenu.open) {
-        if (floating) floating.syncVisibility(compact);
-        return;
-      }
+      if (langMenu && langMenu.open) return;
 
       const y = window.scrollY || window.pageYOffset || 0;
       if (!compact && y > 56) {
@@ -175,17 +175,10 @@
         compact = false;
         header.classList.remove("is-compact");
       }
-      if (floating) floating.syncVisibility(compact);
     }
 
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update, { passive: true });
-    if (typeof MutationObserver === "function") {
-      const observer = new MutationObserver(() => {
-        if (floating) floating.syncVisibility(compact);
-      });
-      observer.observe(document.body, { childList: true });
-    }
     update();
   }
 
