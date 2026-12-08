@@ -68,16 +68,10 @@
     function watchAdStatus(slotEl, ins) {
       const sync = () => {
         const status = ins.getAttribute("data-ad-status");
-        if (status === "filled") {
-          slotEl.classList.remove("ad-slot-pending");
-          slotEl.hidden = false;
-        } else if (status === "unfilled") {
-          slotEl.classList.remove("ad-slot-pending");
+        if (status === "unfilled") {
           slotEl.hidden = true;
-        } else {
-          // Keep full container width (so AdSense never hits availableWidth=0)
-          // while collapsing height to 0px until an ad actually fills.
-          slotEl.classList.add("ad-slot-pending");
+        } else if (status === "filled") {
+          slotEl.hidden = false;
         }
       };
       sync();

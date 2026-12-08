@@ -30,8 +30,8 @@ class SiteImprovementsTests(unittest.TestCase):
         css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
         js = (ROOT / "assets" / "ads.js").read_text(encoding="utf-8")
         self.assertIn('.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"])', css)
-        self.assertIn(".ad-slot.ad-slot-pending{", css)
-        self.assertIn("ad-slot-pending", js)
+        self.assertNotIn("ad-slot-pending", css)
+        self.assertNotIn("ad-slot-pending", js)
         self.assertIn("MutationObserver", js)
         self.assertIn('"unfilled"', js)
 
