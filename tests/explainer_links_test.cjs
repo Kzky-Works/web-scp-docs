@@ -20,6 +20,9 @@ const sampleEntries = {
     yt_fr_archives: "https://www.youtube.com/watch?v=Ni7Fy9OzYf0",
     yt_ru_protocols: "https://www.youtube.com/watch?v=eSIyzRRmmJ8",
     yt_pl_piofli: "https://www.youtube.com/watch?v=qMPm_HaRUe0",
+    yt_cs_archivy: "https://www.youtube.com/watch?v=fVkmnUa5SHc",
+    yt_tr_scptr: "https://www.youtube.com/watch?v=xQQzmQOpC4w",
+    yt_vn_official: "https://www.youtube.com/watch?v=mmpOzwRgQ0w",
   },
   "scp-040-jp": {
     aniwota: "https://w.atwiki.jp/aniwotawiki/pages/35603.html",
@@ -107,8 +110,12 @@ test("returns verified European YouTube explainer links for de, it, fr, ru, pl",
   const pl = Explainers.linksForArticle({ id: "scp-173" }, "pl", sampleEntries);
   assert.equal(pl.length, 1);
   assert.equal(pl[0].label, "piofli (YouTube)");
+
+  assert.equal(Explainers.linksForArticle({ id: "scp-173" }, "cs", sampleEntries)[0].label, "Nadační Archivy (YouTube)");
+  assert.equal(Explainers.linksForArticle({ id: "scp-173" }, "tr", sampleEntries)[0].label, "SCP Türkiye (YouTube)");
+  assert.equal(Explainers.linksForArticle({ id: "scp-173" }, "vi", sampleEntries)[0].label, "SCP Foundation Vietnam (YouTube)");
 });
 
 test("returns empty list for unsupported locales", () => {
-  assert.equal(Explainers.linksForArticle({ id: "scp-173" }, "tr", sampleEntries).length, 0);
+  assert.equal(Explainers.linksForArticle({ id: "scp-173" }, "id", sampleEntries).length, 0);
 });

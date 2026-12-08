@@ -67,6 +67,9 @@ const SCPDocsExplainerLinks = (() => {
       if (record.yt_volgun) {
         out.push({ id: "yt_volgun", label: "The Volgun (YouTube)", url: record.yt_volgun });
       }
+      if (record.yt_site42) {
+        out.push({ id: "yt_site42", label: "Site-42 (YouTube)", url: record.yt_site42 });
+      }
       appendCurated(out, record, ["en"]);
       return out;
     }
@@ -123,6 +126,30 @@ const SCPDocsExplainerLinks = (() => {
       return out;
     }
 
+    if (loc === "cs" || loc.startsWith("cs-")) {
+      if (record.yt_cs_archivy) {
+        out.push({ id: "yt_cs_archivy", label: "Nadační Archivy (YouTube)", url: record.yt_cs_archivy });
+      }
+      appendCurated(out, record, ["cs"]);
+      return out;
+    }
+
+    if (loc === "tr" || loc.startsWith("tr-")) {
+      if (record.yt_tr_scptr) {
+        out.push({ id: "yt_tr_scptr", label: "SCP Türkiye (YouTube)", url: record.yt_tr_scptr });
+      }
+      appendCurated(out, record, ["tr"]);
+      return out;
+    }
+
+    if (loc === "vi" || loc.startsWith("vi-")) {
+      if (record.yt_vn_official) {
+        out.push({ id: "yt_vn_official", label: "SCP Foundation Vietnam (YouTube)", url: record.yt_vn_official });
+      }
+      appendCurated(out, record, ["vi"]);
+      return out;
+    }
+
     return [];
   }
 
@@ -137,6 +164,9 @@ const SCPDocsExplainerLinks = (() => {
     if (loc.startsWith("fr")) return "Audio / Explication:";
     if (loc.startsWith("ru")) return "Разбор:";
     if (loc.startsWith("pl")) return "Omówienie:";
+    if (loc.startsWith("cs")) return "Záznam / Audio:";
+    if (loc.startsWith("tr")) return "Açıklama:";
+    if (loc.startsWith("vi")) return "Giải thích:";
     return "Explainer:";
   }
 

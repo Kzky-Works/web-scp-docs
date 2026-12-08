@@ -295,7 +295,7 @@ def _append_curated(links: list[tuple[str, str]], record: dict[str, Any], allowe
 
 
 def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
-    if lang not in {"ja", "en", "ko", "zh-Hans", "zh-Hant", "de", "it", "fr", "ru", "pl"}:
+    if lang not in {"ja", "en", "ko", "zh-Hans", "zh-Hant", "de", "it", "fr", "ru", "pl", "cs", "tr", "vi"}:
         return ""
     raw_id = str(item.get("id", "")).strip().lower()
     record = _load_explainer_entries().get(raw_id)
@@ -323,6 +323,8 @@ def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
             links.append(("The Exploring Series (YouTube)", record["yt_exploring"]))
         if record.get("yt_volgun"):
             links.append(("The Volgun (YouTube)", record["yt_volgun"]))
+        if record.get("yt_site42"):
+            links.append(("Site-42 (YouTube)", record["yt_site42"]))
         _append_curated(links, record, {"en"})
         label = "Explainer:"
     elif lang == "ko":
@@ -355,11 +357,26 @@ def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
             links.append(("Протоколы SCP (YouTube)", record["yt_ru_protocols"]))
         _append_curated(links, record, {"ru"})
         label = "Разбор:"
-    else:
+    elif lang == "pl":
         if record.get("yt_pl_piofli"):
             links.append(("piofli (YouTube)", record["yt_pl_piofli"]))
         _append_curated(links, record, {"pl"})
         label = "Omówienie:"
+    elif lang == "cs":
+        if record.get("yt_cs_archivy"):
+            links.append(("Nadační Archivy (YouTube)", record["yt_cs_archivy"]))
+        _append_curated(links, record, {"cs"})
+        label = "Záznam / Audio:"
+    elif lang == "tr":
+        if record.get("yt_tr_scptr"):
+            links.append(("SCP Türkiye (YouTube)", record["yt_tr_scptr"]))
+        _append_curated(links, record, {"tr"})
+        label = "Açıklama:"
+    else:
+        if record.get("yt_vn_official"):
+            links.append(("SCP Foundation Vietnam (YouTube)", record["yt_vn_official"]))
+        _append_curated(links, record, {"vi"})
+        label = "Giải thích:"
     if not links:
         return ""
     parts = '<span class="explainer-links-sep" aria-hidden="true">·</span>'.join(

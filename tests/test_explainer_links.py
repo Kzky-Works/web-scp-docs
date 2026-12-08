@@ -103,6 +103,7 @@ class ExplainerLinksTests(unittest.TestCase):
             "reading-ja.html", "reading.html",
             "reading-ko.html", "reading-zh-hans.html", "reading-zh-hant.html",
             "reading-de.html", "reading-it.html", "reading-fr.html", "reading-ru.html", "reading-pl.html",
+            "reading-cs.html", "reading-tr.html", "reading-vi.html",
             "recommend-ja.html", "recommend.html",
         ):
             html = (ROOT / filename).read_text(encoding="utf-8")

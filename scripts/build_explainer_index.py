@@ -5,7 +5,7 @@ Collects ONLY real, existing direct explainer URLs (never search pages!)
 across multiple languages and trusted formats:
   - JP: AniWota Wiki, Pixiv Encyclopedia, Niconico Pedia, 404studio (YouTube),
         Sally's Room (YouTube), plus optional assets/curated-explainers.json (note / blogs)
-  - EN: r/SCPDeclassified, The Exploring Series (YouTube), The Volgun (YouTube)
+  - EN: r/SCPDeclassified, The Exploring Series (YouTube), The Volgun (YouTube), Site-42 (YouTube)
   - KO: Namuwiki (나무위키, excluding not-exist redlinks)
   - ZH: Moegirlpedia (萌娘百科, excluding redlinks)
   - DE: SCP Foundation DE (Official YouTube)
@@ -13,6 +13,9 @@ across multiple languages and trusted formats:
   - FR: Archives Fondation SCP (YouTube)
   - RU: Протоколы SCP / SCP Protocols (YouTube)
   - PL: piofli (YouTube)
+  - CS: Nadační Archivy (YouTube)
+  - TR: SCP Türkiye (YouTube)
+  - VI: SCP Foundation Vietnam (YouTube)
 """
 from __future__ import annotations
 
@@ -162,6 +165,34 @@ YT_SOURCES: list[tuple[str, list[str]]] = [
             "https://www.youtube.com/playlist?list=PLw7mGWsRc0ukFL6UJhJ4_t4-NvIx-WJIo",
             "https://www.youtube.com/playlist?list=PLw7mGWsRc0ungFh1ZzfO4koLqcvAzbKaM",
             "https://www.youtube.com/@piofli/videos",
+        ],
+    ),
+    (
+        "yt_site42",
+        [
+            "https://www.youtube.com/@Site_42/videos",
+            "https://www.youtube.com/@Site_42/playlists",
+        ],
+    ),
+    (
+        "yt_cs_archivy",
+        [
+            "https://www.youtube.com/@SCPARCHIVY/videos",
+            "https://www.youtube.com/@SCPARCHIVY/playlists",
+        ],
+    ),
+    (
+        "yt_tr_scptr",
+        [
+            "https://www.youtube.com/@SCPT%C3%BCrkiye/videos",
+            "https://www.youtube.com/@SCPT%C3%BCrkiye/playlists",
+        ],
+    ),
+    (
+        "yt_vn_official",
+        [
+            "https://www.youtube.com/@SCPFoundationVietnam/videos",
+            "https://www.youtube.com/@SCPFoundationVietnam/playlists",
         ],
     ),
 ]

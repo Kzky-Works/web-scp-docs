@@ -183,6 +183,11 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <h3>The Volgun ↗</h3>
             <p>財団の音声記録のような演出で報告書を朗読する、海外ファンの定番チャンネルです。</p>
           </a>
+          <a class="link-card" href="https://tvtropes.org/pmwiki/pmwiki.php/Wiki/SCPFoundation" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">英語 · TV Tropes</span>
+            <h3>TV Tropes — SCP Foundation ↗</h3>
+            <p>英語圏のサブカル辞典。SCPのお約束・世界観・主要オブジェクトやGoIの関係性を整理して読めます。</p>
+          </a>
           <a class="link-card" href="https://namu.wiki/w/SCP%20%EC%9E%AC%EB%8B%A8" target="_blank" rel="noopener noreferrer">
             <span class="link-card-tag">韓国語 · 나무위키</span>
             <h3>ナムウィキ（Namuwiki）— SCP財団 ↗</h3>
@@ -192,6 +197,36 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <span class="link-card-tag">中国語 · 萌娘百科</span>
             <h3>萌娘百科（Moegirlpedia）— SCP基金会 ↗</h3>
             <p>中国語圏で定番のサブカル百科事典。主要SCPや世界観設定、中国語圏でのミーム・関連知識を整理しています。</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@SCPprotocols" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">ロシア語 · YouTube解説</span>
+            <h3>Протоколы SCP（ロシア語ロア解説） ↗</h3>
+            <p>ロシア語圏の本格SCPロア・RU支部解説チャンネル。ロシア語サブカル辞典 <span style="text-decoration:underline;">Неолурк</span> と合わせて定番です。</p>
+          </a>
+          <a class="link-card" href="https://neolurk.org/wiki/SCP_Foundation" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">ロシア語 · 百科事典</span>
+            <h3>Неолурк（ネオルーク）— SCP Foundation ↗</h3>
+            <p>旧Lurkmore系のロシア語サブカル百科事典。定番SCPや用語、歴史をロシア語圏の目線で噛み砕いて解説しています。</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@SCPFoundationDE" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">ドイツ語 · 支部公式YouTube</span>
+            <h3>SCP Foundation DE ↗</h3>
+            <p>ドイツ語支部の公式系YouTubeチャンネル。本家・DE支部作品の丁寧な朗読・音声アーカイブを220本以上公開。</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@ArchivioDDF" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">イタリア語 · YouTube解説</span>
+            <h3>L'Archivio SCP del Dr. D. Ferdinand ↗</h3>
+            <p>イタリアSCP界の老舗定番チャンネル。博士役で入門ガイドからSafe/Euclid/Keterまで丁寧に解説しています。</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@ArchivesFondationSCP" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">フランス語 · YouTube朗読</span>
+            <h3>Archives Fondation SCP ↗</h3>
+            <p>フランス語圏の代表的なSCP報告書・Tale音声アーカイブチャンネル。</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@piofli" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">ポーランド語 · YouTube解説</span>
+            <h3>piofli（Ojciec Pio） ↗</h3>
+            <p>ポーランド語圏で定番のSCP解説・朗読クリエイター。チェコ（@SCPARCHIVY）・トルコ（@SCPTürkiye）・ベトナム（@SCPFoundationVietnam）も各言語ページで直接リンク対応済みです。</p>
           </a>
         </div>
       </section>
@@ -257,6 +292,11 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <h3>The Volgun ↗</h3>
             <p>Immersive, in-universe readings of classic and modern SCP reports with archival sound design.</p>
           </a>
+          <a class="link-card" href="https://tvtropes.org/pmwiki/pmwiki.php/Wiki/SCPFoundation" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Reference · TV Tropes</span>
+            <h3>TV Tropes — SCP Foundation ↗</h3>
+            <p>Comprehensive guide to Foundation tropes, recurring canons, GoIs, and standout entries across the wiki.</p>
+          </a>
           <a class="link-card" href="https://w.atwiki.jp/aniwotawiki/pages/28674.html" target="_blank" rel="noopener noreferrer">
             <span class="link-card-tag">Japanese · AniWota Wiki</span>
             <h3>AniWota Wiki — SCP Foundation ↗</h3>
@@ -271,6 +311,26 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <span class="link-card-tag">Chinese · Moegirlpedia</span>
             <h3>Moegirlpedia — SCP Foundation ↗</h3>
             <p>Chinese-language community encyclopedia indexing classic SCP entries, lore overviews, and branch context.</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@SCPprotocols" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Russian · Lore &amp; Neolurk</span>
+            <h3>Протоколы SCP (Russian Branch) ↗</h3>
+            <p>Deep Russian lore breakdowns covering EN &amp; SCP-RU canons (alongside the Russian encyclopedia Neolurk).</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@SCPFoundationDE" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">German · Official Branch</span>
+            <h3>SCP Foundation DE ↗</h3>
+            <p>Official German branch YouTube archive with 220+ voice adaptations across EN, DE, and international SCPs.</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@ArchivioDDF" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Italian · Lore Archive</span>
+            <h3>L'Archivio SCP del Dr. D. Ferdinand ↗</h3>
+            <p>Italy's flagship in-character SCP explainer archive covering Safe, Euclid, Keter, and SCP-IT files.</p>
+          </a>
+          <a class="link-card" href="https://www.youtube.com/@ArchivesFondationSCP" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">French · Audio Archive</span>
+            <h3>Archives Fondation SCP ↗</h3>
+            <p>Leading French audio archive for SCP reports and Tales, paired with Polish (piofli), Czech, Turkish &amp; Vietnamese channels on localized pages.</p>
           </a>
         </div>
       </section>
