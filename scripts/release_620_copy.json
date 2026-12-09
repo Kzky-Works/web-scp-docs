@@ -6,14 +6,14 @@
     "whats_new_items": [
       "Customize your Home screen (Settings > Home)",
       "5 reader skins: Light, Dark, Sepia, Sigma-9, and Dossier (Premium)",
-      "Read articles from all 17 branches in your own language in-app",
+      "Read articles from official sites worldwide in your own language in-app",
       "A tutorial for first-time readers to pick your reading language and starting branch"
     ],
     "tour_caption": "6.2.0 app tour: all-branch browsing, Sigma-9 and Dossier skins, custom Home screen, and in-app translation.",
     "translation_caption": "Same article, same position: read Japanese, Korean, and other branch originals translated right inside the Reader.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "Daily SCP picks & multi-branch discoveries on X",
-    "x_copy": "Follow @SCPdocs for daily visual SCP Spotlight cards, cross-branch gems from all 17 SCP archives, and app release updates.",
+    "x_copy": "Follow @SCPdocs for daily visual SCP Spotlight cards, cross-branch gems from official SCP sites worldwide, and app release updates.",
     "x_cta": "Follow @SCPdocs on X",
     "x_sub": "Daily cards & updates",
     "screens_captions": ["Home", "Reader", "Dossier skin", "Search"]
@@ -32,7 +32,7 @@
     "translation_caption": "海外支部の記事も同じレイアウトのままアプリ内で翻訳表示。いつでも原文と切り替えられます。",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "毎日のSCP Spotlightと最新アップデートをXで配信中",
-    "x_copy": "世界17支部から選んだ毎日のSCP紹介カード、未翻訳の注目記事、アプリのアップデート情報を @SCPdocs で発信しています。",
+    "x_copy": "世界中の公式サイトから選んだ毎日のSCP紹介カード、未翻訳の注目記事、アプリのアップデート情報を @SCPdocs で発信しています。",
     "x_cta": "@SCPdocs をXでフォロー",
     "x_sub": "毎日のSCP紹介カード・更新情報",
     "screens_captions": ["ホーム", "リーダー", "機密書類スキン", "検索"]
@@ -44,14 +44,14 @@
     "whats_new_items": [
       "Personnalisez l’écran d’accueil (Réglages > Accueil)",
       "5 thèmes : Clair, Sombre, Sépia, Sigma-9 et Dossier secret (Premium)",
-      "Lisez les articles des 17 branches en français dans l’app",
+      "Lisez les articles des sites officiels du monde entier en français dans l’app",
       "Un tutoriel pour les nouveaux lecteurs"
     ],
     "tour_caption": "Aperçu vidéo 6.2.0 : toutes les branches, thèmes Sigma-9 et Dossier secret, accueil personnalisé et traduction intégrée.",
     "translation_caption": "Lisez les articles d’autres branches traduits directement dans le lecteur tout en conservant l’accès à l’original.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "Sélections SCP quotidiennes sur X",
-    "x_copy": "Suivez @SCPdocs pour des cartes SCP Spotlight quotidiennes issues des 17 branches et les nouveautés de l’app.",
+    "x_copy": "Suivez @SCPdocs pour des cartes SCP Spotlight quotidiennes issues des sites officiels du monde entier et les nouveautés de l’app.",
     "x_cta": "Suivre @SCPdocs sur X",
     "x_sub": "Cartes quotidiennes & nouveautés",
     "screens_captions": ["Accueil", "Lecteur", "Dossier secret", "Recherche"]
@@ -63,14 +63,14 @@
     "whats_new_items": [
       "Настройка главного экрана (Настройки > Главная)",
       "5 тем: Светлая, Тёмная, Сепия, Sigma-9 и «Досье» (Premium)",
-      "Читайте статьи всех 17 филиалов по-русски в приложении",
+      "Читайте статьи официальных сайтов со всего мира по-русски в приложении",
       "Обучение для новых читателей"
     ],
     "tour_caption": "Обзор 6.2.0: все филиалы, темы Sigma-9 и «Досье», настройка Главной и встроенный перевод.",
     "translation_caption": "Статьи других филиалов переводятся прямо в читалке с сохранением быстрого переключения на оригинал.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "Ежедневные подборки SCP в X",
-    "x_copy": "Подписывайтесь на @SCPdocs: ежедневные карточки SCP Spotlight из 17 филиалов и новости обновлений.",
+    "x_copy": "Подписывайтесь на @SCPdocs: ежедневные карточки SCP Spotlight с официальных сайтов со всего мира и новости обновлений.",
     "x_cta": "Подписаться на @SCPdocs в X",
     "x_sub": "Карточки и обновления",
     "screens_captions": ["Главная", "Читалка", "Тема «Досье»", "Поиск"]
@@ -82,14 +82,14 @@
     "whats_new_items": [
       "홈 화면을 원하는 대로 바꿀 수 있습니다(설정 > 홈)",
       "라이트·다크·세피아·Sigma-9·기밀 문서(Premium) 5가지 스킨",
-      "17개 지부의 글을 앱 안에서 한국어로 번역해 읽기",
+      "전 세계 공식 사이트의 글을 앱 안에서 한국어로 번역해 읽기",
       "처음 쓰는 분을 위한 튜토리얼 추가"
     ],
     "tour_caption": "6.2.0 앱 투어: 전 지부 탐색, Sigma-9 및 기밀 문서 스킨, 홈 맞춤 설정, 앱 내 번역.",
     "translation_caption": "해외 지부 문서도 리더 안에서 바로 번역해 읽고 원문으로 즉시 전환할 수 있습니다.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "매일 만나는 SCP Spotlight · X",
-    "x_copy": "@SCPdocs를 팔로우하고 17개 지부의 매일 SCP 소개 카드와 업데이트 소식을 받아보세요.",
+    "x_copy": "@SCPdocs를 팔로우하고 전 세계 공식 사이트에서 고른 매일 SCP 소개 카드와 업데이트 소식을 받아보세요.",
     "x_cta": "X에서 @SCPdocs 팔로우",
     "x_sub": "매일 SCP 카드 · 소식",
     "screens_captions": ["홈", "리더", "기밀 문서 스킨", "검색"]
@@ -101,14 +101,14 @@
     "whats_new_items": [
       "Personaliza la pantalla de Inicio (Ajustes > Inicio)",
       "5 temas: Claro, Oscuro, Sepia, Sigma-9 y Expediente (Premium)",
-      "Lee artículos de las 17 ramas en español dentro de la app",
+      "Lee artículos de los sitios oficiales de todo el mundo en español dentro de la app",
       "Un tutorial para quienes empiezan"
     ],
     "tour_caption": "Recorrido 6.2.0: todas las ramas, temas Sigma-9 y Expediente, Inicio personalizado y traducción integrada.",
     "translation_caption": "Lee artículos de otras ramas traducidos directamente en el lector y alterna con el original en cualquier momento.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "Recomendaciones SCP diarias en X",
-    "x_copy": "Sigue a @SCPdocs para tarjetas diarias de SCP Spotlight de las 17 ramas y novedades de la app.",
+    "x_copy": "Sigue a @SCPdocs para tarjetas diarias de SCP Spotlight de los sitios oficiales de todo el mundo y novedades de la app.",
     "x_cta": "Seguir a @SCPdocs en X",
     "x_sub": "Tarjetas diarias y novedades",
     "screens_captions": ["Inicio", "Lector", "Tema Expediente", "Búsqueda"]
@@ -120,14 +120,14 @@
     "whats_new_items": [
       "Dostosuj ekran główny (Ustawienia > Ekran główny)",
       "5 motywów: Jasny, Ciemny, Sepia, Sigma-9 i Akta (Premium)",
-      "Czytaj artykuły z 17 filii po polsku w aplikacji",
+      "Czytaj artykuły z oficjalnych stron z całego świata po polsku w aplikacji",
       "Samouczek dla nowych czytelników"
     ],
     "tour_caption": "Przegląd 6.2.0: wszystkie filie, motywy Sigma-9 i Akta, własny ekran główny i tłumaczenie w aplikacji.",
     "translation_caption": "Czytaj artykuły z innych filii przetłumaczone bezpośrednio w czytniku i wracaj do oryginału jednym stuknięciem.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "Codzienne SCP Spotlight na X",
-    "x_copy": "Obserwuj @SCPdocs, aby codziennie odkrywać karty SCP Spotlight z 17 filii i nowości w aplikacji.",
+    "x_copy": "Obserwuj @SCPdocs, aby codziennie odkrywać karty SCP Spotlight z oficjalnych stron z całego świata i nowości w aplikacji.",
     "x_cta": "Obserwuj @SCPdocs na X",
     "x_sub": "Codzienne karty i nowości",
     "screens_captions": ["Start", "Czytnik", "Motyw Akta", "Szukaj"]
@@ -139,14 +139,14 @@
     "whats_new_items": [
       "Úprava obrazovky Domů (Nastavení > Domů)",
       "5 vzhledů: Světlý, Tmavý, Sépiový, Sigma-9 a Spis (Premium)",
-      "Čtení článků ze všech 17 poboček v aplikaci",
+      "Čtení článků z oficiálních webů z celého světa v aplikaci",
       "Průvodce pro nové čtenáře"
     ],
     "tour_caption": "Ukázka 6.2.0: všechny pobočky, vzhledy Sigma-9 a Spis, vlastní obrazovka Domů a překlad v aplikaci.",
     "translation_caption": "Čtěte články z jiných poboček přímo v čtečce s možností kdykoli přepnout na originál.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "Denní výběry SCP na X",
-    "x_copy": "Sledujte @SCPdocs pro denní karty SCP Spotlight ze 17 poboček a novinky o aktualizacích.",
+    "x_copy": "Sledujte @SCPdocs pro denní karty SCP Spotlight z oficiálních webů z celého světa a novinky o aktualizacích.",
     "x_cta": "Sledovat @SCPdocs na X",
     "x_sub": "Denní karty a novinky"
   },
@@ -157,14 +157,14 @@
     "whats_new_items": [
       "Startseite anpassen (Einstellungen > Start)",
       "5 Designs: Hell, Dunkel, Sepia, Sigma-9 und Akte (Premium)",
-      "Artikel aus allen 17 Zweigen direkt in der App auf Deutsch lesen",
+      "Artikel offizieller Seiten weltweit direkt in der App auf Deutsch lesen",
       "Eine Einführung für neue Leser"
     ],
     "tour_caption": "6.2.0 App-Tour: alle Zweige, Designs Sigma-9 und Akte, anpassbare Startseite und Übersetzung in der App.",
     "translation_caption": "Lies Artikel anderer Zweige direkt übersetzt im Reader und wechsle jederzeit zum Original.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "Tägliche SCP-Empfehlungen auf X",
-    "x_copy": "Folge @SCPdocs für tägliche SCP-Spotlight-Karten aus 17 Zweigen und App-Updates.",
+    "x_copy": "Folge @SCPdocs für tägliche SCP-Spotlight-Karten von offiziellen Seiten weltweit und App-Updates.",
     "x_cta": "@SCPdocs auf X folgen",
     "x_sub": "Tägliche Karten & Updates"
   },
@@ -175,14 +175,14 @@
     "whats_new_items": [
       "Personalizza la schermata Home (Impostazioni > Home)",
       "5 temi: Chiaro, Scuro, Seppia, Sigma-9 e Fascicolo (Premium)",
-      "Leggi gli articoli di tutte le 17 branche in italiano nell’app",
+      "Leggi gli articoli dei siti ufficiali di tutto il mondo in italiano nell’app",
       "Un tutorial per chi inizia"
     ],
     "tour_caption": "Tour 6.2.0: tutte le branche, temi Sigma-9 e Fascicolo, Home personalizzata e traduzione nell’app.",
     "translation_caption": "Leggi gli articoli di altre branche tradotti direttamente nel lettore e torna all’originale in qualsiasi momento.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "SCP Spotlight quotidiani su X",
-    "x_copy": "Segui @SCPdocs per schede SCP Spotlight giornaliere dalle 17 branche e novità sull’app.",
+    "x_copy": "Segui @SCPdocs per schede SCP Spotlight giornaliere dai siti ufficiali di tutto il mondo e novità sull’app.",
     "x_cta": "Segui @SCPdocs su X",
     "x_sub": "Schede quotidiane e novità"
   },
@@ -193,14 +193,14 @@
     "whats_new_items": [
       "Personalize a tela de Início (Ajustes > Início)",
       "5 temas: Claro, Escuro, Sépia, Sigma-9 e Dossiê (Premium)",
-      "Leia artigos de todas as 17 filiais em português no app",
+      "Leia artigos dos sites oficiais do mundo todo em português no app",
       "Um tutorial para quem está começando"
     ],
     "tour_caption": "Tour da 6.2.0: todas as filiais, temas Sigma-9 e Dossiê, Início personalizado e tradução no app.",
     "translation_caption": "Leia artigos de outras filiais traduzidos direto no leitor e alterne para o original quando quiser.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "SCP Spotlight diário no X",
-    "x_copy": "Siga @SCPdocs para cartões diários do SCP Spotlight das 17 filiais e novidades do app.",
+    "x_copy": "Siga @SCPdocs para cartões diários do SCP Spotlight dos sites oficiais do mundo todo e novidades do app.",
     "x_cta": "Seguir @SCPdocs no X",
     "x_sub": "Cartões diários e novidades"
   },
@@ -211,14 +211,14 @@
     "whats_new_items": [
       "可以自定义首页（设置 > 首页）",
       "5 种主题：浅色、深色、护眼棕、Sigma-9、机密档案（Premium）",
-      "17 个分部的文章均可在应用内译成中文阅读",
+      "全球官方站点的文章均可在应用内译成中文阅读",
       "新增面向新读者的教程"
     ],
     "tour_caption": "6.2.0 应用演示：全分部浏览、Sigma-9 与机密档案主题、自定义首页及应用内翻译。",
     "translation_caption": "在阅读器内直接翻译其他分部的文章，并可随时切回原文对照阅读。",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "在 X 上关注每日 SCP Spotlight",
-    "x_copy": "关注 @SCPdocs，获取来自全球 17 个分部的每日精选 SCP 卡片与应用更新。",
+    "x_copy": "关注 @SCPdocs，获取来自全球官方站点的每日精选 SCP 卡片与应用更新。",
     "x_cta": "在 X 上关注 @SCPdocs",
     "x_sub": "每日精选卡片与更新"
   },
@@ -229,14 +229,14 @@
     "whats_new_items": [
       "可以自訂首頁（設定 > 首頁）",
       "5 種主題：淺色、深色、護眼棕、Sigma-9、機密檔案（Premium）",
-      "17 個分部的文章皆可在應用程式內譯成中文閱讀",
+      "全球官方網站的文章皆可在應用程式內譯成中文閱讀",
       "新增給初次使用者的教學"
     ],
     "tour_caption": "6.2.0 應用程式導覽：全分部瀏覽、Sigma-9 與機密檔案主題、自訂首頁與應用程式內翻譯。",
     "translation_caption": "在閱讀器中直接翻譯其他分部的文章，也能隨時切換回原文。",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "在 X 追蹤每日 SCP Spotlight",
-    "x_copy": "追蹤 @SCPdocs，每天接收來自全球 17 個分部的精選 SCP 卡片與更新資訊。",
+    "x_copy": "追蹤 @SCPdocs，每天接收來自全球官方網站的精選 SCP 卡片與更新資訊。",
     "x_cta": "在 X 追蹤 @SCPdocs",
     "x_sub": "每日精選卡片與更新"
   },
@@ -247,14 +247,14 @@
     "whats_new_items": [
       "Tùy chỉnh màn hình Trang chủ (Cài đặt > Trang chủ)",
       "5 giao diện: Sáng, Tối, Sepia, Sigma-9 và Hồ sơ mật (Premium)",
-      "Đọc bài viết từ 17 chi nhánh bằng tiếng Việt ngay trong ứng dụng",
+      "Đọc bài viết từ các trang chính thức trên khắp thế giới bằng tiếng Việt ngay trong ứng dụng",
       "Hướng dẫn cho người mới đọc"
     ],
     "tour_caption": "Giới thiệu 6.2.0: duyệt toàn bộ chi nhánh, giao diện Sigma-9 & Hồ sơ mật, tùy chỉnh Trang chủ và dịch trong ứng dụng.",
     "translation_caption": "Đọc bài viết từ các chi nhánh khác được dịch ngay trong trình đọc và chuyển về bản gốc bất cứ lúc nào.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "SCP Spotlight hằng ngày trên X",
-    "x_copy": "Theo dõi @SCPdocs để xem thẻ SCP Spotlight mỗi ngày từ 17 chi nhánh và cập nhật mới nhất.",
+    "x_copy": "Theo dõi @SCPdocs để xem thẻ SCP Spotlight mỗi ngày từ các trang chính thức trên khắp thế giới và cập nhật mới nhất.",
     "x_cta": "Theo dõi @SCPdocs trên X",
     "x_sub": "Thẻ SCP hằng ngày & cập nhật"
   },
@@ -265,14 +265,14 @@
     "whats_new_items": [
       "Atur layar Beranda sesuai keinginan (Pengaturan > Beranda)",
       "5 tema: Terang, Gelap, Sepia, Sigma-9, dan Berkas (Premium)",
-      "Baca artikel dari 17 cabang dalam bahasa Indonesia di aplikasi",
+      "Baca artikel dari situs resmi di seluruh dunia dalam bahasa Indonesia di aplikasi",
       "Tutorial untuk pembaca baru"
     ],
     "tour_caption": "Tur aplikasi 6.2.0: jelajah semua cabang, tema Sigma-9 & Berkas, Beranda kustom, dan terjemahan di aplikasi.",
     "translation_caption": "Baca artikel cabang lain yang diterjemahkan langsung di pembaca, atau kembali ke teks asli kapan saja.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "SCP Spotlight harian di X",
-    "x_copy": "Ikuti @SCPdocs untuk kartu SCP Spotlight harian dari 17 cabang dan info pembaruan aplikasi.",
+    "x_copy": "Ikuti @SCPdocs untuk kartu SCP Spotlight harian dari situs resmi di seluruh dunia dan info pembaruan aplikasi.",
     "x_cta": "Ikuti @SCPdocs di X",
     "x_sub": "Kartu harian & pembaruan"
   },
@@ -283,14 +283,14 @@
     "whats_new_items": [
       "ปรับแต่งหน้าแรกได้ (การตั้งค่า > หน้าแรก)",
       "ธีม 5 แบบ: สว่าง มืด ซีเปีย Sigma-9 และ แฟ้มลับ (Premium)",
-      "อ่านบทความจากทั้ง 17 สาขาเป็นภาษาไทยได้ในแอป",
+      "อ่านบทความจากเว็บไซต์ทางการทั่วโลกเป็นภาษาไทยได้ในแอป",
       "บทแนะนำสำหรับผู้อ่านใหม่"
     ],
     "tour_caption": "แนะนำแอป 6.2.0: เรียกดูทุกสาขา ธีม Sigma-9 และแฟ้มลับ ปรับแต่งหน้าแรก และแปลในแอป",
     "translation_caption": "อ่านบทความจากสาขาอื่นแบบแปลในตัวอ่านได้ทันที และสลับกลับไปดูต้นฉบับได้ทุกเมื่อ",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "SCP Spotlight ประจำวันบน X",
-    "x_copy": "ติดตาม @SCPdocs เพื่อรับการ์ดแนะนำ SCP ประจำวันจากทั้ง 17 สาขาและข่าวอัปเดตแอป",
+    "x_copy": "ติดตาม @SCPdocs เพื่อรับการ์ดแนะนำ SCP ประจำวันจากเว็บไซต์ทางการทั่วโลกและข่าวอัปเดตแอป",
     "x_cta": "ติดตาม @SCPdocs บน X",
     "x_sub": "การ์ดประจำวันและอัปเดต"
   },
@@ -301,14 +301,14 @@
     "whats_new_items": [
       "Ana Sayfa ekranını özelleştirin (Ayarlar > Ana Sayfa)",
       "5 tema: Açık, Koyu, Sepya, Sigma-9 ve Gizli Dosya (Premium)",
-      "17 şubedeki makaleleri uygulamada Türkçe okuyun",
+      "Dünyanın dört bir yanındaki resmi sitelerin makalelerini uygulamada Türkçe okuyun",
       "Yeni okurlar için bir eğitim"
     ],
     "tour_caption": "6.2.0 uygulama turu: tüm şubeler, Sigma-9 ve Gizli Dosya temaları, özel Ana Sayfa ve uygulama içi çeviri.",
     "translation_caption": "Diğer şubelerin makalelerini okuyucuda doğrudan çevrilmiş olarak okuyun, istediğinizde aslına dönün.",
     "x_kicker": "DAILY SCP SPOTLIGHT · X (@SCPdocs)",
     "x_title": "X'te günlük SCP Spotlight seçkileri",
-    "x_copy": "17 şubeden günlük SCP Spotlight kartları ve uygulama güncellemeleri için @SCPdocs hesabını takip edin.",
+    "x_copy": "Dünyanın dört bir yanındaki resmi sitelerden günlük SCP Spotlight kartları ve uygulama güncellemeleri için @SCPdocs hesabını takip edin.",
     "x_cta": "X'te @SCPdocs'u takip et",
     "x_sub": "Günlük kartlar ve güncellemeler"
   }

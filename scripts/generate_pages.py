@@ -596,8 +596,8 @@ def layout(
 INDEX_STRINGS: dict[str, dict[str, object]] = {
     "en": {
         "title": "SCP Docs — 24,000+ SCP Articles & Multi-Branch Reader for iPhone",
-        "description": "Search 24,000+ SCP articles, Tales, Canons, and GoIs in your browser, or read all 17 SCP branches in your own language in SCP Docs for iPhone and iPad.",
-        "lede": "SCP Docs is a <strong>native iOS reader</strong> for <strong>24,000+ SCP articles across 17 branches</strong>. Browse SCPs, Tales, Canons, and GoIs with clear tags, read other branches translated right in the app, customize your Home screen, and switch between 5 skins including Sigma-9 and Dossier.",
+        "description": "Search 24,000+ SCP articles, Tales, Canons, and GoIs in your browser, or read official SCP sites worldwide in your own language in SCP Docs for iPhone and iPad.",
+        "lede": "SCP Docs is a <strong>native iOS reader</strong> for <strong>24,000+ SCP reports from official sites worldwide</strong>. Browse SCPs, Tales, Canons, and GoIs with clear tags, read other branches translated right in the app, customize your Home screen, and switch between 5 skins including Sigma-9 and Dossier.",
         "hero_alt": "English SCP Docs 6.2.0 home screen with continue reading, recommended articles, archive routes, and search",
         "cta_main": "Get on the App Store",
         "cta_sub": "iPhone / iPad · iOS 17+",
@@ -620,7 +620,7 @@ INDEX_STRINGS: dict[str, dict[str, object]] = {
         "workspace_title": "Browse the archive, then keep your place",
         "workspace_p1": "The app is organized around Home, Library, Search, and Settings. Home acts as the archive entry point, with continue-reading, quick search presets, random discovery, and directory routes for SCP reports, Tales, Canons, Canon series, Groups of Interest, guides, and related collections.",
         "workspace_p2": "Library turns browsing into a personal shelf. History, read status, ratings, bookmarks, read-later items, scroll position, memos, folders, and resume-reading data stay tied to the articles you open, so your path through the archive remains visible on device. Articles reopen automatically at your last scroll position, and Read Later items are stored for offline reading automatically.",
-        "scope_title": "Seventeen branches, one archive workflow",
+        "scope_title": "Official sites worldwide, one archive workflow",
         "scope_p": "SCP Docs supports the English main SCP Foundation archive plus the Japanese, French, Russian, Korean, Spanish, Polish, Chinese, Thai, German, Italian, Portuguese, Vietnamese, Czech, Traditional Chinese, Turkish, and Indonesian branches. Switching branches changes Home, search, in-app lists, article destinations, and the app UI language. SCP International and translated archive entry points are listed where catalog data is available.",
         "scope_items": [
             ("Archive lists", "Start from branch-aware directories for SCP articles, Tales, Canons, Canon series, GoI, Joke SCPs, SCP-EX, collections, recent articles, and related routes."),
@@ -680,7 +680,7 @@ INDEX_STRINGS: dict[str, dict[str, object]] = {
         "workspace_title": "読む、探す、整理する、戻ってくる",
         "workspace_p1": "アプリはホーム、書庫、検索、設定を中心に構成されています。現在のホームは「続きから読む」、検索プリセット、ランダム発見、Stories / Tales / Canons / Series / GoI / ガイド類などへ進む整理されたディレクトリを備えます。",
         "workspace_p2": "閲覧履歴、読了状態、評価、ブックマーク、後で読む、スクロール位置、メモ、フォルダ、続きから読むデータを記事に結びつけて保存し、読んできた経路を端末内で見失いにくくします。記事は前回のスクロール位置から自動的に開き、「後で読む」に入れた記事は自動でオフライン保存されます。",
-        "scope_title": "17支部をひとつの読書フローに",
+        "scope_title": "世界中の公式サイトをひとつの読書フローに",
         "scope_p": "英語本家 SCP Foundation アーカイブと、日本・フランス・ロシア・韓国・スペイン・ポーランド・中国・タイ・ドイツ・イタリア・ポルトガル・ベトナム・チェコ・繁体字中国・トルコ・インドネシア支部に対応しています。支部を切り替えると、ホーム、検索、アプリ内リスト、記事リンク先、アプリUI言語が切り替わります。データがある範囲で SCP International や翻訳アーカイブの入口も整理します。",
         "scope_items": [
             ("書庫リスト", "SCP記事、Tales、Canons、Canonシリーズ、GoI、Joke SCP、SCP-EX、コレクション、新着記事、関連ディレクトリ。"),
@@ -740,7 +740,7 @@ INDEX_STRINGS: dict[str, dict[str, object]] = {
         "workspace_title": "Lire, chercher, organiser, reprendre",
         "workspace_p1": "L'app s'organise autour d'Accueil, Bibliothèque, Recherche et Réglages. L'accueil met en avant la reprise de lecture, les préréglages de recherche, la découverte aléatoire et des itinéraires plus clairs vers Stories, Tales, Canons, Series, GoI, guides et collections associées.",
         "workspace_p2": "Historique, état lu/non lu, notes, favoris, éléments à lire plus tard, position de défilement, mémos, dossiers et reprise de lecture restent liés aux articles ouverts, pour garder votre parcours visible sur l'appareil. Les articles se rouvrent automatiquement à votre dernière position de défilement, et les éléments « À lire plus tard » sont stockés automatiquement hors ligne.",
-        "scope_title": "Dix-sept branches, un même flux de lecture",
+        "scope_title": "Les sites officiels du monde entier, un même flux de lecture",
         "scope_p": "SCP Docs prend en charge l'archive principale anglaise de la SCP Foundation ainsi que les branches japonaise, française, russe, coréenne, espagnole, polonaise, chinoise, thaïlandaise, allemande, italienne, portugaise, vietnamienne, tchèque, chinoise traditionnelle, turque et indonésienne. Changer de branche modifie l'accueil, la recherche, les listes intégrées, les destinations d'articles et la langue de l'interface. SCP International et les archives traduites sont listés lorsque les données existent.",
         "scope_items": [
             ("Listes d'archives", "SCP, Tales, Canons, séries Canon, GoI, Joke SCP, SCP-EX, collections, articles récents et répertoires associés."),
@@ -800,7 +800,7 @@ INDEX_STRINGS: dict[str, dict[str, object]] = {
         "workspace_title": "Читайте, ищите, организуйте, возвращайтесь",
         "workspace_p1": "Приложение построено вокруг Главной, Библиотеки, Поиска и Настроек. Главная служит входом в архив: продолжение чтения, пресеты поиска, случайное открытие и маршруты каталога для отчётов SCP, Tales, Canons, серий Canon, Групп Интереса, руководств и связанных коллекций.",
         "workspace_p2": "Библиотека превращает просмотр в личную полку. История, статус чтения, оценки, закладки, «прочитать позже», позиция прокрутки, заметки, папки и данные продолжения чтения остаются привязанными к открытым статьям, поэтому ваш путь по архиву виден на устройстве. Статьи автоматически открываются на последней позиции прокрутки, а материалы «прочитать позже» автоматически сохраняются для чтения офлайн.",
-        "scope_title": "Семнадцать филиалов — один рабочий процесс",
+        "scope_title": "Официальные сайты со всего мира — один рабочий процесс",
         "scope_p": "SCP Docs поддерживает основной английский архив SCP Foundation, а также японский, французский, русский, корейский, испанский, польский, китайский, тайский, немецкий, итальянский, португальский, вьетнамский, чешский, традиционный китайский, турецкий и индонезийский филиалы. Смена филиала меняет Главную, поиск, списки, переходы к статьям и язык интерфейса. SCP International и переведённые архивы перечислены там, где есть данные.",
         "scope_items": [
             ("Списки архива", "Начинайте с каталогов филиала: статьи SCP, Tales, Canons, серии Canon, GoI, Joke SCP, SCP-EX, коллекции, недавние статьи и связанные маршруты."),
@@ -860,7 +860,7 @@ INDEX_STRINGS: dict[str, dict[str, object]] = {
         "workspace_title": "읽고, 찾고, 정리하고, 다시 돌아오기",
         "workspace_p1": "앱은 홈, 라이브러리, 검색, 설정을 중심으로 구성됩니다. 홈은 아카이브 진입점 역할을 하며 이어 읽기, 빠른 검색 프리셋, 랜덤 발견, 그리고 SCP 보고서, Tales, Canons, Canon 시리즈, GoI, 가이드, 관련 컬렉션으로 이어지는 디렉터리 경로를 제공합니다.",
         "workspace_p2": "라이브러리는 탐색을 개인 서가로 바꿉니다. 기록, 읽음 상태, 평점, 북마크, 나중에 읽기, 스크롤 위치, 메모, 폴더, 이어 읽기 데이터가 열어 본 글에 연결되어 남아, 아카이브를 지나온 경로가 기기 안에서 보입니다. 글은 마지막 스크롤 위치에서 자동으로 다시 열리고, '나중에 읽기'에 담은 글은 자동으로 오프라인 저장됩니다.",
-        "scope_title": "17개 지부, 하나의 아카이브 흐름",
+        "scope_title": "전 세계 공식 사이트, 하나의 아카이브 흐름",
         "scope_p": "SCP Docs는 영어 본가 SCP Foundation 아카이브와 일본어, 프랑스어, 러시아어, 한국어, 스페인어, 폴란드어, 중국어, 태국어, 독일어, 이탈리아어, 포르투갈어, 베트남어, 체코어, 번체 중국어, 터키어, 인도네시아어 지부를 지원합니다. 지부를 바꾸면 홈, 검색, 앱 내 목록, 글 링크 대상, 앱 UI 언어가 함께 바뀝니다. 데이터가 있는 범위에서 SCP International과 번역 아카이브 진입점도 정리됩니다.",
         "scope_items": [
             ("아카이브 목록", "SCP 글, Tales, Canons, Canon 시리즈, GoI, Joke SCP, SCP-EX, 컬렉션, 최근 글, 관련 경로의 지부별 디렉터리에서 시작합니다."),
@@ -920,7 +920,7 @@ INDEX_STRINGS: dict[str, dict[str, object]] = {
         "workspace_title": "Explora el archivo y conserva tu lugar",
         "workspace_p1": "La app se organiza en Inicio, Biblioteca, Búsqueda y Ajustes. Inicio funciona como puerta de entrada al archivo: continuar leyendo, preajustes de búsqueda, descubrimiento aleatorio y rutas de directorio hacia informes SCP, Tales, Canons, series Canon, Grupos de Interés, guías y colecciones relacionadas.",
         "workspace_p2": "La Biblioteca convierte la navegación en una estantería personal. Historial, estado de lectura, valoraciones, marcadores, leer más tarde, posición de desplazamiento, notas, carpetas y datos de reanudación quedan ligados a los artículos que abres, de modo que tu recorrido por el archivo sigue visible en el dispositivo. Los artículos se reabren automáticamente en tu última posición de desplazamiento, y los artículos de «Leer más tarde» se guardan automáticamente para leer sin conexión.",
-        "scope_title": "Diecisiete ramas, un mismo flujo de archivo",
+        "scope_title": "Sitios oficiales de todo el mundo, un mismo flujo de archivo",
         "scope_p": "SCP Docs es compatible con el archivo principal en inglés de la SCP Foundation y con las ramas japonesa, francesa, rusa, coreana, española, polaca, china, tailandesa, alemana, italiana, portuguesa, vietnamita, checa, china tradicional, turca e indonesia. Al cambiar de rama cambian el Inicio, la búsqueda, las listas integradas, los destinos de los artículos y el idioma de la interfaz. SCP International y los archivos traducidos se listan donde existen datos.",
         "scope_items": [
             ("Listas de archivo", "Empieza por los directorios de cada rama: artículos SCP, Tales, Canons, series Canon, GoI, Joke SCP, SCP-EX, colecciones, artículos recientes y rutas relacionadas."),
@@ -980,7 +980,7 @@ INDEX_STRINGS: dict[str, dict[str, object]] = {
         "workspace_title": "Przeglądaj archiwum i zachowuj swoje miejsce",
         "workspace_p1": "Aplikacja opiera się na ekranach Start, Biblioteka, Wyszukiwanie i Ustawienia. Start jest wejściem do archiwum: pozwala kontynuować czytanie, korzystać z szybkich wyszukiwań, losowo odkrywać treści i otwierać katalogi raportów SCP, Opowieści, Kanonów, serii kanonów, Grup Interesów, poradników i powiązanych zbiorów.",
         "workspace_p2": "Biblioteka zmienia przeglądanie w osobistą półkę. Historia, stan przeczytania, oceny, zakładki, lista do przeczytania, pozycja przewijania, notatki, foldery i dane kontynuacji pozostają powiązane z otwieranymi artykułami. Artykuły otwierają się automatycznie w ostatnim miejscu, a pozycje z listy „Do przeczytania” są automatycznie zapisywane do czytania offline.",
-        "scope_title": "Siedemnaście oddziałów, jeden sposób pracy z archiwum",
+        "scope_title": "Oficjalne strony z całego świata, jeden sposób pracy z archiwum",
         "scope_p": "SCP Docs obsługuje główne angielskie archiwum SCP Foundation oraz oddziały japoński, francuski, rosyjski, koreański, hiszpański, polski, chiński, tajski, niemiecki, włoski, portugalski, wietnamski, czeski, tradycyjnego języka chińskiego, turecki i indonezyjski. Zmiana oddziału przełącza ekran Start, wyszukiwanie, listy, docelowe strony artykułów i język interfejsu. SCP International i archiwa tłumaczeń są dostępne tam, gdzie istnieją dane.",
         "scope_items": [
             ("Listy archiwum", "Zacznij od katalogów właściwych dla oddziału: artykułów SCP, Opowieści, Kanonów, serii kanonów, GoI, Joke SCP, SCP-EX, kolekcji, nowych artykułów i powiązanych tras."),

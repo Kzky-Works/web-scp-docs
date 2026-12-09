@@ -40,7 +40,7 @@ def build_links_app_showcase(lang: str, *, placement: str) -> str:
           <img src="assets/images/reader-en.png" alt="SCP Docs Reader screen" loading="lazy" />
         </div>
         <h3 class="links-app-title">Got the breakdown? Read the full file in SCP Docs.</h3>
-        <p class="links-app-desc">Clean reading across all 17 branches, with clear tags and search.</p>
+        <p class="links-app-desc">Clean reading across official SCP sites worldwide, with clear tags and search.</p>
         <a class="links-app-btn" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">View on App Store ↗</a>
       </section>"""
 
