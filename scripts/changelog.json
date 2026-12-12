@@ -1,0 +1,238 @@
+{
+  "_readme": "App Store の「このバージョンの最新情報」と同じ文面を、公開された日（JST）に1件ずつ先頭へ足す。date が null の版はページに出ない（公開前の準備用）。ルールは AGENTS.md「更新履歴」。",
+  "versions": [
+    {
+      "version": "6.2.1",
+      "date": null,
+      "notes": {
+        "en": [
+          "Share articles from Safari and other apps to open them in the app",
+          "3-Question Pick on the Search tab",
+          "A redesigned Premium screen, and a 2-week free trial on the yearly plan",
+          "Tip bubbles that show how features work",
+          "Various bug fixes"
+        ],
+        "ja": [
+          "Safari などのアプリから記事を共有して、このアプリで開けるようになりました",
+          "検索タブに「おすすめ診断」を追加しました",
+          "プレミアムの画面を新しくし、年額プランに2週間の無料体験を付けました",
+          "機能の使い方を吹き出しでお知らせするようにしました",
+          "そのほか、バグを修正しました"
+        ],
+        "fr": [
+          "Partagez des articles depuis Safari et d’autres apps pour les ouvrir dans cette app",
+          "Choix en 3 questions dans l’onglet Recherche",
+          "Nouvel écran Premium et 2 semaines d’essai gratuit pour l’abonnement annuel",
+          "Des infobulles expliquent comment utiliser les fonctionnalités",
+          "Corrections de bugs"
+        ],
+        "ru": [
+          "Делитесь статьями из Safari и других приложений, чтобы открывать их в этом приложении",
+          "Подбор за 3 вопроса на вкладке «Поиск»",
+          "Новый экран Premium и 2 недели бесплатного пробного периода в годовом плане",
+          "Всплывающие подсказки показывают, как пользоваться функциями",
+          "Исправления ошибок"
+        ],
+        "ko": [
+          "Safari 등 다른 앱에서 글을 공유해 이 앱에서 열 수 있습니다",
+          "검색 탭에 3문항 추천을 추가했습니다",
+          "프리미엄 화면을 새로 만들고, 연간 플랜에 2주 무료 체험을 추가했습니다",
+          "기능 사용법을 말풍선으로 알려 드립니다",
+          "그 밖에 버그를 고쳤습니다"
+        ],
+        "es": [
+          "Comparte artículos desde Safari y otras apps para abrirlos en esta app",
+          "Elección en 3 preguntas en la pestaña Buscar",
+          "Nueva pantalla de Premium y 2 semanas de prueba gratuita en el plan anual",
+          "Burbujas con consejos que muestran cómo usar las funciones",
+          "Correcciones de errores"
+        ],
+        "pl": [
+          "Udostępniaj artykuły z Safari i innych aplikacji, aby otwierać je w tej aplikacji",
+          "Wybór w 3 pytaniach na karcie Szukaj",
+          "Nowy ekran Premium i 2 tygodnie bezpłatnego okresu próbnego w planie rocznym",
+          "Wskazówki w dymkach pokazują, jak działają funkcje",
+          "Poprawki błędów"
+        ],
+        "cs": [
+          "Články ze Safari a dalších aplikací můžete sdílet a otevřít v této aplikaci",
+          "Výběr ve 3 otázkách na kartě Vyhledávání",
+          "Nová obrazovka Premium a 2týdenní zkušební období zdarma u ročního předplatného",
+          "Tipy v bublinách ukážou, jak funkce používat",
+          "Opravy chyb"
+        ],
+        "de": [
+          "Artikel aus Safari und anderen Apps per Teilen direkt in der App öffnen",
+          "Auswahl in 3 Fragen im Tab „Suche“",
+          "Neu gestalteter Premium-Bildschirm und 2-wöchiger kostenloser Testzeitraum für das Jahresabo",
+          "Hinweise in Sprechblasen erklären, wie die Funktionen genutzt werden",
+          "Allgemeine Fehlerbehebungen"
+        ],
+        "it": [
+          "Condividi articoli da Safari e da altre app per aprirli in questa app",
+          "Scelta in 3 domande nella scheda Cerca",
+          "Nuova schermata Premium e 2 settimane di prova gratuita con il piano annuale",
+          "Suggerimenti a fumetto che mostrano come usare le funzioni",
+          "Correzioni di bug"
+        ],
+        "pt-BR": [
+          "Compartilhe artigos do Safari e de outros apps para abri-los neste app",
+          "Escolha em 3 perguntas na aba Buscar",
+          "Nova tela do Premium e 2 semanas de teste grátis no plano anual",
+          "Dicas em balões que mostram como usar os recursos",
+          "Correções de bugs"
+        ],
+        "th": [
+          "แชร์บทความจาก Safari และแอปอื่นมาเปิดในแอปได้",
+          "เพิ่ม “แนะนำด้วย 3 คำถาม” ในแท็บค้นหา",
+          "หน้าจอ Premium ใหม่ และทดลองใช้ฟรี 2 สัปดาห์สำหรับแผนรายปี",
+          "กรอบคำแนะนำที่บอกวิธีใช้ฟีเจอร์ต่าง ๆ",
+          "แก้ไขข้อบกพร่องต่าง ๆ"
+        ],
+        "vi": [
+          "Chia sẻ bài viết từ Safari và các ứng dụng khác để mở trong ứng dụng này",
+          "Gợi ý qua 3 câu hỏi ở thẻ Tìm kiếm",
+          "Màn hình Premium mới và 2 tuần dùng thử miễn phí cho gói năm",
+          "Bong bóng gợi ý cách dùng các tính năng",
+          "Sửa một số lỗi"
+        ],
+        "zh-Hans": [
+          "可从 Safari 等应用分享文章，直接在本应用中打开",
+          "搜索标签页新增“3问推荐”",
+          "全新高级版页面，年度方案可免费试用 2 周",
+          "用气泡提示介绍各项功能的用法",
+          "修复了若干错误"
+        ],
+        "zh-Hant": [
+          "可從 Safari 等 App 分享文章，直接在本 App 中開啟",
+          "搜尋分頁新增「3問推薦」",
+          "全新高階版畫面，年度方案可免費試用 2 週",
+          "以氣泡提示說明各項功能的用法",
+          "修正了若干錯誤"
+        ],
+        "tr": [
+          "Safari ve diğer uygulamalardaki makaleleri paylaşarak bu uygulamada açın",
+          "Ara sekmesinde 3 soruda öneri",
+          "Yenilenen Premium ekranı ve yıllık planda 2 hafta ücretsiz deneme",
+          "Özelliklerin nasıl kullanılacağını gösteren ipucu balonları",
+          "Hata düzeltmeleri"
+        ],
+        "id": [
+          "Bagikan artikel dari Safari dan aplikasi lain untuk membukanya di aplikasi ini",
+          "Pilihan 3 pertanyaan di tab Cari",
+          "Layar Premium baru dan uji coba gratis 2 minggu untuk paket tahunan",
+          "Balon tip yang menunjukkan cara menggunakan fitur",
+          "Berbagai perbaikan bug"
+        ]
+      }
+    },
+    {
+      "version": "6.2.0",
+      "date": "2026-12-08",
+      "notes": {
+        "en": [
+          "Customize your Home screen (Settings > Home)",
+          "Two new skins",
+          "A tutorial for first-time readers",
+          "Other bug fixes and display improvements"
+        ],
+        "ja": [
+          "ホーム画面のカスタマイズ機能を搭載しました（設定 > ホーム）",
+          "スキンを2種類追加しました",
+          "はじめての方向けのチュートリアルを追加しました",
+          "そのほか、バグや表示の不具合を修正しました"
+        ],
+        "fr": [
+          "Personnalisez l’écran d’accueil (Réglages > Accueil)",
+          "Deux nouveaux thèmes",
+          "Un tutoriel pour les nouveaux lecteurs",
+          "Autres corrections de bugs et d’affichage"
+        ],
+        "ru": [
+          "Настройка главного экрана (Настройки > Главная)",
+          "Две новые темы",
+          "Обучение для новых читателей",
+          "Другие исправления ошибок и отображения"
+        ],
+        "ko": [
+          "홈 화면을 원하는 대로 바꿀 수 있습니다(설정 > 홈)",
+          "스킨 2종을 추가했습니다",
+          "처음 쓰는 분을 위한 튜토리얼을 추가했습니다",
+          "그 밖에 버그와 표시 문제를 고쳤습니다"
+        ],
+        "es": [
+          "Personaliza la pantalla de Inicio (Ajustes > Inicio)",
+          "Dos temas nuevos",
+          "Un tutorial para quienes empiezan",
+          "Otras correcciones de errores y mejoras de visualización"
+        ],
+        "pl": [
+          "Dostosuj ekran główny (Ustawienia > Ekran główny)",
+          "Dwa nowe motywy",
+          "Samouczek dla nowych czytelników",
+          "Inne poprawki błędów i wyświetlania"
+        ],
+        "cs": [
+          "Úprava obrazovky Domů (Nastavení > Domů)",
+          "Dva nové vzhledy",
+          "Průvodce pro nové čtenáře",
+          "Další opravy chyb a zobrazení"
+        ],
+        "de": [
+          "Startseite anpassen (Einstellungen > Start)",
+          "Zwei neue Designs",
+          "Eine Einführung für neue Leser",
+          "Weitere Fehlerbehebungen und Verbesserungen der Darstellung"
+        ],
+        "it": [
+          "Personalizza la schermata Home (Impostazioni > Home)",
+          "Due nuovi temi",
+          "Un tutorial per chi inizia",
+          "Altre correzioni di bug e miglioramenti della visualizzazione"
+        ],
+        "pt-BR": [
+          "Personalize a tela de Início (Ajustes > Início)",
+          "Dois temas novos",
+          "Um tutorial para quem está começando",
+          "Outras correções de bugs e melhorias de exibição"
+        ],
+        "th": [
+          "ปรับแต่งหน้าแรกได้ (การตั้งค่า > หน้าแรก)",
+          "ธีมใหม่ 2 แบบ",
+          "บทแนะนำสำหรับผู้อ่านใหม่",
+          "แก้ไขข้อบกพร่องและการแสดงผลอื่น ๆ"
+        ],
+        "vi": [
+          "Tùy chỉnh màn hình Trang chủ (Cài đặt > Trang chủ)",
+          "Hai giao diện mới",
+          "Hướng dẫn cho người mới đọc",
+          "Sửa các lỗi và lỗi hiển thị khác"
+        ],
+        "zh-Hans": [
+          "可以自定义首页（设置 > 首页）",
+          "新增 2 种主题",
+          "新增面向新读者的教程",
+          "其他错误修复与显示改进"
+        ],
+        "zh-Hant": [
+          "可以自訂首頁（設定 > 首頁）",
+          "新增 2 種主題",
+          "新增給初次使用者的教學",
+          "其他錯誤修正與顯示改進"
+        ],
+        "tr": [
+          "Ana Sayfa ekranını özelleştirin (Ayarlar > Ana Sayfa)",
+          "İki yeni tema",
+          "Yeni okurlar için bir eğitim",
+          "Diğer hata ve görünüm düzeltmeleri"
+        ],
+        "id": [
+          "Atur layar Beranda sesuai keinginan (Pengaturan > Beranda)",
+          "Dua tema baru",
+          "Tutorial untuk pembaca baru",
+          "Perbaikan bug dan tampilan lainnya"
+        ]
+      }
+    }
+  ]
+}

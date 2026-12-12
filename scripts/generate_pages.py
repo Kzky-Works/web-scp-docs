@@ -235,7 +235,7 @@ ADDED_LOCALIZED_PAGES = {"index", "privacy", "support"}
 
 
 def page_available(page: str, lang_code: str) -> bool:
-    if page == "reading":
+    if page in {"reading", "changelog"}:
         return True
     if page in {"discover", "recommend", "links"}:
         return lang_code in {"en", "ja"}
@@ -396,11 +396,19 @@ def footer(active_lang: str, page_title: str) -> str:
           <a href="privacy-ja.html">プライバシー</a>
           <a href="terms-ja.html">利用規約</a>
           <a href="rating-safety-ja.html">安全方針</a>
+          <a href="changelog-ja.html">更新履歴</a>
         </div>"""
+    from changelog_page import CHANGELOG_TEXT
+
+    changelog_link = (
+        ""
+        if active_lang == "ja"
+        else f'<br /><a href="{page_file("changelog", active_lang)}">{CHANGELOG_TEXT[active_lang][0]}</a>'
+    )
     return f"""    <footer class="site-footer">
       <div class="site-footer-inner">
         <div>
-          <strong>SCP Docs</strong> — {page_title}{legal_links}
+          <strong>SCP Docs</strong> — {page_title}{legal_links}{changelog_link}
         </div>
         <div>
           {lang.footer_contact}: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><br />
@@ -3670,6 +3678,22 @@ def build_links_page(lang: str) -> str:
     )
 
 
+def build_changelog_page(lang: str) -> str:
+    from changelog_page import CHANGELOG_TEXT, changelog_body
+
+    title, lede = CHANGELOG_TEXT[lang]
+    return layout(
+        "changelog",
+        lang,
+        title=f"{title} — SCP Docs",
+        description=lede,
+        brand_line=title,
+        h1="SCP Docs",
+        page_title=title,
+        body=changelog_body(lang, APP_STORE_URL),
+    )
+
+
 def write_pages() -> None:
     import sys
     preserved = {
@@ -3708,6 +3732,10 @@ def write_pages() -> None:
 
         (ROOT / page_file("reading", lang)).write_text(
             build_reading_page(lang), encoding="utf-8"
+        )
+
+        (ROOT / page_file("changelog", lang)).write_text(
+            build_changelog_page(lang), encoding="utf-8"
         )
 
         if lang in FULL_PAGE_LANGS:

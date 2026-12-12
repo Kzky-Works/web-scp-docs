@@ -26,6 +26,7 @@ SITEMAP_PAGES = (
     "privacy",
     "terms",
     "rating-safety",
+    "changelog",
 )
 
 
