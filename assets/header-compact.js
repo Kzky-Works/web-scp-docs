@@ -157,12 +157,13 @@
     let compact = false;
 
     function update() {
-      if (!mq.matches) {
+      if (!mq.matches && drawer) drawer.syncViewport();
+      // v3 header: large at the top, shrinks on scroll at every width.
+      if (!mq.matches && !header.classList.contains("header-v3")) {
         if (compact) {
           compact = false;
           header.classList.remove("is-compact");
         }
-        if (drawer) drawer.syncViewport();
         return;
       }
       if (langMenu && langMenu.open) return;

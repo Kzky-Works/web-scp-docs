@@ -21,7 +21,7 @@ class BrandHeaderTests(unittest.TestCase):
                 self.assertIn('class="site-brand"', html)
                 self.assertIn('src="assets/images/app-icon-6.0.0.png"', html)
                 self.assertIn('<strong>SCP</strong><span>docs</span>', html)
-                self.assertIn('READER / CATALOG', html)
+                self.assertIn('class="site-brand-tagline"', html)
 
     def test_web_icon_matches_the_current_app_icon_canon(self):
         data = (ROOT / "assets" / "images" / "app-icon-6.0.0.png").read_bytes()

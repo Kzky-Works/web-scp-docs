@@ -317,10 +317,11 @@ def nav(page: str, active_lang: str) -> str:
         rows = [
             f'            <a href="index-ja.html"{index_current}>ホーム</a>',
             f'            <a href="discover-ja.html"{discover_current}>記事を探す</a>',
-            f'            <a href="recommend-ja.html"{recommend_current}>3問診断</a>',
+            f'            <a href="recommend-ja.html"{recommend_current}>おすすめ診断</a>',
             f'            <a href="reading-ja.html"{reading_current}>テーマで読む</a>',
-            f'            <a href="links-ja.html"{links_current}>リンク集</a>',
-            f'            <a href="features-ja.html"{features_current}>アプリの機能</a>',
+            '            <a href="discover-ja.html?sort=newest">新着</a>',
+            f'            <a href="links-ja.html"{links_current}>解説リンク集</a>',
+            f'            <a href="features-ja.html"{features_current}>アプリ</a>',
             f'            <a href="support-ja.html"{support_current}>サポート</a>',
         ]
         rows.append(
@@ -350,9 +351,11 @@ def nav(page: str, active_lang: str) -> str:
 
 
 def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
+    from home_v3 import header_tagline
+
     lang = LANGS[active_lang]
     home = page_file("index", active_lang)
-    mobile_cta_label = "アプリを入手" if active_lang == "ja" else ("Get the app" if active_lang == "en" else "App Store")
+    mobile_cta_label = "アプリ" if active_lang == "ja" else ("Get the app" if active_lang == "en" else "App Store")
     hidden_h1 = (
         f'\n          <h1 class="visually-hidden">{title}</h1>'
         if page not in {"index", "features", "support", "discover", "reading", "recommend", "links"}
@@ -360,10 +363,10 @@ def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
     )
     brand = f"""        <div class="site-brand-block">
           <a class="site-brand" href="{home}" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="48" height="48" />
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
             <span class="site-brand-copy">
               <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">READER / CATALOG</span>
+              <span class="site-brand-tagline">{header_tagline(active_lang)}</span>
             </span>
           </a>
           <a class="mobile-store-cta" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">{mobile_cta_label}</a>{hidden_h1}
@@ -374,7 +377,7 @@ def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
 {linked_versions(page, active_lang)}
             </div>
           </details>"""
-    return f"""    <header class="terminal-header">
+    return f"""    <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
 {brand}
         <div class="terminal-header-actions">
@@ -510,7 +513,10 @@ def layout(
 
     lang = LANGS[lang_code]
     favicon = "assets/images/app-icon-6.0.0.png"
-    use_sidebar = lang_code in SIDEBAR_LOCALES and page in SIDEBAR_PAGES
+    from home_v3 import HOME_V3_LANGS
+
+    use_ads = lang_code in SIDEBAR_LOCALES and page in SIDEBAR_PAGES
+    use_sidebar = use_ads and not (page == "index" and lang_code in HOME_V3_LANGS)
     page_script_tag = f'\n  <script src="{script}" defer></script>' if script else ""
     explainer_script_tag = (
         '\n  <script src="assets/explainer-links.js" defer></script>'
@@ -526,7 +532,7 @@ def layout(
     ads_head_tags = (
         f'\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'
         '\n  <script src="assets/ads.js" defer></script>'
-        if use_sidebar
+        if use_ads
         else ""
     )
     image_url = screenshot_url(lang_code, "home")
@@ -3857,6 +3863,10 @@ def write_pages() -> None:
 from released_product_copy import install as install_released_product_copy
 
 install_released_product_copy(globals())
+
+from home_v3 import install as install_home_v3
+
+install_home_v3(globals())
 
 if __name__ == "__main__":
     write_pages()

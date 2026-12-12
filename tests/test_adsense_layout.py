@@ -9,6 +9,9 @@ MID_SLOT = "6344402014"
 BOTTOM_SLOT = "8233692049"
 
 
+HOME_V3_PAGES = {"index-ja.html"}
+
+
 class AdSenseLayoutTests(unittest.TestCase):
     def test_ads_txt_matches_publisher_id(self) -> None:
         ads_txt = (ROOT / "ads.txt").read_text(encoding="utf-8").strip()
@@ -30,10 +33,16 @@ class AdSenseLayoutTests(unittest.TestCase):
         for page in pages:
             html = page.read_text(encoding="utf-8")
             with self.subTest(page=page.name):
+                self.assertIn('href="https://x.com/SCPdocs"', html)
+                self.assertIn(f'client={ADSENSE_CLIENT}', html)
+                self.assertIn('<script src="assets/ads.js" defer></script>', html)
+                if page.name in HOME_V3_PAGES:
+                    # Home v3 (2026-12-12): one column, ads in content only.
+                    self.assertNotIn('class="site-sidebar"', html)
+                    continue
                 self.assertIn('class="layout-wide has-sidebar"', html)
                 self.assertIn('class="site-shell"', html)
                 self.assertIn('class="site-sidebar"', html)
-                self.assertIn('href="https://x.com/SCPdocs"', html)
                 self.assertIn(f'client={ADSENSE_CLIENT}', html)
                 self.assertIn(f'data-ad-slot="{SIDEBAR_SLOT}"', html)
                 self.assertIn('<script src="assets/ads.js" defer></script>', html)

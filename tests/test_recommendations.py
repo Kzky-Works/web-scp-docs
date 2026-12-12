@@ -77,10 +77,10 @@ class RecommendationListTests(unittest.TestCase):
         self.assertNotIn('id="reading-theme-list"', discover)
         self.assertIn('class="home-route-entry" href="reading-ja.html"', discover)
         self.assertLess(discover.index('href="reading-ja.html"'), discover.index('class="discovery-console search-console"'))
-        self.assertIn('class="home-route-entry" href="reading-ja.html"', home)
+        self.assertIn('class="v3-tool" href="reading-ja.html"', home)
 
     def test_detailed_search_and_theme_reading_have_equal_weight(self):
-        for filename in ["index-ja.html", "discover-ja.html"]:
+        for filename in ["discover-ja.html"]:
             with self.subTest(filename=filename):
                 html = (ROOT / filename).read_text(encoding="utf-8")
                 self.assertEqual(html.count('class="home-route-entry"'), 2)

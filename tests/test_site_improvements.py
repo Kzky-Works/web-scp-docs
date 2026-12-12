@@ -15,8 +15,8 @@ class SiteImprovementsTests(unittest.TestCase):
 
     def test_a2_mobile_store_cta_present_outside_nav(self) -> None:
         for name, label in [
-            ("index-ja.html", "アプリを入手"),
-            ("links-ja.html", "アプリを入手"),
+            ("index-ja.html", "アプリ"),
+            ("links-ja.html", "アプリ"),
             ("index.html", "Get the app"),
             ("links.html", "Get the app"),
             ("index-de.html", "App Store"),
@@ -41,6 +41,8 @@ class SiteImprovementsTests(unittest.TestCase):
         self.assertEqual(len(index_pages), 17)
         self.assertEqual(len(links_pages), 2)
         for path in [*index_pages, *links_pages]:
+            if path.name == "index-ja.html":
+                continue  # Home v3 (2026-12-12) shows recent updates instead of the notice bar.
             html = path.read_text(encoding="utf-8")
             with self.subTest(page=path.name):
                 self.assertIn('class="release-notice-bar"', html)

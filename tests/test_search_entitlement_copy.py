@@ -13,6 +13,8 @@ class SearchEntitlementCopyTests(unittest.TestCase):
         self.assertEqual(set(COPY), set(generate_pages.LANGS))
         for code, values in COPY.items():
             for kind in ("index", "support"):
+                if kind == "index" and code == "ja":
+                    continue  # Home v3: plan details live on features-ja.html / support-ja.html.
                 page = ROOT / generate_pages.page_file(kind, code)
                 html = page.read_text()
                 with self.subTest(locale=code, kind=kind):
@@ -20,7 +22,7 @@ class SearchEntitlementCopyTests(unittest.TestCase):
                     self.assertIn(values[2].replace("&", "&amp;"), html)
 
     def test_japanese_pages_state_the_released_boundary(self):
-        for filename in ("index-ja.html", "features-ja.html", "support-ja.html"):
+        for filename in ("features-ja.html", "support-ja.html"):
             html = (ROOT / filename).read_text()
             with self.subTest(page=filename):
                 self.assertIn("お気に入りは20件、後で読むは100件", html)
