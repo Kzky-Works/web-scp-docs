@@ -13,6 +13,10 @@ scpdocs.link の原本。`main` へ push すると GitHub Pages に公開され�
 - 同じ日にトップ・機能紹介などの「最新バージョン」表記もそのバージョンへ更新する。
 - `tests/test_changelog.py` が全言語・日付順・未公開版の非表示を確認する。
 
+## 共有リンク（必須）
+- SCP Spotlight などの投稿リンクは `https://go.scpdocs.link/?id=<記事URLのSHA-256先頭24桁>`（作り方は従来どおり）。元の記事 URL は原文の URL を推奨（翻訳版の URL も別名で同じ記事に届く）。
+- 行き先は「読む言語の版 → 原文 → 英語訳」（オーナー判断 2026-12-12）。`open/router.js`・`scpdocs-link-bridge/bridge.js`・アプリ `SharedArticleLink.destination` の3か所で同じ順。1か所だけ変えない。変えたら `node --test tests/router_smoke_test.cjs` を通す。
+
 ## 文面のきまり
 - 公式サイト（SCP財団各支部の Wiki）を悪く言わない。本文・著者・ライセンスは公式サイトが正本と書く。
 - 記事数の言い方は「世界中の公式サイトの24,000本以上のSCP報告書」。「17支部」とは書かない（17はUIとサイトの言語数）。
