@@ -2,6 +2,131 @@
   "_readme": "App Store の「このバージョンの最新情報」と同じ文面を、公開された日（JST）に1件ずつ先頭へ足す。date が null の版はページに出ない（公開前の準備用）。ルールは AGENTS.md「更新履歴」。",
   "versions": [
     {
+      "version": "6.3.0",
+      "date": null,
+      "notes": {
+        "en": [
+          "Two new Premium skins: Observation Glass (iOS 26+) and Cognito Filter",
+          "Preview Premium skins before you choose",
+          "A new paper texture for the Dossier skin",
+          "Long-press a tag to see what it means",
+          "Other bug fixes"
+        ],
+        "ja": [
+          "Premiumのスキンに「観測窓」（iOS 26以降）と「認識フィルタ」を追加しました",
+          "Premiumのスキンを、選ぶ前にお試し表示できるようになりました",
+          "「機密書類」スキンの紙の質感を新しくしました",
+          "タグを長押しすると、そのタグの意味を確認できます",
+          "そのほか、バグを修正しました"
+        ],
+        "fr": [
+          "Deux nouveaux thèmes Premium : Hublot (iOS 26+) et Filtre cognitif",
+          "Aperçu des thèmes Premium avant de choisir",
+          "Nouvelle texture de papier pour le thème Dossier secret",
+          "Appui long sur un tag pour voir sa signification",
+          "Autres corrections de bugs"
+        ],
+        "ru": [
+          "Две новые темы Premium: «Смотровое окно» (iOS 26+) и «Когнитивный фильтр»",
+          "Темы Premium можно примерить до выбора",
+          "Новая фактура бумаги в теме «Досье»",
+          "Удерживайте тег, чтобы узнать, что он значит",
+          "Другие исправления ошибок"
+        ],
+        "ko": [
+          "Premium 스킨 「관측창」(iOS 26 이상)과 「인지 필터」를 추가했습니다",
+          "Premium 스킨을 고르기 전에 미리 볼 수 있습니다",
+          "「기밀 문서」 스킨의 종이 질감을 새로 만들었습니다",
+          "태그를 길게 누르면 태그의 뜻을 볼 수 있습니다",
+          "그 밖의 버그를 수정했습니다"
+        ],
+        "es": [
+          "Dos nuevos temas Premium: Cristal (iOS 26+) y Filtro cognitivo",
+          "Prueba los temas Premium antes de elegir",
+          "Nueva textura de papel para el tema Expediente",
+          "Mantén pulsada una etiqueta para ver qué significa",
+          "Otras correcciones de errores"
+        ],
+        "pl": [
+          "Dwa nowe motywy Premium: Wziernik (iOS 26+) i Filtr kognitywny",
+          "Podgląd motywów Premium przed wyborem",
+          "Nowa faktura papieru w motywie Akta",
+          "Przytrzymaj tag, aby zobaczyć jego znaczenie",
+          "Inne poprawki błędów"
+        ],
+        "cs": [
+          "Dva nové vzhledy Premium: Průzor (iOS 26+) a Kognitivní filtr",
+          "Náhled vzhledů Premium před výběrem",
+          "Nová textura papíru ve vzhledu Spis",
+          "Podržením štítku zobrazíte jeho význam",
+          "Další opravy chyb"
+        ],
+        "de": [
+          "Zwei neue Premium-Designs: Sichtfenster (iOS 26+) und Kognitofilter",
+          "Premium-Designs vor der Wahl ansehen",
+          "Neue Papierstruktur für das Design „Akte“",
+          "Tag lange drücken, um seine Bedeutung zu sehen",
+          "Weitere Fehlerbehebungen"
+        ],
+        "it": [
+          "Due nuovi temi Premium: Oblò (iOS 26+) e Filtro cognitivo",
+          "Anteprima dei temi Premium prima di sceglierli",
+          "Nuova texture della carta per il tema Fascicolo",
+          "Tieni premuto un tag per vedere cosa significa",
+          "Altre correzioni di bug"
+        ],
+        "pt-BR": [
+          "Dois novos temas Premium: Visor (iOS 26+) e Filtro cognitivo",
+          "Veja os temas Premium antes de escolher",
+          "Nova textura de papel no tema Dossiê",
+          "Toque e segure uma tag para ver o que ela significa",
+          "Outras correções de bugs"
+        ],
+        "th": [
+          "ธีม Premium ใหม่ 2 แบบ: กระจกสังเกตการณ์ (iOS 26 ขึ้นไป) และตัวกรองการรับรู้",
+          "ดูตัวอย่างธีม Premium ได้ก่อนเลือก",
+          "พื้นผิวกระดาษแบบใหม่ในธีมแฟ้มลับ",
+          "กดแท็กค้างไว้เพื่อดูความหมาย",
+          "แก้ไขข้อบกพร่องอื่น ๆ"
+        ],
+        "vi": [
+          "Hai giao diện Premium mới: Kính quan sát (iOS 26+) và Bộ lọc nhận thức",
+          "Xem thử giao diện Premium trước khi chọn",
+          "Kết cấu giấy mới cho giao diện Hồ sơ mật",
+          "Nhấn giữ một thẻ để xem ý nghĩa của thẻ",
+          "Các bản sửa lỗi khác"
+        ],
+        "zh-Hans": [
+          "新增 Premium 主题「观察窗」（iOS 26 及以上）和「认知滤镜」",
+          "可以在选择前预览 Premium 主题",
+          "「机密档案」主题换上了新的纸张质感",
+          "长按标签即可查看标签的含义",
+          "其他错误修复"
+        ],
+        "zh-Hant": [
+          "新增 Premium 主題「觀察窗」（iOS 26 以上）和「認知濾鏡」",
+          "可以在選擇前預覽 Premium 主題",
+          "「機密檔案」主題換上了新的紙張質感",
+          "長按標籤即可查看標籤的含義",
+          "其他錯誤修正"
+        ],
+        "tr": [
+          "İki yeni Premium tema: Gözlem Camı (iOS 26+) ve Bilişsel Filtre",
+          "Premium temaları seçmeden önce önizleyin",
+          "Gizli Dosya temasında yeni kâğıt dokusu",
+          "Anlamını görmek için bir etikete uzun basın",
+          "Diğer hata düzeltmeleri"
+        ],
+        "id": [
+          "Dua tema Premium baru: Kaca Pengamatan (iOS 26+) dan Filter Kognitif",
+          "Pratinjau tema Premium sebelum memilih",
+          "Tekstur kertas baru untuk tema Berkas",
+          "Tekan lama tag untuk melihat artinya",
+          "Perbaikan bug lainnya"
+        ]
+      }
+    },
+    {
       "version": "6.2.1",
       "date": "2026-12-14",
       "notes": {
