@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class SiteImprovementsTests(unittest.TestCase):
     def test_a1_smart_app_banner_on_all_root_html_and_launch(self) -> None:
         meta = '<meta name="apple-itunes-app" content="app-id=6765882660" />'
-        root_pages = sorted(ROOT.glob("*.html"))
+        # google*.html は Search Console の所有権確認ファイル（ページではない）
+        root_pages = sorted(p for p in ROOT.glob("*.html") if not p.name.startswith("google"))
         self.assertGreaterEqual(len(root_pages), 90)
         for path in [*root_pages, ROOT / "launch" / "index.html"]:
             with self.subTest(page=path.relative_to(ROOT).as_posix()):
