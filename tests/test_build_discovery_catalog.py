@@ -106,6 +106,31 @@ class DiscoveryCatalogTests(unittest.TestCase):
         self.assertEqual(by_id["scp-040-jp"]["url"], "https://scp-int.wikidot.com/scp-040-jp")
         self.assertEqual(by_id["scp-040-jp"]["kind"], "SCP-INT")
 
+    def test_catalog_excludes_adult_and_system_entries(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            branch_dir = Path(directory)
+            (branch_dir / "manifest_scp-cn.json").write_text(
+                json.dumps({
+                    "generatedAt": "2026-12-19T00:00:00Z",
+                    "entries": [
+                        {"i": "scp-cn-2000", "t": "混沌理论", "u": "https://scp-wiki-cn.wikidot.com/scp-cn-2000"},
+                        {"i": "adult:porn-hub-page", "t": "情色基金会 中心页", "u": "https://scp-wiki-cn.wikidot.com/adult:porn-hub-page"},
+                        {"i": "scp-cn-9999", "t": "Adult Tagged", "u": "https://scp-wiki-cn.wikidot.com/scp-cn-9999"},
+                        {"i": "fragment:test", "t": "Fragment", "u": "https://scp-wiki-cn.wikidot.com/fragment:test"},
+                    ],
+                    "metadata": {
+                        "scp-cn-2000": {"os": 5000, "cc": 1400, "g": ["scp", "safe"]},
+                        "adult:porn-hub-page": {"os": 3487, "cc": 500, "g": ["成人内容"]},
+                        "scp-cn-9999": {"os": 100, "cc": 800, "g": ["_adult", "scp"]},
+                        "fragment:test": {"os": 50, "cc": 200, "g": []},
+                    },
+                }),
+                encoding="utf-8",
+            )
+            catalog = subject.build_catalog(branch_dir, locale="zh-hans")
+
+        self.assertEqual([a["id"] for a in catalog["articles"]], ["scp-cn-2000"])
+
 
 if __name__ == "__main__":
     unittest.main()

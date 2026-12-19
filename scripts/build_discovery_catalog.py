@@ -276,6 +276,16 @@ LOCALIZED_OBJECT_CLASS_MAP: dict[str, str] = {
 }
 
 
+EXCLUDED_ID_PREFIXES = (
+    "adult:", "fragment:", "component:", "theme:", "system:", "forum:",
+    "nav:", "deleted:", "draft:", "sandbox:",
+)
+
+EXCLUDED_CATALOG_TAGS = {
+    "adult", "_adult", "成人内容", "成人內容", "r-18", "nsfw",
+    "削除通知", "deletion-notice", "in-deletion",
+}
+
 def _route_url(url: str) -> str:
     route_id = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
     source = base64.urlsafe_b64encode(url.encode("utf-8")).decode("ascii").rstrip("=")
@@ -359,12 +369,16 @@ def load_candidates(branch_dir: Path, *, locale: str = "ja") -> tuple[list[dict[
                 url = "https://" + url.removeprefix("http://")
             if not article_id or not title or not url.startswith(cfg["url_prefixes"]):
                 continue
+            if article_id.startswith(EXCLUDED_ID_PREFIXES):
+                continue
             meta = metadata.get(article_id, {})
             score = int(meta.get("os") or 0)
             characters = int(meta.get("cc") or 0)
             created_at = int(meta["ct"]) if meta.get("ct") is not None else None
             raw_tags = [str(tag) for tag in meta.get("g", []) if isinstance(tag, str)]
             tag_set = set(raw_tags)
+            if tag_set & EXCLUDED_CATALOG_TAGS or any(t.lower() in EXCLUDED_CATALOG_TAGS for t in raw_tags):
+                continue
             modes = _modes(kind, score, characters, created_at, tag_set, locale=locale)
             candidate = {
                 "id": article_id,
