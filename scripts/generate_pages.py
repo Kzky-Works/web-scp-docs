@@ -3994,20 +3994,23 @@ def write_pages() -> None:
             encoding="utf-8",
         )
 
+        # privacy*.html は手で足した開示（Firebase の計測・外部連携・広告の配信元など）が正本で、
+        # PRIVACY_TEXT はそれに追いついていない。上書きすると開示が消えるので、ファイルがあれば書かない。
         privacy = PRIVACY_TEXT[lang]
-        (ROOT / page_file("privacy", lang)).write_text(
-            layout(
-                "privacy",
-                lang,
-                title=privacy["title"],
-                description=privacy["description"],
-                brand_line="Legal / Privacy",
-                h1=privacy["heading"],
-                page_title=LANGS[lang].nav["privacy"],
-                body=prose_page(privacy, "privacy", lang),
-            ),
-            encoding="utf-8",
-        )
+        if not (ROOT / page_file("privacy", lang)).exists():
+            (ROOT / page_file("privacy", lang)).write_text(
+                layout(
+                    "privacy",
+                    lang,
+                    title=privacy["title"],
+                    description=privacy["description"],
+                    brand_line="Legal / Privacy",
+                    h1=privacy["heading"],
+                    page_title=LANGS[lang].nav["privacy"],
+                    body=prose_page(privacy, "privacy", lang),
+                ),
+                encoding="utf-8",
+            )
 
         support = current_support_copy(SUPPORT_TEXT[lang], lang)
         (ROOT / page_file("support", lang)).write_text(

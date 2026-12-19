@@ -94,6 +94,14 @@ class SiteImprovementsTests(unittest.TestCase):
         ):
             self.assertTrue((ROOT / "press" / filename).is_file(), f"missing press/{filename}")
 
+    def test_privacy_pages_keep_hand_written_disclosures(self) -> None:
+        # generate_pages.py は既存の privacy*.html を上書きしない（上書きすると Firebase の計測などの開示が消える）。
+        pages = sorted(ROOT.glob("privacy*.html"))
+        self.assertEqual(len(pages), 17)
+        for path in pages:
+            with self.subTest(page=path.name):
+                self.assertIn('id="app-usage-analytics"', path.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
