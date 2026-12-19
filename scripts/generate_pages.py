@@ -12,7 +12,19 @@ from added_locale_copy import (
     ADDED_PRIVACY_TEXT,
     ADDED_SUPPORT_TEXT,
 )
+from extra_locales_copy import (
+    ADDED_FEATURES_META,
+    ADDED_SAFETY_TEXT,
+    ADDED_TERMS_TEXT,
+)
 from reading_locale_copy import READING_LOCALES
+from tools_locale_copy import (
+    BRANCH_INFO,
+    DISCOVER_COPY,
+    LINKS_COPY,
+    NAV_TOOLS,
+    RECOMMEND_COPY,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -235,11 +247,19 @@ ADDED_LOCALIZED_PAGES = {"index", "privacy", "support"}
 
 
 def page_available(page: str, lang_code: str) -> bool:
-    if page in {"reading", "changelog"}:
-        return True
-    if page in {"discover", "recommend", "links"}:
-        return lang_code in {"en", "ja"}
-    return lang_code in FULL_PAGE_LANGS or page in ADDED_LOCALIZED_PAGES
+    return lang_code in LANGS and page in {
+        "index",
+        "discover",
+        "recommend",
+        "reading",
+        "links",
+        "features",
+        "support",
+        "privacy",
+        "terms",
+        "rating-safety",
+        "changelog",
+    }
 
 
 def page_file(page: str, lang_code: str) -> str:
@@ -306,47 +326,28 @@ def og_locale_alternates(page: str, active_lang: str) -> str:
 
 def nav(page: str, active_lang: str) -> str:
     lang = LANGS[active_lang]
-    if active_lang == "ja":
-        index_current = ' aria-current="page"' if page == "index" else ""
-        discover_current = ' aria-current="page"' if page == "discover" else ""
-        recommend_current = ' aria-current="page"' if page == "recommend" else ""
-        features_current = ' aria-current="page"' if page == "features" else ""
-        support_current = ' aria-current="page"' if page == "support" else ""
-        reading_current = ' aria-current="page"' if page == "reading" else ""
-        links_current = ' aria-current="page"' if page == "links" else ""
-        rows = [
-            f'            <a href="index-ja.html"{index_current}>ホーム</a>',
-            f'            <a href="discover-ja.html"{discover_current}>記事を探す</a>',
-            f'            <a href="recommend-ja.html"{recommend_current}>おすすめ診断</a>',
-            f'            <a href="reading-ja.html"{reading_current}>テーマで読む</a>',
-            '            <a href="discover-ja.html?sort=newest">新着</a>',
-            f'            <a href="links-ja.html"{links_current}>解説リンク集</a>',
-            f'            <a href="features-ja.html"{features_current}>アプリ</a>',
-            f'            <a href="support-ja.html"{support_current}>サポート</a>',
-        ]
-        rows.append(
-            '            <a class="nav-store" href="{}" target="_blank"\n'
-            '              rel="noopener noreferrer">App Store</a>'.format(APP_STORE_URL)
-        )
-        return "\n".join(rows)
-    rows = []
-    for item in PAGE_ORDER:
-        current = ' aria-current="page"' if item == page else ""
-        rows.append(f'            <a href="{page_file(item, active_lang)}"{current}>{lang.nav[item]}</a>')
-        if item == "index":
-            if active_lang == "en":
-                discover_current = ' aria-current="page"' if page == "discover" else ""
-                recommend_current = ' aria-current="page"' if page == "recommend" else ""
-                links_current = ' aria-current="page"' if page == "links" else ""
-                rows.append(f'            <a href="discover.html"{discover_current}>Search</a>')
-                rows.append(f'            <a href="recommend.html"{recommend_current}>3-Q Picker</a>')
-                rows.append(f'            <a href="links.html"{links_current}>Links</a>')
-            reading_current = ' aria-current="page"' if page == "reading" else ""
-            rows.append(f'            <a href="{page_file("reading", active_lang)}"{reading_current}>{READING_LOCALES[active_lang]["nav_reading"]}</a>')
-    rows.append(
-        '            <a class="nav-store" href="{}" target="_blank"\n'
-        '              rel="noopener noreferrer">App Store</a>'.format(APP_STORE_URL)
-    )
+    tools = NAV_TOOLS[active_lang]
+    index_current = ' aria-current="page"' if page == "index" else ""
+    discover_current = ' aria-current="page"' if page == "discover" else ""
+    recommend_current = ' aria-current="page"' if page == "recommend" else ""
+    reading_current = ' aria-current="page"' if page == "reading" else ""
+    links_current = ' aria-current="page"' if page == "links" else ""
+    features_current = ' aria-current="page"' if page == "features" else ""
+    support_current = ' aria-current="page"' if page == "support" else ""
+    discover_href = page_file("discover", active_lang)
+    features_label = "アプリ" if active_lang == "ja" else lang.nav["features"]
+    rows = [
+        f'            <a href="{page_file("index", active_lang)}"{index_current}>{lang.nav["index"]}</a>',
+        f'            <a href="{discover_href}"{discover_current}>{tools["discover"]}</a>',
+        f'            <a href="{page_file("recommend", active_lang)}"{recommend_current}>{tools["recommend"]}</a>',
+        f'            <a href="{page_file("reading", active_lang)}"{reading_current}>{READING_LOCALES[active_lang]["nav_reading"]}</a>',
+        f'            <a href="{discover_href}?sort=newest">{tools["newest"]}</a>',
+        f'            <a href="{page_file("links", active_lang)}"{links_current}>{tools["links"]}</a>',
+        f'            <a href="{page_file("features", active_lang)}"{features_current}>{features_label}</a>',
+        f'            <a href="{page_file("support", active_lang)}"{support_current}>{lang.nav["support"]}</a>',
+        f'            <a class="nav-store" href="{APP_STORE_URL}" target="_blank"\n'
+        '              rel="noopener noreferrer">App Store</a>',
+    ]
     return "\n".join(rows)
 
 
@@ -392,26 +393,19 @@ def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
 
 def footer(active_lang: str, page_title: str) -> str:
     lang = LANGS[active_lang]
-    legal_links = ""
-    if active_lang == "ja":
-        legal_links = """
-          <div class="footer-site-links">
-          <a href="privacy-ja.html">プライバシー</a>
-          <a href="terms-ja.html">利用規約</a>
-          <a href="rating-safety-ja.html">安全方針</a>
-          <a href="changelog-ja.html">更新履歴</a>
-        </div>"""
     from changelog_page import CHANGELOG_TEXT
 
-    changelog_link = (
-        ""
-        if active_lang == "ja"
-        else f'<br /><a href="{page_file("changelog", active_lang)}">{CHANGELOG_TEXT[active_lang][0]}</a>'
-    )
+    legal_links = f"""
+          <div class="footer-site-links">
+          <a href="{page_file("privacy", active_lang)}">{lang.nav["privacy"]}</a>
+          <a href="{page_file("terms", active_lang)}">{lang.nav["terms"]}</a>
+          <a href="{page_file("rating-safety", active_lang)}">{lang.nav["rating-safety"]}</a>
+          <a href="{page_file("changelog", active_lang)}">{CHANGELOG_TEXT[active_lang][0]}</a>
+        </div>"""
     return f"""    <footer class="site-footer">
       <div class="site-footer-inner">
         <div>
-          <strong>SCP Docs</strong> — {page_title}{legal_links}{changelog_link}
+          <strong>SCP Docs</strong> — {page_title}{legal_links}
         </div>
         <div>
           {lang.footer_contact}: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><br />
@@ -459,7 +453,7 @@ def right_sidebar(lang_code: str, *, page: str = "") -> str:
         ad_size = "300×250"
         ad_aria = "Advertisement"
     sidebar_app_block = ""
-    if page == "links" and lang_code in {"ja", "en"}:
+    if page == "links":
         from links_page import build_links_app_showcase
         sidebar_app_block = "\n" + build_links_app_showcase(lang_code, placement="sidebar")
     sidebar_ad = ad_slot_html(
@@ -520,8 +514,7 @@ def layout(
     page_script_tag = f'\n  <script src="{script}" defer></script>' if script else ""
     explainer_script_tag = (
         '\n  <script src="assets/explainer-links.js" defer></script>'
-        if (lang_code in {"en", "ja"} and page in {"discover", "reading", "recommend", "links"})
-        or (lang_code in {"ko", "zh-Hans", "zh-Hant", "de", "it", "fr", "ru", "pl", "cs", "tr", "vi"} and page == "reading")
+        if page in {"discover", "reading", "recommend", "links"}
         else ""
     )
     rss_link_tag = ""
@@ -2329,6 +2322,8 @@ def translated_feature(lang: str) -> dict[str, str]:
 
 for code in FULL_PAGE_LANGS:
     FEATURES[code] = translated_feature(code)
+for code, meta in ADDED_FEATURES_META.items():
+    FEATURES[code] = dict(meta)
 
 
 PRIVACY_TEXT = {
@@ -2787,6 +2782,10 @@ SUPPORT_TEXT = {
 }
 
 
+for code, entry in ADDED_TERMS_TEXT.items():
+    TERMS_TEXT[code] = entry
+
+
 def make_support(lang: str) -> dict[str, object]:
     if lang == "en":
         return SUPPORT_TEXT["en"]
@@ -3090,6 +3089,10 @@ SAFETY_TEXT["pl"] = {
 }
 
 
+for code, entry in ADDED_SAFETY_TEXT.items():
+    SAFETY_TEXT[code] = entry
+
+
 def prose_page(data: dict[str, object], page: str, lang: str) -> str:
     lang_links = " · ".join(
         f'<a href="{page_file(page, code)}" hreflang="{code}">{LANGS[code].label}</a>'
@@ -3348,7 +3351,8 @@ def build_discover_page(lang: str) -> str:
             script="assets/discovery.js",
         )
 
-    body = f"""
+    if lang == "en":
+        body = f"""
     <main class="main-pad discovery-page" data-discovery-locale="en" data-discovery-catalog="assets/discovery-en.json">
       <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
         <p class="section-label">SCP article search / English</p>
@@ -3482,14 +3486,172 @@ def build_discover_page(lang: str) -> str:
         <p class="ft-muted">Wiki scores are snapshots from the SCP Wiki and SCP-INT. Source pages, author credits, and licenses remain authoritative.</p>
       </section>
     </main>"""
+    if lang == "en":
+        return layout(
+            "discover",
+            "en",
+            title="Search SCP Articles — SCP Docs",
+            description="Search 20,000+ English SCP articles, SCP-INT translations, Tales, Canons, and GoIs by number, title, tag, Object Class, length, and Wiki score.",
+            brand_line="SCP Article Search",
+            h1="SCP Docs",
+            page_title="Search",
+            body=body,
+            og_type="website",
+            image=True,
+            script="assets/discovery.js",
+        )
+
+    c = DISCOVER_COPY[lang]
+    b = BRANCH_INFO[lang]
+    slug = lang.lower()
+    f = escape
+    reading_href = page_file("reading", lang)
+    score_opts = (
+        '<option value="3">+3+</option><option value="4">+4+</option>'
+        if lang == "ru"
+        else '<option value="10">+10+</option><option value="30">+30+</option><option value="50">+50+</option><option value="100">+100+</option>'
+    )
+    body = f"""
+    <main class="main-pad discovery-page" data-discovery-locale="{f(slug)}" data-discovery-catalog="{f(b['catalog'])}">
+      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
+        <p class="section-label">{f(c['kicker'])}</p>
+        <h1 id="discovery-title" class="hero-title">{f(c['h1_a'])}<span class="accent">{f(c['h1_b'])}</span></h1>
+        <p class="hero-lede">{f(c['lede'])}</p>
+        <div class="discovery-principles" aria-label="Archives">
+          <span>{f(b['code'])}</span><span>SCP</span><span>SCP-INT</span><span>Tale</span><span>Canon</span><span>GoI</span>
+        </div>
+        <div class="home-search-actions">
+          <a class="home-route-entry" href="#search-title"><span><strong>{f(c['route1_t'])}</strong><small>{f(c['route1_s'])}</small></span><b>↓</b></a>
+          <a class="home-route-entry" href="{reading_href}"><span><strong>{f(c['route2_t'])}</strong><small>{f(c['route2_s'])}</small></span><b>→</b></a>
+        </div>
+      </section>
+
+      <section class="discovery-console search-console" aria-labelledby="search-title">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-label">Search catalog</p>
+            <h2 id="search-title" class="section-title-lg">{f(c['search_h2'])}</h2>
+          </div>
+          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
+        </div>
+
+        <form id="catalog-search" class="discovery-search catalog-search" role="search">
+          <label for="catalog-query">{f(c['query_lbl'])}</label>
+          <div class="catalog-query-row">
+            <input id="catalog-query" name="q" type="search" placeholder="{f(c['query_ph'])}" autocomplete="off" disabled />
+            <button type="submit" disabled>{f(c['search_btn'])}</button>
+          </div>
+          <div class="catalog-filter-grid">
+            <label>{f(c['kind_lbl'])}
+              <select id="filter-kind" disabled>
+                <option value="">{f(c['all'])}</option>
+                <option>{f(b['code'])}</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
+                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+                <option>SCP-001</option><option>Collaboration</option>
+              </select>
+            </label>
+            <label>{f(c['class_lbl'])}
+              <select id="filter-object-class" disabled>
+                <option value="">{f(c['all'])}</option>
+                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+                <option value="esoteric-class">Esoteric Class</option>
+              </select>
+            </label>
+            <label>{f(c['len_lbl'])}
+              <select id="filter-length" disabled>
+                <option value="">{f(c['all'])}</option><option value="short">{f(c['len_s'])}</option>
+                <option value="medium">{f(c['len_m'])}</option><option value="long">{f(c['len_l'])}</option>
+              </select>
+            </label>
+            <label>{f(c['score_lbl'])}
+              <select id="filter-score" disabled>
+                <option value="">{f(c['any'])}</option>{score_opts}
+              </select>
+            </label>
+            <label>{f(c['sort_lbl'])}
+              <select id="filter-sort" disabled>
+                <option value="relevance">{f(c['s_rel'])}</option><option value="score">{f(c['s_score'])}</option>
+                <option value="newest">{f(c['s_new'])}</option><option value="shortest">{f(c['s_short'])}</option><option value="longest">{f(c['s_long'])}</option>
+              </select>
+            </label>
+          </div>
+          <button id="search-reset" class="search-reset" type="button" disabled>{f(c['clear'])}</button>
+        </form>
+
+        <section class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title">
+          <details class="tag-directory-drawer">
+            <summary>
+              <div class="tag-directory-summary-copy">
+                <p class="section-label" style="margin-bottom:2px;">Tag directory</p>
+                <strong id="tag-directory-title">{f(c['tag_h'])}</strong>
+                <span>{f(c['tag_s'])}</span>
+              </div>
+              <span class="tag-directory-toggle">{f(c['tag_open'])}</span>
+            </summary>
+            <div class="tag-directory-drawer-body">
+              <div class="tag-directory-heading">
+                <label for="tag-filter">{f(c['tag_h'])}
+                  <input id="tag-filter" type="search" placeholder="{f(c['tag_ph'])}" autocomplete="off" disabled />
+                </label>
+              </div>
+              <p id="tag-status" class="tag-status" role="status" aria-live="polite">{f(c['tag_loading'])}</p>
+              <div id="tag-list" class="tag-directory-list" aria-label="Tags"></div>
+              <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>{f(c['tag_all'])}</button>
+            </div>
+          </details>
+          <div id="active-tag" class="active-tag" hidden>
+            <span>{f(c['tag_sel'])} <strong id="active-tag-name"></strong></span>
+            <button id="clear-tag" type="button" disabled>{f(c['tag_clear'])}</button>
+          </div>
+        </section>
+
+        <div class="discovery-modes" aria-label="Presets">
+          <button type="button" data-search-preset="popular" aria-pressed="false" disabled>{f(c['p_pop'])}</button>
+          <button type="button" data-search-preset="short" aria-pressed="false" disabled>{f(c['p_short'])}</button>
+          <button type="button" data-search-preset="long" aria-pressed="false" disabled>{f(c['p_long'])}</button>
+          <button type="button" data-search-preset="eerie" aria-pressed="false" disabled>{f(c['p_eerie'])}</button>
+          <button type="button" data-search-preset="strange" aria-pressed="false" disabled>{f(c['p_strange'])}</button>
+          <button type="button" data-search-preset="world" aria-pressed="false" disabled>{f(c['p_world'])}</button>
+          <button type="button" data-search-preset="recent" aria-pressed="false" disabled>{f(c['p_recent'])}</button>
+        </div>
+
+        <div class="discovery-result-bar">
+          <p id="search-status" role="status" aria-live="polite">{f(c['loading'])}</p>
+        </div>
+        <div id="search-results" class="search-results-grid"></div>
+        <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>
+        <noscript><p class="card">{f(c['noscript'])}</p></noscript>
+      </section>
+
+      {ad_slot_html("mid", variant="banner", name="Search Results Footer Ad", size="Responsive Horizontal", aria_label="Advertisement")}
+
+      <section class="discovery-about" aria-labelledby="about-discovery-title">
+        <p class="section-label">How it works</p>
+        <h2 id="about-discovery-title" class="section-title-lg">{f(c['about_h'])}</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>{f(c['a1_h'])}</h3>
+            <p>{f(c['a1_p'])}</p>
+          </div>
+          <div class="card">
+            <h3>{f(c['a2_h'])}</h3>
+            <p>{f(c['a2_p'])}</p>
+          </div>
+        </div>
+        <p class="ft-muted">{f(c['note'])}</p>
+      </section>
+    </main>"""
     return layout(
         "discover",
-        "en",
-        title="Search SCP Articles — SCP Docs",
-        description="Search 20,000+ English SCP articles, SCP-INT translations, Tales, Canons, and GoIs by number, title, tag, Object Class, length, and Wiki score.",
+        lang,
+        title=c["title"],
+        description=c["desc"],
         brand_line="SCP Article Search",
         h1="SCP Docs",
-        page_title="Search",
+        page_title=NAV_TOOLS[lang]["discover"],
         body=body,
         og_type="website",
         image=True,
@@ -3605,7 +3767,8 @@ def build_recommend_page(lang: str) -> str:
             script="assets/recommend.js",
         )
 
-    body = f"""
+    if lang == "en":
+        body = f"""
     <main class="main-pad tool-page" data-recommend-locale="en" data-recommend-catalog="assets/discovery-en.json">
       <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
         <p class="section-label">3-QUESTION SCP PICKER</p>
@@ -3623,14 +3786,54 @@ def build_recommend_page(lang: str) -> str:
       </section>
 {x_card}
     </main>"""
+        return layout(
+            "recommend",
+            "en",
+            title="3-Question SCP Picker — SCP Docs",
+            description="Not sure which SCP to read next? Answer 3 quick questions and get 3 tailored picks from 20,000+ SCP articles, Tales, Canons, and GoIs.",
+            brand_line="3-Question SCP Picker",
+            h1="SCP Docs",
+            page_title="3-Q Picker",
+            body=body,
+            og_type="website",
+            image=True,
+            script="assets/recommend.js",
+        )
+
+    import json
+
+    rc = RECOMMEND_COPY[lang]
+    b = BRANCH_INFO[lang]
+    slug = lang.lower()
+    f = escape
+    i18n_json = json.dumps(rc["i18n"], ensure_ascii=False).replace("</", "<\\/")
+    body = f"""
+    <main class="main-pad tool-page" data-recommend-locale="{f(slug)}" data-recommend-catalog="{f(b['catalog'])}">
+      <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
+        <p class="section-label">3-QUESTION SCP PICKER</p>
+        <h1 id="recommend-title" class="hero-title"><span class="accent">{f(str(rc['h1']))}</span></h1>
+        <p class="hero-lede">{f(str(rc['lede']))}</p>
+      </section>
+
+      <section class="recommend-quiz-section" aria-label="{f(str(rc['page_title']))}">
+        <div id="recommend-app"></div>
+        <script id="recommend-i18n" type="application/json">{i18n_json}</script>
+        <noscript><p class="card">{f(str(rc['noscript']))}</p></noscript>
+        <div class="hero-secondary-links" style="margin-top:20px;">
+          <a href="{page_file('discover', lang)}">{f(str(rc['link_discover']))}</a>
+          <a href="{page_file('links', lang)}">{f(str(rc['link_links']))}</a>
+        </div>
+      </section>
+{x_card}
+    </main>"""
     return layout(
         "recommend",
-        "en",
-        title="3-Question SCP Picker — SCP Docs",
-        description="Not sure which SCP to read next? Answer 3 quick questions and get 3 tailored picks from 20,000+ SCP articles, Tales, Canons, and GoIs.",
+        lang,
+        title=str(rc["title"]),
+        description=str(rc["desc"]),
         brand_line="3-Question SCP Picker",
         h1="SCP Docs",
-        page_title="3-Q Picker",
+        page_title=str(rc["page_title"]),
         body=body,
         og_type="website",
         image=True,
@@ -3670,14 +3873,28 @@ def build_links_page(lang: str) -> str:
             og_type="website",
             image=True,
         )
+    if lang == "en":
+        return layout(
+            "links",
+            "en",
+            title="SCP Links & Explainers Directory (r/SCPDeclassified, Exploring Series, Guides) — SCP Docs",
+            description="Curated SCP Foundation link directory: official SCP Wiki hubs, newcomer guides, r/SCPDeclassified, The Exploring Series, The Volgun, and SCP Docs discovery tools.",
+            brand_line="SCP Portal / Links",
+            h1="SCP Docs",
+            page_title="Links & Explainers",
+            body=body,
+            og_type="website",
+            image=True,
+        )
+    lc = LINKS_COPY[lang]
     return layout(
         "links",
-        "en",
-        title="SCP Links & Explainers Directory (r/SCPDeclassified, Exploring Series, Guides) — SCP Docs",
-        description="Curated SCP Foundation link directory: official SCP Wiki hubs, newcomer guides, r/SCPDeclassified, The Exploring Series, The Volgun, and SCP Docs discovery tools.",
+        lang,
+        title=lc["title"],
+        description=lc["desc"],
         brand_line="SCP Portal / Links",
         h1="SCP Docs",
-        page_title="Links & Explainers",
+        page_title=lc["page_title"],
         body=body,
         og_type="website",
         image=True,
@@ -3704,20 +3921,19 @@ def write_pages() -> None:
     import sys
     preserved = {
         path: path.read_bytes()
-        for pattern in ("privacy*.html", "terms*.html")
-        for path in ROOT.glob(pattern)
+        for path in ROOT.glob("privacy*.html")
     } if "--product-only" in sys.argv else {}
-    for tool_lang in ("en", "ja"):
-        (ROOT / page_file("discover", tool_lang)).write_text(
-            build_discover_page(tool_lang), encoding="utf-8"
-        )
-        (ROOT / page_file("recommend", tool_lang)).write_text(
-            build_recommend_page(tool_lang), encoding="utf-8"
-        )
-        (ROOT / page_file("links", tool_lang)).write_text(
-            build_links_page(tool_lang), encoding="utf-8"
-        )
     for lang in LANGS:
+        (ROOT / page_file("discover", lang)).write_text(
+            build_discover_page(lang), encoding="utf-8"
+        )
+        (ROOT / page_file("recommend", lang)).write_text(
+            build_recommend_page(lang), encoding="utf-8"
+        )
+        (ROOT / page_file("links", lang)).write_text(
+            build_links_page(lang), encoding="utf-8"
+        )
+
         index = INDEX[lang]
         (ROOT / page_file("index", lang)).write_text(
             layout(
@@ -3744,22 +3960,21 @@ def write_pages() -> None:
             build_changelog_page(lang), encoding="utf-8"
         )
 
-        if lang in FULL_PAGE_LANGS:
-            features = FEATURES[lang]
-            (ROOT / page_file("features", lang)).write_text(
-                layout(
-                    "features",
-                    lang,
-                    title=features["title"],
-                    description=features["description"],
-                    brand_line="Field Guide / Feature Brief",
-                    h1="SCP Docs",
-                    page_title=LANGS[lang].nav["features"],
-                    body=features["body"],
-                    image=True,
-                ),
-                encoding="utf-8",
-            )
+        features = FEATURES[lang]
+        (ROOT / page_file("features", lang)).write_text(
+            layout(
+                "features",
+                lang,
+                title=features["title"],
+                description=features["description"],
+                brand_line="Field Guide / Feature Brief",
+                h1="SCP Docs",
+                page_title=LANGS[lang].nav["features"],
+                body=features["body"],
+                image=True,
+            ),
+            encoding="utf-8",
+        )
 
         privacy = PRIVACY_TEXT[lang]
         (ROOT / page_file("privacy", lang)).write_text(
@@ -3793,36 +4008,35 @@ def write_pages() -> None:
             encoding="utf-8",
         )
 
-        if lang in FULL_PAGE_LANGS:
-            terms = TERMS_TEXT[lang]
-            (ROOT / page_file("terms", lang)).write_text(
-                layout(
-                    "terms",
-                    lang,
-                    title=terms["title"],
-                    description=terms["description"],
-                    brand_line="Legal / Terms",
-                    h1=terms["heading"],
-                    page_title=LANGS[lang].nav["terms"],
-                    body=prose_page(terms, "terms", lang),
-                ),
-                encoding="utf-8",
-            )
+        terms = TERMS_TEXT[lang]
+        (ROOT / page_file("terms", lang)).write_text(
+            layout(
+                "terms",
+                lang,
+                title=terms["title"],
+                description=terms["description"],
+                brand_line="Legal / Terms",
+                h1=terms["heading"],
+                page_title=LANGS[lang].nav["terms"],
+                body=prose_page(terms, "terms", lang),
+            ),
+            encoding="utf-8",
+        )
 
-            safety = SAFETY_TEXT[lang]
-            (ROOT / page_file("rating-safety", lang)).write_text(
-                layout(
-                    "rating-safety",
-                    lang,
-                    title=safety["title"],
-                    description=safety["description"],
-                    brand_line="Legal / Rating & Safety",
-                    h1=safety["heading"],
-                    page_title=LANGS[lang].nav["rating-safety"],
-                    body=prose_page(safety, "rating-safety", lang),
-                ),
-                encoding="utf-8",
-            )
+        safety = SAFETY_TEXT[lang]
+        (ROOT / page_file("rating-safety", lang)).write_text(
+            layout(
+                "rating-safety",
+                lang,
+                title=safety["title"],
+                description=safety["description"],
+                brand_line="Legal / Rating & Safety",
+                h1=safety["heading"],
+                page_title=LANGS[lang].nav["rating-safety"],
+                body=prose_page(safety, "rating-safety", lang),
+            ),
+            encoding="utf-8",
+        )
 
     for name, target, title in [
         ("privacy-en.html", "privacy.html", "Redirecting to Privacy Policy - SCP Docs"),
@@ -3837,6 +4051,7 @@ def write_pages() -> None:
                 <head>
                   <meta charset="utf-8" />
                   <meta name="viewport" content="width=device-width, initial-scale=1" />
+                  <meta name="apple-itunes-app" content="app-id=6765882660" />
                   <meta http-equiv="refresh" content="0; url={target}" />
                   <link rel="canonical" href="{BASE_URL}/{target}" />
                   <title>{title}</title>

@@ -55,7 +55,7 @@
   <meta name="twitter:image" content="https://scpdocs.link/assets/images/home-id.png" />
   <meta name="twitter:title" content="SCP Docs — pembaca arsip Foundation untuk iPhone" />
   <meta name="twitter:description" content="SCP Docs adalah pembaca iOS untuk arsip SCP Wiki, dengan katalog cabang, pencarian, Perpustakaan, dan alat baca Premium." />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SCP Docs","url":"https://scpdocs.link/","inLanguage":"id"},{"@type":"MobileApplication","name":"SCP Docs","description":"SCP Docs adalah pembaca iOS untuk arsip SCP Wiki, dengan katalog cabang, pencarian, Perpustakaan, dan alat baca Premium.","operatingSystem":"iOS 17+","applicationCategory":"BooksApplication","url":"https://scpdocs.link/index-id.html","downloadUrl":"https://apps.apple.com/app/scp-docs/id6765882660","installUrl":"https://apps.apple.com/app/scp-docs/id6765882660","image":"https://scpdocs.link/assets/images/home-id.png","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NutsWorks","url":"https://scpdocs.link/"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SCP Docs","url":"https://scpdocs.link/","inLanguage":"id","potentialAction":{"@type":"SearchAction","target":"https://scpdocs.link/discover-id.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"MobileApplication","name":"SCP Docs","description":"SCP Docs adalah pembaca iOS untuk arsip SCP Wiki, dengan katalog cabang, pencarian, Perpustakaan, dan alat baca Premium.","operatingSystem":"iOS 17+","applicationCategory":"BooksApplication","url":"https://scpdocs.link/index-id.html","downloadUrl":"https://apps.apple.com/app/scp-docs/id6765882660","installUrl":"https://apps.apple.com/app/scp-docs/id6765882660","image":"https://scpdocs.link/assets/images/home-id.png","inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NutsWorks","url":"https://scpdocs.link/"}}]}</script>
   <link rel="stylesheet" href="assets/styles.css" />
   <script src="assets/header-compact.js" defer></script>
   <script src="assets/analytics.js?v=20260831-1" defer></script>
@@ -65,7 +65,7 @@
 </head>
 
 <body>
-  <div class="layout-wide has-sidebar">
+  <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
         <div class="site-brand-block">
@@ -73,7 +73,7 @@
             <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
             <span class="site-brand-copy">
               <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Search, picks and guides for SCP reports</span>
+              <span class="site-brand-tagline">Pencarian, pilihan, dan panduan laporan SCP</span>
             </span>
           </a>
           <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
@@ -103,12 +103,13 @@
           </details>
           <nav class="nav" aria-label="Primary navigation">
             <a href="index-id.html" aria-current="page">Beranda</a>
+            <a href="discover-id.html">Cari</a>
+            <a href="recommend-id.html">Kuis 3T</a>
             <a href="reading-id.html">Pilihan bacaan</a>
-            <a href="features.html">Fitur</a>
-            <a href="privacy-id.html">Privasi</a>
+            <a href="discover-id.html?sort=newest">Terbaru</a>
+            <a href="links-id.html">Tautan</a>
+            <a href="features-id.html">Fitur</a>
             <a href="support-id.html">Dukungan</a>
-            <a href="terms.html">Ketentuan</a>
-            <a href="rating-safety.html">Keamanan</a>
             <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
               rel="noopener noreferrer">App Store</a>
           </nav>
@@ -116,38 +117,35 @@
       </div>
     </header>
 
-    <div class="site-shell">
 
-    <main class="main-pad">
-      <a class="release-notice-bar" href="features.html"><span class="release-notice-tag">NEW</span><span class="release-notice-text">6.2.0 is out: new skins and a customizable Home</span><span class="release-notice-arrow" aria-hidden="true">→</span></a>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-kicker"><span class="blink">●</span> PERSONAL ARCHIVE ACCESS · <span class="accent">IOS READER</span></p>
-            <h1 id="hero-title" class="hero-title">Arsip,<br /><span class="accent">dibuat untuk dibaca.</span></h1>
-            <p class="hero-lede">SCP Docs adalah <strong>aplikasi pembaca iOS untuk artikel SCP</strong> untuk artikel SCP Wiki dan cabang-cabangnya. Halaman sumber publik disusun menjadi ruang baca yang mudah digunakan: telusuri katalog, cari berdasarkan nomor atau judul, simpan dokumen penting, lalu lanjutkan dari posisi terakhir.</p>
-            <div class="hero-cta">
-              <a class="btn-primary" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-                <span class="btn-main">Unduh di App Store</span>
-                <span class="btn-sub">iPhone · iOS 17+</span>
-              </a>
-              <a class="btn-ghost" href="support-id.html">
-                <span class="btn-main">Dukungan</span>
-                <span class="btn-sub">Kontak dan pertanyaan umum</span>
-              </a>
-            </div>
-          </div>
-          <figure class="hero-shot" aria-label="SCP Docs app preview">
-            <img src="assets/images/home-id.png" alt="Layar Beranda SCP Docs dengan jalur arsip dan filter pencarian" />
-          </figure>
+    <main class="main-pad home-v3">
+      <section class="v3-hero" aria-labelledby="hero-title">
+        <p class="v3-kicker">PENCARIAN · 24.000+ LAPORAN SCP</p>
+        <h1 id="hero-title" class="v3-title">Cari laporan SCP dari seluruh dunia<br />lewat nomor, tag, atau suasana</h1>
+        <p class="v3-lede">Jelajahi 24.000+ laporan SCP dari situs resmi di seluruh dunia. Baca langsung di halaman sumber resmi atau di aplikasi iOS SCP docs.</p>
+        <form class="v3-search" action="discover-id.html" method="get" role="search">
+          <label class="visually-hidden" for="home-catalog-query">Cari artikel SCP</label>
+          <input id="home-catalog-query" name="q" type="search" placeholder="Nomor, judul, atau tag (mis. 173, humanoid)" autocomplete="off" />
+          <button type="submit">Cari</button>
+        </form>
+        <div class="v3-chips" aria-label="Cari artikel SCP">
+          <a href="discover-id.html?mode=popular">#Populer</a><a href="discover-id.html?mode=short">#Singkat</a><a href="discover-id.html?kind=Tale">#Kisah</a><a href="discover-id.html?kind=Canon">#Kanon</a><a href="discover-id.html?kind=GoI">#GoI</a>
         </div>
-        <div class="hero-stats">
-          <div class="hero-stat"><span class="num">17</span><span class="lbl">cabang arsip</span></div>
-          <div class="hero-stat"><span class="num">10+</span><span class="lbl">jalur katalog</span></div>
-          <div class="hero-stat"><span class="num">0</span><span class="lbl">akun diperlukan</span></div>
-          <div class="hero-stat"><span class="num">17+</span><span class="lbl">iOS</span></div>
+        <p class="v3-apphint">Tersedia juga di iOS. <a href="#app">Lihat aplikasi ↓</a></p>
+      </section>
+
+      <section class="v3-section" aria-labelledby="tools-title">
+        <p class="v3-kicker">FITUR DI SITUS INI</p>
+        <h2 id="tools-title" class="v3-h2">4 cara menemukan SCP berikutnya</h2>
+        <div class="v3-tools">
+          <a class="v3-tool" href="discover-id.html"><b>Cari &amp; filter</b><span>Filter berdasarkan tag, kelas objek, panjang, dan skor</span><i>Buka katalog →</i></a>
+          <a class="v3-tool" href="recommend-id.html"><b>Pemilih 3 Pertanyaan</b><span>Jawab 3 pertanyaan singkat untuk 3 rekomendasi pas</span><i>Mulai kuis →</i></a>
+          <a class="v3-tool" href="reading-id.html"><b>Koleksi bertema</b><span>Daftar kurasi horor, bacaan singkat, dan sci-fi</span><i>Lihat tema →</i></a>
+          <a class="v3-tool" href="links-id.html"><b>Tautan &amp; penjelasan</b><span>2.300+ tautan penjelasan dan video terverifikasi</span><i>Lihat tautan →</i></a>
         </div>
-      </section>      <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
+      </section>
+
+      <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
         <div class="fresh-feed-head">
           <div>
             <p class="section-label">PEMBARUAN ARSIP HARIAN · 2026-12-07</p>
@@ -540,125 +538,84 @@
           </div>
         </div>
         <div class="fresh-feed-links fresh-feed-footer">
+          <a class="fresh-rss-link" href="links-id.html">Tautan</a>
           
-          
-          <a class="fresh-more-link" href="reading-id.html">Lihat koleksi →</a>
+          <a class="fresh-more-link" href="discover-id.html?sort=newest">Lihat koleksi →</a>
         </div>
-      </section>      <section class="home-reading-promo" aria-label="Pilihan bacaan">
-        <a class="home-route-entry" href="reading-id.html">
-          <span><strong>Pilihan bacaan</strong><small>Pilihan artikel SCP berbahasa Indonesia berdasarkan tema, suasana, dan bentuk tulisan.</small></span><b>→</b>
-        </a>
-      </section><aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
+      </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="6344402014" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
         </div>
-      </aside>      <section class="home-app-summary" aria-labelledby="home-app-summary-title">
-        <div class="home-app-summary-head">
-          <div>
-            <p class="section-label">SCP DOCS FOR IPHONE &amp; IPAD · 6.2.0</p>
-            <h2 id="home-app-summary-title" class="section-title-lg">5 tema, Beranda kustom, dan baca lintas cabang</h2>
-            <p>Semua SCP, indah dan mudah dibaca. Tag jelas dan daftar rapi memandu ke Kisah, Kanon, KdP, dan semua SCP. Baca cabang lain dalam bahasa Indonesia di aplikasi.</p>
-          </div>
-          <div class="home-app-summary-cta">
-            <a class="btn-primary" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer"><span class="btn-main">App Store ↗</span></a>
-            
+      </aside>
+
+      <section class="v3-section v3-about" aria-labelledby="about-title">
+        <div><p class="v3-kicker">BARU MENGENAL SCP?</p><h2 id="about-title" class="v3-h2">Apa itu Yayasan SCP?</h2></div>
+        <div>
+          <p>Yayasan SCP adalah arsip fiksi kolaboratif tentang organisasi fiktif yang mengamankan, menahan, dan melindungi objek serta fenomena anomali, ditulis dalam format laporan resmi.</p>
+          <p>Jika baru mulai, coba Pemilih 3 Pertanyaan atau jelajahi #Populer.</p>
+          <p class="v3-note">Karya diterbitkan di bawah CC BY-SA 3.0. Teks lengkap, penulis, dan lisensi mengacu pada setiap halaman sumber resmi.</p>
+        </div>
+      </section>
+
+      <section id="app" class="v3-app" aria-labelledby="app-title">
+        <div>
+          <p class="v3-kicker">APLIKASI SCP DOCS · iPhone / iPad · Gratis</p>
+          <h2 id="app-title" class="v3-h2">Coba aplikasi SCP docs untuk iOS</h2>
+          <p>Baca laporan SCP dari situs resmi di seluruh dunia dalam satu tata letak rapi di iPhone dan iPad.</p>
+          <ul>
+            <li>Pembaca nyaman dengan 5 tema termasuk Sigma-9 dan Dossier</li>
+            <li>Lanjutkan membaca, favorit, baca nanti, dan Beranda yang bisa diatur</li>
+            <li>Terjemahan dalam aplikasi untuk situs resmi bahasa lain</li>
+            <li>Tanpa akun, sinkronisasi iCloud otomatis</li>
+          </ul>
+          <div class="v3-app-cta">
+            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Unduh di App Store (Gratis)</a>
+            <a class="v3-more" href="features-id.html">Lihat semua fitur →</a>
           </div>
         </div>
-        <details class="home-details-drawer">
-          <summary>6.2.0 · Cari dan baca lebih dari 24.000 artikel SCP</summary>
-          <div class="home-details-drawer-body">
-            <section class="release-showcase" aria-labelledby="whats-new-title">
-          <p class="section-label">Yang baru di 6.2.0 · 2026-12-08</p>
-          <h2 id="whats-new-title" class="section-title-lg">5 tema, Beranda kustom, dan baca lintas cabang</h2>
-          <p class="lede" style="margin-top:0;max-width:66ch;">Semua SCP, indah dan mudah dibaca. Tag jelas dan daftar rapi memandu ke Kisah, Kanon, KdP, dan semua SCP. Baca cabang lain dalam bahasa Indonesia di aplikasi.</p>
-          <div class="card" style="margin-top:18px;">
-            <ul class="ft-list" style="margin-bottom:0;">
-              <li>Atur layar Beranda sesuai keinginan (Pengaturan &gt; Beranda)</li>
-              <li>5 tema: Terang, Gelap, Sepia, Sigma-9, dan Berkas (Premium)</li>
-              <li>Baca artikel dari situs resmi di seluruh dunia dalam bahasa Indonesia di aplikasi</li>
-              <li>Tutorial untuk pembaca baru</li>
-            </ul>
-          </div>
-          <div class="media-showcase-grid">
-            <figure class="press-figure">
-              <video class="tour-video" controls playsinline preload="metadata" poster="press/scp-docs-new-in-6-2-0.png">
-                <source src="press/scp-docs-6-2-0-tour.mp4" type="video/mp4" />
-              </video>
-              <figcaption>Tur aplikasi 6.2.0: jelajah semua cabang, tema Sigma-9 &amp; Berkas, Beranda kustom, dan terjemahan di aplikasi.</figcaption>
-            </figure>
-            <figure class="press-figure">
-              <a href="press/scp-docs-translation-comparison.png" target="_blank" rel="noopener noreferrer">
-                <img src="press/scp-docs-translation-comparison.png" alt="Baca artikel cabang lain yang diterjemahkan langsung di pembaca, atau kembali ke teks asli kapan saja." loading="lazy" />
-              </a>
-              <figcaption>Baca artikel cabang lain yang diterjemahkan langsung di pembaca, atau kembali ke teks asli kapan saja.</figcaption>
-            </figure>
-          </div>
-        </section>
-            <section class="released-section" aria-labelledby="released-title">
-          <p class="section-label">SCP docs · 6.2.0 · 2026-12-08</p>
-          <h2 id="released-title" class="section-title-lg">Cari dan baca lebih dari 24.000 artikel SCP</h2>
-          <div class="plan-bento-grid">
-            <article class="plan-card">
-              <div class="plan-card-head"><h3>Free</h3><span class="plan-badge">FREE</span></div>
+        <div class="v3-phones" aria-hidden="true">
+          <img class="p1" src="assets/images/home-id.png" alt="" loading="lazy" />
+          <img class="p2" src="assets/images/reader-en.png" alt="" loading="lazy" />
+        </div>
+      </section>
 
-              <p>Pencarian nomor, judul, tag, kelas, panjang dan skor Wiki gratis. Riwayat, penilaian, pengingat, widget, pengaturan Beranda, tema Terang / Gelap / Sepia / Sigma-9, ringkasan, aktivitas dan bacaan tertunda juga gratis. Favorit: 20; baca nanti: 100.</p>
-            </article>
-            <article class="plan-card plan-card-premium">
-              <div class="plan-card-head"><h3>Premium</h3><span class="plan-badge">PREMIUM</span></div>
-
-              <p>Premium: tanpa iklan, tema Berkas, sorotan, catatan, baca bersuara, luring, folder, pencarian catatan dan rekaman pribadi, pencarian tersimpan dan pemberitahuan, analisis rinci. Tanpa kuota langganan untuk artikel tersimpan (batas aman 10.000 per daftar). Paket bulanan atau tahunan.</p>
-            </article>
+      <section class="v3-section v3-side" aria-label="Pembaruan terbaru">
+        <div>
+          <p class="v3-kicker">RIWAYAT VERSI</p>
+          <h2 class="v3-h3">Pembaruan terbaru</h2>
+          <div class="v3-log">
+<div class="v3-log-row"><div><strong>6.2.1</strong><time datetime="2026-12-14">2026-12-14</time></div><ul><li>Bagikan artikel dari Safari dan aplikasi lain untuk membukanya di aplikasi ini</li><li>Pilihan 3 pertanyaan di tab Cari</li><li>Layar Premium baru dan uji coba gratis 2 minggu untuk paket tahunan</li><li>Balon tip yang menunjukkan cara menggunakan fitur</li><li>Berbagai perbaikan bug</li></ul></div>
+<div class="v3-log-row"><div><strong>6.2.0</strong><time datetime="2026-12-08">2026-12-08</time></div><ul><li>Atur layar Beranda sesuai keinginan (Pengaturan &gt; Beranda)</li><li>Dua tema baru</li><li>Tutorial untuk pembaca baru</li><li>Perbaikan bug dan tampilan lainnya</li></ul></div>
           </div>
-          <div class="card share-bento-card"><h3>Berbagi dari satu layar</h3><p>Pilih URL artikel, judul, teks, catatan, dan sorotan secara terpisah saat berbagi. Pilihan Anda disimpan untuk penggunaan berikutnya. Berbagi, menyalin, menyimpan berkas, dan menyimpan ke tujuan terdaftar kini berada di satu layar, dengan pratinjau dan akses ke postingan kartu.</p></div>
-          <p class="scope-note">Baca artikel dari situs resmi di seluruh dunia dalam bahasa Indonesia langsung di aplikasi atau kembali ke teks asli kapan saja. Aplikasi dan situs mendukung 17 bahasa. Sumber, kredit penulis dan lisensi asli menjadi acuan.</p>
-          <a class="btn-primary" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-            <span class="btn-main">App Store</span>
-            <span class="btn-sub">iPhone / iPad · iOS 17+</span>
-          </a>
-        </section>
-          </div>
-        </details>
-      </section><aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
+          <p><a href="changelog-id.html">Semua riwayat versi →</a></p>
+        </div>
+        <div>
+          <p class="v3-kicker">X</p>
+          <h2 class="v3-h3">SCP Spotlight Harian</h2>
+          <div class="v3-xcard"><p>Pilihan SCP harian yang dikurasi dari situs resmi di seluruh dunia.</p>
+            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">Ikuti @SCPdocs ↗</a></div>
+        </div>
+      </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
         </div>
-      </aside></main>
-
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">SCP Spotlight harian di X</h2>
-        <p class="sidebar-x-desc">Ikuti @SCPdocs untuk kartu SCP Spotlight harian dari situs resmi di seluruh dunia dan info pembaruan aplikasi.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Ikuti @SCPdocs di X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Lihat SCP Docs di App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
-        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
-        <div class="ad-slot-frame">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8208148022" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
-        </div>
       </aside>
-    </aside>
-    </div>
+    </main>
 
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div>
-          <strong>SCP Docs</strong> — Beranda<br /><a href="changelog-id.html">Riwayat versi</a>
+          <strong>SCP Docs</strong> — Beranda
+          <div class="footer-site-links">
+          <a href="privacy-id.html">Privasi</a>
+          <a href="terms-id.html">Ketentuan</a>
+          <a href="rating-safety-id.html">Keamanan</a>
+          <a href="changelog-id.html">Riwayat versi</a>
+        </div>
         </div>
         <div>
           Kontak: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />

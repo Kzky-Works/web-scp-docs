@@ -55,7 +55,7 @@
   <meta name="twitter:image" content="https://scpdocs.link/assets/images/home-de.png" />
   <meta name="twitter:title" content="SCP Docs — Foundation-Archivleser für iPhone" />
   <meta name="twitter:description" content="SCP Docs ist ein nativer iOS-Reader für SCP-Wiki-Archive mit Zweigkatalogen, Suche, Bibliothek und Premium-Lesewerkzeugen." />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SCP Docs","url":"https://scpdocs.link/","inLanguage":"de"},{"@type":"MobileApplication","name":"SCP Docs","description":"SCP Docs ist ein nativer iOS-Reader für SCP-Wiki-Archive mit Zweigkatalogen, Suche, Bibliothek und Premium-Lesewerkzeugen.","operatingSystem":"iOS 17+","applicationCategory":"BooksApplication","url":"https://scpdocs.link/index-de.html","downloadUrl":"https://apps.apple.com/app/scp-docs/id6765882660","installUrl":"https://apps.apple.com/app/scp-docs/id6765882660","image":"https://scpdocs.link/assets/images/home-de.png","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NutsWorks","url":"https://scpdocs.link/"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SCP Docs","url":"https://scpdocs.link/","inLanguage":"de","potentialAction":{"@type":"SearchAction","target":"https://scpdocs.link/discover-de.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"MobileApplication","name":"SCP Docs","description":"SCP Docs ist ein nativer iOS-Reader für SCP-Wiki-Archive mit Zweigkatalogen, Suche, Bibliothek und Premium-Lesewerkzeugen.","operatingSystem":"iOS 17+","applicationCategory":"BooksApplication","url":"https://scpdocs.link/index-de.html","downloadUrl":"https://apps.apple.com/app/scp-docs/id6765882660","installUrl":"https://apps.apple.com/app/scp-docs/id6765882660","image":"https://scpdocs.link/assets/images/home-de.png","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NutsWorks","url":"https://scpdocs.link/"}}]}</script>
   <link rel="stylesheet" href="assets/styles.css" />
   <script src="assets/header-compact.js" defer></script>
   <script src="assets/analytics.js?v=20260831-1" defer></script>
@@ -65,7 +65,7 @@
 </head>
 
 <body>
-  <div class="layout-wide has-sidebar">
+  <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
         <div class="site-brand-block">
@@ -73,7 +73,7 @@
             <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
             <span class="site-brand-copy">
               <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Search, picks and guides for SCP reports</span>
+              <span class="site-brand-tagline">Suche, Empfehlungen & Guides für SCP-Berichte</span>
             </span>
           </a>
           <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
@@ -103,12 +103,13 @@
           </details>
           <nav class="nav" aria-label="Primary navigation">
             <a href="index-de.html" aria-current="page">Startseite</a>
+            <a href="discover-de.html">Suche</a>
+            <a href="recommend-de.html">3-Fragen</a>
             <a href="reading-de.html">Leseauswahl</a>
-            <a href="features.html">Funktionen</a>
-            <a href="privacy-de.html">Datenschutz</a>
+            <a href="discover-de.html?sort=newest">Neu</a>
+            <a href="links-de.html">Links</a>
+            <a href="features-de.html">Funktionen</a>
             <a href="support-de.html">Support</a>
-            <a href="terms.html">Bedingungen</a>
-            <a href="rating-safety.html">Sicherheit</a>
             <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
               rel="noopener noreferrer">App Store</a>
           </nav>
@@ -116,38 +117,35 @@
       </div>
     </header>
 
-    <div class="site-shell">
 
-    <main class="main-pad">
-      <a class="release-notice-bar" href="features.html"><span class="release-notice-tag">NEW</span><span class="release-notice-text">6.2.0 is out: new skins and a customizable Home</span><span class="release-notice-arrow" aria-hidden="true">→</span></a>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-kicker"><span class="blink">●</span> PERSONAL ARCHIVE ACCESS · <span class="accent">IOS READER</span></p>
-            <h1 id="hero-title" class="hero-title">Das Archiv,<br /><span class="accent">lesbar gemacht.</span></h1>
-            <p class="hero-lede">SCP Docs ist ein <strong>nativer iOS-Reader</strong> für Artikel des SCP Wiki und seiner Sprachzweige. Öffentliche Quellseiten werden zu einem nativen Archiv-Arbeitsbereich: Kataloge durchsuchen, nach Nummer oder Titel suchen, wichtige Dateien speichern und genau dort weiterlesen, wo du aufgehört hast.</p>
-            <div class="hero-cta">
-              <a class="btn-primary" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-                <span class="btn-main">Im App Store laden</span>
-                <span class="btn-sub">iPhone · iOS 17+</span>
-              </a>
-              <a class="btn-ghost" href="support-de.html">
-                <span class="btn-main">Support</span>
-                <span class="btn-sub">Kontakt und häufige Fragen</span>
-              </a>
-            </div>
-          </div>
-          <figure class="hero-shot" aria-label="SCP Docs app preview">
-            <img src="assets/images/home-de.png" alt="SCP Docs-Startseite mit Archivwegen und Suchfiltern" />
-          </figure>
+    <main class="main-pad home-v3">
+      <section class="v3-hero" aria-labelledby="hero-title">
+        <p class="v3-kicker">SUCHE · 24.000+ SCP-BERICHTE</p>
+        <h1 id="hero-title" class="v3-title">Finde SCP-Berichte weltweit<br />nach Nummer, Tag oder Stimmung</h1>
+        <p class="v3-lede">Durchsuche über 24.000 SCP-Berichte offizieller Seiten weltweit. Lies direkt auf der offiziellen Quellseite oder in der SCP docs iOS-App.</p>
+        <form class="v3-search" action="discover-de.html" method="get" role="search">
+          <label class="visually-hidden" for="home-catalog-query">SCP-Artikel suchen</label>
+          <input id="home-catalog-query" name="q" type="search" placeholder="Nummer, Titel oder Tag (z. B. 173, memetisch)" autocomplete="off" />
+          <button type="submit">Suchen</button>
+        </form>
+        <div class="v3-chips" aria-label="SCP-Artikel suchen">
+          <a href="discover-de.html?mode=popular">#Top</a><a href="discover-de.html?mode=short">#Kurz</a><a href="discover-de.html?kind=Tale">#Geschichten</a><a href="discover-de.html?kind=Canon">#Kanons</a><a href="discover-de.html?kind=GoI">#GoI</a>
         </div>
-        <div class="hero-stats">
-          <div class="hero-stat"><span class="num">17</span><span class="lbl">Archivzweige</span></div>
-          <div class="hero-stat"><span class="num">10+</span><span class="lbl">Katalogwege</span></div>
-          <div class="hero-stat"><span class="num">0</span><span class="lbl">erforderliche Konten</span></div>
-          <div class="hero-stat"><span class="num">17+</span><span class="lbl">iOS</span></div>
+        <p class="v3-apphint">Auch als iOS-App verfügbar. <a href="#app">App ansehen ↓</a></p>
+      </section>
+
+      <section class="v3-section" aria-labelledby="tools-title">
+        <p class="v3-kicker">AUF DIESER SEITE</p>
+        <h2 id="tools-title" class="v3-h2">4 Wege zu deinem nächsten SCP</h2>
+        <div class="v3-tools">
+          <a class="v3-tool" href="discover-de.html"><b>Suche &amp; Filter</b><span>Nach Tag, Objektklasse, Länge und Bewertung filtern</span><i>Katalog öffnen →</i></a>
+          <a class="v3-tool" href="recommend-de.html"><b>3-Fragen-Finder</b><span>3 kurze Fragen für 3 passende Empfehlungen</span><i>Finder starten →</i></a>
+          <a class="v3-tool" href="reading-de.html"><b>Themen-Sammlungen</b><span>Horror, Kurzgeschichten, Sci-Fi und Klassiker</span><i>Themen ansehen →</i></a>
+          <a class="v3-tool" href="links-de.html"><b>Links &amp; Erklärungen</b><span>Über 2.300 geprüfte Erklär- und Video-Links</span><i>Links öffnen →</i></a>
         </div>
-      </section>      <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
+      </section>
+
+      <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
         <div class="fresh-feed-head">
           <div>
             <p class="section-label">TÄGLICHER ARCHIV-FEED · 2026-12-07</p>
@@ -540,125 +538,84 @@
           </div>
         </div>
         <div class="fresh-feed-links fresh-feed-footer">
+          <a class="fresh-rss-link" href="links-de.html">Links</a>
           
-          
-          <a class="fresh-more-link" href="reading-de.html">Sammlungen ansehen →</a>
+          <a class="fresh-more-link" href="discover-de.html?sort=newest">Sammlungen ansehen →</a>
         </div>
-      </section>      <section class="home-reading-promo" aria-label="Leseauswahl">
-        <a class="home-route-entry" href="reading-de.html">
-          <span><strong>Leseauswahl</strong><small>Thematische Sammlungen deutscher SCPs und Übersetzungen.</small></span><b>→</b>
-        </a>
-      </section><aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
+      </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="6344402014" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
         </div>
-      </aside>      <section class="home-app-summary" aria-labelledby="home-app-summary-title">
-        <div class="home-app-summary-head">
-          <div>
-            <p class="section-label">SCP DOCS FOR IPHONE &amp; IPAD · 6.2.0</p>
-            <h2 id="home-app-summary-title" class="section-title-lg">5 Designs, anpassbare Startseite &amp; Übersetzung aller Zweige</h2>
-            <p>Jedes SCP, schön und gut lesbar. Klare Tags und geordnete Listen führen durch Geschichten, Kanons, GoI und alle SCP-Inhalte. Andere Zweige in der App auf Deutsch lesen.</p>
-          </div>
-          <div class="home-app-summary-cta">
-            <a class="btn-primary" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer"><span class="btn-main">App Store ↗</span></a>
-            
+      </aside>
+
+      <section class="v3-section v3-about" aria-labelledby="about-title">
+        <div><p class="v3-kicker">NEU BEI SCP?</p><h2 id="about-title" class="v3-h2">Was ist die SCP Foundation?</h2></div>
+        <div>
+          <p>Die SCP Foundation ist ein gemeinschaftliches Fiktionsarchiv rund um eine Organisation, die anomale Objekte und Phänomene sichert, eindämmt und schützt. Autorinnen und Autoren weltweit schreiben in Form von Aktenberichten.</p>
+          <p>Für den Einstieg eignen sich der 3-Fragen-Finder oder #Top.</p>
+          <p class="v3-note">Werke erscheinen unter CC BY-SA 3.0. Volltext, Urheberschaft und Lizenzen bleiben auf den jeweiligen offiziellen Quellseiten maßgeblich.</p>
+        </div>
+      </section>
+
+      <section id="app" class="v3-app" aria-labelledby="app-title">
+        <div>
+          <p class="v3-kicker">SCP DOCS APP · iPhone / iPad · Kostenlos</p>
+          <h2 id="app-title" class="v3-h2">Probier die SCP docs iOS-App aus</h2>
+          <p>Lies SCP-Berichte offizieller Seiten weltweit in einem klaren, einheitlichen Layout auf iPhone und iPad.</p>
+          <ul>
+            <li>Angenehmer Reader mit 5 Skins inkl. Sigma-9 und Dossier</li>
+            <li>Weiterlesen, Favoriten, Später lesen und anpassbarer Startbildschirm</li>
+            <li>Integrierte Übersetzung für fremdsprachige offizielle Seiten</li>
+            <li>Kein Konto nötig, automatischer iCloud-Sync</li>
+          </ul>
+          <div class="v3-app-cta">
+            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Im App Store laden (Kostenlos)</a>
+            <a class="v3-more" href="features-de.html">Alle Funktionen ansehen →</a>
           </div>
         </div>
-        <details class="home-details-drawer">
-          <summary>6.2.0 · Über 24.000 SCP-Artikel finden und lesen</summary>
-          <div class="home-details-drawer-body">
-            <section class="release-showcase" aria-labelledby="whats-new-title">
-          <p class="section-label">Neu in 6.2.0 · 2026-12-08</p>
-          <h2 id="whats-new-title" class="section-title-lg">5 Designs, anpassbare Startseite &amp; Übersetzung aller Zweige</h2>
-          <p class="lede" style="margin-top:0;max-width:66ch;">Jedes SCP, schön und gut lesbar. Klare Tags und geordnete Listen führen durch Geschichten, Kanons, GoI und alle SCP-Inhalte. Andere Zweige in der App auf Deutsch lesen.</p>
-          <div class="card" style="margin-top:18px;">
-            <ul class="ft-list" style="margin-bottom:0;">
-              <li>Startseite anpassen (Einstellungen &gt; Start)</li>
-              <li>5 Designs: Hell, Dunkel, Sepia, Sigma-9 und Akte (Premium)</li>
-              <li>Artikel offizieller Seiten weltweit direkt in der App auf Deutsch lesen</li>
-              <li>Eine Einführung für neue Leser</li>
-            </ul>
-          </div>
-          <div class="media-showcase-grid">
-            <figure class="press-figure">
-              <video class="tour-video" controls playsinline preload="metadata" poster="press/scp-docs-new-in-6-2-0.png">
-                <source src="press/scp-docs-6-2-0-tour.mp4" type="video/mp4" />
-              </video>
-              <figcaption>6.2.0 App-Tour: alle Zweige, Designs Sigma-9 und Akte, anpassbare Startseite und Übersetzung in der App.</figcaption>
-            </figure>
-            <figure class="press-figure">
-              <a href="press/scp-docs-translation-comparison.png" target="_blank" rel="noopener noreferrer">
-                <img src="press/scp-docs-translation-comparison.png" alt="Lies Artikel anderer Zweige direkt übersetzt im Reader und wechsle jederzeit zum Original." loading="lazy" />
-              </a>
-              <figcaption>Lies Artikel anderer Zweige direkt übersetzt im Reader und wechsle jederzeit zum Original.</figcaption>
-            </figure>
-          </div>
-        </section>
-            <section class="released-section" aria-labelledby="released-title">
-          <p class="section-label">SCP docs · 6.2.0 · 2026-12-08</p>
-          <h2 id="released-title" class="section-title-lg">Über 24.000 SCP-Artikel finden und lesen</h2>
-          <div class="plan-bento-grid">
-            <article class="plan-card">
-              <div class="plan-card-head"><h3>Free</h3><span class="plan-badge">FREE</span></div>
+        <div class="v3-phones" aria-hidden="true">
+          <img class="p1" src="assets/images/home-de.png" alt="" loading="lazy" />
+          <img class="p2" src="assets/images/reader-en.png" alt="" loading="lazy" />
+        </div>
+      </section>
 
-              <p>Suche nach Nummer, Titel, Tags, Klasse, Länge und Wiki-Bewertung ist kostenlos. Verlauf, Bewertungen, Erinnerungen, Widgets, anpassbare Startseite, Designs Hell / Dunkel / Sepia / Sigma-9, Beobachtungsübersicht, Aktivität und Lesestapel auch. Favoriten: 20; später lesen: 100.</p>
-            </article>
-            <article class="plan-card plan-card-premium">
-              <div class="plan-card-head"><h3>Premium</h3><span class="plan-badge">PREMIUM</span></div>
-
-              <p>Premium: werbefrei, Design Akte, Markierungen, Notizen, Vorlesen, offline, Ordner, Suche in eigenen Notizen und Einträgen, gespeicherte Suchen und Hinweise, Detailanalysen. Keine Abo-Quote für gespeicherte Artikel (Sicherheitsgrenze 10.000 pro Liste). Monats- und Jahresabo.</p>
-            </article>
+      <section class="v3-section v3-side" aria-label="Neueste Updates">
+        <div>
+          <p class="v3-kicker">CHANGELOG</p>
+          <h2 class="v3-h3">Neueste Updates</h2>
+          <div class="v3-log">
+<div class="v3-log-row"><div><strong>6.2.1</strong><time datetime="2026-12-14">2026-12-14</time></div><ul><li>Artikel aus Safari und anderen Apps per Teilen direkt in der App öffnen</li><li>Auswahl in 3 Fragen im Tab „Suche“</li><li>Neu gestalteter Premium-Bildschirm und 2-wöchiger kostenloser Testzeitraum für das Jahresabo</li><li>Hinweise in Sprechblasen erklären, wie die Funktionen genutzt werden</li><li>Allgemeine Fehlerbehebungen</li></ul></div>
+<div class="v3-log-row"><div><strong>6.2.0</strong><time datetime="2026-12-08">2026-12-08</time></div><ul><li>Startseite anpassen (Einstellungen &gt; Start)</li><li>Zwei neue Designs</li><li>Eine Einführung für neue Leser</li><li>Weitere Fehlerbehebungen und Verbesserungen der Darstellung</li></ul></div>
           </div>
-          <div class="card share-bento-card"><h3>Auf einem Bildschirm teilen</h3><p>Artikel-URLs, Titel, Text, Notizen und Markierungen lassen sich beim Teilen einzeln auswählen. Ihre Auswahl bleibt für das nächste Mal erhalten. Teilen, Kopieren, Dateien speichern und in registrierten Zielen speichern sind auf einem Bildschirm vereint, mit Vorschauen und Zugang zu Kartenbeiträgen.</p></div>
-          <p class="scope-note">Artikel offizieller Seiten weltweit lassen sich direkt in der App auf Deutsch lesen oder im Original anzeigen. App und Website bieten 17 Sprachen. Originalquellen, Urheberangaben und Lizenzen sind maßgeblich.</p>
-          <a class="btn-primary" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-            <span class="btn-main">App Store</span>
-            <span class="btn-sub">iPhone / iPad · iOS 17+</span>
-          </a>
-        </section>
-          </div>
-        </details>
-      </section><aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
+          <p><a href="changelog-de.html">Gesamte Versionshistorie →</a></p>
+        </div>
+        <div>
+          <p class="v3-kicker">X</p>
+          <h2 class="v3-h3">Tägliches SCP Spotlight</h2>
+          <div class="v3-xcard"><p>Tägliche SCP-Empfehlungen aus offiziellen Archiven weltweit.</p>
+            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs folgen ↗</a></div>
+        </div>
+      </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
         </div>
-      </aside></main>
-
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Tägliche SCP-Empfehlungen auf X</h2>
-        <p class="sidebar-x-desc">Folge @SCPdocs für tägliche SCP-Spotlight-Karten von offiziellen Seiten weltweit und App-Updates.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>@SCPdocs auf X folgen</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>SCP Docs im App Store ansehen</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
-        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
-        <div class="ad-slot-frame">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8208148022" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
-        </div>
       </aside>
-    </aside>
-    </div>
+    </main>
 
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div>
-          <strong>SCP Docs</strong> — Startseite<br /><a href="changelog-de.html">Versionsverlauf</a>
+          <strong>SCP Docs</strong> — Startseite
+          <div class="footer-site-links">
+          <a href="privacy-de.html">Datenschutz</a>
+          <a href="terms-de.html">Bedingungen</a>
+          <a href="rating-safety-de.html">Sicherheit</a>
+          <a href="changelog-de.html">Versionsverlauf</a>
+        </div>
         </div>
         <div>
           Kontakt: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />

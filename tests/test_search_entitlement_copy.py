@@ -12,9 +12,7 @@ class SearchEntitlementCopyTests(unittest.TestCase):
     def test_every_product_locale_has_released_entitlements(self):
         self.assertEqual(set(COPY), set(generate_pages.LANGS))
         for code, values in COPY.items():
-            for kind in ("index", "support"):
-                if kind == "index" and code == "ja":
-                    continue  # Home v3: plan details live on features-ja.html / support-ja.html.
+            for kind in ("features", "support"):
                 page = ROOT / generate_pages.page_file(kind, code)
                 html = page.read_text()
                 with self.subTest(locale=code, kind=kind):
@@ -49,18 +47,22 @@ class SearchEntitlementCopyTests(unittest.TestCase):
         for text in ('id="tag-filter"', 'id="tag-list"', 'id="tag-show-all"', 'data-discovery-locale="en"', 'data-discovery-catalog="assets/discovery-en.json"', 'https://apps.apple.com/app/scp-docs/id6765882660'):
             self.assertIn(text, discover_en)
         index_en = (ROOT / "index.html").read_text(encoding="utf-8")
-        for text in ('href="discover.html"', 'href="recommend.html"', 'href="links.html"', 'press/scp-docs-6-2-0-tour.mp4', 'press/scp-docs-translation-comparison.png', 'https://x.com/SCPdocs', 'https://apps.apple.com/app/scp-docs/id6765882660'):
+        for text in ('href="discover.html"', 'href="recommend.html"', 'href="links.html"', 'https://x.com/SCPdocs', 'https://apps.apple.com/app/scp-docs/id6765882660'):
             self.assertIn(text, index_en)
+        features_en = (ROOT / "features.html").read_text(encoding="utf-8")
+        for text in ('press/scp-docs-6-2-0-tour.mp4', 'press/scp-docs-translation-comparison.png', 'https://apps.apple.com/app/scp-docs/id6765882660'):
+            self.assertIn(text, features_en)
         self.assertNotIn("apps.apple.com/jp/app/", index_en)
 
-    def test_interactive_tools_exist_in_en_and_ja(self):
-        for filename, marker in (
-            ("recommend.html", 'src="assets/recommend.js"'),
-            ("recommend-ja.html", 'src="assets/recommend.js"'),
-            ("links.html", 'id="explainer-lookup-form"'),
-            ("links-ja.html", 'id="explainer-lookup-form"'),
-        ):
-            html = (ROOT / filename).read_text(encoding="utf-8")
-            with self.subTest(page=filename):
-                self.assertIn(marker, html)
-                self.assertIn("https://x.com/SCPdocs", html)
+    def test_interactive_tools_exist_in_all_17_locales(self):
+        for code in generate_pages.LANGS:
+            for page_kind, marker in (
+                ("discover", 'src="assets/discovery.js"'),
+                ("recommend", 'src="assets/recommend.js"'),
+                ("links", 'id="explainer-lookup-form"'),
+            ):
+                filename = generate_pages.page_file(page_kind, code)
+                html = (ROOT / filename).read_text(encoding="utf-8")
+                with self.subTest(page=filename):
+                    self.assertIn(marker, html)
+                    self.assertIn("https://x.com/SCPdocs", html)

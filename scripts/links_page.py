@@ -11,7 +11,7 @@ def build_release_notice(lang: str) -> str:
         href = "features-ja.html"
         text = "6.2.0 公開：新しいスキンとホームのカスタマイズ"
     else:
-        href = "features.html"
+        href = "features.html" if lang == "en" else f"features-{lang.lower()}.html"
         text = "6.2.0 is out: new skins and a customizable Home"
     return (
         f'      <a class="release-notice-bar" href="{href}">'
@@ -34,7 +34,8 @@ def build_links_app_showcase(lang: str, *, placement: str) -> str:
         <p class="links-app-desc">全支部の記事を読みやすく整えて表示／明快なタグで探せる</p>
         <a class="links-app-btn" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">App Store で見る ↗</a>
       </section>"""
-    return f"""      <section class="{cls}" aria-label="SCP Docs iOS app preview">
+    if lang == "en":
+        return f"""      <section class="{cls}" aria-label="SCP Docs iOS app preview">
         <div class="links-app-shots">
           <img src="assets/images/home-en.png" alt="SCP Docs Home screen" loading="lazy" />
           <img src="assets/images/reader-en.png" alt="SCP Docs Reader screen" loading="lazy" />
@@ -42,6 +43,21 @@ def build_links_app_showcase(lang: str, *, placement: str) -> str:
         <h3 class="links-app-title">Got the breakdown? Read the full file in SCP Docs.</h3>
         <p class="links-app-desc">Clean reading across official SCP sites worldwide, with clear tags and search.</p>
         <a class="links-app-btn" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">View on App Store ↗</a>
+      </section>"""
+    from tools_locale_copy import LINKS_COPY
+
+    c = LINKS_COPY[lang]
+    f = escape
+    slug = lang.lower()
+    reader_slug = slug if slug in {"en", "ja", "fr", "ru", "ko", "es", "pl"} else "en"
+    return f"""      <section class="{cls}" aria-label="SCP Docs iOS app">
+        <div class="links-app-shots">
+          <img src="assets/images/home-{slug}.png" alt="SCP Docs Home" loading="lazy" />
+          <img src="assets/images/reader-{reader_slug}.png" alt="SCP Docs Reader" loading="lazy" />
+        </div>
+        <h3 class="links-app-title">{f(c['app_t'])}</h3>
+        <p class="links-app-desc">{f(c['app_d'])}</p>
+        <a class="links-app-btn" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">{f(c['app_btn'])}</a>
       </section>"""
 
 
@@ -264,7 +280,8 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
       {bottom_ad}
     </main>"""
 
-    return f"""
+    if lang == "en":
+        return f"""
     <main class="main-pad links-page">
 {release_notice}
       <section class="hero search-catalog-hero" aria-labelledby="links-title">
@@ -434,6 +451,138 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
           </a>
         </div>
         <p class="scope-note">External explainer websites and channels are independently operated third-party resources. Official article text, author credits, and CC BY-SA 3.0 licensing remain authoritative on the official SCP Wikis.</p>
+      </section>
+
+      {bottom_ad}
+    </main>"""
+
+    from tools_locale_copy import BRANCH_INFO, LINKS_COPY, REGIONAL_EXPLAINERS
+
+    c = LINKS_COPY[lang]
+    b = BRANCH_INFO[lang]
+    slug = lang.lower()
+    regional_cards = []
+    for tag, title, href, desc, featured in REGIONAL_EXPLAINERS.get(lang, []):
+        card_cls = "link-card link-card-featured" if featured else "link-card"
+        regional_cards.append(
+            f"""          <a class="{card_cls}" href="{f(href)}" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">{f(tag)}</span>
+            <h3>{f(title)}</h3>
+            <p>{f(desc)}</p>
+          </a>"""
+        )
+    global_cards = [
+        ("Reddit · EN", "r/SCPDeclassified ↗", "https://www.reddit.com/r/SCPDeclassified/", "Detailed written breakdowns of layered SCP narratives, hidden clues, and complex canons."),
+        ("YouTube · EN", "The Exploring Series ↗", "https://www.youtube.com/@TheExploringSeries", "Long-form narrative explanations of SCPs, Canons, Groups of Interest, and SCP-001 proposals."),
+        ("YouTube · EN", "The Volgun ↗", "https://www.youtube.com/@TheVolgun", "Immersive, in-universe readings of classic and modern SCP reports."),
+        ("Reference · EN", "TV Tropes — SCP Foundation ↗", "https://tvtropes.org/pmwiki/pmwiki.php/Wiki/SCPFoundation", "Reference overview of recurring Foundation tropes, canons, GoIs, and notable entries."),
+    ]
+    for tag, title, href, desc in global_cards:
+        regional_cards.append(
+            f"""          <a class="link-card" href="{f(href)}" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">{f(tag)}</span>
+            <h3>{f(title)}</h3>
+            <p>{f(desc)}</p>
+          </a>"""
+        )
+    cards_html = "\n".join(regional_cards)
+    return f"""
+    <main class="main-pad links-page">
+{release_notice}
+      <section class="hero search-catalog-hero" aria-labelledby="links-title">
+        <p class="section-label">SCP Portal / Directory</p>
+        <h1 id="links-title" class="hero-title">{f(c['h1_a'])}<span class="accent">{f(c['h1_b'])}</span></h1>
+        <p class="hero-lede">{f(c['lede'])}</p>
+        <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="{f(slug)}" data-discover-href="discover-{f(slug)}.html" role="search">
+          <label for="explainer-lookup-query">{f(c['lookup_lbl'])}</label>
+          <div class="hero-catalog-search-row">
+            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="{f(c['lookup_ph'])}" autocomplete="off" />
+            <button type="submit">{f(c['lookup_btn'])}</button>
+          </div>
+          <div class="lookup-presets" aria-label="SCP">
+            <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
+            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
+            <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
+            <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
+            <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
+          </div>
+          <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
+        </form>
+      </section>
+
+{inline_app_card}
+
+      <section class="links-section" aria-labelledby="links-explainers-{f(slug)}">
+        <p class="section-label">Community Explainers</p>
+        <h2 id="links-explainers-{f(slug)}" class="section-title-lg">{f(c['sec_exp'])}</h2>
+        <p class="lede">{f(c['sec_exp_lede'])}</p>
+        <div class="links-grid">
+{cards_html}
+        </div>
+      </section>
+
+      <section class="links-submit-box" aria-labelledby="links-submit-{f(slug)}">
+        <p class="section-label">Community Curation</p>
+        <h2 id="links-submit-{f(slug)}" class="links-submit-title">{f(c['sub_h'])}</h2>
+        <p>{f(c['sub_p'])}</p>
+        <div class="links-submit-actions">
+          <a class="links-submit-btn links-submit-btn-primary" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">{f(c['sub_x'])}</a>
+          <a class="links-submit-btn" href="mailto:scpdocs_admin@proton.me?subject=SCP%20Explainer%20Recommendation">{f(c['sub_mail'])}</a>
+        </div>
+      </section>
+
+      {mid_ad}
+
+      <section class="links-section" aria-labelledby="links-site-{f(slug)}">
+        <p class="section-label">SCP Docs Tools</p>
+        <h2 id="links-site-{f(slug)}" class="section-title-lg">{f(c['sec_tools'])}</h2>
+        <div class="links-grid">
+          <a class="link-card" href="index-{f(slug)}.html#fresh-feed-title">
+            <span class="link-card-tag">Daily Feed</span>
+            <h3>{f(c['t_feed'])}</h3>
+          </a>
+          <a class="link-card" href="discover-{f(slug)}.html">
+            <span class="link-card-tag">{f(b['count'])}</span>
+            <h3>{f(c['t_search'])}</h3>
+          </a>
+          <a class="link-card" href="reading-{f(slug)}.html">
+            <span class="link-card-tag">Curated</span>
+            <h3>{f(c['t_read'])}</h3>
+          </a>
+          <a class="link-card" href="recommend-{f(slug)}.html">
+            <span class="link-card-tag">3-Tap Quiz</span>
+            <h3>{f(c['t_quiz'])}</h3>
+          </a>
+        </div>
+      </section>
+
+      <section class="links-section" aria-labelledby="links-official-{f(slug)}">
+        <p class="section-label">Official Archives</p>
+        <h2 id="links-official-{f(slug)}" class="section-title-lg">{f(c['sec_off'])}</h2>
+        <div class="links-grid">
+          <a class="link-card link-card-featured" href="{f(b['wiki_url'])}" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Official · {f(b['code'])}</span>
+            <h3>{f(b['wiki_name'])} ↗</h3>
+            <p>{f(c['off_local_d'])}</p>
+          </a>
+          <a class="link-card" href="https://scp-wiki.wikidot.com/" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Official · EN</span>
+            <h3>SCP Wiki (English) ↗</h3>
+            <p>{f(c['off_en_d'])}</p>
+          </a>
+          <a class="link-card" href="https://scp-int.wikidot.com/" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Official · International</span>
+            <h3>SCP-INT ↗</h3>
+            <p>{f(c['off_int_d'])}</p>
+          </a>
+          <a class="link-card" href="https://scp-wiki.wikidot.com/guide-for-newcomers" target="_blank" rel="noopener noreferrer">
+            <span class="link-card-tag">Official Guide</span>
+            <h3>Guide for Newcomers ↗</h3>
+            <p>Official orientation covering how the SCP universe works, reading tips, and community basics.</p>
+          </a>
+        </div>
+        <p class="scope-note">{f(c['note'])}</p>
       </section>
 
       {bottom_ad}

@@ -41,6 +41,8 @@ jobs:
           node --check launch/launcher.js
           node --check assets/fresh-feed.js
           node --check assets/explainer-links.js
+          node --check assets/discovery.js
+          node --check assets/recommend.js
           node --check assets/ads.js
           node --check assets/header-compact.js
           node --test tests/*_test.cjs

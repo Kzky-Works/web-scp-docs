@@ -9,7 +9,7 @@ MID_SLOT = "6344402014"
 BOTTOM_SLOT = "8233692049"
 
 
-HOME_V3_PAGES = {"index-ja.html"}
+HOME_V3_PAGES = {p.name for p in ROOT.glob("index*.html")}
 
 
 class AdSenseLayoutTests(unittest.TestCase):
@@ -26,10 +26,10 @@ class AdSenseLayoutTests(unittest.TestCase):
             *sorted(ROOT.glob("reading*.html")),
             *sorted(ROOT.glob("features*.html")),
             *sorted(ROOT.glob("support*.html")),
-            ROOT / "discover.html",
-            ROOT / "discover-ja.html",
+            *sorted(ROOT.glob("discover*.html")),
+            *sorted(ROOT.glob("links*.html")),
         ]
-        self.assertGreaterEqual(len(pages), 60)
+        self.assertEqual(len(pages), 17 * 6)
         for page in pages:
             html = page.read_text(encoding="utf-8")
             with self.subTest(page=page.name):

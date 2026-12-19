@@ -12,15 +12,12 @@ class PositiveProductCopyTests(unittest.TestCase):
             *ROOT.glob("features*.html"),
             *ROOT.glob("terms*.html"),
             *ROOT.glob("rating-safety*.html"),
-            ROOT / "discover.html",
-            ROOT / "discover-ja.html",
-            ROOT / "recommend.html",
-            ROOT / "recommend-ja.html",
-            ROOT / "links.html",
-            ROOT / "links-ja.html",
+            *ROOT.glob("discover*.html"),
+            *ROOT.glob("recommend*.html"),
+            *ROOT.glob("links*.html"),
         ]
         self.assertEqual(len(list(ROOT.glob("index*.html"))), 17)
-        self.assertEqual(len(pages), 45)
+        self.assertEqual(len(pages), 17 * 7 + 1)  # +1 for terms-en.html redirect
 
         banned = (
             "unofficial", "not an official", "not provided or endorsed", "not affiliated",

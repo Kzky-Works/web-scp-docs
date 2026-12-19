@@ -86,7 +86,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "Ouvrir dans SCP Docs",
         "read_wiki": "Wiki officiel",
         "more_link": "Voir les collections →",
-        "more_href": "reading-fr.html",
+        "more_href": "discover-fr.html?sort=newest",
         "daily_note": "Renouvelé chaque jour automatiquement",
     },
     "ru": {
@@ -99,7 +99,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "Открыть в SCP Docs",
         "read_wiki": "Официальная вики",
         "more_link": "Подборки по темам →",
-        "more_href": "reading-ru.html",
+        "more_href": "discover-ru.html?sort=newest",
         "daily_note": "Обновляется каждый день автоматически",
     },
     "ko": {
@@ -112,7 +112,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "SCP Docs에서 열기",
         "read_wiki": "공식 위키",
         "more_link": "테마별 추천 보기 →",
-        "more_href": "reading-ko.html",
+        "more_href": "discover-ko.html?sort=newest",
         "daily_note": "매일 자동으로 새로운 추천이 바뀝니다",
     },
     "es": {
@@ -125,7 +125,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "Abrir en SCP Docs",
         "read_wiki": "Wiki oficial",
         "more_link": "Explorar colecciones →",
-        "more_href": "reading-es.html",
+        "more_href": "discover-es.html?sort=newest",
         "daily_note": "Se renueva automáticamente cada día",
     },
     "pl": {
@@ -138,7 +138,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "Otwórz w SCP Docs",
         "read_wiki": "Oficjalna wiki",
         "more_link": "Zobacz kolekcje →",
-        "more_href": "reading-pl.html",
+        "more_href": "discover-pl.html?sort=newest",
         "daily_note": "Zmienia się automatycznie każdego dnia",
     },
     "cs": {
@@ -151,7 +151,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "Otevřít v SCP Docs",
         "read_wiki": "Oficiální wiki",
         "more_link": "Tematické výběry →",
-        "more_href": "reading-cs.html",
+        "more_href": "discover-cs.html?sort=newest",
         "daily_note": "Každý den se automaticky obměňuje",
     },
     "de": {
@@ -164,7 +164,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "In SCP Docs öffnen",
         "read_wiki": "Offizielles Wiki",
         "more_link": "Sammlungen ansehen →",
-        "more_href": "reading-de.html",
+        "more_href": "discover-de.html?sort=newest",
         "daily_note": "Wechselt täglich automatisch",
     },
     "it": {
@@ -177,7 +177,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "Apri in SCP Docs",
         "read_wiki": "Wiki ufficiale",
         "more_link": "Esplora raccolte →",
-        "more_href": "reading-it.html",
+        "more_href": "discover-it.html?sort=newest",
         "daily_note": "Si aggiorna automaticamente ogni giorno",
     },
     "pt-BR": {
@@ -190,7 +190,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "Abrir no SCP Docs",
         "read_wiki": "Wiki oficial",
         "more_link": "Ver coleções →",
-        "more_href": "reading-pt-br.html",
+        "more_href": "discover-pt-br.html?sort=newest",
         "daily_note": "Muda automaticamente todos os dias",
     },
     "th": {
@@ -203,7 +203,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "เปิดใน SCP Docs",
         "read_wiki": "วิกิทางการ",
         "more_link": "ดูคอลเลกชันทั้งหมด →",
-        "more_href": "reading-th.html",
+        "more_href": "discover-th.html?sort=newest",
         "daily_note": "เปลี่ยนรายการแนะนำอัตโนมัติทุกวัน",
     },
     "vi": {
@@ -216,7 +216,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "Mở trong SCP Docs",
         "read_wiki": "Wiki chính thức",
         "more_link": "Xem tuyển tập →",
-        "more_href": "reading-vi.html",
+        "more_href": "discover-vi.html?sort=newest",
         "daily_note": "Tự động xoay vòng mỗi ngày",
     },
     "zh-Hans": {
@@ -229,7 +229,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "在 SCP Docs 中打开",
         "read_wiki": "官方维基",
         "more_link": "浏览主题选集 →",
-        "more_href": "reading-zh-hans.html",
+        "more_href": "discover-zh-hans.html?sort=newest",
         "daily_note": "每日自动轮换高分推荐",
     },
     "zh-Hant": {
@@ -242,7 +242,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "在 SCP Docs 開啟",
         "read_wiki": "官方維基",
         "more_link": "瀏覽主題選集 →",
-        "more_href": "reading-zh-hant.html",
+        "more_href": "discover-zh-hant.html?sort=newest",
         "daily_note": "每日自動輪替高分推薦",
     },
     "tr": {
@@ -255,7 +255,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "SCP Docs'ta aç",
         "read_wiki": "Resmi Wiki",
         "more_link": "Koleksiyonlara göz at →",
-        "more_href": "reading-tr.html",
+        "more_href": "discover-tr.html?sort=newest",
         "daily_note": "Her gün otomatik olarak yenilenir",
     },
     "id": {
@@ -268,7 +268,7 @@ UI_STRINGS: dict[str, dict[str, str]] = {
         "open_app": "Buka di SCP Docs",
         "read_wiki": "Wiki Resmi",
         "more_link": "Lihat koleksi →",
-        "more_href": "reading-id.html",
+        "more_href": "discover-id.html?sort=newest",
         "daily_note": "Berganti otomatis setiap hari",
     },
 }
@@ -438,11 +438,15 @@ def render_fresh_feed_section(lang: str) -> str:
     rss_link = ""
     if ui.get("rss_href"):
         rss_link = f'<a class="fresh-rss-link" href="{f(ui["rss_href"])}">RSS</a>'
-    links_portal = ""
     if lang == "ja":
         links_portal = '<a class="fresh-rss-link" href="links-ja.html">解説リンク集</a>'
     elif lang == "en":
         links_portal = '<a class="fresh-rss-link" href="links.html">Explainer Links</a>'
+    else:
+        from tools_locale_copy import NAV_TOOLS
+
+        links_label = NAV_TOOLS.get(lang, NAV_TOOLS["en"])["links"]
+        links_portal = f'<a class="fresh-rss-link" href="links-{lang.lower()}.html">{f(links_label)}</a>'
 
     by_branch = locale_data.get("newByBranch") or {}
     local_cards = "\n".join(_render_card(item, ui, lang) for item in (by_branch.get("local") or locale_data.get("new", [])))

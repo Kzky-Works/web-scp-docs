@@ -36,14 +36,12 @@ class SiteImprovementsTests(unittest.TestCase):
         self.assertIn("MutationObserver", js)
         self.assertIn('"unfilled"', js)
 
-    def test_a4_release_notice_bar_on_all_index_and_links_pages(self) -> None:
+    def test_a4_release_notice_bar_on_all_links_pages(self) -> None:
         index_pages = sorted(ROOT.glob("index*.html"))
         links_pages = sorted(ROOT.glob("links*.html"))
         self.assertEqual(len(index_pages), 17)
-        self.assertEqual(len(links_pages), 2)
-        for path in [*index_pages, *links_pages]:
-            if path.name == "index-ja.html":
-                continue  # Home v3 (2026-12-12) shows recent updates instead of the notice bar.
+        self.assertEqual(len(links_pages), 17)
+        for path in links_pages:
             html = path.read_text(encoding="utf-8")
             with self.subTest(page=path.name):
                 self.assertIn('class="release-notice-bar"', html)
@@ -51,7 +49,8 @@ class SiteImprovementsTests(unittest.TestCase):
                     self.assertIn('href="features-ja.html"', html)
                     self.assertIn("6.2.0 公開：新しいスキンとホームのカスタマイズ", html)
                 else:
-                    self.assertIn('href="features.html"', html)
+                    expected_href = "features.html" if path.name == "links.html" else path.name.replace("links-", "features-")
+                    self.assertIn(f'href="{expected_href}"', html)
                     self.assertIn("6.2.0 is out: new skins and a customizable Home", html)
 
     def test_a5_links_pages_include_app_showcase_blocks_and_existing_screenshots(self) -> None:

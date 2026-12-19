@@ -55,7 +55,7 @@
   <meta name="twitter:image" content="https://scpdocs.link/assets/images/home-zh-hant.png" />
   <meta name="twitter:title" content="SCP Docs — iPhone 上的基金會檔案閱讀器" />
   <meta name="twitter:description" content="SCP Docs 是原生 iOS SCP Wiki 檔案閱讀器，提供分部目錄、搜尋、資料庫與 Premium 閱讀工具。" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SCP Docs","url":"https://scpdocs.link/","inLanguage":"zh-Hant"},{"@type":"MobileApplication","name":"SCP Docs","description":"SCP Docs 是原生 iOS SCP Wiki 檔案閱讀器，提供分部目錄、搜尋、資料庫與 Premium 閱讀工具。","operatingSystem":"iOS 17+","applicationCategory":"BooksApplication","url":"https://scpdocs.link/index-zh-hant.html","downloadUrl":"https://apps.apple.com/app/scp-docs/id6765882660","installUrl":"https://apps.apple.com/app/scp-docs/id6765882660","image":"https://scpdocs.link/assets/images/home-zh-hant.png","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NutsWorks","url":"https://scpdocs.link/"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SCP Docs","url":"https://scpdocs.link/","inLanguage":"zh-Hant","potentialAction":{"@type":"SearchAction","target":"https://scpdocs.link/discover-zh-hant.html?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"MobileApplication","name":"SCP Docs","description":"SCP Docs 是原生 iOS SCP Wiki 檔案閱讀器，提供分部目錄、搜尋、資料庫與 Premium 閱讀工具。","operatingSystem":"iOS 17+","applicationCategory":"BooksApplication","url":"https://scpdocs.link/index-zh-hant.html","downloadUrl":"https://apps.apple.com/app/scp-docs/id6765882660","installUrl":"https://apps.apple.com/app/scp-docs/id6765882660","image":"https://scpdocs.link/assets/images/home-zh-hant.png","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NutsWorks","url":"https://scpdocs.link/"}}]}</script>
   <link rel="stylesheet" href="assets/styles.css" />
   <script src="assets/header-compact.js" defer></script>
   <script src="assets/analytics.js?v=20260831-1" defer></script>
@@ -65,7 +65,7 @@
 </head>
 
 <body>
-  <div class="layout-wide has-sidebar">
+  <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
         <div class="site-brand-block">
@@ -73,7 +73,7 @@
             <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
             <span class="site-brand-copy">
               <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Search, picks and guides for SCP reports</span>
+              <span class="site-brand-tagline">SCP 報告搜尋、推薦與解說指南</span>
             </span>
           </a>
           <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
@@ -103,12 +103,13 @@
           </details>
           <nav class="nav" aria-label="Primary navigation">
             <a href="index-zh-hant.html" aria-current="page">首頁</a>
+            <a href="discover-zh-hant.html">搜尋文章</a>
+            <a href="recommend-zh-hant.html">3題推薦</a>
             <a href="reading-zh-hant.html">主題選讀</a>
-            <a href="features.html">功能</a>
-            <a href="privacy-zh-hant.html">隱私</a>
+            <a href="discover-zh-hant.html?sort=newest">最新</a>
+            <a href="links-zh-hant.html">解說導覽</a>
+            <a href="features-zh-hant.html">功能</a>
             <a href="support-zh-hant.html">支援</a>
-            <a href="terms.html">條款</a>
-            <a href="rating-safety.html">安全</a>
             <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
               rel="noopener noreferrer">App Store</a>
           </nav>
@@ -116,38 +117,35 @@
       </div>
     </header>
 
-    <div class="site-shell">
 
-    <main class="main-pad">
-      <a class="release-notice-bar" href="features.html"><span class="release-notice-tag">NEW</span><span class="release-notice-text">6.2.0 is out: new skins and a customizable Home</span><span class="release-notice-arrow" aria-hidden="true">→</span></a>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-kicker"><span class="blink">●</span> PERSONAL ARCHIVE ACCESS · <span class="accent">IOS READER</span></p>
-            <h1 id="hero-title" class="hero-title">讓檔案，<br /><span class="accent">真正適合閱讀。</span></h1>
-            <p class="hero-lede">SCP Docs 是一款面向 SCP Wiki 及各語言分部文章的<strong>原生 iOS 閱讀器</strong>。它把公開來源頁面整理成原生檔案工作區：瀏覽目錄、依編號或標題搜尋、儲存重要文件，並從上次位置繼續閱讀。</p>
-            <div class="hero-cta">
-              <a class="btn-primary" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-                <span class="btn-main">前往 App Store 下載</span>
-                <span class="btn-sub">iPhone · iOS 17+</span>
-              </a>
-              <a class="btn-ghost" href="support-zh-hant.html">
-                <span class="btn-main">支援</span>
-                <span class="btn-sub">聯絡與常見問題</span>
-              </a>
-            </div>
-          </div>
-          <figure class="hero-shot" aria-label="SCP Docs app preview">
-            <img src="assets/images/home-zh-hant.png" alt="SCP Docs 首頁，顯示檔案入口與搜尋篩選條件" />
-          </figure>
+    <main class="main-pad home-v3">
+      <section class="v3-hero" aria-labelledby="hero-title">
+        <p class="v3-kicker">檢索 · 24,000+ 篇 SCP 報告</p>
+        <h1 id="hero-title" class="v3-title">依編號、標籤與氛圍<br />探索全球 SCP 報告</h1>
+        <p class="v3-lede">跨站探索來自全球官方網站的 24,000+ 篇 SCP 報告。找到感興趣的作品後，可前往官方源站或在 SCP docs iOS App 中流暢閱讀。</p>
+        <form class="v3-search" action="discover-zh-hant.html" method="get" role="search">
+          <label class="visually-hidden" for="home-catalog-query">搜尋 SCP 文章</label>
+          <input id="home-catalog-query" name="q" type="search" placeholder="編號、標題或標籤（例：173、模因）" autocomplete="off" />
+          <button type="submit">搜尋</button>
+        </form>
+        <div class="v3-chips" aria-label="搜尋 SCP 文章">
+          <a href="discover-zh-hant.html?mode=popular">#高分</a><a href="discover-zh-hant.html?mode=short">#短篇</a><a href="discover-zh-hant.html?kind=Tale">#故事</a><a href="discover-zh-hant.html?kind=Canon">#設定</a><a href="discover-zh-hant.html?kind=GoI">#GoI</a>
         </div>
-        <div class="hero-stats">
-          <div class="hero-stat"><span class="num">17</span><span class="lbl">個檔案分部</span></div>
-          <div class="hero-stat"><span class="num">10+</span><span class="lbl">條目錄路徑</span></div>
-          <div class="hero-stat"><span class="num">0</span><span class="lbl">個必要帳號</span></div>
-          <div class="hero-stat"><span class="num">17+</span><span class="lbl">iOS</span></div>
+        <p class="v3-apphint">亦提供 iOS 專屬 App。 <a href="#app">查看 App ↓</a></p>
+      </section>
+
+      <section class="v3-section" aria-labelledby="tools-title">
+        <p class="v3-kicker">站內探索功能</p>
+        <h2 id="tools-title" class="v3-h2">4 種方式找到下一篇 SCP</h2>
+        <div class="v3-tools">
+          <a class="v3-tool" href="discover-zh-hant.html"><b>條件篩選搜尋</b><span>依標籤、項目等級、字數與維基評分自由篩選</span><i>前往搜尋 →</i></a>
+          <a class="v3-tool" href="recommend-zh-hant.html"><b>3 題推薦測試</b><span>回答 3 個問題，立即推薦 3 篇適合的作品</span><i>開始測試 →</i></a>
+          <a class="v3-tool" href="reading-zh-hant.html"><b>按主題書單閱讀</b><span>恐怖、短篇、科幻與經典入門精選書單</span><i>瀏覽主題 →</i></a>
+          <a class="v3-tool" href="links-zh-hant.html"><b>解說與導覽</b><span>直達萌娘百科等 2,300+ 篇驗證解說與影片</span><i>查找解說 →</i></a>
         </div>
-      </section>      <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
+      </section>
+
+      <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
         <div class="fresh-feed-head">
           <div>
             <p class="section-label">每日檔案動態 · 2026-12-07</p>
@@ -540,125 +538,84 @@
           </div>
         </div>
         <div class="fresh-feed-links fresh-feed-footer">
+          <a class="fresh-rss-link" href="links-zh-hant.html">解說導覽</a>
           
-          
-          <a class="fresh-more-link" href="reading-zh-hant.html">瀏覽主題選集 →</a>
+          <a class="fresh-more-link" href="discover-zh-hant.html?sort=newest">瀏覽主題選集 →</a>
         </div>
-      </section>      <section class="home-reading-promo" aria-label="主題選讀">
-        <a class="home-route-entry" href="reading-zh-hant.html">
-          <span><strong>主題選讀</strong><small>依主題整理的繁中原創與翻譯SCP文章。</small></span><b>→</b>
-        </a>
-      </section><aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
+      </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="6344402014" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
         </div>
-      </aside>      <section class="home-app-summary" aria-labelledby="home-app-summary-title">
-        <div class="home-app-summary-head">
-          <div>
-            <p class="section-label">SCP DOCS FOR IPHONE &amp; IPAD · 6.2.0</p>
-            <h2 id="home-app-summary-title" class="section-title-lg">5 種主題、自訂首頁與跨分部應用程式內翻譯</h2>
-            <p>所有 SCP，美觀易讀。清楚的標籤與整齊的列表，帶你瀏覽故事、世界線、關注組織等全部 SCP 內容。其他分部的文章，也能在應用程式內譯成中文閱讀。</p>
-          </div>
-          <div class="home-app-summary-cta">
-            <a class="btn-primary" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer"><span class="btn-main">App Store ↗</span></a>
-            
+      </aside>
+
+      <section class="v3-section v3-about" aria-labelledby="about-title">
+        <div><p class="v3-kicker">初次接觸？</p><h2 id="about-title" class="v3-h2">什麼是 SCP 基金會？</h2></div>
+        <div>
+          <p>SCP 基金會是一個圍繞「控制、收容、保護」異常物體與現象的虛構組織所建立的共同創作檔案庫，由全球創作者以收容報告形式撰寫。</p>
+          <p>若剛入門，建議先試試「3 題推薦測試」或從 #高分 開始閱讀。</p>
+          <p class="v3-note">作品依 CC BY-SA 3.0 授權發布。文章本文、作者署名與授權條款皆以各官方來源網站為正本。</p>
+        </div>
+      </section>
+
+      <section id="app" class="v3-app" aria-labelledby="app-title">
+        <div>
+          <p class="v3-kicker">SCP DOCS APP · iPhone / iPad · 免費</p>
+          <h2 id="app-title" class="v3-h2">歡迎體驗 SCP docs iOS App</h2>
+          <p>在 iPhone 與 iPad 上以一致清爽的排版閱讀來自全球官方網站的 SCP 報告。</p>
+          <ul>
+            <li>舒適閱讀器與 5 種外觀（含 Sigma-9 與機密檔案）</li>
+            <li>繼續閱讀、收藏、稍後閱讀與自訂主頁</li>
+            <li>支援於 App 內翻譯閱讀全球其他官方網站文章</li>
+            <li>無需註冊帳號，iCloud 自動同步閱讀紀錄</li>
+          </ul>
+          <div class="v3-app-cta">
+            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">前往 App Store 免費下載</a>
+            <a class="v3-more" href="features-zh-hant.html">查看全部 App 功能 →</a>
           </div>
         </div>
-        <details class="home-details-drawer">
-          <summary>6.2.0 · 尋找並閱讀 24,000 多篇 SCP 文章</summary>
-          <div class="home-details-drawer-body">
-            <section class="release-showcase" aria-labelledby="whats-new-title">
-          <p class="section-label">6.2.0 新功能 · 2026-12-08</p>
-          <h2 id="whats-new-title" class="section-title-lg">5 種主題、自訂首頁與跨分部應用程式內翻譯</h2>
-          <p class="lede" style="margin-top:0;max-width:66ch;">所有 SCP，美觀易讀。清楚的標籤與整齊的列表，帶你瀏覽故事、世界線、關注組織等全部 SCP 內容。其他分部的文章，也能在應用程式內譯成中文閱讀。</p>
-          <div class="card" style="margin-top:18px;">
-            <ul class="ft-list" style="margin-bottom:0;">
-              <li>可以自訂首頁（設定 &gt; 首頁）</li>
-              <li>5 種主題：淺色、深色、護眼棕、Sigma-9、機密檔案（Premium）</li>
-              <li>全球官方網站的文章皆可在應用程式內譯成中文閱讀</li>
-              <li>新增給初次使用者的教學</li>
-            </ul>
-          </div>
-          <div class="media-showcase-grid">
-            <figure class="press-figure">
-              <video class="tour-video" controls playsinline preload="metadata" poster="press/scp-docs-new-in-6-2-0.png">
-                <source src="press/scp-docs-6-2-0-tour.mp4" type="video/mp4" />
-              </video>
-              <figcaption>6.2.0 應用程式導覽：全分部瀏覽、Sigma-9 與機密檔案主題、自訂首頁與應用程式內翻譯。</figcaption>
-            </figure>
-            <figure class="press-figure">
-              <a href="press/scp-docs-translation-comparison.png" target="_blank" rel="noopener noreferrer">
-                <img src="press/scp-docs-translation-comparison.png" alt="在閱讀器中直接翻譯其他分部的文章，也能隨時切換回原文。" loading="lazy" />
-              </a>
-              <figcaption>在閱讀器中直接翻譯其他分部的文章，也能隨時切換回原文。</figcaption>
-            </figure>
-          </div>
-        </section>
-            <section class="released-section" aria-labelledby="released-title">
-          <p class="section-label">SCP docs · 6.2.0 · 2026-12-08</p>
-          <h2 id="released-title" class="section-title-lg">尋找並閱讀 24,000 多篇 SCP 文章</h2>
-          <div class="plan-bento-grid">
-            <article class="plan-card">
-              <div class="plan-card-head"><h3>Free</h3><span class="plan-badge">FREE</span></div>
+        <div class="v3-phones" aria-hidden="true">
+          <img class="p1" src="assets/images/home-zh-hant.png" alt="" loading="lazy" />
+          <img class="p2" src="assets/images/reader-en.png" alt="" loading="lazy" />
+        </div>
+      </section>
 
-              <p>編號、標題、標籤、等級、長度與Wiki評分搜尋免費。歷史、個人評分、提醒、小工具、自訂首頁、淺色 / 深色 / 護眼棕 / Sigma-9 主題、觀測記錄摘要、活動日誌與待讀也免費。收藏20篇，稍後閱讀100篇。</p>
-            </article>
-            <article class="plan-card plan-card-premium">
-              <div class="plan-card-head"><h3>Premium</h3><span class="plan-badge">PREMIUM</span></div>
-
-              <p>Premium：去廣告、機密檔案主題、醒目提示與筆記、朗讀、離線、資料夾、筆記與個人記錄搜尋、儲存搜尋與新結果提醒、詳細分析。收藏與稍後閱讀無訂閱配額（每列表安全上限10,000篇）。月度或年度訂閱。</p>
-            </article>
+      <section class="v3-section v3-side" aria-label="近期更新">
+        <div>
+          <p class="v3-kicker">更新日誌</p>
+          <h2 class="v3-h3">近期更新</h2>
+          <div class="v3-log">
+<div class="v3-log-row"><div><strong>6.2.1</strong><time datetime="2026-12-14">2026-12-14</time></div><ul><li>可從 Safari 等 App 分享文章，直接在本 App 中開啟</li><li>搜尋分頁新增「3問推薦」</li><li>全新高階版畫面，年度方案可免費試用 2 週</li><li>以氣泡提示說明各項功能的用法</li><li>修正了若干錯誤</li></ul></div>
+<div class="v3-log-row"><div><strong>6.2.0</strong><time datetime="2026-12-08">2026-12-08</time></div><ul><li>可以自訂首頁（設定 &gt; 首頁）</li><li>新增 2 種主題</li><li>新增給初次使用者的教學</li><li>其他錯誤修正與顯示改進</li></ul></div>
           </div>
-          <div class="card share-bento-card"><h3>在單一畫面完成分享</h3><p>分享時可分別選擇文章網址、標題、內文、筆記及螢光標記，並保留設定供下次使用。將分享、複製、儲存檔案及儲存到已登錄目的地整合於同一畫面，支援預覽與卡片貼文入口。</p></div>
-          <p class="scope-note">全球官方網站的文章都能在應用程式內譯成中文閱讀，也可隨時切回原文。應用程式介面和網站支援17種語言。原始頁面、作者與授權資訊為準。</p>
-          <a class="btn-primary" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-            <span class="btn-main">App Store</span>
-            <span class="btn-sub">iPhone / iPad · iOS 17+</span>
-          </a>
-        </section>
-          </div>
-        </details>
-      </section><aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
+          <p><a href="changelog-zh-hant.html">檢視全部版本紀錄 →</a></p>
+        </div>
+        <div>
+          <p class="v3-kicker">X</p>
+          <h2 class="v3-h3">每日 SCP Spotlight</h2>
+          <div class="v3-xcard"><p>每日精選來自全球官方網站的 SCP 推薦卡片與最新動態。</p>
+            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">追蹤 @SCPdocs ↗</a></div>
+        </div>
+      </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
           <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
         </div>
-      </aside></main>
-
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">在 X 追蹤每日 SCP Spotlight</h2>
-        <p class="sidebar-x-desc">追蹤 @SCPdocs，每天接收來自全球官方網站的精選 SCP 卡片與更新資訊。</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>在 X 追蹤 @SCPdocs</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>在 App Store 查看 App</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
-        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
-        <div class="ad-slot-frame">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8208148022" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
-        </div>
       </aside>
-    </aside>
-    </div>
+    </main>
 
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div>
-          <strong>SCP Docs</strong> — 首頁<br /><a href="changelog-zh-hant.html">版本紀錄</a>
+          <strong>SCP Docs</strong> — 首頁
+          <div class="footer-site-links">
+          <a href="privacy-zh-hant.html">隱私</a>
+          <a href="terms-zh-hant.html">條款</a>
+          <a href="rating-safety-zh-hant.html">安全</a>
+          <a href="changelog-zh-hant.html">版本紀錄</a>
+        </div>
         </div>
         <div>
           聯絡: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />

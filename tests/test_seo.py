@@ -24,18 +24,24 @@ class SeoTests(unittest.TestCase):
             "xhtml": "http://www.w3.org/1999/xhtml",
         }
         urls = tree.findall("sm:url", ns)
-        self.assertGreaterEqual(len(urls), 90)
+        self.assertEqual(len(urls), 11 * 17)
         locs = [u.findtext("sm:loc", default="", namespaces=ns) for u in urls]
         self.assertIn("https://scpdocs.link/", locs)
         self.assertIn("https://scpdocs.link/index-ja.html", locs)
         self.assertIn("https://scpdocs.link/links-ja.html", locs)
+        self.assertIn("https://scpdocs.link/links-ko.html", locs)
+        self.assertIn("https://scpdocs.link/discover-zh-hans.html", locs)
+        self.assertIn("https://scpdocs.link/recommend-de.html", locs)
+        self.assertIn("https://scpdocs.link/features-vi.html", locs)
+        self.assertIn("https://scpdocs.link/terms-tr.html", locs)
+        self.assertIn("https://scpdocs.link/rating-safety-id.html", locs)
         self.assertIn("https://scpdocs.link/reading-ja.html", locs)
         for redirect in ("privacy-en.html", "terms-en.html"):
             self.assertFalse(any(loc.endswith(redirect) for loc in locs), redirect)
-        # Every URL entry has hreflang alternates including x-default
+        # Every URL entry has all 17 hreflang alternates + x-default (18 total)
         for u in urls:
             alts = u.findall("xhtml:link", ns)
-            self.assertGreaterEqual(len(alts), 2)
+            self.assertEqual(len(alts), 18)
             hreflangs = {a.attrib.get("hreflang") for a in alts}
             self.assertIn("x-default", hreflangs)
 

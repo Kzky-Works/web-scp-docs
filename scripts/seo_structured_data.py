@@ -35,17 +35,16 @@ def build_json_ld(
             "url": f"{base_url}/",
             "inLanguage": html_lang,
         }
-        if lang_code in {"en", "ja"}:
-            search_target = (
-                f"{base_url}/discover-ja.html?q={{search_term_string}}"
-                if lang_code == "ja"
-                else f"{base_url}/discover.html?q={{search_term_string}}"
-            )
-            website["potentialAction"] = {
-                "@type": "SearchAction",
-                "target": search_target,
-                "query-input": "required name=search_term_string",
-            }
+        search_target = (
+            f"{base_url}/discover.html?q={{search_term_string}}"
+            if lang_code == "en"
+            else f"{base_url}/discover-{lang_code.lower()}.html?q={{search_term_string}}"
+        )
+        website["potentialAction"] = {
+            "@type": "SearchAction",
+            "target": search_target,
+            "query-input": "required name=search_term_string",
+        }
         mobile_app: dict[str, Any] = {
             "@type": "MobileApplication",
             "name": "SCP Docs",
@@ -73,8 +72,8 @@ def build_json_ld(
             "@graph": [website, mobile_app],
         }
     elif page == "links":
-        hubs = (
-            [
+        if lang_code == "ja":
+            hubs = [
                 ("アニヲタWiki(仮) — SCP Foundation", "https://w.atwiki.jp/aniwotawiki/pages/28674.html"),
                 ("ピクシブ百科事典 — SCP財団", "https://dic.pixiv.net/a/SCP%E8%B2%A1%E5%9B%A3"),
                 ("ニコニコ大百科 — SCP Foundation", "https://dic.nicovideo.jp/a/SCP+Foundation"),
@@ -82,15 +81,28 @@ def build_json_ld(
                 ("r/SCPDeclassified", "https://www.reddit.com/r/SCPDeclassified/"),
                 ("SCP財団 日本支部（SCP-JP）", "https://scp-jp.wikidot.com/"),
             ]
-            if lang_code == "ja"
-            else [
+        elif lang_code == "en":
+            hubs = [
                 ("r/SCPDeclassified", "https://www.reddit.com/r/SCPDeclassified/"),
                 ("The Exploring Series", "https://www.youtube.com/@TheExploringSeries"),
                 ("The Volgun", "https://www.youtube.com/@TheVolgun"),
                 ("SCP Wiki (English Branch)", "https://scp-wiki.wikidot.com/"),
                 ("SCP-INT Translation Archive", "https://scp-int.wikidot.com/"),
             ]
-        )
+        else:
+            from tools_locale_copy import BRANCH_INFO, REGIONAL_EXPLAINERS
+
+            b = BRANCH_INFO[lang_code]
+            hubs = [(b["wiki_name"], b["wiki_url"])]
+            for _, r_title, r_url, _, _ in REGIONAL_EXPLAINERS.get(lang_code, []):
+                hubs.append((r_title.rstrip(" ↗"), r_url))
+            hubs.extend([
+                ("r/SCPDeclassified", "https://www.reddit.com/r/SCPDeclassified/"),
+                ("The Exploring Series", "https://www.youtube.com/@TheExploringSeries"),
+                ("The Volgun", "https://www.youtube.com/@TheVolgun"),
+                ("SCP Wiki (English)", "https://scp-wiki.wikidot.com/"),
+                ("SCP-INT", "https://scp-int.wikidot.com/"),
+            ])
         payload = {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
