@@ -14,6 +14,11 @@
     pl: { menu: "Menu", title: "Menu", top: "Na górę", close: "Zamknij", app: "App Store" },
     es: { menu: "Menú", title: "Menú", top: "Volver arriba", close: "Cerrar", app: "App Store" },
     "pt-br": { menu: "Menu", title: "Menu", top: "Voltar ao topo", close: "Fechar", app: "App Store" },
+    cs: { menu: "Menu", title: "Navigace", top: "Zpět nahoru", close: "Zavřít", app: "App Store" },
+    th: { menu: "เมนู", title: "เมนู", top: "กลับขึ้นด้านบน", close: "ปิด", app: "App Store" },
+    vi: { menu: "Menu", title: "Điều hướng", top: "Lên đầu trang", close: "Đóng", app: "App Store" },
+    tr: { menu: "Menü", title: "Menü", top: "Yukarı dön", close: "Kapat", app: "App Store" },
+    id: { menu: "Menu", title: "Menu", top: "Kembali ke atas", close: "Tutup", app: "App Store" },
   };
 
   function getLabels() {

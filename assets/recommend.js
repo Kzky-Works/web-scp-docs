@@ -18,7 +18,9 @@ const SCPDocsRecommendCore = (() => {
   function matchesStyle(article, style) {
     if (!style || style === "any") return true;
     const score = Number(article.score || 0);
-    if (style === "classic") return score >= 100;
+    if (style === "classic") {
+      return (Array.isArray(article.modes) && article.modes.includes("popular")) || score >= 100;
+    }
     if (style === "hidden") return Array.isArray(article.modes) && article.modes.includes("hidden");
     if (style === "recent") return Number(article.createdAt || 0) > 0;
     return true;
@@ -73,8 +75,17 @@ const SCPDocsRecommendCore = (() => {
     return `scpdocs://open?${route.searchParams.toString()}`;
   }
 
-  function buildShareText(picks, locale, pageURL) {
+  function buildShareText(picks, locale, pageURL, customShare) {
     const lines = picks.map((article, idx) => `${idx + 1}. ${article.id.toUpperCase()} — ${article.title}`);
+    if (customShare && customShare.heading && customShare.cta) {
+      return [
+        customShare.heading,
+        ...lines,
+        "",
+        `${customShare.cta} 👉 ${pageURL}`,
+        "via @SCPdocs #SCP #SCPdocs",
+      ].join("\n");
+    }
     if (locale === "ja") {
       return [
         "SCP 3問おすすめ診断の結果：",
@@ -111,12 +122,31 @@ if (typeof document !== "undefined") {
     if (!root) return;
 
     const main = document.querySelector("main[data-recommend-locale]") || document.documentElement;
-    const locale = String(main.dataset?.recommendLocale || document.documentElement.lang || "en").toLowerCase().startsWith("ja") ? "ja" : "en";
-    const catalogPath = main.dataset?.recommendCatalog || (locale === "ja" ? "assets/discovery-ja.json" : "assets/discovery-en.json");
-    const pageCanonical = locale === "ja" ? "https://scpdocs.link/recommend-ja.html" : "https://scpdocs.link/recommend.html";
-    const numLocale = locale === "ja" ? "ja-JP" : "en-US";
+    const rawLocale = String(main.dataset?.recommendLocale || document.documentElement.lang || "en").toLowerCase();
+    const NUM_LOCALES = {
+      en: "en-US", ja: "ja-JP", fr: "fr-FR", ru: "ru-RU", ko: "ko-KR", es: "es-ES",
+      pl: "pl-PL", cs: "cs-CZ", de: "de-DE", it: "it-IT", "pt-br": "pt-BR",
+      th: "th-TH", vi: "vi-VN", "zh-hans": "zh-CN", "zh-hant": "zh-TW", tr: "tr-TR", id: "id-ID",
+    };
+    const locale = NUM_LOCALES[rawLocale] ? rawLocale : (rawLocale.startsWith("ja") ? "ja" : "en");
+    const catalogPath = main.dataset?.recommendCatalog || `assets/discovery-${locale}.json`;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    const pageCanonical = (canonicalEl && canonicalEl.href)
+      || (locale === "en" ? "https://scpdocs.link/recommend.html" : `https://scpdocs.link/recommend-${locale}.html`);
+    const numLocale = NUM_LOCALES[locale] || "en-US";
+    const i18nNode = document.querySelector("#recommend-i18n");
+    let embeddedI18n = null;
+    if (i18nNode) {
+      try {
+        embeddedI18n = JSON.parse(i18nNode.textContent || "null");
+      } catch (_) {
+        embeddedI18n = null;
+      }
+    }
 
-    const QUESTIONS = locale === "ja"
+    const QUESTIONS = (embeddedI18n && Array.isArray(embeddedI18n.questions) && embeddedI18n.questions.length === 3)
+      ? embeddedI18n.questions
+      : locale === "ja"
       ? [
         {
           key: "mood",
@@ -188,19 +218,20 @@ if (typeof document !== "undefined") {
         },
       ];
 
-    const UI = locale === "ja"
+    const defaultUI = locale === "ja"
       ? {
         loading: "カタログを読み込んでいます…",
         loadError: "カタログを読み込めませんでした。再読み込みしてお試しください。",
         back: "← 前の質問へ",
         resultEyebrow: "DIAGNOSIS RESULT · 3 PICKS",
         resultTitle: "いまのあなたにおすすめの3本",
-        poolInfo: n => `候補 ${n.toLocaleString("ja-JP")} 本から選出`,
+        poolTemplate: "候補 {n} 本から選出",
         relaxedNote: "条件に完全一致する記事が少なかったため、近い条件まで少し広げて選出しました。",
-        chars: n => `${n.toLocaleString("ja-JP")}文字`,
+        charsTemplate: "{n}文字",
         openApp: "SCP Docsで開く",
         openOfficial: "公式Wikiで読む ↗",
         redraw: "別の3本を引き直す",
+        redrawSub: "同じ条件で再抽選",
         restart: "もう一度診断する",
         shareX: "結果をXでシェア ↗",
       }
@@ -210,15 +241,23 @@ if (typeof document !== "undefined") {
         back: "← Previous question",
         resultEyebrow: "DIAGNOSIS RESULT · 3 PICKS",
         resultTitle: "3 SCP Articles Picked for You",
-        poolInfo: n => `Drawn from ${n.toLocaleString("en-US")} matching articles`,
+        poolTemplate: "Drawn from {n} matching articles",
         relaxedNote: "Few articles matched every constraint strictly, so we widened the pool slightly to find great fits.",
-        chars: n => `${n.toLocaleString("en-US")} chars`,
+        charsTemplate: "{n} chars",
         openApp: "Open in SCP Docs",
         openOfficial: "Read on Official Wiki ↗",
         redraw: "Draw 3 more",
+        redrawSub: "Same answers",
         restart: "Start over",
         shareX: "Share picks on X ↗",
       };
+    const mergedUI = { ...defaultUI, ...(embeddedI18n && embeddedI18n.ui ? embeddedI18n.ui : {}) };
+    const UI = {
+      ...mergedUI,
+      poolInfo: n => String(mergedUI.poolTemplate || defaultUI.poolTemplate).replace("{n}", Number(n).toLocaleString(numLocale)),
+      chars: n => String(mergedUI.charsTemplate || defaultUI.charsTemplate).replace("{n}", Number(n).toLocaleString(numLocale)),
+    };
+    const customShare = embeddedI18n && embeddedI18n.share ? embeddedI18n.share : null;
 
     let catalog = [];
     let step = 0;
@@ -294,7 +333,7 @@ if (typeof document !== "undefined") {
 
     function renderResult() {
       const { picks, totalPool, relaxationLevel } = currentResult;
-      const shareText = SCPDocsRecommendCore.buildShareText(picks, locale, pageCanonical);
+      const shareText = SCPDocsRecommendCore.buildShareText(picks, locale, pageCanonical, customShare);
       const xIntent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
       const shell = document.createElement("div");
@@ -388,7 +427,7 @@ if (typeof document !== "undefined") {
       const redrawBtn = document.createElement("button");
       redrawBtn.type = "button";
       redrawBtn.className = "btn-primary";
-      redrawBtn.innerHTML = `<span class="btn-main">${UI.redraw}</span><span class="btn-sub">Same answers</span>`;
+      redrawBtn.innerHTML = `<span class="btn-main">${UI.redraw}</span><span class="btn-sub">${UI.redrawSub || "Same answers"}</span>`;
       redrawBtn.addEventListener("click", () => drawAndRender());
 
       const shareLink = document.createElement("a");

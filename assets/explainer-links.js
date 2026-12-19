@@ -261,20 +261,48 @@ if (typeof document !== "undefined") {
       const results = document.querySelector("#explainer-lookup-results");
       if (!input || !results) return;
 
-      const locale = String(form.dataset.lookupLocale || document.documentElement.lang || "en").toLowerCase();
-      const isJa = locale.startsWith("ja");
+      const rawLocale = String(form.dataset.lookupLocale || document.documentElement.lang || "en").toLowerCase();
+      const discoverHref = form.dataset.discoverHref || (rawLocale === "en" ? "discover.html" : `discover-${rawLocale}.html`);
+      const LOOKUP_COPY = {
+        ja: { view: c => `${c} — SCP Docs で見る →`, empty: c => `${c} の直接解説ページは未収録です` },
+        en: { view: c => `${c} — View in SCP Docs →`, empty: c => `No direct explainer page indexed for ${c} yet` },
+        fr: { view: c => `${c} — Voir dans SCP Docs →`, empty: c => `Aucune explication directe indexée pour ${c} pour l'instant` },
+        ru: { view: c => `${c} — Открыть в SCP Docs →`, empty: c => `Прямой разбор для ${c} пока не добавлен` },
+        ko: { view: c => `${c} — SCP Docs에서 보기 →`, empty: c => `${c}의 직접 해설 페이지가 아직 등록되지 않았습니다` },
+        es: { view: c => `${c} — Ver en SCP Docs →`, empty: c => `Aún no hay una explicación directa indexada para ${c}` },
+        pl: { view: c => `${c} — Zobacz w SCP Docs →`, empty: c => `Brak jeszcze zindeksowanego omówienia dla ${c}` },
+        cs: { view: c => `${c} — Zobrazit v SCP Docs →`, empty: c => `Pro ${c} zatím není indexovaný přímý rozbor` },
+        de: { view: c => `${c} — In SCP Docs ansehen →`, empty: c => `Für ${c} ist noch keine direkte Erklärung indexiert` },
+        it: { view: c => `${c} — Vedi su SCP Docs →`, empty: c => `Nessuna spiegazione diretta ancora indicizzata per ${c}` },
+        "pt-br": { view: c => `${c} — Ver no SCP Docs →`, empty: c => `Ainda não há explicação direta indexada para ${c}` },
+        th: { view: c => `${c} — ดูใน SCP Docs →`, empty: c => `ยังไม่มีลิงก์อธิบายโดยตรงสำหรับ ${c}` },
+        vi: { view: c => `${c} — Xem trong SCP Docs →`, empty: c => `Chưa có trang giải thích trực tiếp cho ${c}` },
+        "zh-hans": { view: c => `${c} — 在 SCP Docs 查看 →`, empty: c => `暂未收录 ${c} 的直达解说页面` },
+        "zh-hant": { view: c => `${c} — 在 SCP Docs 查看 →`, empty: c => `尚未收錄 ${c} 的直達解說頁面` },
+        tr: { view: c => `${c} — SCP Docs'ta gör →`, empty: c => `${c} için henüz doğrudan açıklama bağlantısı yok` },
+        id: { view: c => `${c} — Lihat di SCP Docs →`, empty: c => `Belum ada tautan penjelasan langsung untuk ${c}` },
+      };
+      const ui = LOOKUP_COPY[rawLocale] || LOOKUP_COPY[rawLocale.split("-")[0]] || LOOKUP_COPY.en;
 
       async function renderLinks(rawValue) {
         const entries = await SCPDocsExplainerLinks.loadIndex();
         const normId = SCPDocsExplainerLinks.normalizeId(rawValue || "SCP-173");
         const code = SCPDocsExplainerLinks.formatCode(normId) || "SCP-173";
-        const directLinks = SCPDocsExplainerLinks.linksForArticle(normId, locale, entries);
+        let directLinks = SCPDocsExplainerLinks.linksForArticle(normId, rawLocale, entries);
+        let fallbackEn = false;
+        if (directLinks.length === 0 && !rawLocale.startsWith("en") && !rawLocale.startsWith("ja")) {
+          const enLinks = SCPDocsExplainerLinks.linksForArticle(normId, "en", entries);
+          if (enLinks.length > 0) {
+            directLinks = enLinks;
+            fallbackEn = true;
+          }
+        }
 
         const nodes = [];
         const appSearch = document.createElement("a");
         appSearch.className = "lookup-chip lookup-chip-primary";
-        appSearch.href = `${isJa ? "discover-ja.html" : "discover.html"}?q=${encodeURIComponent(code)}`;
-        appSearch.textContent = isJa ? `${code} — SCP Docs で見る →` : `${code} — View in SCP Docs →`;
+        appSearch.href = `${discoverHref}?q=${encodeURIComponent(code)}`;
+        appSearch.textContent = ui.view(code);
         nodes.push(appSearch);
 
         if (directLinks.length > 0) {
@@ -284,15 +312,13 @@ if (typeof document !== "undefined") {
             a.href = item.url;
             a.target = "_blank";
             a.rel = "noopener noreferrer";
-            a.textContent = `${code} — ${item.label} ↗`;
+            a.textContent = fallbackEn ? `${code} — ${item.label} (EN) ↗` : `${code} — ${item.label} ↗`;
             nodes.push(a);
           }
         } else {
           const empty = document.createElement("span");
           empty.className = "lookup-empty";
-          empty.textContent = isJa
-            ? `${code} の直接解説ページは未収録です`
-            : `No direct explainer page indexed for ${code} yet`;
+          empty.textContent = ui.empty(code);
           nodes.push(empty);
         }
 
