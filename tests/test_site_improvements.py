@@ -47,11 +47,11 @@ class SiteImprovementsTests(unittest.TestCase):
                 self.assertIn('class="release-notice-bar"', html)
                 if path.name.endswith("-ja.html"):
                     self.assertIn('href="features-ja.html"', html)
-                    self.assertIn("6.2.0 公開：新しいスキンとホームのカスタマイズ", html)
+                    self.assertIn("6.3.0 公開：Premium の新しいスキン「観測窓」「認識フィルタ」", html)
                 else:
                     expected_href = "features.html" if path.name == "links.html" else path.name.replace("links-", "features-")
                     self.assertIn(f'href="{expected_href}"', html)
-                    self.assertIn("6.2.0 is out: new skins and a customizable Home", html)
+                    self.assertIn("6.3.0 is out: two new Premium skins, Observation Glass and Cognito Filter", html)
 
     def test_a5_links_pages_include_app_showcase_blocks_and_existing_screenshots(self) -> None:
         for name, shots in [

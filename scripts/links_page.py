@@ -9,10 +9,10 @@ APP_STORE_URL = "https://apps.apple.com/app/scp-docs/id6765882660"
 def build_release_notice(lang: str) -> str:
     if lang == "ja":
         href = "features-ja.html"
-        text = "6.2.0 公開：新しいスキンとホームのカスタマイズ"
+        text = "6.3.0 公開：Premium の新しいスキン「観測窓」「認識フィルタ」"
     else:
         href = "features.html" if lang == "en" else f"features-{lang.lower()}.html"
-        text = "6.2.0 is out: new skins and a customizable Home"
+        text = "6.3.0 is out: two new Premium skins, Observation Glass and Cognito Filter"
     return (
         f'      <a class="release-notice-bar" href="{href}">'
         '<span class="release-notice-tag">NEW</span>'
