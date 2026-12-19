@@ -1,2 +1,5 @@
 __pycache__/
 *.py[cod]
+assets/discovery-*.json
+!assets/discovery-en.json
+!assets/discovery-ja.json
