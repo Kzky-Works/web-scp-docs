@@ -4,3 +4,4 @@ Disallow: /open/
 Disallow: /launch/
 
 Sitemap: https://scpdocs.link/sitemap.xml
+Sitemap: https://scpdocs.link/sitemap-scp.xml

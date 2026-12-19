@@ -23,6 +23,9 @@ def build_json_ld(
     image_url: str,
     app_store_url: str,
     base_url: str,
+    home_url: str | None = None,
+    home_label: str = "Home",
+    page_label: str | None = None,
     faqs: list[tuple[str, str]] | None = None,
     reading_themes: list[dict[str, Any]] | None = None,
 ) -> str:
@@ -172,7 +175,7 @@ def build_json_ld(
                 "inLanguage": html_lang,
                 "mainEntity": entities,
             }
-    elif page in {"discover", "recommend", "features"}:
+    elif page in {"discover", "recommend", "features", "changelog"}:
         payload = {
             "@context": "https://schema.org",
             "@type": "WebPage",
@@ -189,5 +192,13 @@ def build_json_ld(
 
     if not payload:
         return ""
+    if page != "index" and home_url and isinstance(payload, dict) and "@type" in payload:
+        payload["breadcrumb"] = {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": home_label, "url": home_url},
+                {"@type": "ListItem", "position": 2, "name": page_label or title, "url": url},
+            ],
+        }
     serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f'\n  <script type="application/ld+json">{serialized}</script>'

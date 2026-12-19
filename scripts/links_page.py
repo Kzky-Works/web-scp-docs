@@ -27,8 +27,8 @@ def build_links_app_showcase(lang: str, *, placement: str) -> str:
     if lang == "ja":
         return f"""      <section class="{cls}" aria-label="SCP Docs iOSアプリ紹介">
         <div class="links-app-shots">
-          <img src="assets/images/home-ja.png" alt="SCP Docs ホーム画面（日本語）" loading="lazy" />
-          <img src="assets/images/reader-ja.png" alt="SCP Docs リーダー画面（日本語）" loading="lazy" />
+          <img src="assets/images/home-ja.png" alt="SCP Docs ホーム画面（日本語）" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-ja.png" alt="SCP Docs リーダー画面（日本語）" width="600" height="1304" loading="lazy" />
         </div>
         <h3 class="links-app-title">解説で概要をつかんだら、本文は <span class="nowrap">SCP Docs</span> で。</h3>
         <p class="links-app-desc">全支部の記事を読みやすく整えて表示／明快なタグで探せる</p>
@@ -37,8 +37,8 @@ def build_links_app_showcase(lang: str, *, placement: str) -> str:
     if lang == "en":
         return f"""      <section class="{cls}" aria-label="SCP Docs iOS app preview">
         <div class="links-app-shots">
-          <img src="assets/images/home-en.png" alt="SCP Docs Home screen" loading="lazy" />
-          <img src="assets/images/reader-en.png" alt="SCP Docs Reader screen" loading="lazy" />
+          <img src="assets/images/home-en.png" alt="SCP Docs Home screen" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-en.png" alt="SCP Docs Reader screen" width="600" height="1304" loading="lazy" />
         </div>
         <h3 class="links-app-title">Got the breakdown? Read the full file in SCP Docs.</h3>
         <p class="links-app-desc">Clean reading across official SCP sites worldwide, with clear tags and search.</p>
@@ -52,8 +52,8 @@ def build_links_app_showcase(lang: str, *, placement: str) -> str:
     reader_slug = slug if slug in {"en", "ja", "fr", "ru", "ko", "es", "pl"} else "en"
     return f"""      <section class="{cls}" aria-label="SCP Docs iOS app">
         <div class="links-app-shots">
-          <img src="assets/images/home-{slug}.png" alt="SCP Docs Home" loading="lazy" />
-          <img src="assets/images/reader-{reader_slug}.png" alt="SCP Docs Reader" loading="lazy" />
+          <img src="assets/images/home-{slug}.png" alt="SCP Docs Home" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-{reader_slug}.png" alt="SCP Docs Reader" width="600" height="1304" loading="lazy" />
         </div>
         <h3 class="links-app-title">{f(c['app_t'])}</h3>
         <p class="links-app-desc">{f(c['app_d'])}</p>
@@ -491,7 +491,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
 {release_notice}
       <section class="hero search-catalog-hero" aria-labelledby="links-title">
         <p class="section-label">SCP Portal / Directory</p>
-        <h1 id="links-title" class="hero-title">{f(c['h1_a'])}<span class="accent">{f(c['h1_b'])}</span></h1>
+        <h1 id="links-title" class="hero-title">{f(c['h1_a'])}<span class="accent nowrap">{f(c['h1_b'])}</span></h1>
         <p class="hero-lede">{f(c['lede'])}</p>
         <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="{f(slug)}" data-discover-href="discover-{f(slug)}.html" role="search">
           <label for="explainer-lookup-query">{f(c['lookup_lbl'])}</label>

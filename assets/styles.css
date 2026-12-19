@@ -817,3 +817,32 @@ body .main-pad.home-v3{padding-top:0;margin-top:8px}
   body .header-v3 .site-wordmark span{font-size:25px}
   body .header-v3 .mobile-store-cta{padding:0 12px}
 }
+
+/* Multilingual typography & natural line-breaking across all 17 locales */
+.search-catalog-hero .hero-title,.discovery-hero .hero-title,.has-sidebar .hero-title{max-width:none}
+.hero-title,.section-title-lg,.v3-title,.v3-h2,.v3-h3,.quiz-question,.links-app-title,.reading-list-header h3,.links-submit-title{text-wrap:balance;line-break:strict;overflow-wrap:break-word}
+html[lang="ja"] :is(.hero-title,.section-title-lg,.v3-title,.v3-h2,.quiz-question,.reading-list-header h3){max-width:none;word-break:auto-phrase;line-break:strict;line-height:1.25;letter-spacing:-.01em}
+html[lang^="zh"] :is(.hero-title,.section-title-lg,.v3-title,.v3-h2,.v3-h3,.quiz-question,.links-app-title,.reading-list-header h3,.links-submit-title){max-width:none;word-break:normal;line-break:strict;line-height:1.28;letter-spacing:0}
+html[lang^="zh"] body{line-break:strict}
+html[lang="ko"]{word-break:keep-all;overflow-wrap:break-word}
+html[lang="ko"] :is(.hero-title,.section-title-lg,.v3-title,.v3-h2,.quiz-question){max-width:none;line-height:1.24;letter-spacing:-.02em}
+html[lang="th"] :is(.hero-title,.section-title-lg,.v3-title,.v3-h2,.quiz-question){max-width:none;line-height:1.45;letter-spacing:0;word-break:normal}
+html[lang="vi"] :is(.hero-title,.section-title-lg,.v3-title,.v3-h2,.quiz-question){line-height:1.24;letter-spacing:-.01em}
+html:is([lang="de"],[lang="ru"],[lang="pl"],[lang="cs"],[lang="fr"],[lang="es"],[lang="it"],[lang="pt-BR"],[lang="tr"],[lang="id"]) :is(.hero-title,.section-title-lg,.v3-title,.v3-h2,.quiz-question){hyphens:auto;-webkit-hyphens:auto;line-height:1.16}
+@media(max-width:620px){
+  html[lang^="zh"] .hero-title,html[lang="ja"] .hero-title,html[lang="ko"] .hero-title{font-size:clamp(24px,6.8vw,32px)}
+  html[lang="th"] .hero-title{font-size:clamp(24px,6.5vw,32px);line-height:1.48}
+}
+
+/* Breadcrumb bar & static SCP landing pages (/scp/*.html) */
+.breadcrumb-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;color:var(--muted);font:650 12.5px/1.4 var(--font-sans)}
+.breadcrumb-nav a{color:var(--ink-soft);text-decoration:none}
+.breadcrumb-nav a:hover{color:var(--accent-strong);text-decoration:underline}
+.scp-detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.scp-detail-badge{display:inline-flex;align-items:center;padding:4px 10px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet-soft);color:var(--navy);font:700 12px/1.3 var(--font-mono)}
+.scp-detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.scp-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.scp-detail-card{display:grid;gap:6px;padding:16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);background:var(--sheet);color:var(--ink);text-decoration:none}
+.scp-detail-card:hover{border-color:var(--accent);background:var(--sheet-soft)}
+.scp-detail-card strong{color:var(--navy);font-size:16px;line-height:1.35}
+.scp-detail-card span{color:var(--muted);font-size:13px;line-height:1.5}

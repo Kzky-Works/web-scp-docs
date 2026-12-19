@@ -111,7 +111,7 @@ def install(g):
             </figure>
             <figure class="press-figure">
               <a href="press/scp-docs-translation-comparison.png" target="_blank" rel="noopener noreferrer">
-                <img src="press/scp-docs-translation-comparison.png" alt="{f(h['translation_caption'])}" loading="lazy" />
+                <img src="press/scp-docs-translation-comparison.png" alt="{f(h['translation_caption'])}" width="2400" height="1350" loading="lazy" />
               </a>
               <figcaption>{f(h['translation_caption'])}</figcaption>
             </figure>
@@ -252,7 +252,7 @@ def install(g):
             kinds = ["home", "reader", "dossier", "search"]
             captions = h.get("screens_captions", ["Home", "Reader", "Dossier", "Search"])
             screens = "\n".join(
-                f'<figure class="screen-frame"><img src="{g["screenshot_path"](lang, kind)}" alt="SCP docs · {f(cap)}" loading="lazy" /><figcaption>{f(cap)}</figcaption></figure>'
+                f'<figure class="screen-frame"><img src="{g["screenshot_path"](lang, kind)}" alt="SCP docs · {f(cap)}" width="600" height="1304" loading="lazy" /><figcaption>{f(cap)}</figcaption></figure>'
                 for kind, cap in zip(kinds, captions)
             )
             feature_showcase = media_showcase.replace(

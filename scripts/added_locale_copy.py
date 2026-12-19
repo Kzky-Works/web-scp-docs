@@ -659,7 +659,7 @@ ADDED_SUPPORT_TEXT = {
         "reference_copy": "Práva, oficiální text, autorství, varování a licence určuje každý zdrojový web. SCP Docs pomáhá s navigací a osobním stavem čtení, ale nenahrazuje pravidla zdrojových webů.",
     },
     "de": {
-        "title": "Support — SCP Docs",
+        "title": "Hilfe & Support — SCP Docs",
         "description": "SCP Docs Support: Kontakt, Voraussetzungen, unterstützte Zweige, Bibliothek, Premium, Offline-Lesen, Werbung, iCloud, Mitteilungen und Quellseiten.",
         "heading": "Support",
         "contact_title": "Kontakt",

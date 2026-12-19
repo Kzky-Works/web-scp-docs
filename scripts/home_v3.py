@@ -485,8 +485,8 @@ def build_ja_body(g) -> str:
           </div>
         </div>
         <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-ja.png" alt="" loading="lazy" />
-          <img class="p2" src="assets/images/reader-ja.png" alt="" loading="lazy" />
+          <img class="p1" src="assets/images/home-ja.png" alt="" width="600" height="1304" loading="lazy" />
+          <img class="p2" src="assets/images/reader-ja.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
 
@@ -587,8 +587,8 @@ def build_locale_body(lang: str, g) -> str:
           </div>
         </div>
         <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="{home_shot}" alt="" loading="lazy" />
-          <img class="p2" src="{reader_shot}" alt="" loading="lazy" />
+          <img class="p1" src="{home_shot}" alt="" width="600" height="1304" loading="lazy" />
+          <img class="p2" src="{reader_shot}" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
 
@@ -612,7 +612,29 @@ def build_locale_body(lang: str, g) -> str:
     </main>"""
 
 
+HOME_V3_SEO_META: dict[str, tuple[str, str]] = {
+    "en": ("SCP Docs — Search 24,000+ SCP Reports, Picks & Guides", "Search 24,000+ SCP reports from official sites worldwide by number, tag, or mood. Includes 3-question picker, themed lists, explainer links, and the iOS app."),
+    "fr": ("SCP Docs — Recherche, sélections et guides SCP", "Explorez plus de 24 000 rapports SCP des sites officiels : recherche par tag, quiz en 3 questions, sélections par thème, liens d'explication et app iOS."),
+    "ru": ("SCP Docs — Поиск, подборки и разборы статей SCP", "Ищите более 24 000 статей SCP с официальных сайтов мира по номеру, тегам и настроению: подбор за 3 вопроса, разборы и приложение для iOS."),
+    "ko": ("SCP Docs — SCP 보고서 검색·추천·해설 가이드", "전 세계 공식 사이트의 24,000편 이상 SCP 보고서를 번호·태그·분위기로 검색하세요. 3문 추천 진단, 테마별 목록, 나무위키 해설 링크, iOS 앱 지원."),
+    "es": ("SCP Docs — Búsqueda, selecciones y guías SCP", "Explora más de 24.000 informes SCP de sitios oficiales: búsqueda por etiquetas, test de 3 preguntas, colecciones temáticas, enlaces de explicación y app iOS."),
+    "pl": ("SCP Docs — Wyszukiwarka, polecenia i przewodniki SCP", "Przeszukuj ponad 24 000 raportów SCP z oficjalnych stron świata: filtry tagów, quiz 3 pytań, kolekcje tematyczne, linki do omówień i aplikacja iOS."),
+    "cs": ("SCP Docs — Vyhledávání, výběry a průvodci SCP", "Prohledávejte přes 24 000 zpráv SCP z oficiálních stránek světa podle čísla, štítků a nálady. Výběr ve 3 otázkách, tematické seznamy, rozbory a iOS aplikace."),
+    "de": ("SCP Docs — SCP-Berichte suchen, finden & verstehen", "Durchsuche über 24.000 SCP-Berichte offizieller Seiten weltweit nach Nummer, Tag oder Stimmung — mit 3-Fragen-Finder, Themenlisten, Erklär-Links und iOS-App."),
+    "it": ("SCP Docs — Ricerca, selezioni e guide ai file SCP", "Esplora oltre 24.000 rapporti SCP dai siti ufficiali nel mondo: ricerca per tag, quiz in 3 domande, raccolte tematiche, link di spiegazione e app iOS."),
+    "pt-BR": ("SCP Docs — Busca, seleções e guias de relatórios SCP", "Pesquise mais de 24.000 relatórios SCP de sites oficiais: busca por tags, quiz em 3 perguntas, coleções temáticas, links de explicação e app para iOS."),
+    "th": ("SCP Docs — ค้นหา แนะนำ และคู่มือรายงาน SCP", "ค้นหารายงาน SCP กว่า 24,000 เรื่องจากเว็บไซต์ทางการทั่วโลก ตามรหัส แท็ก หรืออารมณ์ พร้อมสุ่มแนะนำ 3 ข้อ ลิสต์ตามธีม ลิงก์อธิบาย และแอป iOS"),
+    "vi": ("SCP Docs — Tìm kiếm, gợi ý và hướng dẫn hồ sơ SCP", "Khám phá hơn 24.000 hồ sơ SCP từ các trang chính thức toàn cầu theo mã số, thẻ và cảm xúc: gợi ý 3 câu hỏi, danh sách chủ đề, liên kết giải thích và ứng dụng iOS."),
+    "zh-Hans": ("SCP Docs — SCP 报告检索、3题推荐与解说指南", "按编号、标签与氛围检索全球官方站点的 24,000+ 篇 SCP 报告，提供 3 题推荐测试、主题书单、萌娘百科等解说导航与 iOS 客户端。"),
+    "zh-Hant": ("SCP Docs — SCP 報告搜尋、3題推薦與解說指南", "依編號、標籤與氛圍搜尋全球官方網站的 24,000+ 篇 SCP 報告，提供 3 題推薦測試、主題書單、萌娘百科等解說導覽與 iOS App。"),
+    "tr": ("SCP Docs — SCP Raporları Arama, Seçki ve Rehber", "Dünya genelindeki resmi sitelerden 24.000'den fazla SCP raporunu numara, etiket veya havaya göre arayın: 3 soruda seçici, temalı listeler, rehber bağlantıları ve iOS uygulaması."),
+    "id": ("SCP Docs — Pencarian, Pilihan & Panduan Laporan SCP", "Jelajahi 24.000+ laporan SCP dari situs resmi dunia lewat nomor, tag, atau suasana: kuis 3 pertanyaan, koleksi bertema, tautan penjelasan, dan aplikasi iOS."),
+}
+
+
 def install(g) -> None:
     for lang in HOME_V3_LANGS:
         if lang in g["INDEX"]:
             g["INDEX"][lang]["body"] = build_locale_body(lang, g)
+            if lang in HOME_V3_SEO_META:
+                g["INDEX"][lang]["title"], g["INDEX"][lang]["description"] = HOME_V3_SEO_META[lang]

@@ -37,6 +37,7 @@ def build_robots() -> str:
         "Disallow: /open/\n"
         "Disallow: /launch/\n\n"
         f"Sitemap: {BASE_URL}/sitemap.xml\n"
+        f"Sitemap: {BASE_URL}/sitemap-scp.xml\n"
     )
 
 

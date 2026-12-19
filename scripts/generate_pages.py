@@ -547,6 +547,9 @@ def layout(
         image_url=image_url,
         app_store_url=APP_STORE_URL,
         base_url=BASE_URL,
+        home_url=page_url("index", lang_code),
+        home_label=lang.nav["index"],
+        page_label=page_title,
         faqs=faqs,
         reading_themes=reading_themes,
     )
@@ -3059,7 +3062,7 @@ def make_safety(lang: str) -> dict[str, object]:
     if lang == "en":
         return SAFETY_TEXT["en"]
     data = {
-        "ja": ("Rating & Safety Policy — SCP Docs", "SCP Docs の Rating & Safety Policy。App Store 16+ 相当、フィクションとしてのホラー表現、読者向け注意、元サイト責任を説明します。", "Rating & Safety Policy", "最終更新日: 2026年9月15日", [("1. このページの目的", "このページは、モバイルアプリ「SCP Docs」（以下「本アプリ」）の年齢適合性とコンテンツ安全性について補足するものです。本アプリは App Store 16+ 相当として扱われます。"), ("2. アプリの性質", "本アプリは、SCP Foundationとして知られるオンライン創作コミュニティの公開作品を閲覧・読書するためのツールを提供します。著者表示、著作権表示、警告、ライセンス情報は参照先の各ページで確認できます。"), ("3. 想定されるコンテンツ", "SCP 関連作品には、テキスト中心のホラー、サスペンス、異常存在、架空の収容手順、警告風の文章、悲劇的テーマ、暗示的暴力、血液への言及、不穏な題材、元サイト由来の画像が含まれる場合があります。多くはフィクションであり、現実の危険行為を促すものではありません。"), ("4. 読者への案内", "本アプリは 16 歳以上の読者を想定しています。ホラーや不穏なフィクションに敏感な方、未成年者が利用する場合は、読む記事を慎重に選んでください。記事タグ、警告、元サイトの規則、保護者の助言が参考になります。"), ("5. アプリ側の制御と限界", "SCP Docs はリーダー設定やナビゲーションを提供しますが、各元記事を改変したり個別に年齢評価したりするものではありません。保護者は iOS のスクリーンタイム、年齢制限、コンテンツ制限を利用して閲覧環境を管理できます。"), ("6. 連絡先", f'年齢適合性や本ページに関する質問は <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> または <a href="{X_URL}" target="_blank" rel="noopener noreferrer">X: @SCPdocs</a> までご連絡ください。')]),
+        "ja": ("年齢区分・安全方針 — SCP Docs", "SCP Docs の年齢区分・安全方針（Rating & Safety Policy）。App Store 16+ 相当、フィクションとしてのホラー表現、読者向け注意、元サイト責任を説明します。", "Rating & Safety Policy", "最終更新日: 2026年9月15日", [("1. このページの目的", "このページは、モバイルアプリ「SCP Docs」（以下「本アプリ」）の年齢適合性とコンテンツ安全性について補足するものです。本アプリは App Store 16+ 相当として扱われます。"), ("2. アプリの性質", "本アプリは、SCP Foundationとして知られるオンライン創作コミュニティの公開作品を閲覧・読書するためのツールを提供します。著者表示、著作権表示、警告、ライセンス情報は参照先の各ページで確認できます。"), ("3. 想定されるコンテンツ", "SCP 関連作品には、テキスト中心のホラー、サスペンス、異常存在、架空の収容手順、警告風の文章、悲劇的テーマ、暗示的暴力、血液への言及、不穏な題材、元サイト由来の画像が含まれる場合があります。多くはフィクションであり、現実の危険行為を促すものではありません。"), ("4. 読者への案内", "本アプリは 16 歳以上の読者を想定しています。ホラーや不穏なフィクションに敏感な方、未成年者が利用する場合は、読む記事を慎重に選んでください。記事タグ、警告、元サイトの規則、保護者の助言が参考になります。"), ("5. アプリ側の制御と限界", "SCP Docs はリーダー設定やナビゲーションを提供しますが、各元記事を改変したり個別に年齢評価したりするものではありません。保護者は iOS のスクリーンタイム、年齢制限、コンテンツ制限を利用して閲覧環境を管理できます。"), ("6. 連絡先", f'年齢適合性や本ページに関する質問は <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> または <a href="{X_URL}" target="_blank" rel="noopener noreferrer">X: @SCPdocs</a> までご連絡ください。')]),
         "fr": ("Politique de classification et de sécurité — SCP Docs", "Politique de classification et de sécurité de SCP Docs : App Store 16+, thèmes d'horreur fictionnels, conseils aux lecteurs et responsabilité des sites sources.", "Politique de classification et de sécurité", "Dernière mise à jour : 15 septembre 2026", [("1. Objet de cette page", "Cette page fournit des informations supplémentaires sur l'âge conseillé et la sécurité des contenus de l'application mobile « SCP Docs » (l'« App »). L'App est traitée comme appropriée pour une classification App Store 16+."), ("2. Nature de l'App", "L'App fournit des outils de navigation et de lecture pour les œuvres créatives publiques de la communauté en ligne connue comme SCP Foundation. Les pages sources indiquent les auteurs, le copyright, les avertissements et les licences applicables."), ("3. Contenu attendu", "Les œuvres SCP peuvent inclure horreur textuelle, suspense, entités anormales, procédures de confinement fictionnelles, prose d'avertissement, thèmes tragiques, violence implicite, références au sang, sujets dérangeants et parfois images des sites sources. La plupart du contenu est fictionnel et ne vise pas à encourager des comportements dangereux réels."), ("4. Conseils aux lecteurs", "L'App s'adresse aux lecteurs de 16 ans et plus. Les personnes sensibles à l'horreur ou à la fiction troublante, ainsi que les mineurs, doivent choisir leurs lectures avec prudence. Tags, avertissements, règles des sites sources et supervision parentale peuvent être pertinents."), ("5. Contrôles et limites", "SCP Docs fournit des réglages de lecture et des outils de navigation, mais ne réécrit pas et ne classe pas par âge chaque article source. Parents et responsables peuvent utiliser Temps d'écran iOS, restrictions d'âge et contrôles de contenu."), ("6. Contact", f"Questions sur l'âge conseillé ou cette page : <a href=\"mailto:{CONTACT_EMAIL}\">{CONTACT_EMAIL}</a> ou <a href=\"{X_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">X: @SCPdocs</a>.")]),
         "ru": ("Политика рейтинга и безопасности — SCP Docs", "Политика рейтинга и безопасности SCP Docs: App Store 16+, вымышленные хоррор-темы, рекомендации читателям и ответственность исходных сайтов.", "Политика рейтинга и безопасности", "Последнее обновление: 15 сентября 2026 г.", [("1. Назначение страницы", "Эта страница содержит дополнительную информацию о возрастной пригодности и безопасности контента мобильного приложения «SCP Docs» («Приложение»). Приложение рассматривается как подходящее для рейтинга App Store 16+."), ("2. Характер приложения", "Приложение предоставляет инструменты для просмотра и чтения общедоступных творческих работ онлайн-сообщества, известного как SCP Foundation. На исходных страницах указаны авторство, уведомления об авторских правах, предупреждения и применимые лицензии."), ("3. Ожидаемый контент", "Материалы SCP могут включать текстовый хоррор, саспенс, аномальные сущности, вымышленные процедуры содержания, предупреждающий стиль, трагические темы, подразумеваемое насилие, упоминания крови, тревожные темы и иногда изображения с исходных сайтов. Большинство материалов является вымыслом и не предназначено для поощрения опасного поведения в реальности."), ("4. Рекомендации читателям", "Приложение предназначено для читателей 16 лет и старше. Читателям, чувствительным к хоррору или тревожной художественной прозе, а также несовершеннолетним, следует внимательно выбирать материалы. Теги, предупреждения, правила исходных сайтов и родительский контроль могут быть важны."), ("5. Контроли и ограничения", "SCP Docs предоставляет настройки чтения и навигацию, но не переписывает и не присваивает возрастной рейтинг каждой исходной статье. Родители и опекуны могут использовать Экранное время iOS, возрастные ограничения и контент-фильтры."), ("6. Контакт", f'Вопросы о возрастной пригодности или этой странице: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> или <a href="{X_URL}" target="_blank" rel="noopener noreferrer">X: @SCPdocs</a>.')]),
         "ko": ("등급 및 안전 정책 — SCP Docs", "SCP Docs 등급 및 안전 정책: App Store 16+ 적합성, 픽션 호러 주제, 독자 안내, 원본 사이트 책임에 대한 설명.", "등급 및 안전 정책", "최종 업데이트: 2026년 9월 15일", [("1. 이 페이지의 목적", "이 페이지는 모바일 애플리케이션 “SCP Docs”(이하 “앱”)의 연령 적합성과 콘텐츠 안전성에 대한 추가 정보를 제공합니다. 앱은 App Store 16+ 등급에 적합한 것으로 취급됩니다."), ("2. 앱의 성격", "앱은 SCP Foundation으로 알려진 온라인 창작 커뮤니티의 공개 작품을 탐색하고 읽는 도구를 제공합니다. 저자 표시, 저작권 고지, 경고 및 적용 라이선스는 참조하는 원본 페이지에서 확인할 수 있습니다."), ("3. 예상되는 콘텐츠", "SCP 관련 작품에는 텍스트 기반 호러, 서스펜스, 변칙 존재, 가상의 격리 절차, 경고문 형식, 비극적 주제, 암시적 폭력, 피에 대한 언급, 불편할 수 있는 소재, 원본 사이트의 이미지가 포함될 수 있습니다. 대부분은 픽션이며 현실의 위험한 행동을 장려하려는 것이 아닙니다."), ("4. 독자 안내", "앱은 16세 이상 독자를 대상으로 합니다. 호러나 불안한 픽션에 민감한 독자와 미성년자는 읽을 글을 신중히 선택해야 합니다. 글 태그, 경고, 원본 사이트 규칙, 보호자 지도가 도움이 될 수 있습니다."), ("5. 앱의 제어와 한계", "SCP Docs는 리더 설정과 탐색 도구를 제공하지만 각 원본 글을 다시 쓰거나 개별적으로 연령 등급을 매기지는 않습니다. 보호자는 iOS 스크린 타임, 연령 제한, 콘텐츠 제어를 사용해 자녀의 탐색 환경을 관리할 수 있습니다."), ("6. 문의", f'연령 적합성 또는 이 페이지에 관한 문의는 <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> 또는 <a href="{X_URL}" target="_blank" rel="noopener noreferrer">X: @SCPdocs</a>로 보내 주세요.')]),
@@ -3199,8 +3202,10 @@ def current_support_copy(data: dict[str, object], lang: str) -> dict[str, object
 
 
 def build_discover_page(lang: str) -> str:
+    from discovery_ssr import render_discover_ssr_cards
     from released_product_copy import x_spotlight_card
 
+    ssr_cards = render_discover_ssr_cards(lang)
     x_card = x_spotlight_card(lang, X_URL)
     if lang == "ja":
         body = f"""
@@ -3314,7 +3319,9 @@ def build_discover_page(lang: str) -> str:
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">記事カタログを読み込んでいます…</p>
         </div>
-        <div id="search-results" class="search-results-grid"></div>
+        <div id="search-results" class="search-results-grid">
+{ssr_cards}
+        </div>
         <nav id="search-pagination" class="search-pagination" aria-label="検索結果のページ"></nav>
         <noscript><p class="card">記事検索にはJavaScriptが必要です。</p></noscript>
       </section>
@@ -3463,7 +3470,9 @@ def build_discover_page(lang: str) -> str:
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">Loading article catalog…</p>
         </div>
-        <div id="search-results" class="search-results-grid"></div>
+        <div id="search-results" class="search-results-grid">
+{ssr_cards}
+        </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Search results pages"></nav>
         <noscript><p class="card">JavaScript is required to search the catalog.</p></noscript>
       </section>
@@ -3515,7 +3524,7 @@ def build_discover_page(lang: str) -> str:
     <main class="main-pad discovery-page" data-discovery-locale="{f(slug)}" data-discovery-catalog="{f(b['catalog'])}">
       <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
         <p class="section-label">{f(c['kicker'])}</p>
-        <h1 id="discovery-title" class="hero-title">{f(c['h1_a'])}<span class="accent">{f(c['h1_b'])}</span></h1>
+        <h1 id="discovery-title" class="hero-title">{f(c['h1_a'])}<span class="accent nowrap">{f(c['h1_b'])}</span></h1>
         <p class="hero-lede">{f(c['lede'])}</p>
         <div class="discovery-principles" aria-label="Archives">
           <span>{f(b['code'])}</span><span>SCP</span><span>SCP-INT</span><span>Tale</span><span>Canon</span><span>GoI</span>
@@ -3621,7 +3630,9 @@ def build_discover_page(lang: str) -> str:
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">{f(c['loading'])}</p>
         </div>
-        <div id="search-results" class="search-results-grid"></div>
+        <div id="search-results" class="search-results-grid">
+{ssr_cards}
+        </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>
         <noscript><p class="card">{f(c['noscript'])}</p></noscript>
       </section>
@@ -3807,11 +3818,17 @@ def build_recommend_page(lang: str) -> str:
     slug = lang.lower()
     f = escape
     i18n_json = json.dumps(rc["i18n"], ensure_ascii=False).replace("</", "<\\/")
+    h1_raw = str(rc["h1"])
+    if "，" in h1_raw:
+        p1, p2 = h1_raw.split("，", 1)
+        h1_html = f'{f(p1)}，<span class="nowrap">{f(p2)}</span>'
+    else:
+        h1_html = f(h1_raw)
     body = f"""
     <main class="main-pad tool-page" data-recommend-locale="{f(slug)}" data-recommend-catalog="{f(b['catalog'])}">
       <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
         <p class="section-label">3-QUESTION SCP PICKER</p>
-        <h1 id="recommend-title" class="hero-title"><span class="accent">{f(str(rc['h1']))}</span></h1>
+        <h1 id="recommend-title" class="hero-title"><span class="accent">{h1_html}</span></h1>
         <p class="hero-lede">{f(str(rc['lede']))}</p>
       </section>
 
@@ -3877,7 +3894,7 @@ def build_links_page(lang: str) -> str:
         return layout(
             "links",
             "en",
-            title="SCP Links & Explainers Directory (r/SCPDeclassified, Exploring Series, Guides) — SCP Docs",
+            title="SCP Links & Explainers Directory — SCP Docs",
             description="Curated SCP Foundation link directory: official SCP Wiki hubs, newcomer guides, r/SCPDeclassified, The Exploring Series, The Volgun, and SCP Docs discovery tools.",
             brand_line="SCP Portal / Links",
             h1="SCP Docs",
@@ -3914,6 +3931,7 @@ def build_changelog_page(lang: str) -> str:
         h1="SCP Docs",
         page_title=title,
         body=changelog_body(lang, APP_STORE_URL),
+        image=True,
     )
 
 

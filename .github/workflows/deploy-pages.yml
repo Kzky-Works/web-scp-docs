@@ -55,6 +55,9 @@ jobs:
             --lang all \
             --data-root "${RUNNER_TEMP}/data-scp-docs/list" \
             --output-dir "${RUNNER_TEMP}/site/assets"
+          python3 scripts/build_scp_pages.py \
+            --data-root "${RUNNER_TEMP}/data-scp-docs/list" \
+            --site-root "${RUNNER_TEMP}/site"
           python3 scripts/build_shared_article_routes.py \
             "${RUNNER_TEMP}/data-scp-docs/list/en/manifest_daily_scp_translations.json" \
             "${RUNNER_TEMP}/site/routes" \
