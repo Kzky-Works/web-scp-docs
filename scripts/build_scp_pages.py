@@ -162,7 +162,7 @@ def _render_scp_html(
     if locale == "ja":
         html_lang = "ja"
         home_href, links_href, discover_href = f"{depth}index-ja.html", f"{depth}links-ja.html", f"{depth}discover-ja.html"
-        home_lbl, links_lbl = "ホーム", "解説リンク集"
+        home_lbl, discover_lbl, links_lbl = "ホーム", "記事を探す", "解説リンク集"
         page_title = f"{code} 解説リンク・公式Wiki — SCP Docs" if display_heading == code else f"{display_heading} 解説リンク・公式Wiki — SCP Docs"
         meta_desc = f"{display_heading} の公式Wikiリンク、確認済み解説ページ・解説動画、タグ情報をまとめました。SCP Docs（iOS）または公式サイトで本文を読めます。"
         sec_exp, sec_off = "確認済みの解説リンク", "公式Wikiで読む"
@@ -172,7 +172,7 @@ def _render_scp_html(
     elif locale == "ko":
         html_lang = "ko"
         home_href, links_href, discover_href = f"{depth}index-ko.html", f"{depth}links-ko.html", f"{depth}discover-ko.html"
-        home_lbl, links_lbl = "홈", "해설 링크"
+        home_lbl, discover_lbl, links_lbl = "홈", "문서 검색", "해설 링크"
         page_title = f"{code} 나무위키 해설·공식 위키 — SCP Docs" if display_heading == code else f"{display_heading} 해설·공식 위키 — SCP Docs"
         meta_desc = f"{display_heading}의 공식 위키, 나무위키 및 검증된 해설 링크, 태그 정보를 한눈에 확인하세요."
         sec_exp, sec_off = "검증된 해설 링크", "공식 위키에서 읽기"
@@ -182,7 +182,7 @@ def _render_scp_html(
     else:
         html_lang = "en"
         home_href, links_href, discover_href = f"{depth}index.html", f"{depth}links.html", f"{depth}discover.html"
-        home_lbl, links_lbl = "Home", "Links & Explainers"
+        home_lbl, discover_lbl, links_lbl = "Home", "Search", "Links & Explainers"
         page_title = f"{code} Official Wiki & Explainers — SCP Docs" if display_heading == code else f"{display_heading} — Official Wiki & Explainers | SCP Docs"
         meta_desc = f"Official SCP Wiki links, verified community explainers, Object Class, and tags for {display_heading}. Read on the official wiki or in the SCP Docs iOS app."
         sec_exp, sec_off = "Verified Explainers & Breakdowns", "Read on Official SCP Wikis"
@@ -291,7 +291,7 @@ def _render_scp_html(
         <div class="terminal-header-actions">
           <nav class="nav" aria-label="Primary navigation">
             <a href="{home_href}">{f(home_lbl)}</a>
-            <a href="{discover_href}">SCP Search</a>
+            <a href="{discover_href}">{f(discover_lbl)}</a>
             <a href="{links_href}">{f(links_lbl)}</a>
             <a class="nav-store" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">App Store</a>
           </nav>
