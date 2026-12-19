@@ -96,7 +96,7 @@ class SiteImprovementsTests(unittest.TestCase):
 
     def test_privacy_pages_keep_hand_written_disclosures(self) -> None:
         # generate_pages.py は既存の privacy*.html を上書きしない（上書きすると Firebase の計測などの開示が消える）。
-        pages = sorted(ROOT.glob("privacy*.html"))
+        pages = [p for p in sorted(ROOT.glob("privacy*.html")) if p.name != "privacy-en.html"]  # privacy-en は転送だけ
         self.assertEqual(len(pages), 17)
         for path in pages:
             with self.subTest(page=path.name):
