@@ -1,6 +1,7 @@
 google.com, pub-6247409434954317, DIRECT, f08c47fec0942fa0
 vungle.com, 6b263bd4dcb2a039ca7116f1, DIRECT, c107d686becd2d77
 liftoff.ai, 6b263bd4dcb2a039ca7116f1, DIRECT, c107d686becd2d77
+facebook.com, 1034549659699094, RESELLER, c3e20eee3f780d68
 
 # Yandex Advertising Network
 e-planning.net, 2f3a04630ba9ba3f, RESELLER, c1ba615865ed87b2
