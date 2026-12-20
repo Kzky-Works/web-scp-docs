@@ -22,11 +22,21 @@ class RecommendationListTests(unittest.TestCase):
         cls.catalog_by_id = {article["id"]: article for article in catalog["articles"]}
         cls.catalog_ids = set(cls.catalog_by_id)
 
-    def test_has_at_least_twelve_distinct_themes(self):
+    def test_has_at_least_twenty_four_distinct_themes_with_categories_and_notes(self):
         themes = self.recommendations["themes"]
-        self.assertGreaterEqual(len(themes), 12)
+        categories = {c["id"] for c in self.recommendations.get("categories", [])}
+        reasons = self.recommendations.get("articleReasons", {})
+        self.assertGreaterEqual(len(themes), 24)
+        self.assertTrue({"all", "entry", "mood", "world", "motif"}.issubset(categories))
         self.assertEqual(len({theme["id"] for theme in themes}), len(themes))
         self.assertEqual(len({theme["label"] for theme in themes}), len(themes))
+        for theme in themes:
+            with self.subTest(theme=theme["id"]):
+                self.assertIn(theme.get("category"), categories - {"all"})
+                notes = theme.get("articleNotes", {})
+                for aid in theme["articleIds"]:
+                    reason = (notes.get(aid) or {}).get("reason") or reasons.get(aid) or ""
+                    self.assertTrue(reason.strip(), f"missing editorial reason for {aid} in {theme['id']}")
 
     def test_each_theme_has_ten_to_twenty_catalog_articles(self):
         for theme in self.recommendations["themes"]:
@@ -101,20 +111,29 @@ class LocalizedRecommendationListTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 self.assertTrue(reading.exists())
                 reading_html = reading.read_text(encoding="utf-8")
+                self.assertIn('id="reading-category-bar"', reading_html)
                 self.assertIn('id="reading-theme-list"', reading_html)
+                self.assertIn('class="reading-share-btn"', reading_html)
                 self.assertIn(f'data-reading-assets="{locale}"', reading_html)
                 self.assertIn(f'href="reading{suffix}.html"', index.read_text(encoding="utf-8"))
 
-    def test_every_non_japanese_locale_has_ten_curated_themes(self):
+    def test_every_non_japanese_locale_has_sixteen_curated_themes_without_adult_entries(self):
         signatures = set()
+        excluded_tags = {"adult", "_adult", "成人内容", "成人內容", "r-18", "nsfw", "削除通知"}
         for locale in [value for value in LOCALES if value != "ja"]:
             with self.subTest(locale=locale):
                 payload = json.loads((ROOT / "assets" / f"recommendations-{locale}.json").read_text(encoding="utf-8"))
                 themes = payload["themes"]
+                categories = {c["id"] for c in payload.get("categories", [])}
                 article_ids = {article["id"] for article in payload["articles"]}
-                self.assertEqual(len(themes), 10)
+                self.assertEqual(len(themes), 16)
+                self.assertTrue({"all", "entry", "mood", "world", "motif"}.issubset(categories))
                 self.assertGreaterEqual(len(payload["references"]), 3)
+                for article in payload["articles"]:
+                    self.assertFalse(article["id"].startswith(("adult:", "fragment:")))
+                    self.assertFalse(any(t.lower() in excluded_tags for t in article.get("tags", [])))
                 for theme in themes:
+                    self.assertIn(theme.get("category"), categories - {"all"})
                     self.assertGreaterEqual(len(theme["articleIds"]), 10)
                     self.assertLessEqual(len(theme["articleIds"]), 20)
                     self.assertEqual(len(theme["articleIds"]), len(set(theme["articleIds"])))

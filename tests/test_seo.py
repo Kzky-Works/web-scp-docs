@@ -85,7 +85,7 @@ class SeoTests(unittest.TestCase):
 
     def test_reading_pages_pre_render_themes_and_articles_statically_for_seo(self) -> None:
         for name, expected_snippets in [
-            ("reading-ja.html", ["食べもの・飲みもの", "ホラー", 'class="reading-list-articles"', "scp-109"]),
+            ("reading-ja.html", ["食べもの・飲みもの", "ホラー", "SCP-001 提言", 'class="reading-list-articles"', 'class="reading-list-reason"', "scp-173"]),
             ("reading.html", ["Start here", 'class="reading-list-articles"', "scp-173"]),
             ("reading-ko.html", ["한국어 창작 대표작", 'class="reading-list-articles"', "namu.wiki/w/SCP-"]),
             ("reading-de.html", ['class="reading-list-articles"', "youtube.com/watch?v="]),

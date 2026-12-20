@@ -3717,6 +3717,9 @@ def build_reading_page(lang: str) -> str:
           </div>
           <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">{ssr['total']}</strong><br />{copy['lists']}</span>
         </div>
+        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="{escape(copy['choose'], quote=True)}">
+{ssr['categories_html']}
+        </div>
         <div id="reading-theme-list" class="reading-theme-list" aria-label="{escape(copy['choose'], quote=True)}">
 {ssr['buttons_html']}
         </div>
