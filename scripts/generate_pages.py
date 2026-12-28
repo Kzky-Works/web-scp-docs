@@ -361,7 +361,7 @@ def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
     mobile_cta_label = "アプリ" if active_lang == "ja" else ("Get the app" if active_lang == "en" else "App Store")
     hidden_h1 = (
         f'\n          <h1 class="visually-hidden">{title}</h1>'
-        if page not in {"index", "features", "support", "discover", "reading", "recommend", "links"}
+        if page not in {"index", "features", "support", "discover", "reading", "recommend", "links", "guide-classes", "guide-glossary", "guide-goi"}
         else ""
     )
     brand = f"""        <div class="site-brand-block">
