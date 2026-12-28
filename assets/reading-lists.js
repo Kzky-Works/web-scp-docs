@@ -254,6 +254,13 @@ if (typeof document !== "undefined") {
           });
         });
         actions.append(count, shareBtn);
+        if (locale === "ja" || locale === "en") {
+          const dedLink = document.createElement("a");
+          dedLink.className = "reading-share-btn";
+          dedLink.href = `reading/${locale}/${theme.id}.html`;
+          dedLink.textContent = locale === "ja" ? "専用ページ →" : "Dedicated page →";
+          actions.append(dedLink);
+        }
         header.append(copy, actions);
 
         const list = document.createElement("ol");

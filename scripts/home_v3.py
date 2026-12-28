@@ -464,6 +464,11 @@ def build_ja_body(g) -> str:
         <div>
           <p>SCP財団は、異常な物体や現象を「確保・収容・保護」する架空の組織を舞台にした共同創作です。世界中の書き手が、報告書の形で作品を書いて公開しています。</p>
           <p>まずは「おすすめ診断」か「#高評価」から読んでみるのがおすすめです。</p>
+          <div class="v3-guide-links" aria-label="SCP入門ガイド">
+            <a href="guide-classes-ja.html">オブジェクトクラス一覧 →</a>
+            <a href="guide-glossary-ja.html">SCP用語集・初心者ガイド →</a>
+            <a href="guide-goi-ja.html">要注意団体（GoI）一覧 →</a>
+          </div>
           <p class="v3-note">作品は CC BY-SA 3.0 で公開されています。本文・著者・ライセンスは各提供元サイト（公式サイト）が正本です。</p>
         </div>
       </section>
@@ -569,6 +574,7 @@ def build_locale_body(lang: str, g) -> str:
         <div>
           <p>{f(c['about_p1'])}</p>
           <p>{f(c['about_p2'])}</p>
+{('          <div class="v3-guide-links" aria-label="SCP Reference Guides"><a href="guide-classes.html">Object Classes Guide →</a><a href="guide-glossary.html">SCP Glossary &amp; Guide →</a><a href="guide-goi.html">Groups of Interest (GoI) →</a></div>' if lang == "en" else "")}
           <p class="v3-note">{f(c['about_note'])}</p>
         </div>
       </section>

@@ -27,6 +27,9 @@ SITEMAP_PAGES = (
     "terms",
     "rating-safety",
     "changelog",
+    "guide-classes",
+    "guide-glossary",
+    "guide-goi",
 )
 
 

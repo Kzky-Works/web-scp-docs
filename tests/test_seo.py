@@ -24,7 +24,7 @@ class SeoTests(unittest.TestCase):
             "xhtml": "http://www.w3.org/1999/xhtml",
         }
         urls = tree.findall("sm:url", ns)
-        self.assertEqual(len(urls), 11 * 17)
+        self.assertEqual(len(urls), 11 * 17 + 3 * 2)
         locs = [u.findtext("sm:loc", default="", namespaces=ns) for u in urls]
         self.assertIn("https://scpdocs.link/", locs)
         self.assertIn("https://scpdocs.link/index-ja.html", locs)
@@ -36,12 +36,18 @@ class SeoTests(unittest.TestCase):
         self.assertIn("https://scpdocs.link/terms-tr.html", locs)
         self.assertIn("https://scpdocs.link/rating-safety-id.html", locs)
         self.assertIn("https://scpdocs.link/reading-ja.html", locs)
+        self.assertIn("https://scpdocs.link/guide-classes-ja.html", locs)
+        self.assertIn("https://scpdocs.link/guide-glossary-ja.html", locs)
+        self.assertIn("https://scpdocs.link/guide-goi-ja.html", locs)
+        self.assertIn("https://scpdocs.link/guide-classes.html", locs)
         for redirect in ("privacy-en.html", "terms-en.html"):
             self.assertFalse(any(loc.endswith(redirect) for loc in locs), redirect)
-        # Every URL entry has all 17 hreflang alternates + x-default (18 total)
+        # Every 17-locale URL has 18 alternates (17 + x-default); bilingual guides have 3 (en + ja + x-default)
         for u in urls:
+            loc = u.findtext("sm:loc", default="", namespaces=ns)
             alts = u.findall("xhtml:link", ns)
-            self.assertEqual(len(alts), 18)
+            expected_alts = 3 if "/guide-" in loc else 18
+            self.assertEqual(len(alts), expected_alts, loc)
             hreflangs = {a.attrib.get("hreflang") for a in alts}
             self.assertIn("x-default", hreflangs)
 
@@ -94,6 +100,60 @@ class SeoTests(unittest.TestCase):
             with self.subTest(page=name):
                 for snippet in expected_snippets:
                     self.assertIn(snippet, html)
+
+    def test_evergreen_guides_and_internal_links_eliminate_orphan_pages(self) -> None:
+        for name, expected in [
+            ("guide-classes-ja.html", ["Safe", "Euclid", "Keter", "Thaumiel", "scp/ja/scp-173.html", "reading/ja/class-keter-thaumiel.html"]),
+            ("guide-glossary-ja.html", ["Dクラス", "記憶処理", "認識災害", "反ミーム", "K-クラス"]),
+            ("guide-goi-ja.html", ["世界オカルト連合", "蛇の手", "日本生類創研", "蒐集院", "reading/ja/goi-showcase.html"]),
+            ("guide-classes.html", ["Safe", "Euclid", "Keter", "Thaumiel", "scp/scp-173.html", "reading/en/keter_thaumiel.html"]),
+            ("guide-glossary.html", ["D-Class", "Amnestics", "Cognitohazard", "K-Class"]),
+            ("guide-goi.html", ["Global Occult Coalition", "Serpent", "reading/en/world.html"]),
+            ("links-ja.html", ["scp/ja/scp-173.html", "guide-classes-ja.html", "guide-glossary-ja.html", "guide-goi-ja.html"]),
+            ("links.html", ["scp/scp-173.html", "guide-classes.html", "guide-glossary.html", "guide-goi.html"]),
+            ("links-ko.html", ["scp/ko/scp-173.html"]),
+            ("reading-ja.html", ["scp/ja/scp-173.html", "reading/ja/scp-001.html", "reading/ja/not-scary.html", "guide-classes-ja.html"]),
+            ("reading.html", ["scp/scp-173.html", "reading/en/scp001.html", "guide-classes.html"]),
+            ("index-ja.html", ["guide-classes-ja.html", "guide-glossary-ja.html", "guide-goi-ja.html"]),
+            ("index.html", ["guide-classes.html", "guide-glossary.html", "guide-goi.html"]),
+        ]:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                for snippet in expected:
+                    self.assertIn(snippet, html)
+
+    def test_static_scp_and_reading_pages_build_with_related_links_and_notes(self) -> None:
+        import sys
+        import tempfile
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from build_scp_pages import build_scp_pages
+
+        data_root = ROOT.parent / "data-scp-docs" / "list"
+        if not data_root.is_dir():
+            self.skipTest("local data-scp-docs not present")
+        with tempfile.TemporaryDirectory() as tmp:
+            site_root = Path(tmp)
+            unique_scps, total_pages = build_scp_pages(data_root, site_root)
+            self.assertGreaterEqual(unique_scps, 2000)
+            self.assertGreaterEqual(total_pages, 4000)
+            # Check 40 reading shelf pages exist
+            self.assertEqual(len(list((site_root / "reading" / "ja").glob("*.html"))), 24)
+            self.assertEqual(len(list((site_root / "reading" / "en").glob("*.html"))), 16)
+            # Check JA /scp/ page has curator summary, shelf link, related SCPs, and class guide link
+            scp173_ja = (site_root / "scp" / "ja" / "scp-173.html").read_text(encoding="utf-8")
+            self.assertIn("scp-summary-callout", scp173_ja)
+            self.assertIn("reading/ja/first-steps.html", scp173_ja)
+            self.assertIn("関連するSCP", scp173_ja)
+            self.assertIn("guide-classes-ja.html#", scp173_ja)
+            # Check reading shelf page links to /scp/ja/
+            not_scary = (site_root / "reading" / "ja" / "not-scary.html").read_text(encoding="utf-8")
+            self.assertIn("../../scp/ja/scp-999.html", not_scary)
+            self.assertIn("怖くない・癒やし系おすすめSCP", not_scary)
+            # Check sitemap-scp.xml includes both /reading/ and /scp/
+            sm = (site_root / "sitemap-scp.xml").read_text(encoding="utf-8")
+            self.assertIn("https://scpdocs.link/reading/ja/scp-001.html", sm)
+            self.assertIn("https://scpdocs.link/reading/en/scp001.html", sm)
+            self.assertIn("https://scpdocs.link/scp/ja/scp-173.html", sm)
 
 
 if __name__ == "__main__":

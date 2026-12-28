@@ -247,6 +247,8 @@ ADDED_LOCALIZED_PAGES = {"index", "privacy", "support"}
 
 
 def page_available(page: str, lang_code: str) -> bool:
+    if page in {"guide-classes", "guide-glossary", "guide-goi"}:
+        return lang_code in {"en", "ja"}
     return lang_code in LANGS and page in {
         "index",
         "discover",
@@ -3726,6 +3728,7 @@ def build_reading_page(lang: str) -> str:
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
 {ssr['panel_html']}
         </div>
+{ssr.get('directory_html', '')}
         <details class="reading-list-sources">
           <summary>{copy['source_summary']}</summary>
           <p>{copy['source_copy']}</p>
@@ -3980,6 +3983,14 @@ def write_pages() -> None:
         (ROOT / page_file("changelog", lang)).write_text(
             build_changelog_page(lang), encoding="utf-8"
         )
+
+        if lang in {"en", "ja"}:
+            from guides_pages import build_guide_page
+            for guide_key in ("guide-classes", "guide-glossary", "guide-goi"):
+                (ROOT / page_file(guide_key, lang)).write_text(
+                    build_guide_page(guide_key, lang, layout_fn=layout, ad_slot_fn=ad_slot_html),
+                    encoding="utf-8",
+                )
 
         features = FEATURES[lang]
         (ROOT / page_file("features", lang)).write_text(

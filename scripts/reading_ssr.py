@@ -15,6 +15,8 @@ from pathlib import Path
 from typing import Any
 
 from fresh_feed_ui import _explainer_links_html
+from guides_pages import guide_promo_strip
+from scp_link_index import scp_page_href
 
 ROOT = Path(__file__).resolve().parents[1]
 _JA_CATALOG_CACHE: dict[str, dict[str, Any]] | None = None
@@ -162,6 +164,12 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
             reason_text = str(global_reasons[aid])
 
         note_html = f'\n                <p class="reading-list-reason">{f(reason_text)}</p>{credit_html}' if reason_text else ""
+        scp_href = scp_page_href(aid, lang)
+        detail_lbl = "解説・詳細ページ →" if lang == "ja" else ("해설·상세 페이지 →" if lang == "ko" else "Explainer & Guide Page →")
+        scp_link_html = (
+            f'\n                <p class="reading-list-detail-link"><a href="{f(scp_href)}">{f(detail_lbl)}</a></p>'
+            if scp_href else ""
+        )
         explainer_html = _explainer_links_html(article, lang)
         explainer_line = f"\n                {explainer_html}" if explainer_html else ""
         rows.append(
@@ -170,10 +178,15 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
               <div>
                 <p class="reading-list-file">{f(aid)}</p>
                 <h4><a href="{f(str(article['url']))}" target="_blank" rel="noopener noreferrer">{f(str(article['title']))}</a></h4>
-                <p class="reading-list-meta">{f(_format_detail(article, lang, ui))}</p>{note_html}{explainer_line}
+                <p class="reading-list-meta">{f(_format_detail(article, lang, ui))}</p>{note_html}{scp_link_html}{explainer_line}
               </div>
             </li>"""
         )
+
+    dedicated_link = ""
+    if lang in {"ja", "en"}:
+        ded_lbl = "専用ページ →" if lang == "ja" else "Dedicated page →"
+        dedicated_link = f'\n              <a class="reading-share-btn" href="reading/{lang}/{f(str(first["id"]))}.html">{f(ded_lbl)}</a>'
 
     panel_html = f"""          <div class="reading-list-header">
             <div>
@@ -183,12 +196,31 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
             </div>
             <div class="reading-list-header-actions">
               <p class="reading-list-count">{len(resolved):,} {f(ui['article_word'])}</p>
-              <button type="button" class="reading-share-btn" data-reading-share="{f(str(first['id']))}">{f(ui['share_button'])}</button>
+              <button type="button" class="reading-share-btn" data-reading-share="{f(str(first['id']))}">{f(ui['share_button'])}</button>{dedicated_link}
             </div>
           </div>
           <ol class="reading-list-articles">
 {chr(10).join(rows)}
           </ol>"""
+
+    directory_html = ""
+    if lang in {"ja", "en"}:
+        dir_kicker = "DIRECT COLLECTION PAGES"
+        dir_heading = "各テーマの専用ページ（全24選書）" if lang == "ja" else "Direct Collection Pages (All 16 Shelves)"
+        dir_links = "\n".join(
+            f'            <a class="reading-dir-link" href="reading/{lang}/{f(str(t["id"]))}.html">'
+            f'<strong>{f(str(t["label"]))}</strong>'
+            f'<span>{len(t.get("articleIds") or [])} {f(ui["article_word"])}</span></a>'
+            for t in themes
+        )
+        directory_html = f"""        <section class="reading-directory" aria-labelledby="reading-directory-title">
+          <p class="section-label">{dir_kicker}</p>
+          <h2 id="reading-directory-title" class="guide-strip-heading">{f(dir_heading)}</h2>
+          <div class="reading-directory-grid">
+{dir_links}
+          </div>
+        </section>
+{guide_promo_strip(lang)}"""
 
     refs_html = "\n".join(
         f'            <a href="{f(str(ref["url"]))}" target="_blank" rel="noopener noreferrer">{f(str(ref["label"]))} ↗</a>'
@@ -202,5 +234,6 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
         "categories_html": "\n".join(cat_buttons),
         "buttons_html": "\n".join(buttons),
         "panel_html": panel_html,
+        "directory_html": directory_html,
         "references_html": refs_html,
     }

@@ -3,7 +3,76 @@ from __future__ import annotations
 
 from html import escape
 
+from guides_pages import guide_promo_strip
+from scp_link_index import scp_page_href
+
 APP_STORE_URL = "https://apps.apple.com/app/scp-docs/id6765882660"
+
+POPULAR_SCP_PAGES = {
+    "ja": [
+        ("scp-173", "彫刻"), ("scp-040-jp", "ねこです"), ("scp-280-jp", "縮小する時空間異常"),
+        ("scp-096", "シャイガイ"), ("scp-682", "不死身の爬虫類"), ("scp-087", "吹き抜けた階段"),
+        ("scp-093", "紅海の円盤"), ("scp-055", "正体不明"), ("scp-049", "ペスト医師"),
+        ("scp-294", "コーヒー自販機"), ("scp-348", "パパの贈り物"), ("scp-500", "万能薬"),
+        ("scp-914", "ぜんまい仕掛け"), ("scp-999", "くすぐりオバケ"), ("scp-1762", "ドラゴンの逝く場所"),
+        ("scp-2000", "機械仕掛けの神"), ("scp-2316", "校外学習"), ("scp-2521", "●●|●●●●●|●●|●"),
+        ("scp-3000", "アナンタシェーシャ"), ("scp-3001", "レッド・リアリティ"), ("scp-3008", "古いイケア"),
+        ("scp-5000", "どうして？"), ("scp-404-jp", "Not Found"), ("scp-444-jp", "アクセス不許可"),
+    ],
+    "en": [
+        ("scp-173", "The Sculpture"), ("scp-049", "Plague Doctor"), ("scp-055", "[unknown]"),
+        ("scp-087", "The Stairwell"), ("scp-093", "Red Sea Object"), ("scp-096", "The Shy Guy"),
+        ("scp-106", "The Old Man"), ("scp-294", "Coffee Machine"), ("scp-348", "A Gift from Dad"),
+        ("scp-500", "Panacea"), ("scp-682", "Hard-to-Destroy Reptile"), ("scp-914", "The Clockworks"),
+        ("scp-999", "Tickle Monster"), ("scp-1762", "Where The Dragons Went"), ("scp-2000", "Deus Ex Machina"),
+        ("scp-2316", "Field Trip"), ("scp-2521", "●●|●●●●●|●●|●"), ("scp-2935", "O, Death"),
+        ("scp-3000", "Anantashesha"), ("scp-3001", "Red Reality"), ("scp-3008", "Infinite IKEA"),
+        ("scp-3999", "Center of Everything"), ("scp-4999", "Someone to Watch Over Us"), ("scp-5000", "Why?"),
+    ],
+    "ko": [
+        ("scp-173", "조각상"), ("scp-049", "역병 의사"), ("scp-055", "알 수 없음"),
+        ("scp-087", "계단통"), ("scp-096", "부끄럼쟁이"), ("scp-106", "늙은이"),
+        ("scp-682", "죽일 수 없는 파충류"), ("scp-914", "태엽장치"), ("scp-999", "간지럼 괴물"),
+        ("scp-1762", "용들이 간 곳"), ("scp-2000", "데우스 엑스 마키나"), ("scp-2521", "●●|●●●●●|●●|●"),
+        ("scp-3000", "아난타셰샤"), ("scp-3001", "적색 현실"), ("scp-3008", "지극히 평범한 옛 이케아"),
+        ("scp-5000", "왜?"),
+    ],
+}
+
+
+def _popular_scp_pages_section(lang: str) -> str:
+    items = POPULAR_SCP_PAGES.get(lang)
+    if not items:
+        return ""
+    f = escape
+    chips = []
+    for sid, short_title in items:
+        href = scp_page_href(sid, lang)
+        if not href:
+            continue
+        chips.append(
+            f'          <a class="guide-scp-chip" href="{f(href)}">'
+            f'<strong>{f(sid.upper())}</strong><span>{f(short_title)}</span></a>'
+        )
+    if not chips:
+        return ""
+    if lang == "ja":
+        heading = "よく調べられる定番SCPの解説ページ"
+        lede = "公式Wiki・アニヲタWiki・ピクシブ百科事典・解説動画・関連SCPを1ページにまとめた個別ガイドです。"
+    elif lang == "ko":
+        heading = "자주 찾는 대표 SCP 해설 페이지"
+        lede = "공식 위키, 나무위키 해설, 관련 SCP를 한 페이지에 정리했습니다."
+    else:
+        heading = "Popular SCP Explainer & Wiki Pages"
+        lede = "Direct hub pages combining official wiki links, verified breakdowns, Object Class, and related files."
+    return f"""      <section class="links-section" aria-labelledby="popular-scp-pages-{f(lang)}">
+        <p class="section-label">DIRECT SCP GUIDES</p>
+        <h2 id="popular-scp-pages-{f(lang)}" class="section-title-lg">{f(heading)}</h2>
+        <p class="lede">{f(lede)}</p>
+        <div class="guide-scp-chips">
+{chr(10).join(chips)}
+        </div>
+      </section>"""
 
 
 RELEASE_NOTICE_632 = {
@@ -109,6 +178,9 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
       </section>
 
 {inline_app_card}
+
+{_popular_scp_pages_section("ja")}
+{guide_promo_strip("ja")}
 
       <section class="links-section" aria-labelledby="links-explainers-ja">
         <p class="section-label">Japanese Explainers &amp; Video Channels</p>
@@ -325,6 +397,9 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
 
 {inline_app_card}
 
+{_popular_scp_pages_section("en")}
+{guide_promo_strip("en")}
+
       <section class="links-section" aria-labelledby="links-explainers-en">
         <p class="section-label">Community Explainers &amp; Deep Dives</p>
         <h2 id="links-explainers-en" class="section-title-lg">Trusted SCP explanation hubs</h2>
@@ -529,6 +604,8 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
       </section>
 
 {inline_app_card}
+
+{_popular_scp_pages_section(lang)}
 
       <section class="links-section" aria-labelledby="links-explainers-{f(slug)}">
         <p class="section-label">Community Explainers</p>
