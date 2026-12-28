@@ -3,7 +3,7 @@
   "versions": [
     {
       "version": "6.3.2",
-      "date": "2026-12-28",
+      "date": "2026-12-27",
       "notes": {
         "en": [
           "Follow authors, tags and canons to get notified of new articles (1 follow free)",
@@ -145,7 +145,7 @@
     },
     {
       "version": "6.3.1",
-      "date": "2026-12-27",
+      "date": "2026-12-21",
       "notes": {
         "en": [
           "Fixed some boxes in articles appearing too narrow on iPhone",
