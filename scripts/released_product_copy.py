@@ -9,6 +9,51 @@ from pathlib import Path
 
 COPY = json.loads(Path(__file__).with_name("released_product_copy.json").read_text(encoding="utf-8"))
 RELEASE_620 = json.loads(Path(__file__).with_name("release_620_copy.json").read_text(encoding="utf-8"))
+CHANGELOG_DATA = json.loads(Path(__file__).with_name("changelog.json").read_text(encoding="utf-8"))
+
+LATEST_RELEASE = next(v for v in CHANGELOG_DATA["versions"] if v.get("date"))
+LATEST_VERSION = LATEST_RELEASE["version"]
+LATEST_DATE = LATEST_RELEASE["date"]
+
+WHATS_NEW_HEADING = {
+    "en": f"What's new in {LATEST_VERSION}",
+    "ja": f"{LATEST_VERSION} の新機能",
+    "fr": f"Nouveautés {LATEST_VERSION}",
+    "ru": f"Новое в {LATEST_VERSION}",
+    "ko": f"{LATEST_VERSION} 새 기능",
+    "es": f"Novedades en {LATEST_VERSION}",
+    "pl": f"Nowości w {LATEST_VERSION}",
+    "cs": f"Novinky ve verzi {LATEST_VERSION}",
+    "de": f"Neu in {LATEST_VERSION}",
+    "it": f"Novità nella {LATEST_VERSION}",
+    "pt-BR": f"Novidades da {LATEST_VERSION}",
+    "th": f"มีอะไรใหม่ใน {LATEST_VERSION}",
+    "vi": f"Tính năng mới {LATEST_VERSION}",
+    "zh-Hans": f"{LATEST_VERSION} 新功能",
+    "zh-Hant": f"{LATEST_VERSION} 新功能",
+    "tr": f"{LATEST_VERSION} yenilikleri",
+    "id": f"Yang baru di {LATEST_VERSION}",
+}
+
+CHANGELOG_LINK_LABEL = {
+    "en": "Full version history →",
+    "ja": "すべての更新履歴を見る →",
+    "fr": "Historique complet des versions →",
+    "ru": "Полная история версий →",
+    "ko": "전체 업데이트 내역 보기 →",
+    "es": "Historial completo de versiones →",
+    "pl": "Pełna historia zmian →",
+    "cs": "Celá historie verzí →",
+    "de": "Vollständiger Versionsverlauf →",
+    "it": "Cronologia completa delle versioni →",
+    "pt-BR": "Histórico completo de versões →",
+    "th": "ดูประวัติการอัปเดตทั้งหมด →",
+    "vi": "Xem toàn bộ lịch sử phiên bản →",
+    "zh-Hans": "查看完整更新历史 →",
+    "zh-Hant": "查看完整更新紀錄 →",
+    "tr": "Tüm sürüm geçmişi →",
+    "id": "Lihat riwayat versi lengkap →",
+}
 
 
 def x_spotlight_card(lang: str, x_url: str) -> str:
@@ -92,15 +137,20 @@ def install(g):
         title, free, premium, share_title, share, scope = COPY[lang]
         h = RELEASE_620[lang]
         f = escape
-        bullets = "\n".join(f"              <li>{f(item)}</li>" for item in h["whats_new_items"])
+        latest_items = LATEST_RELEASE["notes"][lang]
+        latest_bullets = "\n".join(f"              <li>{f(item)}</li>" for item in latest_items)
+        latest_label = WHATS_NEW_HEADING.get(lang, f"What's new in {LATEST_VERSION}")
+        changelog_href = g["page_file"]("changelog", lang)
+        changelog_label = CHANGELOG_LINK_LABEL.get(lang, "Full version history →")
         media_showcase = f"""<section class="release-showcase" aria-labelledby="whats-new-title">
-          <p class="section-label">{f(h['whats_new_label'])} · 2026-12-08</p>
+          <p class="section-label">{f(latest_label)} · {f(LATEST_DATE)}</p>
           <h2 id="whats-new-title" class="section-title-lg">{f(h['whats_new_title'])}</h2>
           <p class="lede" style="margin-top:0;max-width:66ch;">{f(h['promo'])}</p>
           <div class="card" style="margin-top:18px;">
-            <ul class="ft-list" style="margin-bottom:0;">
-{bullets}
+            <ul class="ft-list" style="margin-bottom:10px;">
+{latest_bullets}
             </ul>
+            <p style="margin:0;"><a class="home-text-link" href="{f(changelog_href)}">{f(changelog_label)}</a></p>
           </div>
           <div class="media-showcase-grid">
             <figure class="press-figure">
@@ -124,16 +174,16 @@ def install(g):
                 free_badge, prem_badge = "無料", "月額・年額"
                 free_chips = (
                     "              <ul class=\"plan-chips\">\n"
-                    "                <li>基本検索・タグ絞り込み</li>\n"
-                    "                <li>4種スキン・ホームカスタマイズ</li>\n"
+                    "                <li>基本検索・タグ絞り込み・作者ページ</li>\n"
+                    "                <li>4種スキン・フォロー1件無料</li>\n"
                     "                <li>お気に入り20 / 後で読む100</li>\n"
                     "              </ul>"
                 )
                 prem_chips = (
                     "              <ul class=\"plan-chips\">\n"
-                    "                <li>広告非表示・機密書類スキン</li>\n"
-                    "                <li>ハイライト・メモ・オフライン・読み上げ</li>\n"
-                    "                <li>フォルダ・保存検索・購読上限なし</li>\n"
+                    "                <li>広告非表示・機密書類/観測窓/認識フィルタスキン</li>\n"
+                    "                <li>AI音声読み上げ＆プレーヤー・ハイライト・オフライン</li>\n"
+                    "                <li>フォルダ・保存検索・フォロー無制限</li>\n"
                     "              </ul>"
                 )
                 mid_name, bottom_name, ad_size, ad_aria = "本文間・横長広告", "フッター直前・横長広告", "レスポンシブ横長", "広告"
@@ -141,16 +191,16 @@ def install(g):
                 free_badge, prem_badge = "FREE", "MONTHLY / YEARLY"
                 free_chips = (
                     "              <ul class=\"plan-chips\">\n"
-                    "                <li>Search &amp; tag filters</li>\n"
-                    "                <li>4 skins &amp; custom Home</li>\n"
+                    "                <li>Search, tag filters &amp; author pages</li>\n"
+                    "                <li>4 skins &amp; 1 free follow alert</li>\n"
                     "                <li>20 favorites / 100 read-later</li>\n"
                     "              </ul>"
                 )
                 prem_chips = (
                     "              <ul class=\"plan-chips\">\n"
-                    "                <li>Ad-free &amp; Dossier skin</li>\n"
-                    "                <li>Highlights, notes, offline &amp; TTS</li>\n"
-                    "                <li>Folders, saved searches &amp; no tier cap</li>\n"
+                    "                <li>Ad-free &amp; Dossier / Observation Glass / Cognito skins</li>\n"
+                    "                <li>AI read-aloud player, highlights, notes &amp; offline</li>\n"
+                    "                <li>Folders, saved searches &amp; unlimited follows</li>\n"
                     "              </ul>"
                 )
                 mid_name, bottom_name, ad_size, ad_aria = "In-Content Ad", "Footer Ad", "Responsive Horizontal", "Advertisement"
@@ -187,7 +237,7 @@ def install(g):
             bottom_ad = ""
 
         current = f"""<section class="released-section" aria-labelledby="released-title">
-          <p class="section-label">SCP docs · 6.2.0 · 2026-12-08</p>
+          <p class="section-label">SCP docs · {f(LATEST_VERSION)} · {f(LATEST_DATE)}</p>
           <h2 id="released-title" class="section-title-lg">{f(title)}</h2>
           {plan_grid}
           {share_card}
@@ -210,12 +260,12 @@ def install(g):
         if lang == "ja":
             lead_sections = hero + fresh_feed
             features_link = '<a class="home-app-summary-link" href="features-ja.html">アプリの機能を見る →</a>'
-            drawer_label = "6.2.0 紹介動画・Free / Premium の詳細を見る"
+            drawer_label = f"{LATEST_VERSION} の新機能・紹介動画・Free / Premium の詳細を見る"
         elif lang == "en":
             promo = english_discovery_promo(g)
             lead_sections = hero + promo + fresh_feed
             features_link = '<a class="home-app-summary-link" href="features.html">Explore all features →</a>'
-            drawer_label = "View 6.2.0 tour video & Free / Premium details"
+            drawer_label = f"View {LATEST_VERSION} highlights, tour video & Free / Premium details"
         else:
             promo = g["reading_home_promo"](lang)
             lead_sections = hero + fresh_feed + promo
@@ -224,12 +274,12 @@ def install(g):
                 if lang in g["FULL_PAGE_LANGS"]
                 else ""
             )
-            drawer_label = f"6.2.0 · {f(title)}"
+            drawer_label = f"{LATEST_VERSION} · {f(title)}"
 
         app_summary_section = f"""      <section class="home-app-summary" aria-labelledby="home-app-summary-title">
         <div class="home-app-summary-head">
           <div>
-            <p class="section-label">SCP DOCS FOR IPHONE &amp; IPAD · 6.2.0</p>
+            <p class="section-label">SCP DOCS FOR IPHONE &amp; IPAD · {f(LATEST_VERSION)}</p>
             <h2 id="home-app-summary-title" class="section-title-lg">{f(h['whats_new_title'])}</h2>
             <p>{f(h['promo'])}</p>
           </div>

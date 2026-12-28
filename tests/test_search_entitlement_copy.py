@@ -34,7 +34,7 @@ class SearchEntitlementCopyTests(unittest.TestCase):
 
     def test_share_content_and_methods_are_named(self):
         html = (ROOT / "features-ja.html").read_text()
-        for text in ("6.2.0", "記事URL・タイトル・本文・メモ・ハイライト", "標準の共有", "コピー", "ファイル保存", "登録済みの共有先", "次回も設定を保持"):
+        for text in ("6.3.2", "記事URL・タイトル・本文・メモ・ハイライト", "標準の共有", "コピー", "ファイル保存", "登録済みの共有先", "次回も設定を保持"):
             self.assertIn(text, html)
 
     def test_japanese_discovery_keeps_tag_directory(self):

@@ -2,6 +2,148 @@
   "_readme": "App Store の「このバージョンの最新情報」と同じ文面を、公開された日（JST）に1件ずつ先頭へ足す。date が null の版はページに出ない（公開前の準備用）。ルールは AGENTS.md「更新履歴」。",
   "versions": [
     {
+      "version": "6.3.2",
+      "date": "2026-12-28",
+      "notes": {
+        "en": [
+          "Follow authors, tags and canons to get notified of new articles (1 follow free)",
+          "New author pages with their works and profile",
+          "AI voices for Japanese read-aloud (Meimei Himari, Aoyama Ryusei) – Premium",
+          "New read-aloud player with a seek bar, previous/next article, shuffle, repeat and a sleep timer, also on the Lock Screen – Premium",
+          "Send feedback and bug reports from Settings",
+          "Bug fixes and display improvements"
+        ],
+        "ja": [
+          "作者・タグ・カノンをフォローすると、新しい記事を通知でお知らせします（無料は1件まで）",
+          "作者のページを追加しました（作品一覧と自己紹介）",
+          "日本語の読み上げに AI の声（冥鳴ひまり・青山龍星）を追加しました（Premium）",
+          "読み上げプレーヤーを追加しました。シークバー、前後の記事、ランダム、繰り返し、スリープタイマーに対応し、ロック画面からも操作できます（Premium）",
+          "設定から、ご意見や不具合を送れるようにしました",
+          "そのほか、バグや表示の不具合を修正しました"
+        ],
+        "fr": [
+          "Suivez des auteurs, des tags et des canons pour être averti des nouveaux articles (1 suivi gratuit)",
+          "Nouvelles pages d’auteur avec leurs œuvres et leur profil",
+          "Voix IA pour la lecture à voix haute des articles japonais (Meimei Himari, Aoyama Ryusei) – Premium",
+          "Nouveau lecteur audio avec barre de progression, article précédent/suivant, aléatoire, répétition et minuterie de veille, aussi sur l’écran verrouillé – Premium",
+          "Envoyez vos avis et signalements de bugs depuis les Réglages",
+          "Corrections de bugs et améliorations de l’affichage"
+        ],
+        "ru": [
+          "Подписывайтесь на авторов, теги и каноны и получайте уведомления о новых статьях (1 бесплатно)",
+          "Новые страницы авторов с их работами и профилем",
+          "ИИ-голоса для чтения вслух японских статей (Meimei Himari, Aoyama Ryusei) — Premium",
+          "Новый плеер чтения вслух: перемотка, предыдущая/следующая статья, случайный порядок, повтор и таймер сна, в том числе на экране блокировки — Premium",
+          "Отзывы и сообщения об ошибках можно отправить из Настроек",
+          "Исправления ошибок и улучшения отображения"
+        ],
+        "ko": [
+          "작가·태그·캐논을 팔로우하면 새 글을 알림으로 알려 드립니다(무료는 1개까지)",
+          "작가 페이지 추가(작품 목록과 자기소개)",
+          "일본어 글 읽어 주기에 AI 음성 추가(메이메이 히마리·아오야마 류세이) – Premium",
+          "읽어 주기 플레이어 추가: 재생 막대, 이전/다음 글, 셔플, 반복, 수면 타이머, 잠금 화면에서도 조작 가능 – Premium",
+          "설정에서 의견과 버그 신고를 보낼 수 있습니다",
+          "버그 및 표시 문제 수정"
+        ],
+        "es": [
+          "Sigue a autores, etiquetas y cánones para recibir avisos de artículos nuevos (1 gratis)",
+          "Nuevas páginas de autor con sus obras y su perfil",
+          "Voces de IA para leer en voz alta artículos en japonés (Meimei Himari, Aoyama Ryusei) – Premium",
+          "Nuevo reproductor de lectura con barra de progreso, artículo anterior/siguiente, aleatorio, repetición y temporizador, también en la pantalla de bloqueo – Premium",
+          "Envía comentarios e informes de errores desde Ajustes",
+          "Corrección de errores y mejoras de visualización"
+        ],
+        "pl": [
+          "Obserwuj autorów, tagi i kanony, by dostawać powiadomienia o nowych artykułach (1 za darmo)",
+          "Nowe strony autorów z ich utworami i profilem",
+          "Głosy AI do czytania na głos artykułów po japońsku (Meimei Himari, Aoyama Ryusei) – Premium",
+          "Nowy odtwarzacz czytania z paskiem postępu, poprzednim/następnym artykułem, losowaniem, powtarzaniem i wyłącznikiem czasowym, także na ekranie blokady – Premium",
+          "Wysyłanie opinii i zgłoszeń błędów z Ustawień",
+          "Poprawki błędów i wyświetlania"
+        ],
+        "cs": [
+          "Sledujte autory, štítky a kánony a dostávejte upozornění na nové články (1 zdarma)",
+          "Nové stránky autorů s jejich díly a profilem",
+          "Hlasy AI pro předčítání japonských článků (Meimei Himari, Aoyama Ryusei) – Premium",
+          "Nový přehrávač předčítání s posuvníkem, předchozím/dalším článkem, náhodným pořadím, opakováním a časovačem vypnutí, i na zamčené obrazovce – Premium",
+          "Zpětnou vazbu a hlášení chyb lze poslat z Nastavení",
+          "Opravy chyb a zobrazení"
+        ],
+        "de": [
+          "Folge Autoren, Tags und Kanons und erhalte Mitteilungen zu neuen Artikeln (1 kostenlos)",
+          "Neue Autorenseiten mit Werken und Profil",
+          "KI-Stimmen zum Vorlesen japanischer Artikel (Meimei Himari, Aoyama Ryusei) – Premium",
+          "Neuer Vorlese-Player mit Zeitleiste, vorherigem/nächstem Artikel, Zufall, Wiederholen und Schlaftimer, auch auf dem Sperrbildschirm – Premium",
+          "Feedback und Fehlerberichte direkt aus den Einstellungen senden",
+          "Fehlerbehebungen und Verbesserungen der Darstellung"
+        ],
+        "it": [
+          "Segui autori, tag e canoni per ricevere notifiche sui nuovi articoli (1 gratis)",
+          "Nuove pagine autore con opere e profilo",
+          "Voci IA per la lettura ad alta voce degli articoli giapponesi (Meimei Himari, Aoyama Ryusei) – Premium",
+          "Nuovo lettore audio con barra di avanzamento, articolo precedente/successivo, casuale, ripeti e timer di spegnimento, anche dalla schermata di blocco – Premium",
+          "Invia feedback e segnalazioni di bug dalle Impostazioni",
+          "Correzioni di bug e miglioramenti della visualizzazione"
+        ],
+        "pt-BR": [
+          "Siga autores, tags e cânones para ser avisado de novos artigos (1 grátis)",
+          "Novas páginas de autor com obras e perfil",
+          "Vozes de IA para ler em voz alta artigos em japonês (Meimei Himari, Aoyama Ryusei) – Premium",
+          "Novo player de leitura com barra de progresso, artigo anterior/próximo, aleatório, repetir e timer, também na tela bloqueada – Premium",
+          "Envie sugestões e relatos de bugs pelos Ajustes",
+          "Correções de bugs e melhorias de exibição"
+        ],
+        "th": [
+          "ติดตามผู้เขียน แท็ก และแคนนอน เพื่อรับการแจ้งเตือนบทความใหม่ (ฟรี 1 รายการ)",
+          "หน้าผู้เขียนใหม่ พร้อมรายการผลงานและแนะนำตัว",
+          "เสียง AI สำหรับอ่านออกเสียงบทความภาษาญี่ปุ่น (Meimei Himari, Aoyama Ryusei) – Premium",
+          "เครื่องเล่นอ่านออกเสียงใหม่ มีแถบเลื่อน บทความก่อนหน้า/ถัดไป สุ่ม เล่นซ้ำ และตั้งเวลาปิด ควบคุมได้จากหน้าจอล็อกด้วย – Premium",
+          "ส่งความคิดเห็นและรายงานข้อบกพร่องได้จากการตั้งค่า",
+          "แก้ไขข้อบกพร่องและปรับปรุงการแสดงผล"
+        ],
+        "vi": [
+          "Theo dõi tác giả, thẻ và canon để nhận thông báo bài viết mới (miễn phí 1 mục)",
+          "Trang tác giả mới với danh sách tác phẩm và giới thiệu",
+          "Giọng AI để đọc to bài viết tiếng Nhật (Meimei Himari, Aoyama Ryusei) – Premium",
+          "Trình phát đọc to mới với thanh tua, bài viết trước/tiếp theo, ngẫu nhiên, lặp lại và hẹn giờ tắt, điều khiển được cả trên màn hình khóa – Premium",
+          "Gửi góp ý và báo lỗi từ Cài đặt",
+          "Sửa lỗi và cải thiện hiển thị"
+        ],
+        "zh-Hans": [
+          "关注作者、标签和正典，即可收到新文章通知（免费可关注 1 项）",
+          "新增作者页面（作品列表与自我介绍）",
+          "日语文章朗读新增 AI 语音（冥鳴ひまり、青山龍星）– Premium",
+          "新增朗读播放器：进度条、上一篇/下一篇文章、随机、重复和睡眠定时，锁定屏幕上也可操作 – Premium",
+          "可在设置中发送意见和问题反馈",
+          "修复了错误和显示问题"
+        ],
+        "zh-Hant": [
+          "追蹤作者、標籤和正典，即可收到新文章通知（免費可追蹤 1 項）",
+          "新增作者頁面（作品列表與自我介紹）",
+          "日文文章朗讀新增 AI 語音（冥鳴ひまり、青山龍星）– Premium",
+          "新增朗讀播放器：進度列、上一篇／下一篇文章、隨機、重複和睡眠定時，鎖定畫面上也能操作 – Premium",
+          "可在設定中傳送意見和問題回報",
+          "修正錯誤與顯示問題"
+        ],
+        "tr": [
+          "Yeni makalelerden haberdar olmak için yazarları, etiketleri ve kanonları takip edin (1 ücretsiz)",
+          "Eserleri ve profiliyle yeni yazar sayfaları",
+          "Japonca makaleleri sesli okumak için yapay zekâ sesleri (Meimei Himari, Aoyama Ryusei) – Premium",
+          "İlerleme çubuğu, önceki/sonraki makale, karıştırma, tekrar ve uyku zamanlayıcısı olan yeni sesli okuma oynatıcısı; kilit ekranından da kullanılabilir – Premium",
+          "Ayarlar’dan geri bildirim ve hata bildirimi gönderin",
+          "Hata düzeltmeleri ve görünüm iyileştirmeleri"
+        ],
+        "id": [
+          "Ikuti penulis, tag, dan kanon untuk mendapat notifikasi artikel baru (1 gratis)",
+          "Halaman penulis baru dengan daftar karya dan profil",
+          "Suara AI untuk membacakan artikel berbahasa Jepang (Meimei Himari, Aoyama Ryusei) – Premium",
+          "Pemutar bacaan baru dengan bilah geser, artikel sebelumnya/berikutnya, acak, ulangi, dan pengatur waktu tidur, juga dari layar kunci – Premium",
+          "Kirim masukan dan laporan bug dari Pengaturan",
+          "Perbaikan bug dan tampilan"
+        ]
+      }
+    },
+    {
       "version": "6.3.0",
       "date": "2026-12-19",
       "notes": {

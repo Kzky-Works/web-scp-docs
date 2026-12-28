@@ -47,11 +47,14 @@ class SiteImprovementsTests(unittest.TestCase):
                 self.assertIn('class="release-notice-bar"', html)
                 if path.name.endswith("-ja.html"):
                     self.assertIn('href="features-ja.html"', html)
-                    self.assertIn("6.3.0 公開：Premium の新しいスキン「観測窓」「認識フィルタ」", html)
+                    self.assertIn("6.3.2 公開：作者・タグ・カノンのフォロー通知、日本語AI音声読み上げ＆プレーヤー", html)
+                elif path.name == "links.html":
+                    self.assertIn('href="features.html"', html)
+                    self.assertIn("6.3.2 is out: follow authors, tags &amp; canons, Japanese AI voices &amp; read-aloud player", html)
                 else:
-                    expected_href = "features.html" if path.name == "links.html" else path.name.replace("links-", "features-")
+                    expected_href = path.name.replace("links-", "features-")
                     self.assertIn(f'href="{expected_href}"', html)
-                    self.assertIn("6.3.0 is out: two new Premium skins, Observation Glass and Cognito Filter", html)
+                    self.assertIn("6.3.2", html)
 
     def test_a5_links_pages_include_app_showcase_blocks_and_existing_screenshots(self) -> None:
         for name, shots in [

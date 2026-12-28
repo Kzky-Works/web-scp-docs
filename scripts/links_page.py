@@ -6,17 +6,34 @@ from html import escape
 APP_STORE_URL = "https://apps.apple.com/app/scp-docs/id6765882660"
 
 
+RELEASE_NOTICE_632 = {
+    "ja": "6.3.2 公開：作者・タグ・カノンのフォロー通知、日本語AI音声読み上げ＆プレーヤー",
+    "en": "6.3.2 is out: follow authors, tags & canons, Japanese AI voices & read-aloud player",
+    "fr": "6.3.2 disponible : suivi d’auteurs, tags et canons, voix IA japonaises et lecteur audio",
+    "ru": "Вышла 6.3.2: подписки на авторов, теги и каноны, ИИ-голоса и плеер чтения вслух",
+    "ko": "6.3.2 공개: 작가·태그·캐논 팔로우 알림, 일본어 AI 음성 및 읽어 주기 플레이어",
+    "es": "6.3.2 disponible: sigue autores, etiquetas y cánones, voces IA y reproductor de lectura",
+    "pl": "6.3.2 już jest: obserwowanie autorów, tagów i kanonów, głosy AI i odtwarzacz czytania",
+    "cs": "Vyšla verze 6.3.2: sledování autorů, štítků a kánonů, hlasy AI a přehrávač předčítání",
+    "de": "6.3.2 ist da: Autoren, Tags & Kanons folgen, KI-Stimmen & neuer Vorlese-Player",
+    "it": "6.3.2 disponibile: segui autori, tag e canoni, voci IA e nuovo lettore audio",
+    "pt-BR": "6.3.2 no ar: siga autores, tags e cânones, vozes IA e novo player de leitura",
+    "th": "6.3.2 พร้อมใช้งานแล้ว: ติดตามผู้เขียน แท็ก และแคนนอน พร้อมเสียง AI และเครื่องเล่นอ่านออกเสียง",
+    "vi": "6.3.2 đã ra mắt: theo dõi tác giả, thẻ & canon, giọng AI và trình phát đọc to mới",
+    "zh-Hans": "6.3.2 已发布：支持关注作者、标签和正典，新增日语 AI 语音与朗读播放器",
+    "zh-Hant": "6.3.2 已發佈：支援追蹤作者、標籤與正典，新增日文 AI 語音與朗讀播放器",
+    "tr": "6.3.2 yayında: yazar, etiket ve kanon takibi, yapay zekâ sesleri ve sesli okuma oynatıcısı",
+    "id": "6.3.2 dirilis: ikuti penulis, tag & kanon, suara AI Jepang, dan pemutar bacaan baru",
+}
+
+
 def build_release_notice(lang: str) -> str:
-    if lang == "ja":
-        href = "features-ja.html"
-        text = "6.3.0 公開：Premium の新しいスキン「観測窓」「認識フィルタ」"
-    else:
-        href = "features.html" if lang == "en" else f"features-{lang.lower()}.html"
-        text = "6.3.0 is out: two new Premium skins, Observation Glass and Cognito Filter"
+    href = "features.html" if lang == "en" else f"features-{lang.lower()}.html"
+    text = RELEASE_NOTICE_632.get(lang, RELEASE_NOTICE_632["en"])
     return (
         f'      <a class="release-notice-bar" href="{href}">'
         '<span class="release-notice-tag">NEW</span>'
-        f'<span class="release-notice-text">{text}</span>'
+        f'<span class="release-notice-text">{escape(text)}</span>'
         '<span class="release-notice-arrow" aria-hidden="true">→</span>'
         "</a>"
     )

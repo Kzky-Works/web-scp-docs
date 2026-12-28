@@ -612,7 +612,7 @@ INDEX_STRINGS: dict[str, dict[str, object]] = {
         "cta_main": "Get on the App Store",
         "cta_sub": "iPhone / iPad · iOS 17+",
         "cta2_main": "Explore the features",
-        "cta2_sub": "What's new in 6.2.0",
+        "cta2_sub": "What's new in 6.3.2",
         "badges": ["24,000+ articles", "In-app translation", "5 skins", "No account needed"],
         "stats": [
             ("17", "archive branches"),
