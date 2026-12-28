@@ -144,6 +144,80 @@
       }
     },
     {
+      "version": "6.3.1",
+      "date": "2026-12-27",
+      "notes": {
+        "en": [
+          "Fixed some boxes in articles appearing too narrow on iPhone",
+          "Other improvements and bug fixes"
+        ],
+        "ja": [
+          "スマートフォンで、記事内の一部の囲み枠が細くなりすぎる不具合を修正しました",
+          "そのほか、細かな改善と不具合の修正"
+        ],
+        "fr": [
+          "Correction de certains encadrés d’articles trop étroits sur iPhone",
+          "Autres améliorations et corrections de bugs"
+        ],
+        "ru": [
+          "Исправлено: некоторые блоки в статьях отображались слишком узкими на iPhone",
+          "Прочие улучшения и исправления ошибок"
+        ],
+        "ko": [
+          "iPhone에서 일부 글 속 상자가 너무 좁게 보이던 문제를 수정했습니다",
+          "기타 개선 및 버그 수정"
+        ],
+        "es": [
+          "Corregidos algunos recuadros de artículos que se veían demasiado estrechos en el iPhone",
+          "Otras mejoras y correcciones de errores"
+        ],
+        "pl": [
+          "Poprawiono zbyt wąskie wyświetlanie niektórych ramek w artykułach na iPhonie",
+          "Inne usprawnienia i poprawki błędów"
+        ],
+        "cs": [
+          "Opraveno příliš úzké zobrazení některých rámečků v článcích na iPhonu",
+          "Další vylepšení a opravy chyb"
+        ],
+        "de": [
+          "Einige Kästen in Artikeln wurden auf dem iPhone zu schmal angezeigt – behoben",
+          "Weitere Verbesserungen und Fehlerbehebungen"
+        ],
+        "it": [
+          "Corretti alcuni riquadri negli articoli che apparivano troppo stretti su iPhone",
+          "Altri miglioramenti e correzioni di bug"
+        ],
+        "pt-BR": [
+          "Corrigimos alguns quadros em artigos que apareciam estreitos demais no iPhone",
+          "Outras melhorias e correções de bugs"
+        ],
+        "th": [
+          "แก้ไขกรอบบางส่วนในบทความที่แสดงแคบเกินไปบน iPhone",
+          "การปรับปรุงและแก้ไขข้อบกพร่องอื่นๆ"
+        ],
+        "vi": [
+          "Sửa lỗi một số khung trong bài viết hiển thị quá hẹp trên iPhone",
+          "Các cải tiến và sửa lỗi khác"
+        ],
+        "zh-Hans": [
+          "修复了 iPhone 上文章内部分框体显示过窄的问题",
+          "其他改进与问题修复"
+        ],
+        "zh-Hant": [
+          "修正 iPhone 上文章內部分框線顯示過窄的問題",
+          "其他改進與錯誤修正"
+        ],
+        "tr": [
+          "Makalelerdeki bazı kutuların iPhone’da fazla dar görünmesi düzeltildi",
+          "Diğer iyileştirmeler ve hata düzeltmeleri"
+        ],
+        "id": [
+          "Memperbaiki beberapa kotak di artikel yang tampil terlalu sempit di iPhone",
+          "Peningkatan dan perbaikan bug lainnya"
+        ]
+      }
+    },
+    {
       "version": "6.3.0",
       "date": "2026-12-19",
       "notes": {
