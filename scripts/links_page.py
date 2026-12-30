@@ -242,9 +242,9 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <p>ホラー、短編、心に残る記事、SF、食べものなど気分から選べます。</p>
           </a>
           <a class="link-card" href="recommend-ja.html">
-            <span class="link-card-tag">3タップ診断</span>
-            <h3>3問SCPおすすめ診断 →</h3>
-            <p>気分・長さ・定番/穴場の3問から、今読むべき3本を提案します。</p>
+            <span class="link-card-tag">好み・中身から</span>
+            <h3>好みからSCPを選ぶ →</h3>
+            <p>好きな作品や怖さ・読後感・雰囲気・テーマから、好みに近い5本を提案します。</p>
           </a>
           <a class="link-card" href="feed-ja.xml">
             <span class="link-card-tag">RSS 2.0</span>
@@ -495,9 +495,9 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <p>Hand-picked lists for horror, short reads, sci-fi, and more.</p>
           </a>
           <a class="link-card" href="recommend.html">
-            <span class="link-card-tag">3-Tap Quiz</span>
-            <h3>3-Question SCP Picker →</h3>
-            <p>Pick mood, length, and classic vs. hidden gem for 3 tailored recommendations.</p>
+            <span class="link-card-tag">Taste Picker</span>
+            <h3>Pick SCPs by Taste →</h3>
+            <p>Start from SCPs you love or combine scare level, aftertaste, mood, and themes for 5 tailored picks.</p>
           </a>
           <a class="link-card" href="feed.xml">
             <span class="link-card-tag">RSS 2.0</span>
@@ -645,7 +645,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
             <h3>{f(c['t_read'])}</h3>
           </a>
           <a class="link-card" href="recommend-{f(slug)}.html">
-            <span class="link-card-tag">3-Tap Quiz</span>
+            <span class="link-card-tag">Taste Picker</span>
             <h3>{f(c['t_quiz'])}</h3>
           </a>
         </div>

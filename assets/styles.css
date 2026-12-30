@@ -911,3 +911,42 @@ html:is([lang="de"],[lang="ru"],[lang="pl"],[lang="cs"],[lang="fr"],[lang="es"],
 .v3-guide-links a{padding:6px 11px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet);color:var(--navy);font-size:13.5px;font-weight:700;text-decoration:none}
 .v3-guide-links a:hover{border-color:var(--accent);color:var(--accent-strong)}
 a.reading-share-btn{display:inline-flex;align-items:center;text-decoration:none}
+
+/* Taste-based SCP Picker */
+.taste-shell{display:grid;gap:22px}
+.taste-block{display:grid;gap:10px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.taste-block-title{margin:0;color:var(--navy);font-family:var(--font-serif);font-size:clamp(18px,2.5vw,22px);line-height:1.3}
+.taste-block-sub{margin:0;color:var(--ink-soft);font-size:14px;line-height:1.55}
+.taste-selected-seeds{display:flex;flex-wrap:wrap;gap:8px}
+.taste-seed-pill{appearance:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--navy);border-radius:var(--radius);background:var(--navy);color:var(--sheet);font:700 13px/1.3 var(--font-sans);cursor:pointer}
+.taste-seed-pill:hover{border-color:var(--accent);background:var(--accent)}
+.taste-seed-search{display:grid;gap:8px}
+.taste-seed-search input[type="search"]{width:100%;min-height:44px;padding:10px 13px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet-soft);color:var(--ink);font:500 15px/1.4 var(--font-sans)}
+.taste-seed-search input[type="search"]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.taste-seed-suggestions{display:grid;gap:6px}
+.taste-suggest-item{appearance:none;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;width:100%;padding:9px 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet);color:var(--ink);text-align:left;cursor:pointer;font-size:14px}
+.taste-suggest-item strong{color:var(--navy);font:750 12.5px/1.2 var(--font-mono)}
+.taste-suggest-item span{color:var(--ink-soft)}
+.taste-suggest-item:hover,.taste-suggest-item[aria-pressed="true"]{border-color:var(--accent);background:var(--sheet-soft)}
+.taste-seed-presets{display:flex;flex-wrap:wrap;gap:7px}
+.taste-groups{display:grid;gap:8px}
+.taste-group{border:1px solid var(--line);border-radius:var(--radius);background:var(--sheet-soft)}
+.taste-group-toggle{appearance:none;display:flex;gap:10px;align-items:center;width:100%;padding:11px 14px;border:0;background:transparent;color:var(--navy);text-align:left;cursor:pointer;font:750 14.5px/1.3 var(--font-sans)}
+.taste-group-toggle:hover{color:var(--accent-strong)}
+.taste-group-picked{margin-left:auto;color:var(--accent-strong);font:700 12px/1.3 var(--font-mono);text-align:right}
+.taste-group-chevron{margin-left:auto;color:var(--muted);font:800 16px/1 var(--font-mono)}
+.taste-group-picked + .taste-group-chevron{margin-left:6px}
+.taste-chip-row{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 14px}
+.taste-chip{appearance:none;display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet);color:var(--ink);font:600 13.5px/1.3 var(--font-sans);cursor:pointer;transition:background 120ms ease,color 120ms ease,border-color 120ms ease}
+.taste-chip:hover{border-color:var(--navy);color:var(--navy)}
+.taste-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--sheet)}
+.taste-cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.taste-cta-row .btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.taste-hint{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.taste-results{display:grid;gap:14px;padding-top:18px;border-top:2px solid var(--line-strong)}
+.taste-match-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.taste-reason-badge{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet-soft);color:var(--navy);font:700 11.5px/1.3 var(--font-sans)}
+.taste-reason-badge.is-seed{border-color:var(--navy);background:var(--navy);color:var(--sheet)}
+.taste-app-upsell{display:grid;gap:14px;align-items:center;margin-top:8px;padding:18px 20px;border:1px solid var(--line-strong);border-left:4px solid var(--navy);border-radius:var(--radius);background:var(--sheet-soft)}
+@media(min-width:740px){.taste-app-upsell{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:600px){.taste-chip{font-size:13px;padding:6px 10px}.taste-cta-row .btn-primary{width:100%;justify-content:center}}

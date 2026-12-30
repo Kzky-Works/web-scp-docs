@@ -91,7 +91,7 @@ def english_discovery_promo(g) -> str:
         <div class="home-search-actions">
           <a class="home-route-entry" href="discover.html"><span><strong>Search English catalog</strong><small>Filter by tag, Object Class, length &amp; score</small></span><b>→</b></a>
           <a class="home-route-entry" href="reading.html"><span><strong>Themed collections</strong><small>Curated lists for horror, short reads &amp; sci-fi</small></span><b>→</b></a>
-          <a class="home-route-entry-sub" href="recommend.html"><span><strong>3-Question Picker</strong><small>Get 3 tailored SCP picks in 3 taps</small></span><b>→</b></a>
+          <a class="home-route-entry-sub" href="recommend.html"><span><strong>Pick by Taste</strong><small>Match SCPs from files you like &amp; content chips</small></span><b>→</b></a>
           <a class="home-route-entry-sub" href="links.html"><span><strong>Links &amp; Explainers</strong><small>2,300+ direct explainer &amp; video links</small></span><b>→</b></a>
         </div>
       </section>"""
@@ -102,9 +102,9 @@ def interactive_tools_promo(lang: str) -> str:
         return """      <section class="tools-promo-section" aria-label="おすすめツール・リンク集">
         <div class="tools-promo-grid">
           <a class="tools-promo-card" href="recommend-ja.html">
-            <p class="section-label" style="margin:0 0 6px;">3-QUESTION PICKER</p>
-            <strong>迷ったら、3問でおすすめ診断 →</strong>
-            <span>気分・長さ・定番/穴場の3タップで、次に読むSCPを3本提案します。</span>
+            <p class="section-label" style="margin:0 0 6px;">TASTE-BASED PICKER</p>
+            <strong>迷ったら、好みからSCPを選ぶ →</strong>
+            <span>好きなSCPや怖さ・読後感・雰囲気・テーマから、次に読む5本を提案します。</span>
           </a>
           <a class="tools-promo-card" href="links-ja.html">
             <p class="section-label" style="margin:0 0 6px;">SCP EXPLAINERS &amp; LINKS</p>
@@ -117,9 +117,9 @@ def interactive_tools_promo(lang: str) -> str:
         return """      <section class="tools-promo-section" aria-label="Discovery tools and links">
         <div class="tools-promo-grid">
           <a class="tools-promo-card" href="recommend.html">
-            <p class="section-label" style="margin:0 0 6px;">3-QUESTION PICKER</p>
-            <strong>Not sure what to read? 3-Question Picker →</strong>
-            <span>Pick mood, length, and classics vs. hidden gems for 3 instant SCP picks.</span>
+            <p class="section-label" style="margin:0 0 6px;">TASTE-BASED PICKER</p>
+            <strong>Not sure what to read? Pick SCPs by Taste →</strong>
+            <span>Choose SCPs you like or mix scare level, aftertaste, mood, and themes for 5 tailored picks.</span>
           </a>
           <a class="tools-promo-card" href="links.html">
             <p class="section-label" style="margin:0 0 6px;">SCP EXPLAINERS &amp; LINKS</p>

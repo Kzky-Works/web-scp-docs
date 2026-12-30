@@ -1233,7 +1233,7 @@ def build_japanese_index() -> dict[str, str]:
         <div class="home-search-actions">
           <a class="home-route-entry" href="discover-ja.html"><span><strong>条件を指定して詳しく探す</strong><small>タグ・クラス・文字数・評価で絞り込む</small></span><b>→</b></a>
           <a class="home-route-entry" href="reading-ja.html"><span><strong>テーマで読む</strong><small>ホラー、短編、SFなど気分から選ぶ</small></span><b>→</b></a>
-          <a class="home-route-entry-sub" href="recommend-ja.html"><span><strong>3問でおすすめ診断</strong><small>3タップで今読むべき3本を提案</small></span><b>→</b></a>
+          <a class="home-route-entry-sub" href="recommend-ja.html"><span><strong>好みからSCPを選ぶ</strong><small>好きな作品や怖さ・読後感・雰囲気から5本を提案</small></span><b>→</b></a>
           <a class="home-route-entry-sub" href="links-ja.html"><span><strong>SCP解説・リンク集</strong><small>2,300件超の解説ページ・動画へ直行</small></span><b>→</b></a>
         </div>
       </section>
@@ -3748,22 +3748,24 @@ def build_reading_page(lang: str) -> str:
 
 def build_recommend_page(lang: str) -> str:
     from released_product_copy import x_spotlight_card
+    from taste_locale_copy import TASTE_LOCALE_COPY
 
     x_card = x_spotlight_card(lang, X_URL)
     if lang == "ja":
         body = f"""
-    <main class="main-pad tool-page" data-recommend-locale="ja" data-recommend-catalog="assets/discovery-ja.json">
+    <main class="main-pad tool-page" data-recommend-locale="ja" data-taste-catalog="assets/taste-ja.json">
       <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
-        <p class="section-label">3-QUESTION SCP PICKER</p>
-        <h1 id="recommend-title" class="hero-title"><span class="accent">3問でおすすめSCP診断。</span></h1>
-        <p class="hero-lede">気分・長さ・定番/穴場を選ぶだけで、16,900本以上から今のあなたに合う3本を提案します。</p>
+        <p class="section-label">TASTE-BASED SCP PICKER</p>
+        <h1 id="recommend-title" class="hero-title">好きな作品・記事の中身から<span class="accent">SCPを選ぶ。</span></h1>
+        <p class="hero-lede">好きなSCPや、怖さ・読後感・雰囲気・テーマなどの要素を選ぶだけ。世界中の公式サイトの24,000本以上のSCP報告書の分析データをもとに、好みに近い5本を提案します。</p>
       </section>
 
-      <section class="recommend-quiz-section" aria-label="3問おすすめ診断">
+      <section class="recommend-quiz-section" aria-label="好みからSCPを選ぶ">
         <div id="recommend-app"></div>
-        <noscript><p class="card">おすすめ診断にはJavaScriptが必要です。</p></noscript>
+        <noscript><p class="card">好みからSCPを選ぶ機能にはJavaScriptが必要です。</p></noscript>
         <div class="hero-secondary-links" style="margin-top:20px;">
           <a href="discover-ja.html">条件を指定して詳しく探す →</a>
+          <a href="reading-ja.html">24のテーマ選書リストを見る →</a>
           <a href="links-ja.html">SCP解説・リンク集を見る →</a>
         </div>
       </section>
@@ -3772,11 +3774,11 @@ def build_recommend_page(lang: str) -> str:
         return layout(
             "recommend",
             "ja",
-            title="迷ったら3問でおすすめSCP診断 — SCP Docs",
-            description="気分・長さ・定番/穴場の3問に答えるだけで、16,900本以上のSCP記事から今のあなたに合う3本を提案。結果はXでそのままシェアできます。",
-            brand_line="3問おすすめ診断",
+            title="好みからSCPを選ぶ（好きな作品・記事の中身から探す） — SCP Docs",
+            description="好きなSCPや怖さ・読後感・雰囲気・テーマから、世界中の公式サイトの24,000本以上のSCP報告書をもとに好みに近い5本を提案します。",
+            brand_line="好みから選ぶ",
             h1="SCP Docs",
-            page_title="3問診断",
+            page_title="好みから選ぶ",
             body=body,
             og_type="website",
             image=True,
@@ -3785,18 +3787,19 @@ def build_recommend_page(lang: str) -> str:
 
     if lang == "en":
         body = f"""
-    <main class="main-pad tool-page" data-recommend-locale="en" data-recommend-catalog="assets/discovery-en.json">
+    <main class="main-pad tool-page" data-recommend-locale="en" data-taste-catalog="assets/taste-en.json">
       <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
-        <p class="section-label">3-QUESTION SCP PICKER</p>
-        <h1 id="recommend-title" class="hero-title"><span class="accent">3 questions, 3 SCP picks.</span></h1>
-        <p class="hero-lede">Pick mood, length, and classics vs. hidden gems from 20,000+ English SCP articles.</p>
+        <p class="section-label">TASTE-BASED SCP PICKER</p>
+        <h1 id="recommend-title" class="hero-title">Pick SCPs by <span class="accent">what you actually like.</span></h1>
+        <p class="hero-lede">Start from 1–2 SCPs you enjoyed or combine scare level, aftertaste, mood, themes, and format. Powered by analysis of 24,000+ SCP reports from official sites worldwide.</p>
       </section>
 
-      <section class="recommend-quiz-section" aria-label="3-question SCP picker">
+      <section class="recommend-quiz-section" aria-label="Pick SCPs by taste">
         <div id="recommend-app"></div>
-        <noscript><p class="card">JavaScript is required to run the 3-question picker.</p></noscript>
+        <noscript><p class="card">JavaScript is required to use the taste-based SCP picker.</p></noscript>
         <div class="hero-secondary-links" style="margin-top:20px;">
           <a href="discover.html">Search the full catalog →</a>
+          <a href="reading.html">Browse themed collections →</a>
           <a href="links.html">Browse SCP Links &amp; Explainers →</a>
         </div>
       </section>
@@ -3805,11 +3808,11 @@ def build_recommend_page(lang: str) -> str:
         return layout(
             "recommend",
             "en",
-            title="3-Question SCP Picker — SCP Docs",
-            description="Not sure which SCP to read next? Answer 3 quick questions and get 3 tailored picks from 20,000+ SCP articles, Tales, Canons, and GoIs.",
-            brand_line="3-Question SCP Picker",
+            title="Pick SCPs by Taste & Content — SCP Docs",
+            description="Find your next SCP from 24,000+ official reports worldwide by choosing SCPs you like or mixing scare level, aftertaste, mood, themes, and format.",
+            brand_line="Pick by Taste",
             h1="SCP Docs",
-            page_title="3-Q Picker",
+            page_title="Pick by Taste",
             body=body,
             og_type="website",
             image=True,
@@ -3818,32 +3821,34 @@ def build_recommend_page(lang: str) -> str:
 
     import json
 
-    rc = RECOMMEND_COPY[lang]
-    b = BRANCH_INFO[lang]
+    tc = TASTE_LOCALE_COPY[lang]
     slug = lang.lower()
     f = escape
-    i18n_json = json.dumps(rc["i18n"], ensure_ascii=False).replace("</", "<\\/")
-    h1_raw = str(rc["h1"])
+    i18n_payload = {"ui": tc.get("ui", {}), "share": tc.get("share", {})}
+    if "groups" in tc:
+        i18n_payload["groups"] = tc["groups"]
+    i18n_json = json.dumps(i18n_payload, ensure_ascii=False).replace("</", "<\\/")
+    h1_raw = str(tc["h1"])
     if "，" in h1_raw:
         p1, p2 = h1_raw.split("，", 1)
         h1_html = f'{f(p1)}，<span class="nowrap">{f(p2)}</span>'
     else:
         h1_html = f(h1_raw)
     body = f"""
-    <main class="main-pad tool-page" data-recommend-locale="{f(slug)}" data-recommend-catalog="{f(b['catalog'])}">
+    <main class="main-pad tool-page" data-recommend-locale="{f(slug)}" data-taste-catalog="assets/taste-{f(slug)}.json">
       <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
-        <p class="section-label">3-QUESTION SCP PICKER</p>
+        <p class="section-label">TASTE-BASED SCP PICKER</p>
         <h1 id="recommend-title" class="hero-title"><span class="accent">{h1_html}</span></h1>
-        <p class="hero-lede">{f(str(rc['lede']))}</p>
+        <p class="hero-lede">{f(str(tc['lede']))}</p>
       </section>
 
-      <section class="recommend-quiz-section" aria-label="{f(str(rc['page_title']))}">
+      <section class="recommend-quiz-section" aria-label="{f(str(tc['page_title']))}">
         <div id="recommend-app"></div>
         <script id="recommend-i18n" type="application/json">{i18n_json}</script>
-        <noscript><p class="card">{f(str(rc['noscript']))}</p></noscript>
+        <noscript><p class="card">{f(str(tc['noscript']))}</p></noscript>
         <div class="hero-secondary-links" style="margin-top:20px;">
-          <a href="{page_file('discover', lang)}">{f(str(rc['link_discover']))}</a>
-          <a href="{page_file('links', lang)}">{f(str(rc['link_links']))}</a>
+          <a href="{page_file('discover', lang)}">{f(str(tc['link_discover']))}</a>
+          <a href="{page_file('links', lang)}">{f(str(tc['link_links']))}</a>
         </div>
       </section>
 {x_card}
@@ -3851,11 +3856,11 @@ def build_recommend_page(lang: str) -> str:
     return layout(
         "recommend",
         lang,
-        title=str(rc["title"]),
-        description=str(rc["desc"]),
-        brand_line="3-Question SCP Picker",
+        title=str(tc["title"]),
+        description=str(tc["desc"]),
+        brand_line="Pick by Taste",
         h1="SCP Docs",
-        page_title=str(rc["page_title"]),
+        page_title=str(tc["page_title"]),
         body=body,
         og_type="website",
         image=True,

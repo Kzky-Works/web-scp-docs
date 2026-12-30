@@ -1,82 +1,211 @@
 const SCPDocsRecommendCore = (() => {
   "use strict";
 
-  function matchesLength(article, length) {
-    const characters = Number(article.characters || 0);
-    if (!length || length === "any") return true;
-    if (length === "short") return characters > 0 && characters < 5_000;
-    if (length === "medium") return characters >= 5_000 && characters < 15_000;
-    if (length === "long") return characters >= 15_000;
-    return true;
-  }
+  const CJK_LOCALES = new Set(["ja", "ko", "zh-hans", "zh-hant"]);
 
-  function matchesMood(article, mood) {
-    if (!mood || mood === "any") return true;
-    return Array.isArray(article.modes) && article.modes.includes(mood);
-  }
-
-  function matchesStyle(article, style) {
-    if (!style || style === "any") return true;
-    const score = Number(article.score || 0);
-    if (style === "classic") {
-      return (Array.isArray(article.modes) && article.modes.includes("popular")) || score >= 100;
-    }
-    if (style === "hidden") return Array.isArray(article.modes) && article.modes.includes("hidden");
-    if (style === "recent") return Number(article.createdAt || 0) > 0;
-    return true;
-  }
-
-  function seededPick(pool, count, rng = Math.random) {
-    const copy = [...pool];
-    for (let i = copy.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(rng() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy.slice(0, count);
-  }
-
-  function recommend(articles, answers, { count = 3, excludeIds = [], rng = Math.random } = {}) {
-    const excluded = new Set(excludeIds);
-    const stages = [
-      { level: 0, filter: a => matchesMood(a, answers.mood) && matchesLength(a, answers.length) && matchesStyle(a, answers.style) },
-      { level: 1, filter: a => matchesMood(a, answers.mood) && matchesLength(a, answers.length) },
-      { level: 2, filter: a => matchesMood(a, answers.mood) },
-      { level: 3, filter: () => true },
-    ];
-
-    for (const stage of stages) {
-      let pool = articles.filter(stage.filter);
-      if (pool.length === 0) continue;
-      if (answers.style === "recent" && stage.level === 0) {
-        pool = [...pool]
-          .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
-          .slice(0, Math.min(200, pool.length));
-      } else if (answers.style === "classic" && stage.level === 0) {
-        pool = [...pool]
-          .sort((a, b) => Number(b.score || 0) - Number(a.score || 0))
-          .slice(0, Math.min(400, pool.length));
-      }
-      const fresh = pool.filter(a => !excluded.has(a.id));
-      const source = fresh.length >= count ? fresh : (fresh.length > 0 ? fresh : pool);
-      const picks = seededPick(source, Math.min(count, source.length), rng);
-      return {
-        picks,
-        totalPool: pool.length,
-        relaxationLevel: stage.level,
-        wrapped: fresh.length === 0 && excluded.size > 0,
-      };
-    }
-
-    return { picks: [], totalPool: 0, relaxationLevel: 3, wrapped: false };
-  }
+  const ELEMENT_AXIS = {
+    "fear.none": "fearLevel",
+    "fear.slight": "fearLevel",
+    "fear.scary": "fearLevel",
+    "fear.psychological": "fearKind",
+    "fear.body": "fearKind",
+    "aftertaste.warm": "aftertaste",
+    "aftertaste.refreshing": "aftertaste",
+    "aftertaste.bittersweet": "aftertaste",
+    "aftertaste.thought": "aftertaste",
+    "aftertaste.hopeless": "aftertaste",
+    "aftertaste.twist": "twist",
+    "mood.heartwarming": "mood",
+    "mood.humorous": "mood",
+    "mood.melancholic": "mood",
+    "mood.whimsical": "mood",
+    "mood.absurd": "mood",
+    "mood.dark": "mood",
+    "theme.time": "theme",
+    "theme.space": "theme",
+    "theme.memory": "theme",
+    "theme.reality": "theme",
+    "theme.cosmos": "theme",
+    "theme.machine": "theme",
+    "theme.animals": "theme",
+    "theme.family": "theme",
+    "theme.food": "theme",
+    "theme.legend": "theme",
+    "theme.myth": "theme",
+    "format.exploration": "format",
+    "format.interview": "format",
+    "format.experiment": "format",
+    "format.unusual": "format",
+    "reading.easy": "difficulty",
+    "reading.short": "length",
+    "reading.medium": "length",
+    "reading.long": "length",
+    "standing.classic": "standing",
+    "standing.hidden": "standing",
+  };
 
   function articleAppURL(article, baseURL) {
     const route = new URL(article.openUrl, baseURL);
     return `scpdocs://open?${route.searchParams.toString()}`;
   }
 
+  function estimateReadingTime(characters, locale) {
+    const chars = Number(characters || 0);
+    if (!Number.isFinite(chars) || chars <= 0) return "";
+    const loc = String(locale || "en").toLowerCase();
+    const cpm = CJK_LOCALES.has(loc) ? 550 : 1100;
+    if (chars < cpm) return loc === "ja" ? "1分未満" : "< 1 min";
+    const mins = Math.max(1, Math.round(chars / cpm));
+    return loc === "ja" ? `約${mins}分` : `~${mins} min`;
+  }
+
+  function findSeeds(query, seeds, articlesMap, limit = 12) {
+    const raw = String(query || "").trim().toLowerCase().replace(/[‐‑‒–—―ー−]/g, "-");
+    if (!raw) return [];
+    const stripped = raw.startsWith("scp") ? raw.slice(3).replace(/^[-\s]+/, "") : raw;
+    const padded = /^\d{1,3}$/.test(stripped) ? stripped.padStart(3, "0") : stripped;
+    const scored = [];
+    for (const seed of seeds) {
+      const art = articlesMap[seed.id];
+      if (!art) continue;
+      const slug = seed.id.startsWith("scp-") ? seed.id.slice(4) : seed.id;
+      let rank = 0;
+      if (stripped && slug === padded) rank = 4;
+      else if (stripped && (slug.startsWith(padded) || slug.endsWith(`-${padded}`))) rank = 3;
+      else if (seed.id.includes(raw)) rank = 2;
+      else if (String(art.title || "").toLowerCase().includes(raw)) rank = 1;
+      if (rank > 0) scored.push({ seed, art, rank });
+    }
+    scored.sort((a, b) => (b.rank - a.rank) || ((b.art.score || 0) - (a.art.score || 0)));
+    return scored.slice(0, limit).map(x => x.art);
+  }
+
+  function shuffle(list, rng = Math.random) {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rng() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  /**
+   * Search pre-aggregated taste index using TasteSearchEngine semantics:
+   * - Same axis = OR, different axes = AND
+   * - Selected seeds boost their precomputed nearness picks & attach leansTo reason
+   * - Relaxes gracefully if strict multi-axis intersection is empty
+   */
+  function searchTaste(data, conditions, { count = 5, excludeIds = [], rng = Math.random } = {}) {
+    const seedsMap = new Map((data.seeds || []).map(s => [s.id, s.near || []]));
+    const elementsMap = data.elements || {};
+    const articles = data.articles || {};
+
+    const seedIds = (conditions.seeds || []).filter(id => seedsMap.has(id));
+    const seedSet = new Set(seedIds);
+    const selectedElements = (conditions.elements || []).filter(e => Array.isArray(elementsMap[e]));
+    const excluded = new Set([...excludeIds, ...seedIds]);
+
+    // Group selected elements by axis (OR within axis, AND across axes)
+    const byAxis = new Map();
+    for (const elem of selectedElements) {
+      const axis = ELEMENT_AXIS[elem] || elem;
+      if (!byAxis.has(axis)) byAxis.set(axis, new Set());
+      for (const aid of elementsMap[elem]) byAxis.get(axis).add(aid);
+    }
+    const axisSets = [...byAxis.values()];
+
+    // Collect seed nearness map: articleId -> { bonus, leansTo, nearRank }
+    const seedNearInfo = new Map();
+    for (const sid of seedIds) {
+      const nears = seedsMap.get(sid) || [];
+      nears.forEach((aid, idx) => {
+        if (seedSet.has(aid)) return;
+        const pts = (nears.length - idx) / nears.length;
+        const prev = seedNearInfo.get(aid);
+        if (!prev) {
+          seedNearInfo.set(aid, { bonus: pts, leansTo: sid, hits: 1 });
+        } else {
+          prev.bonus += pts * 0.85;
+          prev.hits += 1;
+        }
+      });
+    }
+
+    function candidatePool(minAxesMatched) {
+      const out = [];
+      const universe = new Set();
+      if (axisSets.length === 0) {
+        for (const aid of seedNearInfo.keys()) universe.add(aid);
+      } else {
+        for (const s of axisSets) for (const aid of s) universe.add(aid);
+        for (const aid of seedNearInfo.keys()) universe.add(aid);
+      }
+
+      for (const aid of universe) {
+        if (seedSet.has(aid) || !articles[aid]) continue;
+        let matchedAxes = 0;
+        for (const s of axisSets) {
+          if (s.has(aid)) matchedAxes += 1;
+        }
+        if (axisSets.length > 0 && matchedAxes < minAxesMatched) continue;
+        const near = seedNearInfo.get(aid);
+        const art = articles[aid];
+        const scoreNorm = Math.min(1, Math.max(0, Number(art.score || 0)) / 500);
+        const matchedElems = selectedElements.filter(e => (elementsMap[e] || []).includes(aid));
+        const totalScore =
+          (near ? near.bonus * 3.0 + near.hits * 0.8 : 0)
+          + matchedAxes * 1.4
+          + scoreNorm * 0.55
+          + rng() * 0.35;
+        out.push({
+          article: art,
+          leansTo: near ? articles[near.leansTo] || null : null,
+          matchedElements: matchedElems,
+          score: totalScore,
+        });
+      }
+      out.sort((a, b) => (b.score - a.score) || ((b.article.score || 0) - (a.article.score || 0)));
+      return out;
+    }
+
+    let pool = [];
+    let relaxed = false;
+    if (axisSets.length === 0 && seedIds.length === 0) {
+      return { picks: [], totalPool: 0, relaxed: false, wrapped: false };
+    }
+
+    if (axisSets.length === 0) {
+      pool = candidatePool(0);
+    } else {
+      for (let req = axisSets.length; req >= 1; req -= 1) {
+        pool = candidatePool(req);
+        if (pool.length > 0) {
+          relaxed = req < axisSets.length;
+          break;
+        }
+      }
+    }
+
+    const totalPool = pool.length;
+    const fresh = pool.filter(item => !excluded.has(item.article.id));
+    const wrapped = fresh.length === 0 && excludeIds.length > 0 && pool.length > 0;
+    const source = fresh.length > 0 ? fresh : pool;
+
+    // Pick top window with slight variety so redraws feel genuinely fresh
+    const windowSize = Math.min(source.length, Math.max(count * 3, 15));
+    const topSlice = source.slice(0, windowSize);
+    const picks = seedIds.length > 0 && axisSets.length === 0 && excludeIds.length === 0
+      ? topSlice.slice(0, count)
+      : shuffle(topSlice, rng).slice(0, Math.min(count, topSlice.length));
+
+    return { picks, totalPool, relaxed, wrapped };
+  }
+
   function buildShareText(picks, locale, pageURL, customShare) {
-    const lines = picks.map((article, idx) => `${idx + 1}. ${article.id.toUpperCase()} — ${article.title}`);
+    const lines = picks.slice(0, 3).map((item, idx) => {
+      const a = item.article || item;
+      return `${idx + 1}. ${a.id.toUpperCase()} — ${a.title}`;
+    });
     if (customShare && customShare.heading && customShare.cta) {
       return [
         customShare.heading,
@@ -88,29 +217,29 @@ const SCPDocsRecommendCore = (() => {
     }
     if (locale === "ja") {
       return [
-        "SCP 3問おすすめ診断の結果：",
+        "好みから選んだおすすめSCP：",
         ...lines,
         "",
-        `診断はこちら 👉 ${pageURL}`,
+        `記事の中身・好きな作品から探す 👉 ${pageURL}`,
         "via @SCPdocs #SCP #SCPdocs",
       ].join("\n");
     }
     return [
-      "My 3-Question SCP Picks:",
+      "SCP Picks Matched by Taste:",
       ...lines,
       "",
-      `Try the picker 👉 ${pageURL}`,
+      `Find SCPs by liked files & content 👉 ${pageURL}`,
       "via @SCPdocs #SCP #SCPdocs",
     ].join("\n");
   }
 
   return {
+    ELEMENT_AXIS,
     articleAppURL,
     buildShareText,
-    matchesLength,
-    matchesMood,
-    matchesStyle,
-    recommend,
+    estimateReadingTime,
+    findSeeds,
+    searchTaste,
   };
 })();
 
@@ -129,11 +258,13 @@ if (typeof document !== "undefined") {
       th: "th-TH", vi: "vi-VN", "zh-hans": "zh-CN", "zh-hant": "zh-TW", tr: "tr-TR", id: "id-ID",
     };
     const locale = NUM_LOCALES[rawLocale] ? rawLocale : (rawLocale.startsWith("ja") ? "ja" : "en");
-    const catalogPath = main.dataset?.recommendCatalog || `assets/discovery-${locale}.json`;
+    const tastePath = main.dataset?.tasteCatalog || `assets/taste-${locale}.json`;
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     const pageCanonical = (canonicalEl && canonicalEl.href)
       || (locale === "en" ? "https://scpdocs.link/recommend.html" : `https://scpdocs.link/recommend-${locale}.html`);
     const numLocale = NUM_LOCALES[locale] || "en-US";
+    const APP_STORE_URL = "https://apps.apple.com/app/scp-docs/id6765882660";
+
     const i18nNode = document.querySelector("#recommend-i18n");
     let embeddedI18n = null;
     if (i18nNode) {
@@ -144,224 +275,306 @@ if (typeof document !== "undefined") {
       }
     }
 
-    const QUESTIONS = (embeddedI18n && Array.isArray(embeddedI18n.questions) && embeddedI18n.questions.length === 3)
-      ? embeddedI18n.questions
-      : locale === "ja"
-      ? [
-        {
-          key: "mood",
-          eyebrow: "QUESTION 1 / 3",
-          title: "今の気分・読みたいテイストは？",
-          options: [
-            { value: "eerie", label: "ゾクッと怖い・ホラー", sub: "ホラー、認識災害、不気味な異常存在" },
-            { value: "strange", label: "不思議・SF・頭を使う", sub: "反ミーム、現実改変、時間・異次元" },
-            { value: "world", label: "物語・世界観に浸る", sub: "Tale、Canon、要注意団体（GoI）" },
-            { value: "any", label: "なんでもOK（おまかせ）", sub: "ジャンルを絞らず広く提案" },
-          ],
-        },
-        {
-          key: "length",
-          eyebrow: "QUESTION 2 / 3",
-          title: "いま読める長さは？",
-          options: [
-            { value: "short", label: "サクッと短め", sub: "5,000文字未満・数分で読了" },
-            { value: "medium", label: "ほどよい長さ", sub: "5,000〜15,000文字・読み応えあり" },
-            { value: "long", label: "じっくり長編", sub: "15,000文字以上・腰を据えて読む" },
-            { value: "any", label: "長さは問わない", sub: "短編から長編まですべて対象" },
-          ],
-        },
-        {
-          key: "style",
-          eyebrow: "QUESTION 3 / 3",
-          title: "定番と穴場、どっちがいい？",
-          options: [
-            { value: "classic", label: "まずは定番・高評価", sub: "Wiki評価 +100 以上の人気記事" },
-            { value: "hidden", label: "隠れた名作・穴場", sub: "評価 +15〜+80 の知る人ぞ知る記事" },
-            { value: "recent", label: "最近の新着から", sub: "比較的新しく投稿された記事" },
-            { value: "any", label: "おまかせ", sub: "評価帯を絞らずランダムに選出" },
-          ],
-        },
-      ]
-      : [
-        {
-          key: "mood",
-          eyebrow: "QUESTION 1 / 3",
-          title: "What mood are you in?",
-          options: [
-            { value: "eerie", label: "Chilling Horror", sub: "Horror, cognitohazards, and unsettling anomalies" },
-            { value: "strange", label: "Mind-Bending & Sci-Fi", sub: "Antimemetics, reality-bending, time & dimensions" },
-            { value: "world", label: "Stories & Lore", sub: "Tales, Canons, and Groups of Interest" },
-            { value: "any", label: "Surprise Me", sub: "Open to any genre or theme" },
-          ],
-        },
-        {
-          key: "length",
-          eyebrow: "QUESTION 2 / 3",
-          title: "How much time do you have?",
-          options: [
-            { value: "short", label: "Quick Read", sub: "Under 5,000 chars · a few minutes" },
-            { value: "medium", label: "Medium Read", sub: "5,000–15,000 chars · balanced depth" },
-            { value: "long", label: "Deep Dive", sub: "15,000+ chars · immersive long reads" },
-            { value: "any", label: "Any Length", sub: "From flash reads to epics" },
-          ],
-        },
-        {
-          key: "style",
-          eyebrow: "QUESTION 3 / 3",
-          title: "Classics or hidden gems?",
-          options: [
-            { value: "classic", label: "Classics & Top Rated", sub: "Wiki score +100 and above" },
-            { value: "hidden", label: "Hidden Gems", sub: "Under-the-radar picks (+15 to +80)" },
-            { value: "recent", label: "Recent Additions", sub: "Newer entries in the catalog" },
-            { value: "any", label: "Anything Goes", sub: "Draw across the entire score range" },
-          ],
-        },
-      ];
+    const DEFAULT_GROUPS_JA = [
+      {
+        id: "fear", label: "怖さ", open: true,
+        items: [
+          ["fear.none", "怖くない"], ["fear.slight", "少し怖い"], ["fear.scary", "怖い"],
+          ["fear.psychological", "心理的恐怖"], ["fear.body", "人体・ホラー寄り"],
+        ],
+      },
+      {
+        id: "aftertaste", label: "読後感・仕掛け", open: true,
+        items: [
+          ["aftertaste.warm", "温かい"], ["aftertaste.refreshing", "すっきり"],
+          ["aftertaste.bittersweet", "切ない・ほろ苦い"], ["aftertaste.thought", "考えさせられる"],
+          ["aftertaste.hopeless", "後味が重い"], ["aftertaste.twist", "どんでん返しあり"],
+        ],
+      },
+      {
+        id: "mood", label: "雰囲気", open: false,
+        items: [
+          ["mood.heartwarming", "心温まる"], ["mood.humorous", "ユーモア"],
+          ["mood.melancholic", "静か・切ない"], ["mood.whimsical", "不思議・幻想"],
+          ["mood.absurd", "不条理"], ["mood.dark", "ダーク"],
+        ],
+      },
+      {
+        id: "theme", label: "テーマ", open: false,
+        items: [
+          ["theme.time", "時間"], ["theme.space", "空間・異次元"], ["theme.memory", "記憶・反ミーム"],
+          ["theme.reality", "現実改変"], ["theme.cosmos", "宇宙"], ["theme.machine", "機械・AI"],
+          ["theme.animals", "生きもの・動物"], ["theme.family", "家族・人間関係"],
+          ["theme.food", "食べもの"], ["theme.legend", "怪談・都市伝説"], ["theme.myth", "歴史・神話"],
+        ],
+      },
+      {
+        id: "format", label: "形式", open: false,
+        items: [
+          ["format.exploration", "探索記録"], ["format.interview", "インタビュー"],
+          ["format.experiment", "実験記録"], ["format.unusual", "仕掛け・特殊形式"],
+        ],
+      },
+      {
+        id: "reading", label: "長さ・読みやすさ", open: false,
+        items: [
+          ["reading.easy", "読みやすい"], ["reading.short", "短め（〜5分）"],
+          ["reading.medium", "ほどよい（5〜15分）"], ["reading.long", "長編（15分〜）"],
+        ],
+      },
+      {
+        id: "standing", label: "定番・穴場", open: false,
+        items: [
+          ["standing.classic", "定番・高評価"], ["standing.hidden", "穴場・知る人ぞ知る"],
+        ],
+      },
+    ];
+
+    const DEFAULT_GROUPS_EN = [
+      {
+        id: "fear", label: "Scare level", open: true,
+        items: [
+          ["fear.none", "Not scary"], ["fear.slight", "Mild unease"], ["fear.scary", "Scary"],
+          ["fear.psychological", "Psychological horror"], ["fear.body", "Body / visceral"],
+        ],
+      },
+      {
+        id: "aftertaste", label: "Aftertaste & twist", open: true,
+        items: [
+          ["aftertaste.warm", "Warm"], ["aftertaste.refreshing", "Clean & uplifting"],
+          ["aftertaste.bittersweet", "Bittersweet"], ["aftertaste.thought", "Thought-provoking"],
+          ["aftertaste.hopeless", "Bleak / heavy"], ["aftertaste.twist", "Has a twist"],
+        ],
+      },
+      {
+        id: "mood", label: "Tone & mood", open: false,
+        items: [
+          ["mood.heartwarming", "Heartwarming"], ["mood.humorous", "Humorous"],
+          ["mood.melancholic", "Melancholic"], ["mood.whimsical", "Whimsical"],
+          ["mood.absurd", "Absurd"], ["mood.dark", "Dark"],
+        ],
+      },
+      {
+        id: "theme", label: "Themes", open: false,
+        items: [
+          ["theme.time", "Time"], ["theme.space", "Space & dimensions"], ["theme.memory", "Memory & antimemetics"],
+          ["theme.reality", "Reality bending"], ["theme.cosmos", "Cosmos"], ["theme.machine", "Tech & AI"],
+          ["theme.animals", "Animals & creatures"], ["theme.family", "Family & bonds"],
+          ["theme.food", "Food & drink"], ["theme.legend", "Folklore & urban legend"], ["theme.myth", "History & myth"],
+        ],
+      },
+      {
+        id: "format", label: "Format", open: false,
+        items: [
+          ["format.exploration", "Exploration log"], ["format.interview", "Interview log"],
+          ["format.experiment", "Experiment log"], ["format.unusual", "Format / meta"],
+        ],
+      },
+      {
+        id: "reading", label: "Length & readability", open: false,
+        items: [
+          ["reading.easy", "Easy to read"], ["reading.short", "Short (< 5 min)"],
+          ["reading.medium", "Medium (5–15 min)"], ["reading.long", "Long epic (15+ min)"],
+        ],
+      },
+      {
+        id: "standing", label: "Recognition", open: false,
+        items: [
+          ["standing.classic", "Classics / top rated"], ["standing.hidden", "Hidden gems"],
+        ],
+      },
+    ];
+
+    const GROUPS = (embeddedI18n && Array.isArray(embeddedI18n.groups) && embeddedI18n.groups.length > 0)
+      ? embeddedI18n.groups
+      : (locale === "ja" ? DEFAULT_GROUPS_JA : DEFAULT_GROUPS_EN);
+
+    const ELEM_LABELS = new Map();
+    for (const g of GROUPS) {
+      for (const [id, label] of g.items) ELEM_LABELS.set(id, label);
+    }
 
     const defaultUI = locale === "ja"
       ? {
-        loading: "カタログを読み込んでいます…",
-        loadError: "カタログを読み込めませんでした。再読み込みしてお試しください。",
-        back: "← 前の質問へ",
-        resultEyebrow: "DIAGNOSIS RESULT · 3 PICKS",
-        resultTitle: "いまのあなたにおすすめの3本",
-        poolTemplate: "候補 {n} 本から選出",
-        relaxedNote: "条件に完全一致する記事が少なかったため、近い条件まで少し広げて選出しました。",
+        loading: "記事データを読み込んでいます…",
+        loadError: "データを読み込めませんでした。再読み込みしてお試しください。",
+        seedHeading: "1. 好きなSCPから探す（任意・最大2本）",
+        seedSub: "定番180本から選ぶと、記事の中身や雰囲気が近い作品を探します。",
+        seedPlaceholder: "番号やタイトルで絞り込む（例：173、040-jp、3001）",
+        seedPresetsLabel: "人気の定番から選ぶ",
+        elemHeading: "2. 記事の中身から選ぶ（複数選択OK・任意）",
+        elemSub: "怖さ・読後感・雰囲気・テーマ・形式などを自由に組み合わせられます。",
+        searchBtn: "好みに合うSCPを探す",
+        clearBtn: "条件をクリア",
+        needClue: "好きなSCPを1本選ぶか、記事の中身のチップを1つ以上選んでください。",
+        resultEyebrow: "TASTE PICKS · 厳選5本",
+        resultTitle: "あなたの好みに近いSCP",
+        poolTemplate: "条件に合う候補 {n} 本から厳選",
+        relaxedNote: "すべての条件に同時一致する候補が少なかったため、近い条件まで少し広げて選出しました。",
+        nearReasonTemplate: "{seed} に雰囲気が近い",
         charsTemplate: "{n}文字",
         openApp: "SCP Docsで開く",
         openOfficial: "公式Wikiで読む ↗",
-        redraw: "別の3本を引き直す",
-        redrawSub: "同じ条件で再抽選",
-        restart: "もう一度診断する",
+        redraw: "別の5本を引き直す",
+        redrawSub: "同じ条件で再選出",
         shareX: "結果をXでシェア ↗",
+        appUpsellKicker: "FULL EXPERIENCE IN THE APP",
+        appUpsellTitle: "24,000本以上すべてから探すなら iOS アプリで",
+        appUpsellDesc: "Webお試し版は人気の定番シード180本と主要要素に対応しています。SCP Docs（iOS）では、世界中の公式サイトの24,000本以上のSCP報告書すべてから、好きな記事1〜3本の自由選択・読書履歴からの自動おすすめ・未読フィルタまで使えます。",
+        appUpsellBtn: "App Store で無料入手 ↗",
       }
       : {
-        loading: "Loading SCP catalog…",
-        loadError: "Could not load the catalog. Please reload and try again.",
-        back: "← Previous question",
-        resultEyebrow: "DIAGNOSIS RESULT · 3 PICKS",
-        resultTitle: "3 SCP Articles Picked for You",
-        poolTemplate: "Drawn from {n} matching articles",
-        relaxedNote: "Few articles matched every constraint strictly, so we widened the pool slightly to find great fits.",
+        loading: "Loading article taste index…",
+        loadError: "Could not load the taste index. Please reload and try again.",
+        seedHeading: "1. Start from SCPs you like (optional, up to 2)",
+        seedSub: "Pick from 180 popular reports to find entries with a closely matching feel.",
+        seedPlaceholder: "Filter by number or title (e.g. 173, 3001, 093)",
+        seedPresetsLabel: "Quick popular picks",
+        elemHeading: "2. Pick by article content (optional, combine freely)",
+        elemSub: "Mix scare level, aftertaste, twists, mood, themes, format, and reading length.",
+        searchBtn: "Find matching SCPs",
+        clearBtn: "Clear selection",
+        needClue: "Choose at least one liked SCP or content chip above to find matches.",
+        resultEyebrow: "TASTE PICKS · TOP 5",
+        resultTitle: "SCPs Matched to Your Taste",
+        poolTemplate: "Selected from {n} matching reports",
+        relaxedNote: "Few articles matched every chip strictly, so we widened slightly to keep results strong.",
+        nearReasonTemplate: "Similar feel to {seed}",
         charsTemplate: "{n} chars",
         openApp: "Open in SCP Docs",
         openOfficial: "Read on Official Wiki ↗",
-        redraw: "Draw 3 more",
-        redrawSub: "Same answers",
-        restart: "Start over",
+        redraw: "Draw 5 more",
+        redrawSub: "Same preferences",
         shareX: "Share picks on X ↗",
+        appUpsellKicker: "FULL EXPERIENCE IN THE APP",
+        appUpsellTitle: "Explore all 24,000+ reports in the iOS app",
+        appUpsellDesc: "This web preview uses 180 popular seeds and core content chips. In SCP Docs for iPhone & iPad, match against all 24,000+ SCP reports worldwide from any 1–3 articles you love, automatic reading-history recommendations, and unread filters.",
+        appUpsellBtn: "Get SCP Docs on App Store ↗",
       };
+
     const mergedUI = { ...defaultUI, ...(embeddedI18n && embeddedI18n.ui ? embeddedI18n.ui : {}) };
     const UI = {
       ...mergedUI,
       poolInfo: n => String(mergedUI.poolTemplate || defaultUI.poolTemplate).replace("{n}", Number(n).toLocaleString(numLocale)),
+      nearReason: seed => String(mergedUI.nearReasonTemplate || defaultUI.nearReasonTemplate).replace("{seed}", seed),
       chars: n => String(mergedUI.charsTemplate || defaultUI.charsTemplate).replace("{n}", Number(n).toLocaleString(numLocale)),
     };
     const customShare = embeddedI18n && embeddedI18n.share ? embeddedI18n.share : null;
 
-    let catalog = [];
-    let step = 0;
-    let answers = { mood: "any", length: "any", style: "any" };
+    let tasteData = null;
+    const selectedSeeds = [];
+    const selectedElements = new Set();
+    const expandedGroups = new Set(GROUPS.filter(g => g.open).map(g => g.id));
     let shownIds = [];
-    let currentResult = null;
+    let lastResult = null;
+    let seedQuery = "";
 
     function isAppleMobile() {
       return /iPad|iPhone|iPod/.test(navigator.userAgent)
         || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     }
 
-    function renderStep() {
-      const q = QUESTIONS[step];
-      const progressDots = QUESTIONS.map((_, idx) => {
-        const cls = idx < step ? "is-done" : idx === step ? "is-active" : "";
-        return `<span class="quiz-dot ${cls}" aria-hidden="true"></span>`;
-      }).join("");
-
-      const buttons = q.options.map(opt => `
-        <button type="button" class="quiz-option" data-value="${opt.value}">
-          <strong>${opt.label}</strong>
-          <span>${opt.sub}</span>
-        </button>
-      `).join("");
-
-      root.innerHTML = `
-        <div class="quiz-shell">
-          <div class="quiz-top">
-            <p class="section-label" style="margin:0;">${q.eyebrow}</p>
-            <div class="quiz-progress">${progressDots}</div>
-          </div>
-          <h3 class="quiz-question">${q.title}</h3>
-          <div class="quiz-options">${buttons}</div>
-          ${step > 0 ? `<div class="quiz-nav"><button type="button" class="pill" id="quiz-back">${UI.back}</button></div>` : ""}
-        </div>
-      `;
-
-      root.querySelectorAll(".quiz-option").forEach(btn => {
-        btn.addEventListener("click", () => {
-          answers[q.key] = btn.dataset.value;
-          if (step < QUESTIONS.length - 1) {
-            step += 1;
-            renderStep();
-          } else {
-            shownIds = [];
-            drawAndRender();
-          }
-        });
-      });
-
-      const backBtn = root.querySelector("#quiz-back");
-      if (backBtn) {
-        backBtn.addEventListener("click", () => {
-          step = Math.max(0, step - 1);
-          renderStep();
-        });
-      }
-    }
-
-    function drawAndRender() {
-      currentResult = SCPDocsRecommendCore.recommend(catalog, answers, {
-        count: 3,
-        excludeIds: shownIds,
-      });
-      if (currentResult.wrapped) {
-        shownIds = currentResult.picks.map(a => a.id);
+    function toggleSeed(id) {
+      const idx = selectedSeeds.indexOf(id);
+      if (idx >= 0) {
+        selectedSeeds.splice(idx, 1);
+      } else if (selectedSeeds.length < 2) {
+        selectedSeeds.push(id);
       } else {
-        shownIds = [...shownIds, ...currentResult.picks.map(a => a.id)];
+        selectedSeeds.shift();
+        selectedSeeds.push(id);
       }
-      renderResult();
+      seedQuery = "";
+      shownIds = [];
+      render();
     }
 
-    function renderResult() {
-      const { picks, totalPool, relaxationLevel } = currentResult;
+    function toggleElement(elemId) {
+      if (selectedElements.has(elemId)) selectedElements.delete(elemId);
+      else selectedElements.add(elemId);
+      shownIds = [];
+      render();
+    }
+
+    function runSearch({ scrollToResults = false } = {}) {
+      if (!tasteData) return;
+      if (selectedSeeds.length === 0 && selectedElements.size === 0) {
+        lastResult = null;
+        render();
+        return;
+      }
+      lastResult = SCPDocsRecommendCore.searchTaste(
+        tasteData,
+        { seeds: [...selectedSeeds], elements: [...selectedElements] },
+        { count: 5, excludeIds: shownIds },
+      );
+      if (lastResult.wrapped) {
+        shownIds = lastResult.picks.map(p => p.article.id);
+      } else {
+        shownIds = [...shownIds, ...lastResult.picks.map(p => p.article.id)];
+      }
+      render();
+      if (scrollToResults) {
+        const resEl = root.querySelector("#taste-results");
+        if (resEl && typeof resEl.scrollIntoView === "function") {
+          resEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    function buildResultsSection() {
+      if (!lastResult) return null;
+      const section = document.createElement("div");
+      section.id = "taste-results";
+      section.className = "taste-results";
+
+      const { picks, totalPool, relaxed } = lastResult;
       const shareText = SCPDocsRecommendCore.buildShareText(picks, locale, pageCanonical, customShare);
       const xIntent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
-      const shell = document.createElement("div");
-      shell.className = "quiz-shell";
-
-      const header = document.createElement("div");
-      header.className = "quiz-result-head";
-      header.innerHTML = `
+      const head = document.createElement("div");
+      head.className = "quiz-result-head";
+      head.innerHTML = `
         <div>
           <p class="section-label" style="margin:0 0 6px;">${UI.resultEyebrow}</p>
           <h3 class="quiz-question" style="margin:0;">${UI.resultTitle}</h3>
           <p class="ft-muted" style="margin:6px 0 0;">${UI.poolInfo(totalPool)}</p>
         </div>
       `;
-      shell.append(header);
+      section.append(head);
 
-      if (relaxationLevel > 0) {
+      if (relaxed) {
         const note = document.createElement("p");
         note.className = "quiz-relax-note";
         note.textContent = UI.relaxedNote;
-        shell.append(note);
+        section.append(note);
       }
 
       const grid = document.createElement("div");
       grid.className = "quiz-results-grid";
-      for (const article of picks) {
+      for (const pick of picks) {
+        const article = pick.article;
         const card = document.createElement("article");
         card.className = "search-result-card";
+
+        // Match reason badges
+        const badges = document.createElement("div");
+        badges.className = "taste-match-badges";
+        if (pick.leansTo) {
+          const b = document.createElement("span");
+          b.className = "taste-reason-badge is-seed";
+          b.textContent = UI.nearReason(pick.leansTo.id.toUpperCase());
+          badges.append(b);
+        }
+        for (const eid of pick.matchedElements.slice(0, 3)) {
+          const lbl = ELEM_LABELS.get(eid);
+          if (!lbl) continue;
+          const b = document.createElement("span");
+          b.className = "taste-reason-badge";
+          b.textContent = lbl;
+          badges.append(b);
+        }
+        if (badges.childElementCount > 0) card.append(badges);
 
         const heading = document.createElement("div");
         heading.className = "search-result-heading";
@@ -370,7 +583,8 @@ if (typeof document !== "undefined") {
         idEl.textContent = article.id.toUpperCase();
         const metaParts = [article.kind];
         if (article.objectClass) metaParts.push(article.objectClass);
-        if (article.characters) metaParts.push(UI.chars(Number(article.characters)));
+        const est = SCPDocsRecommendCore.estimateReadingTime(article.characters, locale);
+        if (est) metaParts.push(est);
         metaParts.push(`Wiki ${Number(article.score || 0) > 0 ? "+" : ""}${Number(article.score || 0).toLocaleString(numLocale)}`);
         const metaEl = document.createElement("p");
         metaEl.className = "discovery-meta";
@@ -388,13 +602,23 @@ if (typeof document !== "undefined") {
         }
         titleEl.append(link);
 
+        card.append(heading, titleEl);
+
+        if (article.reason) {
+          const reasonP = document.createElement("p");
+          reasonP.className = "reading-list-reason";
+          reasonP.textContent = article.reason;
+          card.append(reasonP);
+        }
+
         const tagsEl = document.createElement("div");
         tagsEl.className = "discovery-tags";
-        for (const tag of (article.tags || []).slice(0, 5)) {
+        for (const tag of (article.tags || []).slice(0, 4)) {
           const span = document.createElement("span");
           span.textContent = tag;
           tagsEl.append(span);
         }
+        card.append(tagsEl);
 
         const actions = document.createElement("div");
         actions.className = "discovery-actions";
@@ -413,13 +637,13 @@ if (typeof document !== "undefined") {
         wikiBtn.textContent = UI.openOfficial;
         actions.append(wikiBtn);
 
-        card.append(heading, titleEl, tagsEl, actions);
+        card.append(actions);
         if (typeof SCPDocsExplainerLinks !== "undefined") {
           SCPDocsExplainerLinks.attachExplainers(card, article, locale);
         }
         grid.append(card);
       }
-      shell.append(grid);
+      section.append(grid);
 
       const footerActions = document.createElement("div");
       footerActions.className = "quiz-result-actions";
@@ -427,8 +651,8 @@ if (typeof document !== "undefined") {
       const redrawBtn = document.createElement("button");
       redrawBtn.type = "button";
       redrawBtn.className = "btn-primary";
-      redrawBtn.innerHTML = `<span class="btn-main">${UI.redraw}</span><span class="btn-sub">${UI.redrawSub || "Same answers"}</span>`;
-      redrawBtn.addEventListener("click", () => drawAndRender());
+      redrawBtn.innerHTML = `<span class="btn-main">${UI.redraw}</span><span class="btn-sub">${UI.redrawSub}</span>`;
+      redrawBtn.addEventListener("click", () => runSearch({ scrollToResults: false }));
 
       const shareLink = document.createElement("a");
       shareLink.className = "btn-ghost";
@@ -437,18 +661,201 @@ if (typeof document !== "undefined") {
       shareLink.rel = "noopener noreferrer";
       shareLink.innerHTML = `<span class="btn-main">${UI.shareX}</span><span class="btn-sub">@SCPdocs · #SCP</span>`;
 
-      const restartBtn = document.createElement("button");
-      restartBtn.type = "button";
-      restartBtn.className = "pill";
-      restartBtn.textContent = UI.restart;
-      restartBtn.addEventListener("click", () => {
-        step = 0;
-        shownIds = [];
-        renderStep();
-      });
+      footerActions.append(redrawBtn, shareLink);
+      section.append(footerActions);
 
-      footerActions.append(redrawBtn, shareLink, restartBtn);
-      shell.append(footerActions);
+      // App upsell differentiating full 24,000+ profile engine
+      const upsell = document.createElement("div");
+      upsell.className = "taste-app-upsell";
+      upsell.innerHTML = `
+        <div>
+          <p class="section-label" style="margin:0 0 4px;">${UI.appUpsellKicker}</p>
+          <h4 style="margin:0 0 6px;color:var(--navy);font-family:var(--font-serif);font-size:19px;">${UI.appUpsellTitle}</h4>
+          <p style="margin:0;color:var(--ink-soft);font-size:14px;line-height:1.6;">${UI.appUpsellDesc}</p>
+        </div>
+        <a class="btn-primary" href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer"><span class="btn-main">${UI.appUpsellBtn}</span></a>
+      `;
+      section.append(upsell);
+
+      return section;
+    }
+
+    function render() {
+      const shell = document.createElement("div");
+      shell.className = "quiz-shell taste-shell";
+
+      // --- 1. Liked SCP seed selector ---
+      const seedSec = document.createElement("section");
+      seedSec.className = "taste-block";
+      const sHead = document.createElement("h2");
+      sHead.className = "taste-block-title";
+      sHead.textContent = UI.seedHeading;
+      const sSub = document.createElement("p");
+      sSub.className = "taste-block-sub";
+      sSub.textContent = UI.seedSub;
+      seedSec.append(sHead, sSub);
+
+      if (selectedSeeds.length > 0) {
+        const chosenWrap = document.createElement("div");
+        chosenWrap.className = "taste-selected-seeds";
+        for (const sid of selectedSeeds) {
+          const art = tasteData.articles[sid];
+          if (!art) continue;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "taste-seed-pill is-selected";
+          btn.textContent = `${art.id.toUpperCase()} — ${art.title} ×`;
+          btn.addEventListener("click", () => toggleSeed(sid));
+          chosenWrap.append(btn);
+        }
+        seedSec.append(chosenWrap);
+      }
+
+      const searchRow = document.createElement("div");
+      searchRow.className = "taste-seed-search";
+      const input = document.createElement("input");
+      input.type = "search";
+      input.value = seedQuery;
+      input.placeholder = UI.seedPlaceholder;
+      input.autocomplete = "off";
+      input.setAttribute("aria-label", UI.seedHeading);
+      const suggestBox = document.createElement("div");
+      suggestBox.className = "taste-seed-suggestions";
+
+      function updateSuggestions() {
+        suggestBox.replaceChildren();
+        if (!seedQuery.trim()) return;
+        const hits = SCPDocsRecommendCore.findSeeds(seedQuery, tasteData.seeds, tasteData.articles, 8);
+        for (const art of hits) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "taste-suggest-item";
+          if (selectedSeeds.includes(art.id)) b.setAttribute("aria-pressed", "true");
+          b.innerHTML = `<strong>${art.id.toUpperCase()}</strong><span>${art.title}</span>`;
+          b.addEventListener("click", () => toggleSeed(art.id));
+          suggestBox.append(b);
+        }
+      }
+
+      input.addEventListener("input", () => {
+        seedQuery = input.value;
+        updateSuggestions();
+      });
+      searchRow.append(input, suggestBox);
+      seedSec.append(searchRow);
+      updateSuggestions();
+
+      const presetsWrap = document.createElement("div");
+      presetsWrap.className = "taste-seed-presets";
+      presetsWrap.setAttribute("aria-label", UI.seedPresetsLabel);
+      for (const sid of (tasteData.featuredSeeds || []).slice(0, 8)) {
+        const art = tasteData.articles[sid];
+        if (!art) continue;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "taste-chip";
+        btn.setAttribute("aria-pressed", String(selectedSeeds.includes(sid)));
+        btn.textContent = `${art.id.toUpperCase()} ${art.title.slice(0, 14)}${art.title.length > 14 ? "…" : ""}`;
+        btn.addEventListener("click", () => toggleSeed(sid));
+        presetsWrap.append(btn);
+      }
+      seedSec.append(presetsWrap);
+      shell.append(seedSec);
+
+      // --- 2. Content element groups ---
+      const elemSec = document.createElement("section");
+      elemSec.className = "taste-block";
+      const eHead = document.createElement("h2");
+      eHead.className = "taste-block-title";
+      eHead.textContent = UI.elemHeading;
+      const eSub = document.createElement("p");
+      eSub.className = "taste-block-sub";
+      eSub.textContent = UI.elemSub;
+      elemSec.append(eHead, eSub);
+
+      const groupsWrap = document.createElement("div");
+      groupsWrap.className = "taste-groups";
+      for (const group of GROUPS) {
+        const availableItems = group.items.filter(([eid]) => (tasteData.elements[eid] || []).length > 0);
+        if (availableItems.length === 0) continue;
+        const isOpen = expandedGroups.has(group.id);
+        const pickedInGroup = availableItems.filter(([eid]) => selectedElements.has(eid)).map(([, lbl]) => lbl);
+
+        const gBox = document.createElement("div");
+        gBox.className = "taste-group";
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "taste-group-toggle";
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.innerHTML =
+          `<strong>${group.label}</strong>`
+          + (pickedInGroup.length ? `<span class="taste-group-picked">${pickedInGroup.join(" · ")}</span>` : "")
+          + `<span class="taste-group-chevron" aria-hidden="true">${isOpen ? "−" : "+"}</span>`;
+        toggle.addEventListener("click", () => {
+          if (expandedGroups.has(group.id)) expandedGroups.delete(group.id);
+          else expandedGroups.add(group.id);
+          render();
+        });
+        gBox.append(toggle);
+
+        if (isOpen) {
+          const chips = document.createElement("div");
+          chips.className = "taste-chip-row";
+          for (const [eid, lbl] of availableItems) {
+            const cBtn = document.createElement("button");
+            cBtn.type = "button";
+            cBtn.className = "taste-chip";
+            cBtn.dataset.tasteElement = eid;
+            cBtn.setAttribute("aria-pressed", String(selectedElements.has(eid)));
+            cBtn.textContent = lbl;
+            cBtn.addEventListener("click", () => toggleElement(eid));
+            chips.append(cBtn);
+          }
+          gBox.append(chips);
+        }
+        groupsWrap.append(gBox);
+      }
+      elemSec.append(groupsWrap);
+      shell.append(elemSec);
+
+      // --- 3. Search / Clear CTA row ---
+      const hasClue = selectedSeeds.length > 0 || selectedElements.size > 0;
+      const ctaRow = document.createElement("div");
+      ctaRow.className = "taste-cta-row";
+
+      const searchBtn = document.createElement("button");
+      searchBtn.type = "button";
+      searchBtn.className = "btn-primary";
+      searchBtn.disabled = !hasClue;
+      searchBtn.innerHTML = `<span class="btn-main">${UI.searchBtn}</span>`;
+      searchBtn.addEventListener("click", () => runSearch({ scrollToResults: true }));
+      ctaRow.append(searchBtn);
+
+      if (hasClue) {
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "pill";
+        clearBtn.textContent = UI.clearBtn;
+        clearBtn.addEventListener("click", () => {
+          selectedSeeds.length = 0;
+          selectedElements.clear();
+          shownIds = [];
+          lastResult = null;
+          seedQuery = "";
+          render();
+        });
+        ctaRow.append(clearBtn);
+      } else {
+        const hint = document.createElement("p");
+        hint.className = "taste-hint";
+        hint.textContent = UI.needClue;
+        ctaRow.append(hint);
+      }
+      shell.append(ctaRow);
+
+      const resultsEl = buildResultsSection();
+      if (resultsEl) shell.append(resultsEl);
 
       root.replaceChildren(shell);
     }
@@ -456,12 +863,13 @@ if (typeof document !== "undefined") {
     async function init() {
       root.innerHTML = `<p class="ft-muted" role="status">${UI.loading}</p>`;
       try {
-        const res = await fetch(catalogPath, { cache: "no-cache" });
+        const res = await fetch(tastePath, { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const payload = await res.json();
-        catalog = Array.isArray(payload.articles) ? payload.articles : [];
-        if (catalog.length === 0) throw new Error("empty catalog");
-        renderStep();
+        tasteData = await res.json();
+        if (!tasteData || !tasteData.articles || Object.keys(tasteData.articles).length === 0) {
+          throw new Error("empty taste index");
+        }
+        render();
       } catch (_) {
         root.innerHTML = `<p class="card" role="alert">${UI.loadError}</p>`;
       }

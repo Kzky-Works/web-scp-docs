@@ -5,10 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-itunes-app" content="app-id=6765882660" />
-  <meta name="description" content="Répondez à 3 questions simples pour obtenir 3 recommandations d&#x27;articles SCP adaptées à votre humeur." />
+  <meta name="description" content="Trouvez des rapports SCP à partir de vos œuvres préférées ou de leur contenu (peur, ambiance, chute, format), basé sur 24 000+ rapports officiels." />
   <meta name="theme-color" content="#f4f0e6" />
   <link rel="icon" href="assets/images/app-icon-6.0.0.png" />
-  <title>Quiz SCP en 3 questions — SCP Docs</title>
+  <title>Choisir des SCP selon vos goûts — SCP Docs</title>
   <link rel="canonical" href="https://scpdocs.link/recommend-fr.html" />
   <link rel="alternate" hreflang="en" href="https://scpdocs.link/recommend.html" />
   <link rel="alternate" hreflang="ja" href="https://scpdocs.link/recommend-ja.html" />
@@ -47,15 +47,15 @@
   <meta property="og:locale:alternate" content="zh_TW" />
   <meta property="og:locale:alternate" content="tr_TR" />
   <meta property="og:locale:alternate" content="id_ID" />
-  <meta property="og:title" content="Quiz SCP en 3 questions — SCP Docs" />
-  <meta property="og:description" content="Répondez à 3 questions simples pour obtenir 3 recommandations d&#x27;articles SCP adaptées à votre humeur." />
+  <meta property="og:title" content="Choisir des SCP selon vos goûts — SCP Docs" />
+  <meta property="og:description" content="Trouvez des rapports SCP à partir de vos œuvres préférées ou de leur contenu (peur, ambiance, chute, format), basé sur 24 000+ rapports officiels." />
   <meta property="og:url" content="https://scpdocs.link/recommend-fr.html" />
   <meta property="og:image" content="https://scpdocs.link/assets/images/home-fr.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://scpdocs.link/assets/images/home-fr.png" />
-  <meta name="twitter:title" content="Quiz SCP en 3 questions — SCP Docs" />
-  <meta name="twitter:description" content="Répondez à 3 questions simples pour obtenir 3 recommandations d&#x27;articles SCP adaptées à votre humeur." />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quiz SCP en 3 questions — SCP Docs","description":"Répondez à 3 questions simples pour obtenir 3 recommandations d'articles SCP adaptées à votre humeur.","url":"https://scpdocs.link/recommend-fr.html","inLanguage":"fr","isPartOf":{"@type":"WebSite","name":"SCP Docs","url":"https://scpdocs.link/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","url":"https://scpdocs.link/index-fr.html"},{"@type":"ListItem","position":2,"name":"Quiz 3Q","url":"https://scpdocs.link/recommend-fr.html"}]}}</script>
+  <meta name="twitter:title" content="Choisir des SCP selon vos goûts — SCP Docs" />
+  <meta name="twitter:description" content="Trouvez des rapports SCP à partir de vos œuvres préférées ou de leur contenu (peur, ambiance, chute, format), basé sur 24 000+ rapports officiels." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Choisir des SCP selon vos goûts — SCP Docs","description":"Trouvez des rapports SCP à partir de vos œuvres préférées ou de leur contenu (peur, ambiance, chute, format), basé sur 24 000+ rapports officiels.","url":"https://scpdocs.link/recommend-fr.html","inLanguage":"fr","isPartOf":{"@type":"WebSite","name":"SCP Docs","url":"https://scpdocs.link/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","url":"https://scpdocs.link/index-fr.html"},{"@type":"ListItem","position":2,"name":"Par goût","url":"https://scpdocs.link/recommend-fr.html"}]}}</script>
   <link rel="stylesheet" href="assets/styles.css" />
   <script src="assets/header-compact.js" defer></script>
   <script src="assets/analytics.js?v=20260831-1" defer></script>
@@ -103,7 +103,7 @@
           <nav class="nav" aria-label="Primary navigation">
             <a href="index-fr.html">Accueil</a>
             <a href="discover-fr.html">Recherche</a>
-            <a href="recommend-fr.html" aria-current="page">Quiz 3Q</a>
+            <a href="recommend-fr.html" aria-current="page">Par goût</a>
             <a href="reading-fr.html">Sélections</a>
             <a href="links-fr.html">Liens</a>
             <a href="features-fr.html">Fonctionnalités</a>
@@ -116,20 +116,20 @@
     </header>
 
 
-    <main class="main-pad tool-page" data-recommend-locale="fr" data-recommend-catalog="assets/discovery-fr.json">
+    <main class="main-pad tool-page" data-recommend-locale="fr" data-taste-catalog="assets/taste-fr.json">
       <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
-        <p class="section-label">3-QUESTION SCP PICKER</p>
-        <h1 id="recommend-title" class="hero-title"><span class="accent">3 questions, 3 SCP à lire.</span></h1>
-        <p class="hero-lede">Choisissez votre ambiance, la longueur et le style parmi plus de 6 700 articles francophones.</p>
+        <p class="section-label">TASTE-BASED SCP PICKER</p>
+        <h1 id="recommend-title" class="hero-title"><span class="accent">Choisissez par goût et ambiance.</span></h1>
+        <p class="hero-lede">Appuyé sur plus de 24 000 rapports SCP mondiaux : partez d’un SCP que vous aimez ou combinez peur, ambiance, chute, thèmes et format.</p>
       </section>
 
-      <section class="recommend-quiz-section" aria-label="Quiz 3Q">
+      <section class="recommend-quiz-section" aria-label="Par goût">
         <div id="recommend-app"></div>
-        <script id="recommend-i18n" type="application/json">{"questions": [{"key": "mood", "eyebrow": "QUESTION 1 / 3", "title": "Quelle ambiance recherchez-vous ?", "options": [{"value": "eerie", "label": "Horreur & frissons", "sub": "Horreur, dangers sensitifs, anomalies inquiétantes"}, {"value": "strange", "label": "SF & esprit retourné", "sub": "Antimémétique, réalité, temps et dimensions"}, {"value": "world", "label": "Histoires & lore", "sub": "Contes, canons et groupes d'intérêt"}, {"value": "any", "label": "Surprenez-moi", "sub": "Tous les genres confondus"}]}, {"key": "length", "eyebrow": "QUESTION 2 / 3", "title": "Combien de temps avez-vous ?", "options": [{"value": "short", "label": "Lecture rapide", "sub": "Moins de 5 000 car. · quelques minutes"}, {"value": "medium", "label": "Longueur équilibrée", "sub": "5 000–15 000 car."}, {"value": "long", "label": "Longue lecture", "sub": "Plus de 15 000 car."}, {"value": "any", "label": "Peu importe", "sub": "Du plus court au plus long"}]}, {"key": "style", "eyebrow": "QUESTION 3 / 3", "title": "Classiques ou pépites cachées ?", "options": [{"value": "classic", "label": "Classiques & mieux notés", "sub": "Les articles les plus appréciés"}, {"value": "hidden", "label": "Pépites méconnues", "sub": "Des trouvailles moins connues"}, {"value": "recent", "label": "Ajouts récents", "sub": "Publications les plus récentes"}, {"value": "any", "label": "Au hasard", "sub": "Toutes notes confondues"}]}], "ui": {"loading": "Chargement du catalogue SCP…", "loadError": "Impossible de charger le catalogue.", "back": "← Question précédente", "resultEyebrow": "RÉSULTAT · 3 SÉLECTIONS", "resultTitle": "3 articles SCP choisis pour vous", "poolTemplate": "Tirés parmi {n} articles correspondants", "relaxedNote": "Critères légèrement élargis pour vous proposer 3 bonnes lectures.", "charsTemplate": "{n} car.", "openApp": "Ouvrir dans SCP Docs", "openOfficial": "Lire sur le Wiki officiel ↗", "redraw": "Tirer 3 autres articles", "redrawSub": "Mêmes réponses", "restart": "Recommencer", "shareX": "Partager sur X ↗"}, "share": {"heading": "Mes 3 recommandations SCP :", "cta": "Faire le quiz"}}</script>
-        <noscript><p class="card">JavaScript est requis pour le quiz de recommandation.</p></noscript>
+        <script id="recommend-i18n" type="application/json">{"ui": {"seedHeading": "1. Partir d’un SCP que vous aimez (facultatif, max. 2)", "seedPlaceholder": "Numéro ou titre (ex. 173, 3001, 093)", "elemHeading": "2. Choisir par contenu (combinaison libre)", "searchBtn": "Trouver des SCP adaptés", "clearBtn": "Effacer", "resultTitle": "SCP proches de vos goûts", "redraw": "Tirer 5 autres articles", "shareX": "Partager sur X ↗"}, "share": {"heading": "Mes recommandations SCP par goût :", "cta": "Essayer"}}</script>
+        <noscript><p class="card">JavaScript est nécessaire pour utiliser la recherche par goût.</p></noscript>
         <div class="hero-secondary-links" style="margin-top:20px;">
           <a href="discover-fr.html">Explorer tout le catalogue →</a>
-          <a href="links-fr.html">Voir les liens et explications SCP →</a>
+          <a href="links-fr.html">Voir les liens et analyses →</a>
         </div>
       </section>
       <section class="x-spotlight-section" aria-label="X @SCPdocs">
@@ -150,7 +150,7 @@
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div>
-          <strong>SCP Docs</strong> — Quiz 3Q
+          <strong>SCP Docs</strong> — Par goût
           <div class="footer-site-links">
           <a href="privacy-fr.html">Confidentialité</a>
           <a href="terms-fr.html">Conditions</a>

@@ -98,7 +98,7 @@ def _render_shelf_html(
         cat_label = categories_map.get(str(theme.get("category") or ""), "選書リスト")
         detail_link_lbl = "解説・詳細ページ →"
         open_all_lbl = "全24テーマの一覧へ戻る ←"
-        quiz_lbl = "3問おすすめSCP診断 →"
+        quiz_lbl = "好みからSCPを選ぶ →"
         sibling_heading = f"同じカテゴリ（{cat_label}）の選書"
         other_heading = "その他の人気選書"
         scope_note = "※ 記事本文は転載していません。本文・著者表示・CC BY-SA 3.0 ライセンスの正本は各公式Wikiをご参照ください。"
@@ -115,7 +115,7 @@ def _render_shelf_html(
         cat_label = categories_map.get(str(theme.get("category") or ""), "Collection")
         detail_link_lbl = "Explainer & Guide Page →"
         open_all_lbl = "← All 16 reading collections"
-        quiz_lbl = "3-Question SCP Picker →"
+        quiz_lbl = "Pick SCPs by Taste →"
         sibling_heading = f"More in {cat_label}"
         other_heading = "Explore other collections"
         scope_note = "Article bodies are not mirrored here. Full text, authorship, and CC BY-SA 3.0 licenses remain authoritative on the official SCP Wikis."

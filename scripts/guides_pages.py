@@ -567,7 +567,7 @@ def build_guide_page(page_key: str, lang: str, *, layout_fn, ad_slot_fn) -> str:
         "This guide is an original reader reference for exploring the official SCP Wikis. Full article texts, authorship, and CC BY-SA 3.0 licensing remain authoritative on the official wikis."
     )
     back_reading = "24のテーマ選書リストへ →" if lang == "ja" else "Browse all 16 reading collections →"
-    back_quiz = "3問おすすめSCP診断を試す" if lang == "ja" else "Try the 3-Question SCP Picker"
+    back_quiz = "好みからSCPを選ぶ" if lang == "ja" else "Pick SCPs by Taste"
 
     ld_scripts = "\n".join(
         f'  <script type="application/ld+json">{json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>'
