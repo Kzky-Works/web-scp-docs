@@ -105,6 +105,18 @@ class SiteImprovementsTests(unittest.TestCase):
             with self.subTest(page=path.name):
                 self.assertIn('id="app-usage-analytics"', path.read_text(encoding="utf-8"))
 
+    def test_home_images_preserve_aspect_ratio_and_header_omits_newest_tab(self) -> None:
+        import re
+        css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("img{max-width:100%;height:auto}", css)
+        self.assertIn(".home-v3 .v3-phones img{position:absolute;width:200px;height:auto;", css)
+        for path in sorted(ROOT.glob("index*.html")):
+            with self.subTest(page=path.name):
+                html = path.read_text(encoding="utf-8")
+                nav_match = re.search(r'<nav class="nav"[^>]*>.*?</nav>', html, re.S)
+                self.assertIsNotNone(nav_match)
+                self.assertNotIn("?sort=newest", nav_match.group(0))
+
 
 if __name__ == "__main__":
     unittest.main()

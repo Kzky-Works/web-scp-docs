@@ -343,7 +343,6 @@ def nav(page: str, active_lang: str) -> str:
         f'            <a href="{discover_href}"{discover_current}>{tools["discover"]}</a>',
         f'            <a href="{page_file("recommend", active_lang)}"{recommend_current}>{tools["recommend"]}</a>',
         f'            <a href="{page_file("reading", active_lang)}"{reading_current}>{READING_LOCALES[active_lang]["nav_reading"]}</a>',
-        f'            <a href="{discover_href}?sort=newest">{tools["newest"]}</a>',
         f'            <a href="{page_file("links", active_lang)}"{links_current}>{tools["links"]}</a>',
         f'            <a href="{page_file("features", active_lang)}"{features_current}>{features_label}</a>',
         f'            <a href="{page_file("support", active_lang)}"{support_current}>{lang.nav["support"]}</a>',
