@@ -120,102 +120,62 @@
     <div class="site-shell">
 
     <main class="main-pad discovery-page" data-discovery-locale="es" data-discovery-catalog="assets/discovery-es.json">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
-        <p class="section-label">Búsqueda de artículos SCP / Español</p>
-        <h1 id="discovery-title" class="hero-title">Encuentra tu próximo <span class="accent nowrap">artículo SCP.</span></h1>
-        <p class="hero-lede">Explora más de 6.700 artículos de SCP-ES, traducciones, relatos, cánones y GdI por número, título, etiqueta, clase de objeto, longitud y puntuación.</p>
-        <div class="discovery-principles" aria-label="Archives">
-          <span>SCP-ES</span><span>SCP</span><span>SCP-INT</span><span>Tale</span><span>Canon</span><span>GoI</span>
-        </div>
-        <div class="home-search-actions">
-          <a class="home-route-entry" href="#search-title"><span><strong>Filtrar el catálogo</strong><small>Combina etiquetas, tipo, clase, longitud y puntuación</small></span><b>↓</b></a>
-          <a class="home-route-entry" href="reading-es.html"><span><strong>Colecciones temáticas</strong><small>Listas de terror, lecturas breves y ciencia ficción</small></span><b>→</b></a>
-        </div>
-      </section>
-
-      <section class="discovery-console search-console" aria-labelledby="search-title">
-        <div class="section-heading-row">
-          <div>
-            <p class="section-label">Search catalog</p>
-            <h2 id="search-title" class="section-title-lg">Buscar por número, título o etiqueta</h2>
-          </div>
-          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
-        </div>
-
-        <form id="catalog-search" class="discovery-search catalog-search" role="search">
-          <label for="catalog-query">Número, título o palabra clave</label>
+      <h1 id="discovery-title" class="discover-title">Buscar</h1>
+      <section class="discovery-console search-console" aria-labelledby="discovery-title">
+        <form id="catalog-search" class="discover-search-form" role="search">
           <div class="catalog-query-row">
-            <input id="catalog-query" name="q" type="search" placeholder="ej. 173, memético, humanoide" autocomplete="off" disabled />
+            <input id="catalog-query" name="q" type="search" placeholder="ej. 173, memético, humanoide" aria-label="Número, título o palabra clave" autocomplete="off" disabled />
             <button type="submit" disabled>Buscar</button>
           </div>
           <div class="catalog-filter-grid">
-            <label>Tipo
-              <select id="filter-kind" disabled>
-                <option value="">Todos</option>
-                <option>SCP-ES</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
-                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
-                <option>SCP-001</option><option>Collaboration</option>
-              </select>
-            </label>
-            <label>Clase de objeto
-              <select id="filter-object-class" disabled>
-                <option value="">Todos</option>
-                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
-                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
-                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
-                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
-                <option value="esoteric-class">Esoteric Class</option>
-              </select>
-            </label>
-            <label>Extensión
-              <select id="filter-length" disabled>
-                <option value="">Todos</option><option value="short">&lt; 5.000 car.</option>
-                <option value="medium">5.000–15.000 car.</option><option value="long">15.000+ car.</option>
-              </select>
-            </label>
-            <label>Puntuación Wiki
-              <select id="filter-score" disabled>
-                <option value="">Cualquiera</option><option value="10">+10+</option><option value="30">+30+</option><option value="50">+50+</option><option value="100">+100+</option>
-              </select>
-            </label>
-            <label>Ordenar por
-              <select id="filter-sort" disabled>
-                <option value="relevance">Relevancia</option><option value="score">Puntuación</option>
-                <option value="newest">Más recientes</option><option value="shortest">Más breves</option><option value="longest">Más largos</option>
-              </select>
-            </label>
+            <select id="filter-kind" aria-label="Tipo" disabled>
+              <option value="">Tipo</option>
+              <option>SCP-ES</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
+              <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+              <option>SCP-001</option><option>Collaboration</option>
+            </select>
+            <select id="filter-object-class" aria-label="Clase de objeto" disabled>
+              <option value="">Clase de objeto</option>
+              <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+              <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+              <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+              <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+              <option value="esoteric-class">Esoteric</option>
+            </select>
+            <select id="filter-length" aria-label="Extensión" disabled>
+              <option value="">Extensión</option><option value="short">&lt; 5.000 car.</option>
+              <option value="medium">5.000–15.000 car.</option><option value="long">15.000+ car.</option>
+            </select>
+            <select id="filter-score" aria-label="Puntuación Wiki" disabled>
+              <option value="">Puntuación Wiki</option><option value="10">+10+</option><option value="30">+30+</option><option value="50">+50+</option><option value="100">+100+</option>
+            </select>
+            <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>Etiqueta</button>
+            <select id="filter-sort" aria-label="Ordenar por" disabled>
+              <option value="relevance">Relevancia</option><option value="score">Puntuación</option>
+              <option value="newest">Más recientes</option><option value="shortest">Más breves</option><option value="longest">Más largos</option>
+            </select>
           </div>
-          <button id="search-reset" class="search-reset" type="button" disabled>Limpiar filtros</button>
-        </form>
-
-        <section class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title">
-          <details class="tag-directory-drawer">
-            <summary>
-              <div class="tag-directory-summary-copy">
-                <p class="section-label" style="margin-bottom:2px;">Tag directory</p>
-                <strong id="tag-directory-title">Explorar por etiqueta</strong>
-                <span>Elige una etiqueta oficial y combínala con tus filtros.</span>
-              </div>
-              <span class="tag-directory-toggle">Ver etiquetas</span>
-            </summary>
-            <div class="tag-directory-drawer-body">
-              <div class="tag-directory-heading">
-                <label for="tag-filter">Explorar por etiqueta
-                  <input id="tag-filter" type="search" placeholder="ej. psique-alterador, memético" autocomplete="off" disabled />
-                </label>
-              </div>
-              <p id="tag-status" class="tag-status" role="status" aria-live="polite">Cargando etiquetas…</p>
-              <div id="tag-list" class="tag-directory-list" aria-label="Tags"></div>
-              <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Ver todas las etiquetas</button>
-            </div>
-          </details>
           <div id="active-tag" class="active-tag" hidden>
             <span>Etiqueta seleccionada: <strong id="active-tag-name"></strong></span>
             <button id="clear-tag" type="button" disabled>Quitar</button>
           </div>
+        </form>
+
+        <section id="tag-directory-panel" class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title" hidden>
+          <div class="tag-directory-drawer-body" style="margin-top:0;padding-top:0;border-top:0;">
+            <div class="tag-directory-heading">
+              <strong id="tag-directory-title" class="visually-hidden">Explorar por etiqueta</strong>
+              <label for="tag-filter">Explorar por etiqueta
+                <input id="tag-filter" type="search" placeholder="ej. psique-alterador, memético" autocomplete="off" disabled />
+              </label>
+            </div>
+            <p id="tag-status" class="tag-status" role="status" aria-live="polite">Cargando etiquetas…</p>
+            <div id="tag-list" class="tag-directory-list" aria-label="Tags"></div>
+            <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Ver todas las etiquetas</button>
+          </div>
         </section>
 
-        <div class="discovery-modes" aria-label="Presets">
+        <div id="discovery-modes" class="discovery-modes" aria-label="Presets">
           <button type="button" data-search-preset="popular" aria-pressed="false" disabled>Mejor valorados</button>
           <button type="button" data-search-preset="short" aria-pressed="false" disabled>Lecturas breves</button>
           <button type="button" data-search-preset="long" aria-pressed="false" disabled>Lecturas largas</button>
@@ -227,6 +187,7 @@
 
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">Cargando catálogo…</p>
+          <button id="search-reset" class="search-reset" type="button" disabled hidden>Limpiar filtros</button>
         </div>
         <div id="search-results" class="search-results-grid">
           <article class="search-result-card">
@@ -386,7 +347,6 @@
       </aside>
 
       <section class="discovery-about" aria-labelledby="about-discovery-title">
-        <p class="section-label">How it works</p>
         <h2 id="about-discovery-title" class="section-title-lg">Busca en el catálogo público, lee en la página original.</h2>
         <div class="grid-2">
           <div class="card">

@@ -200,8 +200,12 @@ def _render_shelf_html(
             ],
         },
     }
+    from generate_pages import footer as shared_footer, header as shared_header
+
     ld_json = json.dumps(ld_obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     guides_html = guide_promo_strip(locale, depth=depth)
+    hdr_html = shared_header("reading", locale, "Reading collections", str(theme["label"]), depth=depth)
+    ftr_html = shared_footer(locale, str(theme["label"]), depth=depth)
 
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}">
@@ -224,32 +228,16 @@ def _render_shelf_html(
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@SCPdocs" />
   <link rel="stylesheet" href="{depth}assets/styles.css" />
+  <script src="{depth}assets/header-compact.js" defer></script>
+  <script src="{depth}assets/analytics.js?v=20260831-1" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6247409434954317" crossorigin="anonymous"></script>
   <script src="{depth}assets/ads.js" defer></script>
   <script type="application/ld+json">{ld_json}</script>
 </head>
 
 <body>
-  <div class="site-shell">
-    <header class="terminal-header">
-      <div class="terminal-header-inner">
-        <div class="brand-lockup">
-          <a class="brand" href="{home_href}">
-            <img src="{depth}assets/images/app-icon-6.0.0.png" alt="SCP Docs" width="38" height="38" />
-            <span><span class="accent">SCP</span>docs</span>
-          </a>
-        </div>
-        <div class="terminal-header-actions">
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="{home_href}">{f(home_lbl)}</a>
-            <a href="{discover_href}">{f(discover_lbl)}</a>
-            <a href="{reading_href}" aria-current="page">{f(reading_lbl)}</a>
-            <a href="{links_href}">{f(links_lbl)}</a>
-            <a class="nav-store" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">App Store</a>
-          </nav>
-        </div>
-      </div>
-    </header>
+  <div class="layout-wide">
+{hdr_html}
 
     <main class="main-pad reading-page">
       <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -300,12 +288,7 @@ def _render_shelf_html(
       <p class="scope-note">{f(scope_note)}</p>
     </main>
 
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div><strong>SCP Docs</strong> — {f(str(theme['label']))}</div>
-        <div><a href="{home_href}">{f(home_lbl)}</a> · <a href="{reading_href}">{f(reading_lbl)}</a> · <a href="{links_href}">{f(links_lbl)}</a> · &copy; 2026 NutsWorks</div>
-      </div>
-    </footer>
+{ftr_html}
   </div>
 </body>
 

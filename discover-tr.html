@@ -120,102 +120,62 @@
     <div class="site-shell">
 
     <main class="main-pad discovery-page" data-discovery-locale="tr" data-discovery-catalog="assets/discovery-tr.json">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
-        <p class="section-label">SCP Makale Arama / Türkçe</p>
-        <h1 id="discovery-title" class="hero-title">Sıradaki <span class="accent nowrap">SCP makaleni bul.</span></h1>
-        <p class="hero-lede">600+ Türkçe SCP-TR raporu, çeviri, hikaye ve kanonu numara, başlık, etiket, nesne sınıfı, uzunluk ve Wiki puanına göre filtreleyin.</p>
-        <div class="discovery-principles" aria-label="Archives">
-          <span>SCP-TR</span><span>SCP</span><span>SCP-INT</span><span>Tale</span><span>Canon</span><span>GoI</span>
-        </div>
-        <div class="home-search-actions">
-          <a class="home-route-entry" href="#search-title"><span><strong>Tüm kataloğu filtrele</strong><small>Etiket, tür, sınıf, uzunluk ve puanı birleştir</small></span><b>↓</b></a>
-          <a class="home-route-entry" href="reading-tr.html"><span><strong>Temalı listeler</strong><small>Korku, kısa okumalar ve bilim kurgu seçkileri</small></span><b>→</b></a>
-        </div>
-      </section>
-
-      <section class="discovery-console search-console" aria-labelledby="search-title">
-        <div class="section-heading-row">
-          <div>
-            <p class="section-label">Search catalog</p>
-            <h2 id="search-title" class="section-title-lg">Numara, başlık veya etiketle ara</h2>
-          </div>
-          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
-        </div>
-
-        <form id="catalog-search" class="discovery-search catalog-search" role="search">
-          <label for="catalog-query">Numara, başlık veya anahtar kelime</label>
+      <h1 id="discovery-title" class="discover-title">Ara</h1>
+      <section class="discovery-console search-console" aria-labelledby="discovery-title">
+        <form id="catalog-search" class="discover-search-form" role="search">
           <div class="catalog-query-row">
-            <input id="catalog-query" name="q" type="search" placeholder="örn. 173, insansı, bilişsel-tehlike" autocomplete="off" disabled />
+            <input id="catalog-query" name="q" type="search" placeholder="örn. 173, insansı, bilişsel-tehlike" aria-label="Numara, başlık veya anahtar kelime" autocomplete="off" disabled />
             <button type="submit" disabled>Ara</button>
           </div>
           <div class="catalog-filter-grid">
-            <label>Belge türü
-              <select id="filter-kind" disabled>
-                <option value="">Tümü</option>
-                <option>SCP-TR</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
-                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
-                <option>SCP-001</option><option>Collaboration</option>
-              </select>
-            </label>
-            <label>Nesne Sınıfı
-              <select id="filter-object-class" disabled>
-                <option value="">Tümü</option>
-                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
-                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
-                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
-                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
-                <option value="esoteric-class">Esoteric Class</option>
-              </select>
-            </label>
-            <label>Uzunluk
-              <select id="filter-length" disabled>
-                <option value="">Tümü</option><option value="short">5.000 karakter altı</option>
-                <option value="medium">5.000–15.000 karakter</option><option value="long">15.000+ karakter</option>
-              </select>
-            </label>
-            <label>Wiki puanı
-              <select id="filter-score" disabled>
-                <option value="">Herhangi</option><option value="10">+10+</option><option value="30">+30+</option><option value="50">+50+</option><option value="100">+100+</option>
-              </select>
-            </label>
-            <label>Sırala
-              <select id="filter-sort" disabled>
-                <option value="relevance">İlgi düzeyi</option><option value="score">Wiki puanı</option>
-                <option value="newest">En yeni</option><option value="shortest">En kısa</option><option value="longest">En uzun</option>
-              </select>
-            </label>
+            <select id="filter-kind" aria-label="Belge türü" disabled>
+              <option value="">Belge türü</option>
+              <option>SCP-TR</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
+              <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+              <option>SCP-001</option><option>Collaboration</option>
+            </select>
+            <select id="filter-object-class" aria-label="Nesne Sınıfı" disabled>
+              <option value="">Nesne Sınıfı</option>
+              <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+              <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+              <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+              <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+              <option value="esoteric-class">Esoteric</option>
+            </select>
+            <select id="filter-length" aria-label="Uzunluk" disabled>
+              <option value="">Uzunluk</option><option value="short">5.000 karakter altı</option>
+              <option value="medium">5.000–15.000 karakter</option><option value="long">15.000+ karakter</option>
+            </select>
+            <select id="filter-score" aria-label="Wiki puanı" disabled>
+              <option value="">Wiki puanı</option><option value="10">+10+</option><option value="30">+30+</option><option value="50">+50+</option><option value="100">+100+</option>
+            </select>
+            <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>Etiket</button>
+            <select id="filter-sort" aria-label="Sırala" disabled>
+              <option value="relevance">İlgi düzeyi</option><option value="score">Wiki puanı</option>
+              <option value="newest">En yeni</option><option value="shortest">En kısa</option><option value="longest">En uzun</option>
+            </select>
           </div>
-          <button id="search-reset" class="search-reset" type="button" disabled>Filtreleri temizle</button>
-        </form>
-
-        <section class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title">
-          <details class="tag-directory-drawer">
-            <summary>
-              <div class="tag-directory-summary-copy">
-                <p class="section-label" style="margin-bottom:2px;">Tag directory</p>
-                <strong id="tag-directory-title">Etikete göre göz at</strong>
-                <span>Resmi bir etiket seçin ve diğer filtrelerle birleştirin.</span>
-              </div>
-              <span class="tag-directory-toggle">Etiketleri aç</span>
-            </summary>
-            <div class="tag-directory-drawer-body">
-              <div class="tag-directory-heading">
-                <label for="tag-filter">Etikete göre göz at
-                  <input id="tag-filter" type="search" placeholder="örn. insansı, güvenli" autocomplete="off" disabled />
-                </label>
-              </div>
-              <p id="tag-status" class="tag-status" role="status" aria-live="polite">Etiketler yükleniyor…</p>
-              <div id="tag-list" class="tag-directory-list" aria-label="Tags"></div>
-              <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Tüm etiketler</button>
-            </div>
-          </details>
           <div id="active-tag" class="active-tag" hidden>
             <span>Seçili etiket: <strong id="active-tag-name"></strong></span>
             <button id="clear-tag" type="button" disabled>Temizle</button>
           </div>
+        </form>
+
+        <section id="tag-directory-panel" class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title" hidden>
+          <div class="tag-directory-drawer-body" style="margin-top:0;padding-top:0;border-top:0;">
+            <div class="tag-directory-heading">
+              <strong id="tag-directory-title" class="visually-hidden">Etikete göre göz at</strong>
+              <label for="tag-filter">Etikete göre göz at
+                <input id="tag-filter" type="search" placeholder="örn. insansı, güvenli" autocomplete="off" disabled />
+              </label>
+            </div>
+            <p id="tag-status" class="tag-status" role="status" aria-live="polite">Etiketler yükleniyor…</p>
+            <div id="tag-list" class="tag-directory-list" aria-label="Tags"></div>
+            <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Tüm etiketler</button>
+          </div>
         </section>
 
-        <div class="discovery-modes" aria-label="Presets">
+        <div id="discovery-modes" class="discovery-modes" aria-label="Presets">
           <button type="button" data-search-preset="popular" aria-pressed="false" disabled>En yüksek puanlı</button>
           <button type="button" data-search-preset="short" aria-pressed="false" disabled>Kısa</button>
           <button type="button" data-search-preset="long" aria-pressed="false" disabled>Uzun</button>
@@ -227,6 +187,7 @@
 
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">Katalog yükleniyor…</p>
+          <button id="search-reset" class="search-reset" type="button" disabled hidden>Filtreleri temizle</button>
         </div>
         <div id="search-results" class="search-results-grid">
           <article class="search-result-card">
@@ -386,7 +347,6 @@
       </aside>
 
       <section class="discovery-about" aria-labelledby="about-discovery-title">
-        <p class="section-label">How it works</p>
         <h2 id="about-discovery-title" class="section-title-lg">Genel katalogda ara, kaynak sayfada oku.</h2>
         <div class="grid-2">
           <div class="card">

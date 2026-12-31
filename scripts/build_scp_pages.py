@@ -446,8 +446,12 @@ def _render_scp_html(
         f'<a class="btn-primary" href="{f(open_href)}"><span class="btn-main">{f(open_app_lbl)}</span></a>'
         + (f'<a class="btn-ghost" href="{f(primary_url)}" target="_blank" rel="noopener noreferrer"><span class="btn-main">{f(read_off_lbl)}</span></a>' if primary_url else "")
     )
+    from generate_pages import footer as shared_footer, header as shared_header
+
     img_lang = locale if locale in {"en", "ja", "ko"} else "en"
     og_img = f"{BASE_URL}/assets/images/home-{img_lang}.png"
+    hdr_html = shared_header("scp", locale, "SCP Docs", code, depth=depth)
+    ftr_html = shared_footer(locale, code, depth=depth)
 
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}">
@@ -471,32 +475,16 @@ def _render_scp_html(
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@SCPdocs" />
   <link rel="stylesheet" href="{depth}assets/styles.css" />
+  <script src="{depth}assets/header-compact.js" defer></script>
+  <script src="{depth}assets/analytics.js?v=20260831-1" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6247409434954317" crossorigin="anonymous"></script>
   <script src="{depth}assets/ads.js" defer></script>
   <script type="application/ld+json">{ld_json}</script>
 </head>
 
 <body>
-  <div class="site-shell">
-    <header class="terminal-header">
-      <div class="terminal-header-inner">
-        <div class="brand-lockup">
-          <a class="brand" href="{home_href}">
-            <img src="{depth}assets/images/app-icon-6.0.0.png" alt="SCP Docs" width="38" height="38" />
-            <span><span class="accent">SCP</span>docs</span>
-          </a>
-        </div>
-        <div class="terminal-header-actions">
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="{home_href}">{f(home_lbl)}</a>
-            <a href="{discover_href}">{f(discover_lbl)}</a>
-            <a href="{reading_href}">{f(reading_lbl)}</a>
-            <a href="{links_href}">{f(links_lbl)}</a>
-            <a class="nav-store" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">App Store</a>
-          </nav>
-        </div>
-      </div>
-    </header>
+  <div class="layout-wide">
+{hdr_html}
 
     <main class="main-pad">
       <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -517,12 +505,7 @@ def _render_scp_html(
       <p style="margin-top:16px;"><a href="{discover_href}?q={f(code)}">{f(search_lbl)}</a></p>
     </main>
 
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div><strong>SCP Docs</strong> — {f(code)}</div>
-        <div><a href="{home_href}">{f(home_lbl)}</a> · <a href="{reading_href}">{f(reading_lbl)}</a> · <a href="{links_href}">{f(links_lbl)}</a> · &copy; 2026 NutsWorks</div>
-      </div>
-    </footer>
+{ftr_html}
   </div>
 </body>
 

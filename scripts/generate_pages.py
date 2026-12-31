@@ -296,14 +296,15 @@ def screenshot_url(lang_code: str, kind: str) -> str:
     return f"{BASE_URL}/{screenshot_path(lang_code, kind)}"
 
 
-def linked_versions(page: str, active_lang: str) -> str:
+def linked_versions(page: str, active_lang: str, depth: str = "") -> str:
+    target_page = page if page_available(page, "en") else "index"
     links = []
     for code, lang in LANGS.items():
-        if not page_available(page, code):
+        if not page_available(target_page, code):
             continue
         current = ' aria-current="true"' if code == active_lang else ""
         links.append(
-            f'<a href="{page_file(page, code)}"{current} lang="{lang.html_lang}">{lang.label}</a>'
+            f'<a href="{depth}{page_file(target_page, code)}"{current} lang="{lang.html_lang}">{lang.label}</a>'
         )
     return "\n".join(f"            {link}" for link in links)
 
@@ -326,7 +327,7 @@ def og_locale_alternates(page: str, active_lang: str) -> str:
     )
 
 
-def nav(page: str, active_lang: str) -> str:
+def nav(page: str, active_lang: str, depth: str = "") -> str:
     lang = LANGS[active_lang]
     tools = NAV_TOOLS[active_lang]
     index_current = ' aria-current="page"' if page == "index" else ""
@@ -336,36 +337,36 @@ def nav(page: str, active_lang: str) -> str:
     links_current = ' aria-current="page"' if page == "links" else ""
     features_current = ' aria-current="page"' if page == "features" else ""
     support_current = ' aria-current="page"' if page == "support" else ""
-    discover_href = page_file("discover", active_lang)
+    discover_href = f"{depth}{page_file('discover', active_lang)}"
     features_label = "アプリ" if active_lang == "ja" else lang.nav["features"]
     rows = [
-        f'            <a href="{page_file("index", active_lang)}"{index_current}>{lang.nav["index"]}</a>',
+        f'            <a href="{depth}{page_file("index", active_lang)}"{index_current}>{lang.nav["index"]}</a>',
         f'            <a href="{discover_href}"{discover_current}>{tools["discover"]}</a>',
-        f'            <a href="{page_file("recommend", active_lang)}"{recommend_current}>{tools["recommend"]}</a>',
-        f'            <a href="{page_file("reading", active_lang)}"{reading_current}>{READING_LOCALES[active_lang]["nav_reading"]}</a>',
-        f'            <a href="{page_file("links", active_lang)}"{links_current}>{tools["links"]}</a>',
-        f'            <a href="{page_file("features", active_lang)}"{features_current}>{features_label}</a>',
-        f'            <a href="{page_file("support", active_lang)}"{support_current}>{lang.nav["support"]}</a>',
+        f'            <a href="{depth}{page_file("recommend", active_lang)}"{recommend_current}>{tools["recommend"]}</a>',
+        f'            <a href="{depth}{page_file("reading", active_lang)}"{reading_current}>{READING_LOCALES[active_lang]["nav_reading"]}</a>',
+        f'            <a href="{depth}{page_file("links", active_lang)}"{links_current}>{tools["links"]}</a>',
+        f'            <a href="{depth}{page_file("features", active_lang)}"{features_current}>{features_label}</a>',
+        f'            <a href="{depth}{page_file("support", active_lang)}"{support_current}>{lang.nav["support"]}</a>',
         f'            <a class="nav-store" href="{APP_STORE_URL}" target="_blank"\n'
         '              rel="noopener noreferrer">App Store</a>',
     ]
     return "\n".join(rows)
 
 
-def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
+def header(page: str, active_lang: str, brand_line: str, title: str, depth: str = "") -> str:
     from home_v3 import header_tagline
 
     lang = LANGS[active_lang]
-    home = page_file("index", active_lang)
+    home = f"{depth}{page_file('index', active_lang)}"
     mobile_cta_label = "アプリ" if active_lang == "ja" else ("Get the app" if active_lang == "en" else "App Store")
     hidden_h1 = (
         f'\n          <h1 class="visually-hidden">{title}</h1>'
-        if page not in {"index", "features", "support", "discover", "reading", "recommend", "links", "guide-classes", "guide-glossary", "guide-goi"}
+        if page not in {"index", "features", "support", "discover", "reading", "recommend", "links", "guide-classes", "guide-glossary", "guide-goi", "scp", "reading-shelf"}
         else ""
     )
     brand = f"""        <div class="site-brand-block">
           <a class="site-brand" href="{home}" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
+            <img src="{depth}assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
             <span class="site-brand-copy">
               <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
               <span class="site-brand-tagline">{header_tagline(active_lang)}</span>
@@ -376,7 +377,7 @@ def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
     language_control = f"""          <details class="language-menu">
             <summary>{lang.switch_label}</summary>
             <div class="language-options" aria-label="{lang.switch_aria}">
-{linked_versions(page, active_lang)}
+{linked_versions(page, active_lang, depth=depth)}
             </div>
           </details>"""
     return f"""    <header class="terminal-header header-v3">
@@ -385,23 +386,23 @@ def header(page: str, active_lang: str, brand_line: str, title: str) -> str:
         <div class="terminal-header-actions">
 {language_control}
           <nav class="nav" aria-label="Primary navigation">
-{nav(page, active_lang)}
+{nav(page, active_lang, depth=depth)}
           </nav>
         </div>
       </div>
     </header>"""
 
 
-def footer(active_lang: str, page_title: str) -> str:
+def footer(active_lang: str, page_title: str, depth: str = "") -> str:
     lang = LANGS[active_lang]
     from changelog_page import CHANGELOG_TEXT
 
     legal_links = f"""
           <div class="footer-site-links">
-          <a href="{page_file("privacy", active_lang)}">{lang.nav["privacy"]}</a>
-          <a href="{page_file("terms", active_lang)}">{lang.nav["terms"]}</a>
-          <a href="{page_file("rating-safety", active_lang)}">{lang.nav["rating-safety"]}</a>
-          <a href="{page_file("changelog", active_lang)}">{CHANGELOG_TEXT[active_lang][0]}</a>
+          <a href="{depth}{page_file("privacy", active_lang)}">{lang.nav["privacy"]}</a>
+          <a href="{depth}{page_file("terms", active_lang)}">{lang.nav["terms"]}</a>
+          <a href="{depth}{page_file("rating-safety", active_lang)}">{lang.nav["rating-safety"]}</a>
+          <a href="{depth}{page_file("changelog", active_lang)}">{CHANGELOG_TEXT[active_lang][0]}</a>
         </div>"""
     return f"""    <footer class="site-footer">
       <div class="site-footer-inner">
@@ -411,7 +412,7 @@ def footer(active_lang: str, page_title: str) -> str:
         <div>
           {lang.footer_contact}: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><br />
           X: <a href="{X_URL}" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="{page_file("index", active_lang)}">{lang.footer_back}</a></span><br />
+          <span class="ft-muted"><a href="{depth}{page_file("index", active_lang)}">{lang.footer_back}</a></span><br />
           <span class="ft-muted">&copy; {COPYRIGHT_YEAR} {COPYRIGHT_HOLDER}</span>
         </div>
       </div>
@@ -3204,110 +3205,74 @@ def current_support_copy(data: dict[str, object], lang: str) -> dict[str, object
 
 def build_discover_page(lang: str) -> str:
     from discovery_ssr import render_discover_ssr_cards
-    from released_product_copy import x_spotlight_card
 
     ssr_cards = render_discover_ssr_cards(lang)
-    x_card = x_spotlight_card(lang, X_URL)
+    tag_short_labels = {
+        "ja": "タグ", "en": "Tag", "fr": "Tag", "ru": "Тег", "ko": "태그", "es": "Etiqueta",
+        "pl": "Tag", "cs": "Štítek", "de": "Tag", "it": "Tag", "pt-BR": "Tag", "th": "แท็ก",
+        "vi": "Thẻ", "zh-Hans": "标签", "zh-Hant": "標籤", "tr": "Etiket", "id": "Tag",
+    }
+    tag_btn = tag_short_labels.get(lang, "Tag")
     if lang == "ja":
         body = f"""
     <main class="main-pad discovery-page" data-discovery-locale="ja" data-discovery-catalog="assets/discovery-ja.json">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
-        <p class="section-label">SCP article search / Japanese</p>
-        <h1 id="discovery-title" class="hero-title"><span class="accent">次に読むSCP記事</span>を探す。</h1>
-        <p class="hero-lede">SCP-JP、翻訳SCP、SCP-INT、Tales、Canon、GoIなどを横断。番号・タイトル・タグで検索し、文書種別、Object Class、長さ、Wiki評価で絞り込めます。</p>
-        <div class="discovery-principles" aria-label="検索対象">
-          <span>SCP-JP</span><span>翻訳SCP</span><span>Tales</span><span>Canon</span><span>GoI</span>
-        </div>
-        <div class="home-search-actions">
-          <a class="home-route-entry" href="#search-title"><span><strong>条件を指定して詳しく探す</strong><small>タグ、文書種別、Object Class、長さ、評価で絞り込む</small></span><b>↓</b></a>
-          <a class="home-route-entry" href="reading-ja.html"><span><strong>テーマで読む</strong><small>ホラー、短編、SFなどから選ぶ</small></span><b>→</b></a>
-        </div>
-      </section>
-
-      <section class="discovery-console search-console" aria-labelledby="search-title">
-        <div class="section-heading-row">
-          <div>
-            <p class="section-label">Search catalog</p>
-            <h2 id="search-title" class="section-title-lg">番号・キーワードから探す</h2>
-          </div>
-          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
-        </div>
-
-        <form id="catalog-search" class="discovery-search catalog-search" role="search">
-          <label for="catalog-query">番号・キーワード</label>
+      <h1 id="discovery-title" class="discover-title">記事を探す</h1>
+      <section class="discovery-console search-console" aria-labelledby="discovery-title">
+        <form id="catalog-search" class="discover-search-form" role="search">
           <div class="catalog-query-row">
-            <input id="catalog-query" name="q" type="search" placeholder="番号・キーワード" autocomplete="off" disabled />
+            <input id="catalog-query" name="q" type="search" placeholder="番号・タイトル・タグ" aria-label="番号・タイトル・タグ" autocomplete="off" disabled />
             <button type="submit" disabled>検索</button>
           </div>
           <div class="catalog-filter-grid">
-            <label>文書種別
-              <select id="filter-kind" disabled>
-                <option value="">すべて</option>
-                <option>SCP-JP</option><option>翻訳SCP</option><option>SCP-INT</option><option>Tale</option>
-                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
-                <option>SCP-001提言</option><option>共同制作</option>
-              </select>
-            </label>
-            <label>Object Class
-              <select id="filter-object-class" disabled>
-                <option value="">すべて</option>
-                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
-                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
-                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
-                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
-                <option value="esoteric-class">その他のクラス</option>
-              </select>
-            </label>
-            <label>長さ
-              <select id="filter-length" disabled>
-                <option value="">すべて</option><option value="short">5,000文字未満</option>
-                <option value="medium">5,000〜15,000文字</option><option value="long">15,000文字以上</option>
-              </select>
-            </label>
-            <label>Wiki評価
-              <select id="filter-score" disabled>
-                <option value="">指定なし</option><option value="20">+20以上</option><option value="50">+50以上</option>
-                <option value="100">+100以上</option><option value="300">+300以上</option>
-              </select>
-            </label>
-            <label>並べ替え
-              <select id="filter-sort" disabled>
-                <option value="relevance">関連度順</option><option value="score">Wiki評価順</option>
-                <option value="newest">新しい順</option><option value="shortest">短い順</option><option value="longest">長い順</option>
-              </select>
-            </label>
+            <select id="filter-kind" aria-label="種別" disabled>
+              <option value="">種別</option>
+              <option>SCP-JP</option><option>翻訳SCP</option><option>SCP-INT</option><option>Tale</option>
+              <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+              <option>SCP-001提言</option><option>共同制作</option>
+            </select>
+            <select id="filter-object-class" aria-label="クラス" disabled>
+              <option value="">クラス</option>
+              <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+              <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+              <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+              <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+              <option value="esoteric-class">その他</option>
+            </select>
+            <select id="filter-length" aria-label="長さ" disabled>
+              <option value="">長さ</option><option value="short">5,000文字未満</option>
+              <option value="medium">5,000〜15,000文字</option><option value="long">15,000文字以上</option>
+            </select>
+            <select id="filter-score" aria-label="評価" disabled>
+              <option value="">評価</option><option value="20">+20以上</option><option value="50">+50以上</option>
+              <option value="100">+100以上</option><option value="300">+300以上</option>
+            </select>
+            <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>{tag_btn}</button>
+            <select id="filter-sort" aria-label="並べ替え" disabled>
+              <option value="relevance">関連度順</option><option value="score">評価順</option>
+              <option value="newest">新しい順</option><option value="shortest">短い順</option><option value="longest">長い順</option>
+            </select>
           </div>
-          <button id="search-reset" class="search-reset" type="button" disabled>条件をクリア</button>
-        </form>
-
-        <section class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title">
-          <details class="tag-directory-drawer">
-            <summary>
-              <div class="tag-directory-summary-copy">
-                <p class="section-label" style="margin-bottom:2px;">Tag directory</p>
-                <strong id="tag-directory-title">タグから探す</strong>
-                <span>タグで絞り込む（キーワードや評価条件と組み合わせ可能）</span>
-              </div>
-              <span class="tag-directory-toggle">タグ一覧を開く</span>
-            </summary>
-            <div class="tag-directory-drawer-body">
-              <div class="tag-directory-heading">
-                <label for="tag-filter">タグ名で絞り込む
-                  <input id="tag-filter" type="search" placeholder="例：ホラー、反ミーム、財団製" autocomplete="off" disabled />
-                </label>
-              </div>
-              <p id="tag-status" class="tag-status" role="status" aria-live="polite">タグ一覧を読み込んでいます…</p>
-              <div id="tag-list" class="tag-directory-list" aria-label="記事タグ一覧"></div>
-              <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>すべてのタグを見る</button>
-            </div>
-          </details>
           <div id="active-tag" class="active-tag" hidden>
             <span>選択中：<strong id="active-tag-name"></strong></span>
-            <button id="clear-tag" type="button" disabled>タグを解除</button>
+            <button id="clear-tag" type="button" disabled>解除</button>
+          </div>
+        </form>
+
+        <section id="tag-directory-panel" class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title" hidden>
+          <div class="tag-directory-drawer-body" style="margin-top:0;padding-top:0;border-top:0;">
+            <div class="tag-directory-heading">
+              <strong id="tag-directory-title" class="visually-hidden">タグから探す</strong>
+              <label for="tag-filter">タグ名で絞り込む
+                <input id="tag-filter" type="search" placeholder="例：ホラー、反ミーム、財団製" autocomplete="off" disabled />
+              </label>
+            </div>
+            <p id="tag-status" class="tag-status" role="status" aria-live="polite">タグ一覧を読み込んでいます…</p>
+            <div id="tag-list" class="tag-directory-list" aria-label="記事タグ一覧"></div>
+            <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>すべてのタグを見る</button>
           </div>
         </section>
 
-        <div class="discovery-modes" aria-label="すぐに探す">
+        <div id="discovery-modes" class="discovery-modes" aria-label="すぐに探す">
           <button type="button" data-search-preset="popular" aria-pressed="false" disabled>高評価</button>
           <button type="button" data-search-preset="short" aria-pressed="false" disabled>短く読める</button>
           <button type="button" data-search-preset="long" aria-pressed="false" disabled>長編</button>
@@ -3319,6 +3284,7 @@ def build_discover_page(lang: str) -> str:
 
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">記事カタログを読み込んでいます…</p>
+          <button id="search-reset" class="search-reset" type="button" disabled hidden>条件をクリア</button>
         </div>
         <div id="search-results" class="search-results-grid">
 {ssr_cards}
@@ -3330,7 +3296,6 @@ def build_discover_page(lang: str) -> str:
       {ad_slot_html("mid", variant="banner", name="検索結果下・横長広告", size="レスポンシブ横長")}
 
       <section class="discovery-about" aria-labelledby="about-discovery-title">
-        <p class="section-label">How it works</p>
         <h2 id="about-discovery-title" class="section-title-lg">カタログから探し、公式記事を読む。</h2>
         <div class="grid-2">
           <div class="card">
@@ -3362,103 +3327,63 @@ def build_discover_page(lang: str) -> str:
     if lang == "en":
         body = f"""
     <main class="main-pad discovery-page" data-discovery-locale="en" data-discovery-catalog="assets/discovery-en.json">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
-        <p class="section-label">SCP article search / English</p>
-        <h1 id="discovery-title" class="hero-title">Find your next <span class="accent">SCP article.</span></h1>
-        <p class="hero-lede">Search across 20,000+ English SCP reports, SCP-INT translations, Tales, Canons, GoI formats, Joke SCPs, and SCP-001 proposals by number, title, tag, Object Class, length, and Wiki score.</p>
-        <div class="discovery-principles" aria-label="Searchable archives">
-          <span>SCP</span><span>SCP-INT</span><span>Tales</span><span>Canons</span><span>GoI</span>
-        </div>
-        <div class="home-search-actions">
-          <a class="home-route-entry" href="#search-title"><span><strong>Filter the full catalog</strong><small>Combine tags, document type, Object Class, length &amp; Wiki score</small></span><b>↓</b></a>
-          <a class="home-route-entry" href="reading.html"><span><strong>Collections</strong><small>Curated SCP picks for horror, short reads, sci-fi &amp; more</small></span><b>→</b></a>
-        </div>
-      </section>
-
-      <section class="discovery-console search-console" aria-labelledby="search-title">
-        <div class="section-heading-row">
-          <div>
-            <p class="section-label">Search catalog</p>
-            <h2 id="search-title" class="section-title-lg">Search by number, title, or tag</h2>
-          </div>
-          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
-        </div>
-
-        <form id="catalog-search" class="discovery-search catalog-search" role="search">
-          <label for="catalog-query">Number, title, or keyword</label>
+      <h1 id="discovery-title" class="discover-title">Search SCP articles</h1>
+      <section class="discovery-console search-console" aria-labelledby="discovery-title">
+        <form id="catalog-search" class="discover-search-form" role="search">
           <div class="catalog-query-row">
-            <input id="catalog-query" name="q" type="search" placeholder="e.g. 173, Plague Doctor, antimemetic" autocomplete="off" disabled />
+            <input id="catalog-query" name="q" type="search" placeholder="Number, title, or tag (e.g. 173, antimemetic)" aria-label="Number, title, or tag" autocomplete="off" disabled />
             <button type="submit" disabled>Search</button>
           </div>
           <div class="catalog-filter-grid">
-            <label>Document type
-              <select id="filter-kind" disabled>
-                <option value="">All</option>
-                <option>SCP</option><option>SCP-INT</option><option>Tale</option>
-                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
-                <option>SCP-001 Proposal</option><option>Collaboration</option>
-              </select>
-            </label>
-            <label>Object Class
-              <select id="filter-object-class" disabled>
-                <option value="">All</option>
-                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
-                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
-                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
-                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
-                <option value="esoteric-class">Esoteric Class</option>
-              </select>
-            </label>
-            <label>Length
-              <select id="filter-length" disabled>
-                <option value="">All</option><option value="short">Under 5,000 chars</option>
-                <option value="medium">5,000–15,000 chars</option><option value="long">15,000+ chars</option>
-              </select>
-            </label>
-            <label>Wiki score
-              <select id="filter-score" disabled>
-                <option value="">Any</option><option value="20">+20 or higher</option><option value="50">+50 or higher</option>
-                <option value="100">+100 or higher</option><option value="300">+300 or higher</option>
-              </select>
-            </label>
-            <label>Sort by
-              <select id="filter-sort" disabled>
-                <option value="relevance">Relevance</option><option value="score">Wiki score</option>
-                <option value="newest">Newest</option><option value="shortest">Shortest</option><option value="longest">Longest</option>
-              </select>
-            </label>
+            <select id="filter-kind" aria-label="Type" disabled>
+              <option value="">Type</option>
+              <option>SCP</option><option>SCP-INT</option><option>Tale</option>
+              <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+              <option>SCP-001 Proposal</option><option>Collaboration</option>
+            </select>
+            <select id="filter-object-class" aria-label="Class" disabled>
+              <option value="">Class</option>
+              <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+              <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+              <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+              <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+              <option value="esoteric-class">Esoteric</option>
+            </select>
+            <select id="filter-length" aria-label="Length" disabled>
+              <option value="">Length</option><option value="short">&lt; 5,000 chars</option>
+              <option value="medium">5,000–15,000</option><option value="long">15,000+ chars</option>
+            </select>
+            <select id="filter-score" aria-label="Score" disabled>
+              <option value="">Score</option><option value="20">+20+</option><option value="50">+50+</option>
+              <option value="100">+100+</option><option value="300">+300+</option>
+            </select>
+            <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>{tag_btn}</button>
+            <select id="filter-sort" aria-label="Sort" disabled>
+              <option value="relevance">Relevance</option><option value="score">Score</option>
+              <option value="newest">Newest</option><option value="shortest">Shortest</option><option value="longest">Longest</option>
+            </select>
           </div>
-          <button id="search-reset" class="search-reset" type="button" disabled>Clear filters</button>
+          <div id="active-tag" class="active-tag" hidden>
+            <span>Tag: <strong id="active-tag-name"></strong></span>
+            <button id="clear-tag" type="button" disabled>Clear</button>
+          </div>
         </form>
 
-        <section class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title">
-          <details class="tag-directory-drawer">
-            <summary>
-              <div class="tag-directory-summary-copy">
-                <p class="section-label" style="margin-bottom:2px;">Tag directory</p>
-                <strong id="tag-directory-title">Browse by tag</strong>
-                <span>Pick any official tag and combine it with keywords, Object Class, length, or score filters.</span>
-              </div>
-              <span class="tag-directory-toggle">Open tag list</span>
-            </summary>
-            <div class="tag-directory-drawer-body">
-              <div class="tag-directory-heading">
-                <label for="tag-filter">Filter tags
-                  <input id="tag-filter" type="search" placeholder="e.g. horror, antimemetic, extradimensional" autocomplete="off" disabled />
-                </label>
-              </div>
-              <p id="tag-status" class="tag-status" role="status" aria-live="polite">Loading tag directory…</p>
-              <div id="tag-list" class="tag-directory-list" aria-label="Article tags"></div>
-              <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Show all tags</button>
+        <section id="tag-directory-panel" class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title" hidden>
+          <div class="tag-directory-drawer-body" style="margin-top:0;padding-top:0;border-top:0;">
+            <div class="tag-directory-heading">
+              <strong id="tag-directory-title" class="visually-hidden">Browse by tag</strong>
+              <label for="tag-filter">Filter tags
+                <input id="tag-filter" type="search" placeholder="e.g. horror, antimemetic, extradimensional" autocomplete="off" disabled />
+              </label>
             </div>
-          </details>
-          <div id="active-tag" class="active-tag" hidden>
-            <span>Selected tag: <strong id="active-tag-name"></strong></span>
-            <button id="clear-tag" type="button" disabled>Clear tag</button>
+            <p id="tag-status" class="tag-status" role="status" aria-live="polite">Loading tag directory…</p>
+            <div id="tag-list" class="tag-directory-list" aria-label="Article tags"></div>
+            <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Show all tags</button>
           </div>
         </section>
 
-        <div class="discovery-modes" aria-label="Quick presets">
+        <div id="discovery-modes" class="discovery-modes" aria-label="Quick presets">
           <button type="button" data-search-preset="popular" aria-pressed="false" disabled>Top rated</button>
           <button type="button" data-search-preset="short" aria-pressed="false" disabled>Short reads</button>
           <button type="button" data-search-preset="long" aria-pressed="false" disabled>Long reads</button>
@@ -3470,6 +3395,7 @@ def build_discover_page(lang: str) -> str:
 
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">Loading article catalog…</p>
+          <button id="search-reset" class="search-reset" type="button" disabled hidden>Clear filters</button>
         </div>
         <div id="search-results" class="search-results-grid">
 {ssr_cards}
@@ -3481,7 +3407,6 @@ def build_discover_page(lang: str) -> str:
       {ad_slot_html("mid", variant="banner", name="Search Results Footer Ad", size="Responsive Horizontal", aria_label="Advertisement")}
 
       <section class="discovery-about" aria-labelledby="about-discovery-title">
-        <p class="section-label">How it works</p>
         <h2 id="about-discovery-title" class="section-title-lg">Search the public catalog, read the source page.</h2>
         <div class="grid-2">
           <div class="card">
@@ -3496,7 +3421,6 @@ def build_discover_page(lang: str) -> str:
         <p class="ft-muted">Wiki scores are snapshots from the SCP Wiki and SCP-INT. Source pages, author credits, and licenses remain authoritative.</p>
       </section>
     </main>"""
-    if lang == "en":
         return layout(
             "discover",
             "en",
@@ -3515,7 +3439,6 @@ def build_discover_page(lang: str) -> str:
     b = BRANCH_INFO[lang]
     slug = lang.lower()
     f = escape
-    reading_href = page_file("reading", lang)
     score_opts = (
         '<option value="3">+3+</option><option value="4">+4+</option>'
         if lang == "ru"
@@ -3523,102 +3446,62 @@ def build_discover_page(lang: str) -> str:
     )
     body = f"""
     <main class="main-pad discovery-page" data-discovery-locale="{f(slug)}" data-discovery-catalog="{f(b['catalog'])}">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
-        <p class="section-label">{f(c['kicker'])}</p>
-        <h1 id="discovery-title" class="hero-title">{f(c['h1_a'])}<span class="accent nowrap">{f(c['h1_b'])}</span></h1>
-        <p class="hero-lede">{f(c['lede'])}</p>
-        <div class="discovery-principles" aria-label="Archives">
-          <span>{f(b['code'])}</span><span>SCP</span><span>SCP-INT</span><span>Tale</span><span>Canon</span><span>GoI</span>
-        </div>
-        <div class="home-search-actions">
-          <a class="home-route-entry" href="#search-title"><span><strong>{f(c['route1_t'])}</strong><small>{f(c['route1_s'])}</small></span><b>↓</b></a>
-          <a class="home-route-entry" href="{reading_href}"><span><strong>{f(c['route2_t'])}</strong><small>{f(c['route2_s'])}</small></span><b>→</b></a>
-        </div>
-      </section>
-
-      <section class="discovery-console search-console" aria-labelledby="search-title">
-        <div class="section-heading-row">
-          <div>
-            <p class="section-label">Search catalog</p>
-            <h2 id="search-title" class="section-title-lg">{f(c['search_h2'])}</h2>
-          </div>
-          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
-        </div>
-
-        <form id="catalog-search" class="discovery-search catalog-search" role="search">
-          <label for="catalog-query">{f(c['query_lbl'])}</label>
+      <h1 id="discovery-title" class="discover-title">{f(NAV_TOOLS[lang]['discover'])}</h1>
+      <section class="discovery-console search-console" aria-labelledby="discovery-title">
+        <form id="catalog-search" class="discover-search-form" role="search">
           <div class="catalog-query-row">
-            <input id="catalog-query" name="q" type="search" placeholder="{f(c['query_ph'])}" autocomplete="off" disabled />
+            <input id="catalog-query" name="q" type="search" placeholder="{f(c['query_ph'])}" aria-label="{f(c['query_lbl'])}" autocomplete="off" disabled />
             <button type="submit" disabled>{f(c['search_btn'])}</button>
           </div>
           <div class="catalog-filter-grid">
-            <label>{f(c['kind_lbl'])}
-              <select id="filter-kind" disabled>
-                <option value="">{f(c['all'])}</option>
-                <option>{f(b['code'])}</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
-                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
-                <option>SCP-001</option><option>Collaboration</option>
-              </select>
-            </label>
-            <label>{f(c['class_lbl'])}
-              <select id="filter-object-class" disabled>
-                <option value="">{f(c['all'])}</option>
-                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
-                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
-                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
-                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
-                <option value="esoteric-class">Esoteric Class</option>
-              </select>
-            </label>
-            <label>{f(c['len_lbl'])}
-              <select id="filter-length" disabled>
-                <option value="">{f(c['all'])}</option><option value="short">{f(c['len_s'])}</option>
-                <option value="medium">{f(c['len_m'])}</option><option value="long">{f(c['len_l'])}</option>
-              </select>
-            </label>
-            <label>{f(c['score_lbl'])}
-              <select id="filter-score" disabled>
-                <option value="">{f(c['any'])}</option>{score_opts}
-              </select>
-            </label>
-            <label>{f(c['sort_lbl'])}
-              <select id="filter-sort" disabled>
-                <option value="relevance">{f(c['s_rel'])}</option><option value="score">{f(c['s_score'])}</option>
-                <option value="newest">{f(c['s_new'])}</option><option value="shortest">{f(c['s_short'])}</option><option value="longest">{f(c['s_long'])}</option>
-              </select>
-            </label>
+            <select id="filter-kind" aria-label="{f(c['kind_lbl'])}" disabled>
+              <option value="">{f(c['kind_lbl'])}</option>
+              <option>{f(b['code'])}</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
+              <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+              <option>SCP-001</option><option>Collaboration</option>
+            </select>
+            <select id="filter-object-class" aria-label="{f(c['class_lbl'])}" disabled>
+              <option value="">{f(c['class_lbl'])}</option>
+              <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+              <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+              <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+              <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+              <option value="esoteric-class">Esoteric</option>
+            </select>
+            <select id="filter-length" aria-label="{f(c['len_lbl'])}" disabled>
+              <option value="">{f(c['len_lbl'])}</option><option value="short">{f(c['len_s'])}</option>
+              <option value="medium">{f(c['len_m'])}</option><option value="long">{f(c['len_l'])}</option>
+            </select>
+            <select id="filter-score" aria-label="{f(c['score_lbl'])}" disabled>
+              <option value="">{f(c['score_lbl'])}</option>{score_opts}
+            </select>
+            <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>{f(tag_btn)}</button>
+            <select id="filter-sort" aria-label="{f(c['sort_lbl'])}" disabled>
+              <option value="relevance">{f(c['s_rel'])}</option><option value="score">{f(c['s_score'])}</option>
+              <option value="newest">{f(c['s_new'])}</option><option value="shortest">{f(c['s_short'])}</option><option value="longest">{f(c['s_long'])}</option>
+            </select>
           </div>
-          <button id="search-reset" class="search-reset" type="button" disabled>{f(c['clear'])}</button>
-        </form>
-
-        <section class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title">
-          <details class="tag-directory-drawer">
-            <summary>
-              <div class="tag-directory-summary-copy">
-                <p class="section-label" style="margin-bottom:2px;">Tag directory</p>
-                <strong id="tag-directory-title">{f(c['tag_h'])}</strong>
-                <span>{f(c['tag_s'])}</span>
-              </div>
-              <span class="tag-directory-toggle">{f(c['tag_open'])}</span>
-            </summary>
-            <div class="tag-directory-drawer-body">
-              <div class="tag-directory-heading">
-                <label for="tag-filter">{f(c['tag_h'])}
-                  <input id="tag-filter" type="search" placeholder="{f(c['tag_ph'])}" autocomplete="off" disabled />
-                </label>
-              </div>
-              <p id="tag-status" class="tag-status" role="status" aria-live="polite">{f(c['tag_loading'])}</p>
-              <div id="tag-list" class="tag-directory-list" aria-label="Tags"></div>
-              <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>{f(c['tag_all'])}</button>
-            </div>
-          </details>
           <div id="active-tag" class="active-tag" hidden>
             <span>{f(c['tag_sel'])} <strong id="active-tag-name"></strong></span>
             <button id="clear-tag" type="button" disabled>{f(c['tag_clear'])}</button>
           </div>
+        </form>
+
+        <section id="tag-directory-panel" class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title" hidden>
+          <div class="tag-directory-drawer-body" style="margin-top:0;padding-top:0;border-top:0;">
+            <div class="tag-directory-heading">
+              <strong id="tag-directory-title" class="visually-hidden">{f(c['tag_h'])}</strong>
+              <label for="tag-filter">{f(c['tag_h'])}
+                <input id="tag-filter" type="search" placeholder="{f(c['tag_ph'])}" autocomplete="off" disabled />
+              </label>
+            </div>
+            <p id="tag-status" class="tag-status" role="status" aria-live="polite">{f(c['tag_loading'])}</p>
+            <div id="tag-list" class="tag-directory-list" aria-label="Tags"></div>
+            <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>{f(c['tag_all'])}</button>
+          </div>
         </section>
 
-        <div class="discovery-modes" aria-label="Presets">
+        <div id="discovery-modes" class="discovery-modes" aria-label="Presets">
           <button type="button" data-search-preset="popular" aria-pressed="false" disabled>{f(c['p_pop'])}</button>
           <button type="button" data-search-preset="short" aria-pressed="false" disabled>{f(c['p_short'])}</button>
           <button type="button" data-search-preset="long" aria-pressed="false" disabled>{f(c['p_long'])}</button>
@@ -3630,6 +3513,7 @@ def build_discover_page(lang: str) -> str:
 
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">{f(c['loading'])}</p>
+          <button id="search-reset" class="search-reset" type="button" disabled hidden>{f(c['clear'])}</button>
         </div>
         <div id="search-results" class="search-results-grid">
 {ssr_cards}
@@ -3641,7 +3525,6 @@ def build_discover_page(lang: str) -> str:
       {ad_slot_html("mid", variant="banner", name="Search Results Footer Ad", size="Responsive Horizontal", aria_label="Advertisement")}
 
       <section class="discovery-about" aria-labelledby="about-discovery-title">
-        <p class="section-label">How it works</p>
         <h2 id="about-discovery-title" class="section-title-lg">{f(c['about_h'])}</h2>
         <div class="grid-2">
           <div class="card">

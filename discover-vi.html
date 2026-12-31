@@ -120,102 +120,62 @@
     <div class="site-shell">
 
     <main class="main-pad discovery-page" data-discovery-locale="vi" data-discovery-catalog="assets/discovery-vi.json">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
-        <p class="section-label">Tìm kiếm bài viết SCP / Tiếng Việt</p>
-        <h1 id="discovery-title" class="hero-title">Tìm bài viết <span class="accent nowrap">SCP tiếp theo.</span></h1>
-        <p class="hero-lede">Khám phá hơn 3.500 bài viết SCP-VN, bản dịch, truyện, canon và GoI theo mã số, tiêu đề, thẻ, phân loại vật thể, độ dài và điểm Wiki.</p>
-        <div class="discovery-principles" aria-label="Archives">
-          <span>SCP-VN</span><span>SCP</span><span>SCP-INT</span><span>Tale</span><span>Canon</span><span>GoI</span>
-        </div>
-        <div class="home-search-actions">
-          <a class="home-route-entry" href="#search-title"><span><strong>Lọc toàn bộ danh mục</strong><small>Kết hợp thẻ, loại bài, phân loại, độ dài và điểm</small></span><b>↓</b></a>
-          <a class="home-route-entry" href="reading-vi.html"><span><strong>Bộ sưu tập theo chủ đề</strong><small>Danh sách kinh dị, đọc nhanh và khoa học viễn tưởng</small></span><b>→</b></a>
-        </div>
-      </section>
-
-      <section class="discovery-console search-console" aria-labelledby="search-title">
-        <div class="section-heading-row">
-          <div>
-            <p class="section-label">Search catalog</p>
-            <h2 id="search-title" class="section-title-lg">Tìm theo mã số, tiêu đề hoặc thẻ</h2>
-          </div>
-          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
-        </div>
-
-        <form id="catalog-search" class="discovery-search catalog-search" role="search">
-          <label for="catalog-query">Mã số, tiêu đề hoặc từ khóa</label>
+      <h1 id="discovery-title" class="discover-title">Tìm bài</h1>
+      <section class="discovery-console search-console" aria-labelledby="discovery-title">
+        <form id="catalog-search" class="discover-search-form" role="search">
           <div class="catalog-query-row">
-            <input id="catalog-query" name="q" type="search" placeholder="VD: 173, dạng-người, ảnh-hưởng-tâm-trí" autocomplete="off" disabled />
+            <input id="catalog-query" name="q" type="search" placeholder="VD: 173, dạng-người, ảnh-hưởng-tâm-trí" aria-label="Mã số, tiêu đề hoặc từ khóa" autocomplete="off" disabled />
             <button type="submit" disabled>Tìm kiếm</button>
           </div>
           <div class="catalog-filter-grid">
-            <label>Loại tài liệu
-              <select id="filter-kind" disabled>
-                <option value="">Tất cả</option>
-                <option>SCP-VN</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
-                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
-                <option>SCP-001</option><option>Collaboration</option>
-              </select>
-            </label>
-            <label>Phân loại
-              <select id="filter-object-class" disabled>
-                <option value="">Tất cả</option>
-                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
-                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
-                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
-                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
-                <option value="esoteric-class">Esoteric Class</option>
-              </select>
-            </label>
-            <label>Độ dài
-              <select id="filter-length" disabled>
-                <option value="">Tất cả</option><option value="short">Dưới 5.000 ký tự</option>
-                <option value="medium">5.000–15.000 ký tự</option><option value="long">Trên 15.000 ký tự</option>
-              </select>
-            </label>
-            <label>Điểm Wiki
-              <select id="filter-score" disabled>
-                <option value="">Bất kỳ</option><option value="10">+10+</option><option value="30">+30+</option><option value="50">+50+</option><option value="100">+100+</option>
-              </select>
-            </label>
-            <label>Sắp xếp
-              <select id="filter-sort" disabled>
-                <option value="relevance">Liên quan nhất</option><option value="score">Điểm cao nhất</option>
-                <option value="newest">Mới nhất</option><option value="shortest">Ngắn nhất</option><option value="longest">Dài nhất</option>
-              </select>
-            </label>
+            <select id="filter-kind" aria-label="Loại tài liệu" disabled>
+              <option value="">Loại tài liệu</option>
+              <option>SCP-VN</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
+              <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+              <option>SCP-001</option><option>Collaboration</option>
+            </select>
+            <select id="filter-object-class" aria-label="Phân loại" disabled>
+              <option value="">Phân loại</option>
+              <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+              <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+              <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+              <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+              <option value="esoteric-class">Esoteric</option>
+            </select>
+            <select id="filter-length" aria-label="Độ dài" disabled>
+              <option value="">Độ dài</option><option value="short">Dưới 5.000 ký tự</option>
+              <option value="medium">5.000–15.000 ký tự</option><option value="long">Trên 15.000 ký tự</option>
+            </select>
+            <select id="filter-score" aria-label="Điểm Wiki" disabled>
+              <option value="">Điểm Wiki</option><option value="10">+10+</option><option value="30">+30+</option><option value="50">+50+</option><option value="100">+100+</option>
+            </select>
+            <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>Thẻ</button>
+            <select id="filter-sort" aria-label="Sắp xếp" disabled>
+              <option value="relevance">Liên quan nhất</option><option value="score">Điểm cao nhất</option>
+              <option value="newest">Mới nhất</option><option value="shortest">Ngắn nhất</option><option value="longest">Dài nhất</option>
+            </select>
           </div>
-          <button id="search-reset" class="search-reset" type="button" disabled>Xóa bộ lọc</button>
-        </form>
-
-        <section class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title">
-          <details class="tag-directory-drawer">
-            <summary>
-              <div class="tag-directory-summary-copy">
-                <p class="section-label" style="margin-bottom:2px;">Tag directory</p>
-                <strong id="tag-directory-title">Duyệt theo thẻ</strong>
-                <span>Chọn thẻ chính thức và kết hợp cùng các bộ lọc khác.</span>
-              </div>
-              <span class="tag-directory-toggle">Mở danh sách thẻ</span>
-            </summary>
-            <div class="tag-directory-drawer-body">
-              <div class="tag-directory-heading">
-                <label for="tag-filter">Duyệt theo thẻ
-                  <input id="tag-filter" type="search" placeholder="VD: dạng-người, kinh-dị" autocomplete="off" disabled />
-                </label>
-              </div>
-              <p id="tag-status" class="tag-status" role="status" aria-live="polite">Đang tải thẻ…</p>
-              <div id="tag-list" class="tag-directory-list" aria-label="Tags"></div>
-              <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Xem tất cả thẻ</button>
-            </div>
-          </details>
           <div id="active-tag" class="active-tag" hidden>
             <span>Thẻ đang chọn: <strong id="active-tag-name"></strong></span>
             <button id="clear-tag" type="button" disabled>Bỏ chọn</button>
           </div>
+        </form>
+
+        <section id="tag-directory-panel" class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title" hidden>
+          <div class="tag-directory-drawer-body" style="margin-top:0;padding-top:0;border-top:0;">
+            <div class="tag-directory-heading">
+              <strong id="tag-directory-title" class="visually-hidden">Duyệt theo thẻ</strong>
+              <label for="tag-filter">Duyệt theo thẻ
+                <input id="tag-filter" type="search" placeholder="VD: dạng-người, kinh-dị" autocomplete="off" disabled />
+              </label>
+            </div>
+            <p id="tag-status" class="tag-status" role="status" aria-live="polite">Đang tải thẻ…</p>
+            <div id="tag-list" class="tag-directory-list" aria-label="Tags"></div>
+            <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Xem tất cả thẻ</button>
+          </div>
         </section>
 
-        <div class="discovery-modes" aria-label="Presets">
+        <div id="discovery-modes" class="discovery-modes" aria-label="Presets">
           <button type="button" data-search-preset="popular" aria-pressed="false" disabled>Đánh giá cao</button>
           <button type="button" data-search-preset="short" aria-pressed="false" disabled>Đọc nhanh</button>
           <button type="button" data-search-preset="long" aria-pressed="false" disabled>Đọc dài</button>
@@ -227,6 +187,7 @@
 
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">Đang tải danh mục bài viết…</p>
+          <button id="search-reset" class="search-reset" type="button" disabled hidden>Xóa bộ lọc</button>
         </div>
         <div id="search-results" class="search-results-grid">
           <article class="search-result-card">
@@ -386,7 +347,6 @@
       </aside>
 
       <section class="discovery-about" aria-labelledby="about-discovery-title">
-        <p class="section-label">How it works</p>
         <h2 id="about-discovery-title" class="section-title-lg">Tìm trong danh mục công khai, đọc tại trang nguồn.</h2>
         <div class="grid-2">
           <div class="card">

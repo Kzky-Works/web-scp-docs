@@ -113,3 +113,44 @@ test("opening the app leaves fallback navigation to the user", () => {
     "scpdocs://open?id=a3ecd8849da128f3d092c004&source=c2Nw",
   );
 });
+
+test("number queries rank exact SCP-number first, then branch versions, then other matches", () => {
+  const numArticles = [
+    { id: "173", title: "173", kind: "Tale", score: 250, characters: 1000, tags: [] },
+    { id: "173-3-or-less", title: "173を3語以下で", kind: "Tale", score: 150, characters: 900, tags: [] },
+    { id: "scp-173-ko", title: "彫刻公園", kind: "SCP-INT", score: 36, characters: 2000, tags: [] },
+    { id: "scp-173-jp", title: "恐竜", kind: "SCP-JP", score: 405, characters: 2000, tags: [] },
+    { id: "scp-173", title: "彫刻 - オリジナル", kind: "翻訳SCP", score: 1160, characters: 2400, tags: [] },
+    { id: "scp682deadandreborn", title: "SCP-682は死に、生き返る", kind: "Tale", score: 200, characters: 3000, tags: [] },
+    { id: "scp-682", title: "不死身の爬虫類", kind: "翻訳SCP", score: 900, characters: 4000, tags: [] },
+    { id: "999", title: "999", kind: "Tale", score: 300, characters: 1200, tags: [] },
+    { id: "scp-999", title: "くすぐりオバケ", kind: "翻訳SCP", score: 850, characters: 2100, tags: [] },
+    { id: "h-s-4960", title: "ほ-S-4960", kind: "GoI", score: 120, characters: 3000, tags: [] },
+    { id: "scp-049-jp", title: "049-JP", kind: "SCP-JP", score: 180, characters: 2500, tags: [] },
+    { id: "scp-049", title: "ペスト医師", kind: "翻訳SCP", score: 700, characters: 5000, tags: [] },
+    { id: "scp-040-jp", title: "ねこですよろしくおねがいします", kind: "SCP-JP", score: 1200, characters: 1500, tags: [] },
+    { id: "scp-040-jp-j", title: "ねこですジョーク", kind: "Joke SCP", score: 90, characters: 1000, tags: [] },
+  ];
+
+  const r173 = search.filterArticles(numArticles, state({ query: "173" })).map(a => a.id);
+  assert.equal(r173[0], "scp-173");
+  assert.equal(r173[1], "scp-173-jp");
+  assert.equal(r173[2], "scp-173-ko");
+
+  assert.equal(search.filterArticles(numArticles, state({ query: "SCP-173" }))[0].id, "scp-173");
+  assert.equal(search.filterArticles(numArticles, state({ query: "682" }))[0].id, "scp-682");
+  assert.equal(search.filterArticles(numArticles, state({ query: "999" }))[0].id, "scp-999");
+
+  const r49 = search.filterArticles(numArticles, state({ query: "49" })).map(a => a.id);
+  assert.equal(r49[0], "scp-049");
+  assert.equal(r49[1], "scp-049-jp");
+  assert.equal(search.filterArticles(numArticles, state({ query: "SCP-49" }))[0].id, "scp-049");
+
+  assert.equal(search.filterArticles(numArticles, state({ query: "SCP-040-JP" }))[0].id, "scp-040-jp");
+
+  // Non-relevance sort stays untouched
+  const byScore = search.filterArticles(numArticles, state({ query: "173", sort: "score" })).map(a => a.id);
+  assert.equal(byScore[0], "scp-173");
+  assert.equal(byScore[1], "scp-173-jp");
+  assert.equal(byScore[2], "173");
+});

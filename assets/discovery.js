@@ -72,12 +72,43 @@ const SCPDocsSearch = (() => {
     pageLocation.href = articleAppURL(article, pageLocation.href);
   }
 
-  function relevance(article, needle) {
+  const BRANCH_CODES = new Set([
+    "jp", "ko", "fr", "ru", "cn", "es", "pl", "cs", "de", "it",
+    "pt", "pt-br", "th", "vn", "zh", "zh-tr", "tr", "id", "ua", "int",
+  ]);
+
+  function parseNumberQuery(needle) {
+    const match = String(needle || "").match(/^(?:scp[-\s]*)?0*(\d+)(?:-([a-z]{2}(?:-[a-z]{2})?))?$/);
+    if (!match) return null;
+    const digits = match[1];
+    const padded = digits.length < 3 ? digits.padStart(3, "0") : digits;
+    const branch = match[2] || "";
+    if (branch && !BRANCH_CODES.has(branch)) return null;
+    const baseCanonical = `scp-${padded}`;
+    return {
+      digits,
+      padded,
+      branch,
+      baseCanonical,
+      canonical: branch ? `${baseCanonical}-${branch}` : baseCanonical,
+    };
+  }
+
+  function relevance(article, needle, numQuery = parseNumberQuery(needle)) {
     if (!needle) return Number(article.score || 0);
     const id = normalize(article.id);
     const title = normalize(article.title);
     const tags = (article.tags || []).map(normalize);
     let score = 0;
+    if (numQuery) {
+      if (id === numQuery.canonical) {
+        score += 20_000;
+      } else if (!numQuery.branch && id.startsWith(`${numQuery.baseCanonical}-`)) {
+        const suffix = id.slice(numQuery.baseCanonical.length + 1);
+        if (BRANCH_CODES.has(suffix)) score += 12_000;
+        else score += 6_000;
+      }
+    }
     if (id === needle) score += 2_000;
     else if (id.startsWith(needle)) score += 900;
     else if (id.includes(needle)) score += 500;
@@ -91,10 +122,17 @@ const SCPDocsSearch = (() => {
 
   function filterArticles(articles, state) {
     const needle = normalize(state.query);
+    const numQuery = parseNumberQuery(needle);
     const tokens = needle.split(" ").filter(Boolean);
     const filtered = articles.filter(article => {
       const haystack = article.searchableText || searchableText(article);
-      if (tokens.some(token => !haystack.includes(token))) return false;
+      const id = normalize(article.id);
+      const numMatch = Boolean(numQuery && (
+        id === numQuery.canonical
+        || (!numQuery.branch && id.startsWith(`${numQuery.baseCanonical}-`))
+        || haystack.includes(numQuery.canonical)
+      ));
+      if (!numMatch && tokens.some(token => !haystack.includes(token))) return false;
       if (state.tag && !(article.tags || []).some(tag => normalize(tag) === normalize(state.tag))) return false;
       if (state.kind && article.kind !== state.kind) return false;
       if (state.objectClass && article.objectClass !== state.objectClass) return false;
@@ -110,7 +148,7 @@ const SCPDocsSearch = (() => {
       if (state.sort === "shortest") return Number(left.characters || 0) - Number(right.characters || 0) || compareID(left, right);
       if (state.sort === "longest") return Number(right.characters || 0) - Number(left.characters || 0) || compareID(left, right);
       if (state.sort === "newest") return Number(right.createdAt || 0) - Number(left.createdAt || 0) || compareID(left, right);
-      return relevance(right, needle) - relevance(left, needle) || compareID(left, right);
+      return relevance(right, needle, numQuery) - relevance(left, needle, numQuery) || compareID(left, right);
     });
     return filtered;
   }
@@ -350,6 +388,9 @@ if (typeof document !== "undefined") {
     const tagList = document.querySelector("#tag-list");
     const tagStatus = document.querySelector("#tag-status");
     const tagShowAll = document.querySelector("#tag-show-all");
+    const tagToggleBtn = document.querySelector("#tag-toggle-btn");
+    const tagPanel = document.querySelector("#tag-directory-panel");
+    const modesBar = document.querySelector("#discovery-modes");
     const activeTag = document.querySelector("#active-tag");
     const activeTagName = document.querySelector("#active-tag-name");
     const clearTag = document.querySelector("#clear-tag");
@@ -401,8 +442,11 @@ if (typeof document !== "undefined") {
       state.tag = tag;
       state.mode = "";
       state.page = 1;
+      if (tagPanel && tagToggleBtn) {
+        tagPanel.hidden = true;
+        tagToggleBtn.setAttribute("aria-expanded", "false");
+      }
       render(true);
-      form.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function renderTags() {
@@ -526,6 +570,18 @@ if (typeof document !== "undefined") {
       pagination.replaceChildren(...items);
     }
 
+    function hasActiveConditions() {
+      return Boolean(
+        state.query.trim()
+        || state.tag
+        || state.kind
+        || state.objectClass
+        || state.length
+        || state.minimumScore
+        || state.mode
+      );
+    }
+
     function syncControls() {
       query.value = state.query;
       kind.value = state.kind;
@@ -533,6 +589,12 @@ if (typeof document !== "undefined") {
       length.value = state.length;
       minimumScore.value = String(state.minimumScore || "");
       sort.value = state.sort;
+      const active = hasActiveConditions();
+      if (reset) reset.hidden = !(active || state.sort !== "relevance");
+      if (modesBar) modesBar.hidden = active;
+      if (tagToggleBtn) {
+        tagToggleBtn.classList.toggle("is-active", Boolean(state.tag));
+      }
       for (const button of presetButtons) {
         button.setAttribute("aria-pressed", String(button.dataset.searchPreset === state.mode));
       }
@@ -616,6 +678,13 @@ if (typeof document !== "undefined") {
         state.mode = state.mode === button.dataset.searchPreset ? "" : button.dataset.searchPreset;
         state.page = 1;
         render(true);
+      });
+    }
+    if (tagToggleBtn && tagPanel) {
+      tagToggleBtn.addEventListener("click", () => {
+        const nextOpen = tagPanel.hidden;
+        tagPanel.hidden = !nextOpen;
+        tagToggleBtn.setAttribute("aria-expanded", String(nextOpen));
       });
     }
     reset.addEventListener("click", () => {

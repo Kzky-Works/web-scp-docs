@@ -85,7 +85,7 @@ class RecommendationListTests(unittest.TestCase):
         discover = (ROOT / "discover-ja.html").read_text(encoding="utf-8")
         home = (ROOT / "index-ja.html").read_text(encoding="utf-8")
         self.assertNotIn('id="reading-theme-list"', discover)
-        self.assertIn('class="home-route-entry" href="reading-ja.html"', discover)
+        self.assertIn('href="reading-ja.html"', discover)
         self.assertLess(discover.index('href="reading-ja.html"'), discover.index('class="discovery-console search-console"'))
         self.assertIn('class="v3-tool" href="reading-ja.html"', home)
 
@@ -93,8 +93,8 @@ class RecommendationListTests(unittest.TestCase):
         for filename in ["discover-ja.html"]:
             with self.subTest(filename=filename):
                 html = (ROOT / filename).read_text(encoding="utf-8")
-                self.assertEqual(html.count('class="home-route-entry"'), 2)
-                self.assertIn("条件を指定して詳しく探す", html)
+                self.assertIn('id="catalog-search"', html)
+                self.assertIn('id="tag-toggle-btn"', html)
                 self.assertIn("テーマで読む", html)
 
     def test_japanese_generator_preserves_the_home_entry(self):

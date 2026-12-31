@@ -120,103 +120,63 @@
     <div class="site-shell">
 
     <main class="main-pad discovery-page" data-discovery-locale="en" data-discovery-catalog="assets/discovery-en.json">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="discovery-title">
-        <p class="section-label">SCP article search / English</p>
-        <h1 id="discovery-title" class="hero-title">Find your next <span class="accent">SCP article.</span></h1>
-        <p class="hero-lede">Search across 20,000+ English SCP reports, SCP-INT translations, Tales, Canons, GoI formats, Joke SCPs, and SCP-001 proposals by number, title, tag, Object Class, length, and Wiki score.</p>
-        <div class="discovery-principles" aria-label="Searchable archives">
-          <span>SCP</span><span>SCP-INT</span><span>Tales</span><span>Canons</span><span>GoI</span>
-        </div>
-        <div class="home-search-actions">
-          <a class="home-route-entry" href="#search-title"><span><strong>Filter the full catalog</strong><small>Combine tags, document type, Object Class, length &amp; Wiki score</small></span><b>↓</b></a>
-          <a class="home-route-entry" href="reading.html"><span><strong>Collections</strong><small>Curated SCP picks for horror, short reads, sci-fi &amp; more</small></span><b>→</b></a>
-        </div>
-      </section>
-
-      <section class="discovery-console search-console" aria-labelledby="search-title">
-        <div class="section-heading-row">
-          <div>
-            <p class="section-label">Search catalog</p>
-            <h2 id="search-title" class="section-title-lg">Search by number, title, or tag</h2>
-          </div>
-          <span class="archive-stamp" aria-hidden="true">FULL<br />CATALOG</span>
-        </div>
-
-        <form id="catalog-search" class="discovery-search catalog-search" role="search">
-          <label for="catalog-query">Number, title, or keyword</label>
+      <h1 id="discovery-title" class="discover-title">Search SCP articles</h1>
+      <section class="discovery-console search-console" aria-labelledby="discovery-title">
+        <form id="catalog-search" class="discover-search-form" role="search">
           <div class="catalog-query-row">
-            <input id="catalog-query" name="q" type="search" placeholder="e.g. 173, Plague Doctor, antimemetic" autocomplete="off" disabled />
+            <input id="catalog-query" name="q" type="search" placeholder="Number, title, or tag (e.g. 173, antimemetic)" aria-label="Number, title, or tag" autocomplete="off" disabled />
             <button type="submit" disabled>Search</button>
           </div>
           <div class="catalog-filter-grid">
-            <label>Document type
-              <select id="filter-kind" disabled>
-                <option value="">All</option>
-                <option>SCP</option><option>SCP-INT</option><option>Tale</option>
-                <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
-                <option>SCP-001 Proposal</option><option>Collaboration</option>
-              </select>
-            </label>
-            <label>Object Class
-              <select id="filter-object-class" disabled>
-                <option value="">All</option>
-                <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
-                <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
-                <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
-                <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
-                <option value="esoteric-class">Esoteric Class</option>
-              </select>
-            </label>
-            <label>Length
-              <select id="filter-length" disabled>
-                <option value="">All</option><option value="short">Under 5,000 chars</option>
-                <option value="medium">5,000–15,000 chars</option><option value="long">15,000+ chars</option>
-              </select>
-            </label>
-            <label>Wiki score
-              <select id="filter-score" disabled>
-                <option value="">Any</option><option value="20">+20 or higher</option><option value="50">+50 or higher</option>
-                <option value="100">+100 or higher</option><option value="300">+300 or higher</option>
-              </select>
-            </label>
-            <label>Sort by
-              <select id="filter-sort" disabled>
-                <option value="relevance">Relevance</option><option value="score">Wiki score</option>
-                <option value="newest">Newest</option><option value="shortest">Shortest</option><option value="longest">Longest</option>
-              </select>
-            </label>
+            <select id="filter-kind" aria-label="Type" disabled>
+              <option value="">Type</option>
+              <option>SCP</option><option>SCP-INT</option><option>Tale</option>
+              <option>Canon</option><option>GoI</option><option>Joke SCP</option><option>SCP-EX</option>
+              <option>SCP-001 Proposal</option><option>Collaboration</option>
+            </select>
+            <select id="filter-object-class" aria-label="Class" disabled>
+              <option value="">Class</option>
+              <option value="safe">Safe</option><option value="euclid">Euclid</option><option value="keter">Keter</option>
+              <option value="thaumiel">Thaumiel</option><option value="neutralized">Neutralized</option>
+              <option value="explained">Explained</option><option value="apollyon">Apollyon</option>
+              <option value="archon">Archon</option><option value="ticonderoga">Ticonderoga</option>
+              <option value="esoteric-class">Esoteric</option>
+            </select>
+            <select id="filter-length" aria-label="Length" disabled>
+              <option value="">Length</option><option value="short">&lt; 5,000 chars</option>
+              <option value="medium">5,000–15,000</option><option value="long">15,000+ chars</option>
+            </select>
+            <select id="filter-score" aria-label="Score" disabled>
+              <option value="">Score</option><option value="20">+20+</option><option value="50">+50+</option>
+              <option value="100">+100+</option><option value="300">+300+</option>
+            </select>
+            <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>Tag</button>
+            <select id="filter-sort" aria-label="Sort" disabled>
+              <option value="relevance">Relevance</option><option value="score">Score</option>
+              <option value="newest">Newest</option><option value="shortest">Shortest</option><option value="longest">Longest</option>
+            </select>
           </div>
-          <button id="search-reset" class="search-reset" type="button" disabled>Clear filters</button>
+          <div id="active-tag" class="active-tag" hidden>
+            <span>Tag: <strong id="active-tag-name"></strong></span>
+            <button id="clear-tag" type="button" disabled>Clear</button>
+          </div>
         </form>
 
-        <section class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title">
-          <details class="tag-directory-drawer">
-            <summary>
-              <div class="tag-directory-summary-copy">
-                <p class="section-label" style="margin-bottom:2px;">Tag directory</p>
-                <strong id="tag-directory-title">Browse by tag</strong>
-                <span>Pick any official tag and combine it with keywords, Object Class, length, or score filters.</span>
-              </div>
-              <span class="tag-directory-toggle">Open tag list</span>
-            </summary>
-            <div class="tag-directory-drawer-body">
-              <div class="tag-directory-heading">
-                <label for="tag-filter">Filter tags
-                  <input id="tag-filter" type="search" placeholder="e.g. horror, antimemetic, extradimensional" autocomplete="off" disabled />
-                </label>
-              </div>
-              <p id="tag-status" class="tag-status" role="status" aria-live="polite">Loading tag directory…</p>
-              <div id="tag-list" class="tag-directory-list" aria-label="Article tags"></div>
-              <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Show all tags</button>
+        <section id="tag-directory-panel" class="tag-directory tag-directory-compact" aria-labelledby="tag-directory-title" hidden>
+          <div class="tag-directory-drawer-body" style="margin-top:0;padding-top:0;border-top:0;">
+            <div class="tag-directory-heading">
+              <strong id="tag-directory-title" class="visually-hidden">Browse by tag</strong>
+              <label for="tag-filter">Filter tags
+                <input id="tag-filter" type="search" placeholder="e.g. horror, antimemetic, extradimensional" autocomplete="off" disabled />
+              </label>
             </div>
-          </details>
-          <div id="active-tag" class="active-tag" hidden>
-            <span>Selected tag: <strong id="active-tag-name"></strong></span>
-            <button id="clear-tag" type="button" disabled>Clear tag</button>
+            <p id="tag-status" class="tag-status" role="status" aria-live="polite">Loading tag directory…</p>
+            <div id="tag-list" class="tag-directory-list" aria-label="Article tags"></div>
+            <button id="tag-show-all" class="tag-show-all" type="button" disabled hidden>Show all tags</button>
           </div>
         </section>
 
-        <div class="discovery-modes" aria-label="Quick presets">
+        <div id="discovery-modes" class="discovery-modes" aria-label="Quick presets">
           <button type="button" data-search-preset="popular" aria-pressed="false" disabled>Top rated</button>
           <button type="button" data-search-preset="short" aria-pressed="false" disabled>Short reads</button>
           <button type="button" data-search-preset="long" aria-pressed="false" disabled>Long reads</button>
@@ -228,6 +188,7 @@
 
         <div class="discovery-result-bar">
           <p id="search-status" role="status" aria-live="polite">Loading article catalog…</p>
+          <button id="search-reset" class="search-reset" type="button" disabled hidden>Clear filters</button>
         </div>
         <div id="search-results" class="search-results-grid">
           <article class="search-result-card">
@@ -387,7 +348,6 @@
       </aside>
 
       <section class="discovery-about" aria-labelledby="about-discovery-title">
-        <p class="section-label">How it works</p>
         <h2 id="about-discovery-title" class="section-title-lg">Search the public catalog, read the source page.</h2>
         <div class="grid-2">
           <div class="card">
