@@ -390,7 +390,7 @@ def _render_scp_html(
     if score_val:
         sc_prefix = "評価 " if locale == "ja" else ("평점 " if locale == "ko" else "Score ")
         meta_parts.append(f'{sc_prefix}{"+" if score_val > 0 else ""}{score_val}')
-    for t in [t for t in tags if t.lower() not in GENERIC_TAGS][:4]:
+    for t in [t for t in tags if t.lower() not in GENERIC_TAGS and t.lower() != scp_id][:4]:
         meta_parts.append(f(t))
     meta_line_html = " ・ ".join(meta_parts)
 
@@ -447,8 +447,7 @@ def _render_scp_html(
         shelf_rows = "\n".join(
             f'          <div class="art-row"><div class="art-row-main">'
             f'<a class="art-row-link" href="{depth}reading/{locale}/{f(tid)}.html">'
-            f'<b class="art-row-title">{f(tlabel)}</b>'
-            f'<small class="art-row-meta">{"選書リスト" if locale == "ja" else "Collection"}</small></a></div></div>'
+            f'<b class="art-row-title">{f(tlabel)}</b></a></div></div>'
             for tid, tlabel in shelves[:6]
         )
         shelves_block = f"""

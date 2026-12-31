@@ -121,8 +121,8 @@
       <h1 id="reading-page-title" class="page-h1">Scegli la prossima lettura</h1>
 
       <section class="reading-lists" aria-labelledby="reading-page-title">
-        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
-          <summary>Scegli un percorso <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open data-label-pick="Scegli un percorso" data-label-other="Scegli un percorso">
+          <summary><span class="reading-picker-label">Scegli un percorso</span> <span id="reading-list-total" class="reading-picker-total">16</span></summary>
           <div class="reading-picker-body">
             <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Scegli un percorso">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">Tutti <span class="reading-cat-count">16</span></button>
@@ -185,8 +185,9 @@
                   <b class="art-row-title">Videogioco Mutevole</b>
                   <small class="art-row-meta"><i>SCP-016-IT</i> ・ Safe ・ ~7 min ・ +62</small>
                 </a>
-                <details class="explainer-links art-row-exp"><summary>Spiegazione</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=viC_CWvRkrE" target="_blank" rel="noopener noreferrer">Dr. D. Ferdinand (YouTube) ↗</a></div></details>
               </div>
+              <div class="art-row-acts"><button type="button" class="art-row-exp-btn" aria-expanded="false">Spiegazione</button></div>
+              <div class="explainer-links art-row-exp-links" hidden><a href="https://www.youtube.com/watch?v=viC_CWvRkrE" target="_blank" rel="noopener noreferrer">Dr. D. Ferdinand (YouTube) ↗</a></div>
             </li>
             <li class="reading-list-article art-row">
               <div class="art-row-main">

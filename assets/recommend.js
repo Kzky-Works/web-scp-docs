@@ -398,11 +398,11 @@ if (typeof document !== "undefined") {
       ? {
         loading: "記事データを読み込んでいます…",
         loadError: "データを読み込めませんでした。再読み込みしてお試しください。",
-        seedHeading: "1. 好きなSCPから探す（任意・最大2本）",
+        seedHeading: "好きなSCPから探す（任意・最大2本）",
         seedSub: "定番180本から選ぶと、記事の中身や雰囲気が近い作品を探します。",
         seedPlaceholder: "番号やタイトルで絞り込む（例：173、040-jp、3001）",
         seedPresetsLabel: "人気の定番から選ぶ",
-        elemHeading: "2. 記事の中身から選ぶ（複数選択OK・任意）",
+        elemHeading: "記事の中身から選ぶ（複数選択OK・任意）",
         elemSub: "怖さ・読後感・雰囲気・テーマ・形式などを自由に組み合わせられます。",
         searchBtn: "好みに合うSCPを探す",
         clearBtn: "条件をクリア",
@@ -426,11 +426,11 @@ if (typeof document !== "undefined") {
       : {
         loading: "Loading article taste index…",
         loadError: "Could not load the taste index. Please reload and try again.",
-        seedHeading: "1. Start from SCPs you like (optional, up to 2)",
+        seedHeading: "Start from SCPs you like (optional, up to 2)",
         seedSub: "Pick from 180 popular reports to find entries with a closely matching feel.",
         seedPlaceholder: "Filter by number or title (e.g. 173, 3001, 093)",
         seedPresetsLabel: "Quick popular picks",
-        elemHeading: "2. Pick by article content (optional, combine freely)",
+        elemHeading: "Pick by article content (optional, combine freely)",
         elemSub: "Mix scare level, aftertaste, twists, mood, themes, format, and reading length.",
         searchBtn: "Find matching SCPs",
         clearBtn: "Clear selection",
@@ -614,9 +614,6 @@ if (typeof document !== "undefined") {
           mainWrap.append(reasonP);
         }
 
-        if (typeof SCPDocsExplainerLinks !== "undefined") {
-          SCPDocsExplainerLinks.attachExplainers(mainWrap, article, locale);
-        }
         card.append(mainWrap);
 
         if (isAppleMobile()) {
@@ -624,7 +621,13 @@ if (typeof document !== "undefined") {
           appBtn.className = "art-row-app";
           appBtn.href = SCPDocsRecommendCore.articleAppURL(article, window.location.href);
           appBtn.textContent = locale === "ja" ? "アプリ" : (locale === "ko" ? "앱" : "App");
-          card.append(appBtn);
+          const acts = document.createElement("div");
+          acts.className = "art-row-acts";
+          acts.append(appBtn);
+          card.append(acts);
+        }
+        if (typeof SCPDocsExplainerLinks !== "undefined") {
+          SCPDocsExplainerLinks.attachExplainers(card, article, locale);
         }
         grid.append(card);
       }
@@ -664,11 +667,90 @@ if (typeof document !== "undefined") {
       return section;
     }
 
-    function render() {
-      const shell = document.createElement("div");
-      shell.className = "quiz-shell taste-shell";
+    function syncStickyCtaPosition() {
+      const bar = document.querySelector("#taste-sticky-cta");
+      if (!bar) return;
+      const consent = document.querySelector(".analytics-consent");
+      if (consent && !consent.hidden) {
+        const rect = consent.getBoundingClientRect();
+        if (rect.height > 0) {
+          const offset = Math.max(0, Math.ceil(window.innerHeight - rect.top) + 6);
+          bar.style.bottom = `${offset}px`;
+          return;
+        }
+      }
+      bar.style.bottom = "0px";
+    }
 
-      // --- 1. Liked SCP seed selector ---
+    if (typeof MutationObserver !== "undefined") {
+      const consentObserver = new MutationObserver(() => syncStickyCtaPosition());
+      consentObserver.observe(document.body, { childList: true, subtree: false, attributes: true });
+    }
+    window.addEventListener("resize", syncStickyCtaPosition);
+
+    function render() {
+      const hasClue = selectedSeeds.length > 0 || selectedElements.size > 0;
+      const shell = document.createElement("div");
+      shell.className = hasClue ? "quiz-shell taste-shell has-sticky-cta" : "quiz-shell taste-shell";
+
+      // --- Content element groups FIRST (one-tap selection in initial viewport) ---
+      const elemSec = document.createElement("section");
+      elemSec.className = "taste-block";
+      const eHead = document.createElement("h2");
+      eHead.className = "taste-block-title";
+      eHead.textContent = UI.elemHeading;
+      const eSub = document.createElement("p");
+      eSub.className = "taste-block-sub";
+      eSub.textContent = UI.elemSub;
+      elemSec.append(eHead, eSub);
+
+      const groupsWrap = document.createElement("div");
+      groupsWrap.className = "taste-groups";
+      for (const group of GROUPS) {
+        const availableItems = group.items.filter(([eid]) => (tasteData.elements[eid] || []).length > 0);
+        if (availableItems.length === 0) continue;
+        const isOpen = expandedGroups.has(group.id);
+        const pickedInGroup = availableItems.filter(([eid]) => selectedElements.has(eid)).map(([, lbl]) => lbl);
+
+        const gBox = document.createElement("div");
+        gBox.className = "taste-group";
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "taste-group-toggle";
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.innerHTML =
+          `<strong>${group.label}</strong>`
+          + (pickedInGroup.length ? `<span class="taste-group-picked">${pickedInGroup.join(" · ")}</span>` : "")
+          + `<span class="taste-group-chevron" aria-hidden="true">${isOpen ? "−" : "+"}</span>`;
+        toggle.addEventListener("click", () => {
+          if (expandedGroups.has(group.id)) expandedGroups.delete(group.id);
+          else expandedGroups.add(group.id);
+          render();
+        });
+        gBox.append(toggle);
+
+        if (isOpen) {
+          const chips = document.createElement("div");
+          chips.className = "taste-chip-row";
+          for (const [eid, lbl] of availableItems) {
+            const cBtn = document.createElement("button");
+            cBtn.type = "button";
+            cBtn.className = "taste-chip";
+            cBtn.dataset.tasteElement = eid;
+            cBtn.setAttribute("aria-pressed", String(selectedElements.has(eid)));
+            cBtn.textContent = lbl;
+            cBtn.addEventListener("click", () => toggleElement(eid));
+            chips.append(cBtn);
+          }
+          gBox.append(chips);
+        }
+        groupsWrap.append(gBox);
+      }
+      elemSec.append(groupsWrap);
+      shell.append(elemSec);
+
+      // --- Liked SCP seed selector SECOND ---
       const seedSec = document.createElement("section");
       seedSec.className = "taste-block";
       const sHead = document.createElement("h2");
@@ -746,77 +828,30 @@ if (typeof document !== "undefined") {
       seedSec.append(presetsWrap);
       shell.append(seedSec);
 
-      // --- 2. Content element groups ---
-      const elemSec = document.createElement("section");
-      elemSec.className = "taste-block";
-      const eHead = document.createElement("h2");
-      eHead.className = "taste-block-title";
-      eHead.textContent = UI.elemHeading;
-      const eSub = document.createElement("p");
-      eSub.className = "taste-block-sub";
-      eSub.textContent = UI.elemSub;
-      elemSec.append(eHead, eSub);
-
-      const groupsWrap = document.createElement("div");
-      groupsWrap.className = "taste-groups";
-      for (const group of GROUPS) {
-        const availableItems = group.items.filter(([eid]) => (tasteData.elements[eid] || []).length > 0);
-        if (availableItems.length === 0) continue;
-        const isOpen = expandedGroups.has(group.id);
-        const pickedInGroup = availableItems.filter(([eid]) => selectedElements.has(eid)).map(([, lbl]) => lbl);
-
-        const gBox = document.createElement("div");
-        gBox.className = "taste-group";
-
-        const toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.className = "taste-group-toggle";
-        toggle.setAttribute("aria-expanded", String(isOpen));
-        toggle.innerHTML =
-          `<strong>${group.label}</strong>`
-          + (pickedInGroup.length ? `<span class="taste-group-picked">${pickedInGroup.join(" · ")}</span>` : "")
-          + `<span class="taste-group-chevron" aria-hidden="true">${isOpen ? "−" : "+"}</span>`;
-        toggle.addEventListener("click", () => {
-          if (expandedGroups.has(group.id)) expandedGroups.delete(group.id);
-          else expandedGroups.add(group.id);
-          render();
-        });
-        gBox.append(toggle);
-
-        if (isOpen) {
-          const chips = document.createElement("div");
-          chips.className = "taste-chip-row";
-          for (const [eid, lbl] of availableItems) {
-            const cBtn = document.createElement("button");
-            cBtn.type = "button";
-            cBtn.className = "taste-chip";
-            cBtn.dataset.tasteElement = eid;
-            cBtn.setAttribute("aria-pressed", String(selectedElements.has(eid)));
-            cBtn.textContent = lbl;
-            cBtn.addEventListener("click", () => toggleElement(eid));
-            chips.append(cBtn);
-          }
-          gBox.append(chips);
-        }
-        groupsWrap.append(gBox);
+      if (!hasClue) {
+        const hint = document.createElement("p");
+        hint.className = "taste-hint";
+        hint.textContent = UI.needClue;
+        shell.append(hint);
       }
-      elemSec.append(groupsWrap);
-      shell.append(elemSec);
 
-      // --- 3. Search / Clear CTA row ---
-      const hasClue = selectedSeeds.length > 0 || selectedElements.size > 0;
-      const ctaRow = document.createElement("div");
-      ctaRow.className = "taste-cta-row";
+      const resultsEl = buildResultsSection();
+      if (resultsEl) shell.append(resultsEl);
 
-      const searchBtn = document.createElement("button");
-      searchBtn.type = "button";
-      searchBtn.className = "btn-primary";
-      searchBtn.disabled = !hasClue;
-      searchBtn.innerHTML = `<span class="btn-main">${UI.searchBtn}</span>`;
-      searchBtn.addEventListener("click", () => runSearch({ scrollToResults: true }));
-      ctaRow.append(searchBtn);
-
+      // Sticky bottom CTA bar (shown ONLY when 1+ condition is selected; sits above consent banner)
       if (hasClue) {
+        const stickyBar = document.createElement("div");
+        stickyBar.id = "taste-sticky-cta";
+        stickyBar.className = "taste-sticky-cta";
+        const inner = document.createElement("div");
+        inner.className = "taste-sticky-cta-inner";
+
+        const searchBtn = document.createElement("button");
+        searchBtn.type = "button";
+        searchBtn.className = "btn-primary";
+        searchBtn.innerHTML = `<span class="btn-main">${UI.searchBtn}</span>`;
+        searchBtn.addEventListener("click", () => runSearch({ scrollToResults: true }));
+
         const clearBtn = document.createElement("button");
         clearBtn.type = "button";
         clearBtn.className = "pill";
@@ -829,19 +864,14 @@ if (typeof document !== "undefined") {
           seedQuery = "";
           render();
         });
-        ctaRow.append(clearBtn);
-      } else {
-        const hint = document.createElement("p");
-        hint.className = "taste-hint";
-        hint.textContent = UI.needClue;
-        ctaRow.append(hint);
-      }
-      shell.append(ctaRow);
 
-      const resultsEl = buildResultsSection();
-      if (resultsEl) shell.append(resultsEl);
+        inner.append(searchBtn, clearBtn);
+        stickyBar.append(inner);
+        shell.append(stickyBar);
+      }
 
       root.replaceChildren(shell);
+      syncStickyCtaPosition();
     }
 
     async function init() {

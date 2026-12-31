@@ -144,6 +144,17 @@
     update();
   }
 
+  document.addEventListener("click", event => {
+    const btn = event.target && event.target.closest ? event.target.closest(".art-row-exp-btn") : null;
+    if (!btn) return;
+    const row = btn.closest(".art-row");
+    const links = row ? row.querySelector(":scope > .art-row-exp-links") : null;
+    if (!links) return;
+    const opening = links.hidden;
+    links.hidden = !opening;
+    btn.setAttribute("aria-expanded", String(opening));
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initCompactHeader, { once: true });
   } else {

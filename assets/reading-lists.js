@@ -204,10 +204,6 @@ if (typeof document !== "undefined") {
         credit.append(original, " · ", license);
         mainWrap.append(credit);
       }
-      if (typeof SCPDocsExplainerLinks !== "undefined") {
-        SCPDocsExplainerLinks.attachExplainers(mainWrap, article, locale);
-      }
-
       item.append(mainWrap);
       if (isAppleMobile()) {
         const app = document.createElement("a");
@@ -218,7 +214,13 @@ if (typeof document !== "undefined") {
           event.preventDefault();
           SCPDocsReadingLists.openArticleInApp(article, window.location);
         });
-        item.append(app);
+        const acts = document.createElement("div");
+        acts.className = "art-row-acts";
+        acts.append(app);
+        item.append(acts);
+      }
+      if (typeof SCPDocsExplainerLinks !== "undefined") {
+        SCPDocsExplainerLinks.attachExplainers(item, article, locale);
       }
       return item;
     }
@@ -235,23 +237,36 @@ if (typeof document !== "undefined") {
       );
       let activeCategory = "all";
 
-      function syncURL(themeId) {
+      function syncURL(themeId, { push = false } = {}) {
         try {
           const url = new URL(window.location.href);
-          if (themeId === themes[0].id && !url.searchParams.has("theme")) return;
+          if (!push && themeId === themes[0].id && !url.searchParams.has("theme")) return;
           url.searchParams.set("theme", themeId);
           url.hash = "";
-          window.history.replaceState(null, "", url.pathname + url.search);
+          const target = url.pathname + url.search;
+          if (push && window.location.pathname + window.location.search !== target) {
+            window.history.pushState({ readingTheme: themeId }, "", target);
+          } else {
+            window.history.replaceState({ readingTheme: themeId }, "", target);
+          }
         } catch (_) {
           // ignore restricted history environments
         }
       }
 
-      const hasQueryTheme = new URLSearchParams(window.location.search).has("theme");
       const pickerDrawer = document.querySelector("#reading-picker-drawer");
-      if (pickerDrawer && hasQueryTheme) {
-        pickerDrawer.open = false;
+      const pickerLabel = pickerDrawer?.querySelector(".reading-picker-label");
+      function setPickerState({ open, picked }) {
+        if (!pickerDrawer) return;
+        pickerDrawer.open = open;
+        if (pickerLabel) {
+          pickerLabel.textContent = picked
+            ? (pickerDrawer.dataset.labelOther || pickerLabel.textContent)
+            : (pickerDrawer.dataset.labelPick || pickerLabel.textContent);
+        }
       }
+      const hasQueryTheme = new URLSearchParams(window.location.search).has("theme");
+      setPickerState({ open: !hasQueryTheme, picked: hasQueryTheme });
 
       function renderTheme(theme, options = {}) {
         activeThemeId = theme.id;
@@ -299,7 +314,7 @@ if (typeof document !== "undefined") {
         header.append(copy, actions);
 
         const list = document.createElement("ol");
-        list.className = "reading-list-articles";
+        list.className = "reading-list-articles art-rows";
         list.replaceChildren(
           ...resolved.map((article, index) =>
             articleRow(article, index, theme.articleNotes?.[article.id], globalReasons[article.id]),
@@ -310,7 +325,11 @@ if (typeof document !== "undefined") {
         for (const button of themeList.querySelectorAll("button[data-reading-theme]")) {
           button.setAttribute("aria-pressed", String(button.dataset.readingTheme === theme.id));
         }
-        if (options.updateURL) syncURL(theme.id);
+        if (options.collapsePicker) {
+          setPickerState({ open: false, picked: true });
+          if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
+        }
+        if (options.updateURL) syncURL(theme.id, { push: Boolean(options.pushHistory) });
       }
 
       function applyCategory(categoryId) {
@@ -377,12 +396,27 @@ if (typeof document !== "undefined") {
         const count = document.createElement("span");
         count.textContent = `${theme.articleIds.length.toLocaleString(ui.number_locale)} ${ui.article_word}`;
         button.append(label, count);
-        button.addEventListener("click", () => renderTheme(theme, { updateURL: true }));
+        button.addEventListener("click", () => {
+          renderTheme(theme, { updateURL: true, pushHistory: true, collapsePicker: true });
+        });
         return button;
       });
       themeList.replaceChildren(...buttons);
       themeList.dataset.filtered = "false";
       if (total) total.textContent = themes.length.toLocaleString(ui.number_locale);
+
+      window.addEventListener("popstate", () => {
+        const params = new URLSearchParams(window.location.search);
+        const qTheme = params.get("theme");
+        if (!qTheme) {
+          setPickerState({ open: true, picked: false });
+          return;
+        }
+        const matched = themes.find(t => t.id === qTheme);
+        if (matched) {
+          renderTheme(matched, { updateURL: false, collapsePicker: true });
+        }
+      });
 
       const sourceLinks = (Array.isArray(payload.references) ? payload.references : []).map(reference => {
         const link = document.createElement("a");

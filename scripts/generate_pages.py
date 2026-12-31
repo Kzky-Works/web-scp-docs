@@ -3564,14 +3564,15 @@ def build_reading_page(lang: str) -> str:
         if lang in SIDEBAR_LOCALES
         else x_spotlight_card(lang, X_URL)
     )
-    picker_summary = "ほかのテーマを選ぶ" if lang == "ja" else ("Choose another collection" if lang == "en" else copy["choose"])
+    picker_pick = "テーマを選ぶ" if lang == "ja" else ("Choose a collection" if lang == "en" else copy["choose"])
+    picker_other = "ほかのテーマを選ぶ" if lang == "ja" else ("Choose another collection" if lang == "en" else copy["choose"])
     body = f"""
     <main class="main-pad reading-page" data-reading-locale="{lang}" data-reading-assets="{asset_locale}">
       <h1 id="reading-page-title" class="page-h1">{copy['hero'].rstrip('。.')}</h1>
 
       <section class="reading-lists" aria-labelledby="reading-page-title">
-        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
-          <summary>{escape(picker_summary)} <span id="reading-list-total" class="reading-picker-total">{ssr['total']}</span></summary>
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open data-label-pick="{escape(picker_pick, quote=True)}" data-label-other="{escape(picker_other, quote=True)}">
+          <summary><span class="reading-picker-label">{escape(picker_pick)}</span> <span id="reading-list-total" class="reading-picker-total">{ssr['total']}</span></summary>
           <div class="reading-picker-body">
             <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="{escape(copy['choose'], quote=True)}">
 {ssr['categories_html']}

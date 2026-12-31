@@ -14,7 +14,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from fresh_feed_ui import _explainer_links_html
+from fresh_feed_ui import _explainer_parts_html
 from guides_pages import guide_promo_strip
 from scp_link_index import scp_page_href
 
@@ -188,16 +188,17 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
             f'\n                <p class="reading-list-detail-link"><a href="{f(scp_href)}">{f(detail_lbl)}</a></p>'
             if scp_href else ""
         )
-        explainer_html = _explainer_links_html(article, lang)
-        explainer_line = f"\n                {explainer_html}" if explainer_html else ""
+        exp_btn, exp_links = _explainer_parts_html(article, lang)
+        acts_html = f'\n              <div class="art-row-acts">{exp_btn}</div>' if exp_btn else ""
+        links_html = f"\n              {exp_links}" if exp_links else ""
         rows.append(
             f"""            <li class="reading-list-article art-row">
               <div class="art-row-main">
                 <a class="art-row-link" href="{f(str(article['url']))}" target="_blank" rel="noopener noreferrer">
                   <b class="art-row-title">{f(str(article['title']))}</b>
                   <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
-                </a>{note_html}{scp_link_html}{explainer_line}
-              </div>
+                </a>{note_html}{scp_link_html}
+              </div>{acts_html}{links_html}
             </li>"""
         )
 

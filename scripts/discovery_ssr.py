@@ -48,7 +48,7 @@ def _load_feed() -> dict[str, Any]:
 
 
 def render_discover_ssr_cards(lang: str, *, limit: int = 12) -> str:
-    from fresh_feed_ui import _explainer_links_html
+    from fresh_feed_ui import _explainer_parts_html
 
     feed = _load_feed()
     locale_data = feed.get("locales", {}).get(lang) or {}
@@ -89,13 +89,13 @@ def render_discover_ssr_cards(lang: str, *, limit: int = 12) -> str:
         is_scp = bool(scp_re.match(art_id))
         code_label = art_id.upper() if is_scp else kind
         meta_parts: list[str] = []
-        if is_scp and kind and kind != "SCP":
-            meta_parts.append(kind)
         if obj_class:
             meta_parts.append(obj_class.capitalize())
         meta_parts.append(f"{'+' if score > 0 else ''}{score}")
         meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
-        explainer_html = _explainer_links_html(item, lang)
+        exp_btn, exp_links = _explainer_parts_html(item, lang)
+        acts_html = f'\n            <div class="art-row-acts">{exp_btn}</div>' if exp_btn else ""
+        links_html = f"\n            {exp_links}" if exp_links else ""
         cards.append(
             f"""          <div class="art-row">
             <div class="art-row-main">
@@ -103,8 +103,7 @@ def render_discover_ssr_cards(lang: str, *, limit: int = 12) -> str:
                 <b class="art-row-title">{f(title)}</b>
                 <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
               </a>
-              {explainer_html}
-            </div>
+            </div>{acts_html}{links_html}
           </div>"""
         )
     return "\n".join(cards)

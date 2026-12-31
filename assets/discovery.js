@@ -541,9 +541,6 @@ if (typeof document !== "undefined") {
       metaEl.append(codeEl);
 
       const extras = [];
-      if (isCanonicalScp(article) && article.kind && article.kind !== "SCP") {
-        extras.push(article.kind);
-      }
       if (article.objectClass) {
         const oc = String(article.objectClass);
         extras.push(oc.charAt(0).toUpperCase() + oc.slice(1));
@@ -558,10 +555,6 @@ if (typeof document !== "undefined") {
 
       link.append(titleEl, metaEl);
       mainWrap.append(link);
-
-      if (typeof SCPDocsExplainerLinks !== "undefined") {
-        SCPDocsExplainerLinks.attachExplainers(mainWrap, article, locale);
-      }
       row.append(mainWrap);
 
       if (isAppleMobile()) {
@@ -570,7 +563,14 @@ if (typeof document !== "undefined") {
         app.href = appURL(article);
         app.textContent = appBtnLabel();
         app.addEventListener("click", event => openInstalledApp(event, article));
-        row.append(app);
+        const acts = document.createElement("div");
+        acts.className = "art-row-acts";
+        acts.append(app);
+        row.append(acts);
+      }
+
+      if (typeof SCPDocsExplainerLinks !== "undefined") {
+        SCPDocsExplainerLinks.attachExplainers(row, article, locale);
       }
 
       return row;

@@ -204,17 +204,17 @@ const SCPDocsExplainerLinks = (() => {
     return "Explainers";
   }
 
-  function buildRowElement(links, locale) {
+  function buildRowParts(links, locale) {
     if (typeof document === "undefined" || !links || links.length === 0) return null;
-    const details = document.createElement("details");
-    details.className = "explainer-links art-row-exp";
-
-    const summary = document.createElement("summary");
-    summary.textContent = toggleLabelForLocale(locale);
-    details.append(summary);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "art-row-exp-btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = toggleLabelForLocale(locale);
 
     const wrap = document.createElement("div");
-    wrap.className = "art-row-exp-links";
+    wrap.className = "explainer-links art-row-exp-links";
+    wrap.hidden = true;
     links.forEach((item, index) => {
       if (index > 0) {
         const sep = document.createElement("span");
@@ -230,23 +230,33 @@ const SCPDocsExplainerLinks = (() => {
       a.textContent = `${item.label} ↗`;
       wrap.append(a);
     });
-    details.append(wrap);
-    return details;
+    return { btn, wrap };
   }
 
   function createExplainerRow(article, locale, entriesMap = cachedEntries) {
-    return buildRowElement(linksForArticle(article, locale, entriesMap), locale);
+    const parts = buildRowParts(linksForArticle(article, locale, entriesMap), locale);
+    return parts ? parts.wrap : null;
   }
 
   function attachExplainers(container, article, locale) {
     if (!container || typeof document === "undefined") return;
     const apply = entriesMap => {
-      if (!container.isConnected && !container.parentNode && container.tagName !== "ARTICLE" && container.tagName !== "DIV") {
-        // Still allow attaching while container is being constructed off-DOM.
+      const row = container.classList?.contains("art-row")
+        ? container
+        : (container.closest?.(".art-row") || container);
+      if (row.querySelector(":scope > .art-row-exp-links")) return;
+      const parts = buildRowParts(linksForArticle(article, locale, entriesMap), locale);
+      if (!parts) return;
+      let acts = row.querySelector(":scope > .art-row-acts");
+      if (!acts) {
+        acts = document.createElement("div");
+        acts.className = "art-row-acts";
+        const app = row.querySelector(":scope > .art-row-app");
+        if (app) acts.append(app);
+        row.append(acts);
       }
-      if (container.querySelector(":scope > .explainer-links")) return;
-      const row = buildRowElement(linksForArticle(article, locale, entriesMap), locale);
-      if (row) container.append(row);
+      acts.prepend(parts.btn);
+      row.append(parts.wrap);
     };
     if (cachedEntries) {
       apply(cachedEntries);

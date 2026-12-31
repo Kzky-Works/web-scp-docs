@@ -294,13 +294,13 @@ def _append_curated(links: list[tuple[str, str]], record: dict[str, Any], allowe
             links.append((label, url))
 
 
-def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
+def _explainer_parts_html(item: dict[str, Any], lang: str) -> tuple[str, str]:
     if lang not in {"ja", "en", "ko", "zh-Hans", "zh-Hant", "de", "it", "fr", "ru", "pl", "cs", "tr", "vi"}:
-        return ""
+        return "", ""
     raw_id = str(item.get("id", "")).strip().lower()
     record = _load_explainer_entries().get(raw_id)
     if not record:
-        return ""
+        return "", ""
     f = escape
     links: list[tuple[str, str]] = []
     if lang == "ja":
@@ -378,7 +378,7 @@ def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
         _append_curated(links, record, {"vi"})
         label = "Giải thích:"
     if not links:
-        return ""
+        return "", ""
     parts = '<span class="explainer-links-sep" aria-hidden="true">・</span>'.join(
         f'<a href="{f(url)}" target="_blank" rel="noopener noreferrer">{f(name)} ↗</a>'
         for name, url in links
@@ -389,10 +389,34 @@ def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
         "pl": "Omówienie", "cs": "Rozbor", "tr": "Açıklama", "vi": "Có giải thích",
     }
     toggle_lbl = toggle_map.get(lang, "Explainers")
-    return f'<details class="explainer-links art-row-exp"><summary>{toggle_lbl}</summary><div class="art-row-exp-links">{parts}</div></details>'
+    btn_html = f'<button type="button" class="art-row-exp-btn" aria-expanded="false">{toggle_lbl}</button>'
+    links_html = f'<div class="explainer-links art-row-exp-links" hidden>{parts}</div>'
+    return btn_html, links_html
 
 
-def _render_card(item: dict[str, Any], ui: dict[str, str], lang: str, *, is_daily: bool = False) -> str:
+def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
+    btn_html, links_html = _explainer_parts_html(item, lang)
+    if not btn_html:
+        return ""
+    return btn_html + links_html
+
+
+def _format_short_date(raw_date: str, lang: str, *, current_year: int) -> str:
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", raw_date.strip())
+    if not m:
+        return raw_date
+    year, month, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    same_year = year == current_year
+    if lang in {"ja", "zh-Hans", "zh-Hant", "ko"}:
+        return f"{month}/{day}" if same_year else f"{year}/{month}/{day}"
+    if lang == "en":
+        return f"{month}/{day}" if same_year else f"{month}/{day}/{year}"
+    if lang in {"de", "ru", "pl", "cs", "tr"}:
+        return f"{day}.{month}." if same_year else f"{day}.{month}.{year}"
+    return f"{day}/{month}" if same_year else f"{day}/{month}/{year}"
+
+
+def _render_card(item: dict[str, Any], ui: dict[str, str], lang: str, *, is_daily: bool = False, current_year: int = 2026) -> str:
     f = escape
     raw_id = str(item.get("id") or "")
     code = str(item.get("code") or raw_id).upper()
@@ -407,11 +431,12 @@ def _render_card(item: dict[str, Any], ui: dict[str, str], lang: str, *, is_dail
         sc = int(item["score"])
         meta_parts.append(f"{'+' if sc > 0 else ''}{sc}")
     if item.get("date") and not is_daily:
-        meta_parts.append(str(item["date"]))
+        meta_parts.append(_format_short_date(str(item["date"]), lang, current_year=current_year))
     meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
 
-    explainers_html = _explainer_links_html(item, lang)
+    exp_btn, exp_links = _explainer_parts_html(item, lang)
     app_short = "アプリ" if lang == "ja" else ("앱" if lang == "ko" else "App")
+    exp_links_line = f"\n              {exp_links}" if exp_links else ""
 
     return f"""            <div class="art-row fresh-row{' fresh-row-daily' if is_daily else ''}">
               <div class="art-row-main">
@@ -419,9 +444,8 @@ def _render_card(item: dict[str, Any], ui: dict[str, str], lang: str, *, is_dail
                   <b class="art-row-title">{f(title)}</b>
                   <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
                 </a>
-                {explainers_html}
               </div>
-              <a class="art-row-app" href="{f(item['openUrl'])}">{app_short}</a>
+              <div class="art-row-acts">{exp_btn}<a class="art-row-app" href="{f(item['openUrl'])}">{app_short}</a></div>{exp_links_line}
             </div>"""
 
 
@@ -432,15 +456,17 @@ def render_fresh_feed_section(lang: str) -> str:
         return ""
     ui = UI_STRINGS.get(lang, UI_STRINGS["en"])
     f = escape
+    updated = str(feed_doc.get("updatedDate") or "")
+    current_year = int(updated[:4]) if len(updated) >= 4 and updated[:4].isdigit() else 2026
 
     by_branch = locale_data.get("newByBranch") or {}
-    local_cards = "\n".join(_render_card(item, ui, lang) for item in (by_branch.get("local") or locale_data.get("new", []))[:5])
-    en_cards = "\n".join(_render_card(item, ui, lang) for item in (by_branch.get("en_main") or [])[:5])
-    other_cards = "\n".join(_render_card(item, ui, lang) for item in (by_branch.get("other") or [])[:5])
+    local_cards = "\n".join(_render_card(item, ui, lang, current_year=current_year) for item in (by_branch.get("local") or locale_data.get("new", []))[:5])
+    en_cards = "\n".join(_render_card(item, ui, lang, current_year=current_year) for item in (by_branch.get("en_main") or [])[:5])
+    other_cards = "\n".join(_render_card(item, ui, lang, current_year=current_year) for item in (by_branch.get("other") or [])[:5])
     b_local, b_en, b_other = BRANCH_LABELS.get(lang, BRANCH_LABELS["en"])
 
-    trend_cards = "\n".join(_render_card(item, ui, lang) for item in (locale_data.get("trending") or [])[:5])
-    daily_cards = "\n".join(_render_card(item, ui, lang, is_daily=True) for item in (locale_data.get("daily") or [])[:3])
+    trend_cards = "\n".join(_render_card(item, ui, lang, current_year=current_year) for item in (locale_data.get("trending") or [])[:5])
+    daily_cards = "\n".join(_render_card(item, ui, lang, is_daily=True, current_year=current_year) for item in (locale_data.get("daily") or [])[:3])
 
     branch_aria = "支部" if lang == "ja" else "Branch"
 

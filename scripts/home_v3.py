@@ -36,7 +36,7 @@ def header_tagline(lang: str) -> str:
 HOME_V3_COPY: dict[str, dict[str, object]] = {
     "en": {
         "kicker": "SEARCH · 24,000+ SCP REPORTS",
-        "title": "Search SCP reports worldwide<br />by number, tag, or mood",
+        "title": "Search SCP reports",
         "lede": "Browse 24,000+ SCP reports across official sites worldwide. Read what you find on the official source page or in the SCP docs iOS app.",
         "search_lbl": "Search SCP articles", "search_ph": "Number, title, or tag (e.g. 173, antimemetic)", "search_btn": "Search",
         "chips": [("?mode=popular", "#Top rated"), ("?mode=short", "#Short reads"), ("?kind=Tale", "#Tales"), ("?kind=Canon", "#Canons"), ("?kind=GoI", "#GoI")],
@@ -59,7 +59,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "fr": {
         "kicker": "RECHERCHE · 24 000+ RAPPORTS SCP",
-        "title": "Explorez les rapports SCP<br />par numéro, tag ou ambiance",
+        "title": "Chercher des rapports SCP",
         "lede": "Parcourez plus de 24 000 rapports SCP issus des sites officiels du monde entier. Lisez sur la page source officielle ou dans l'app iOS SCP docs.",
         "search_lbl": "Rechercher des articles SCP", "search_ph": "Numéro, titre ou tag (ex. 173, mémétique)", "search_btn": "Rechercher",
         "chips": [("?mode=popular", "#Mieux notés"), ("?mode=short", "#Courts"), ("?kind=Tale", "#Contes"), ("?kind=Canon", "#Canons"), ("?kind=GoI", "#GoI")],
@@ -82,7 +82,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "ru": {
         "kicker": "ПОИСК · 24 000+ СТАТЕЙ SCP",
-        "title": "Ищите статьи SCP со всего мира<br />по номеру, тегам и настроению",
+        "title": "Поиск отчётов SCP",
         "lede": "Более 24 000 отчётов SCP с официальных сайтов по всему миру. Читайте на официальном сайте или в приложении SCP docs для iOS.",
         "search_lbl": "Поиск статей SCP", "search_ph": "Номер, название или тег (напр. 173)", "search_btn": "Найти",
         "chips": [("?mode=popular", "#Топ"), ("?mode=short", "#Короткие"), ("?kind=Tale", "#Рассказы"), ("?kind=Canon", "#Каноны"), ("?kind=GoI", "#СО")],
@@ -105,7 +105,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "ko": {
         "kicker": "검색 · 24,000+ SCP 보고서",
-        "title": "전 세계 SCP 보고서를<br />번호·태그·분위기로 찾기",
+        "title": "전 세계 SCP 보고서 찾기",
         "lede": "전 세계 공식 사이트의 24,000편 이상 SCP 보고서를 한눈에 탐색하세요. 찾은 문서는 공식 위키 또는 SCP docs iOS 앱에서 바로 읽을 수 있습니다.",
         "search_lbl": "SCP 문서 검색", "search_ph": "번호, 제목 또는 태그 (예: 173, 인식재해)", "search_btn": "검색",
         "chips": [("?mode=popular", "#고평점"), ("?mode=short", "#짧은글"), ("?kind=Tale", "#이야기"), ("?kind=Canon", "#카논"), ("?kind=GoI", "#요주의단체")],
@@ -128,7 +128,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "es": {
         "kicker": "BÚSQUEDA · 24.000+ INFORMES SCP",
-        "title": "Busca informes SCP del mundo<br />por número, etiqueta o estilo",
+        "title": "Buscar informes SCP",
         "lede": "Explora más de 24.000 informes SCP de los sitios oficiales en todo el mundo. Léelos en la página oficial o en la app de iOS SCP docs.",
         "search_lbl": "Buscar artículos SCP", "search_ph": "Número, título o etiqueta (ej. 173, memético)", "search_btn": "Buscar",
         "chips": [("?mode=popular", "#Top"), ("?mode=short", "#Breves"), ("?kind=Tale", "#Relatos"), ("?kind=Canon", "#Cánones"), ("?kind=GoI", "#GdI")],
@@ -151,7 +151,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "pl": {
         "kicker": "SZUKAJ · 24 000+ RAPORTÓW SCP",
-        "title": "Szukaj raportów SCP ze świata<br />po numerze, tagu lub klimacie",
+        "title": "Szukaj raportów SCP",
         "lede": "Przeglądaj ponad 24 000 raportów SCP z oficjalnych stron na świecie. Czytaj na stronie źródłowej lub w aplikacji SCP docs na iOS.",
         "search_lbl": "Szukaj artykułów SCP", "search_ph": "Numer, tytuł lub tag (np. 173, umysłowe)", "search_btn": "Szukaj",
         "chips": [("?mode=popular", "#Top"), ("?mode=short", "#Krótkie"), ("?kind=Tale", "#Opowieści"), ("?kind=Canon", "#Kanony"), ("?kind=GoI", "#GoI")],
@@ -174,7 +174,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "cs": {
         "kicker": "HLEDÁNÍ · 24 000+ ZPRÁV SCP",
-        "title": "Hledejte zprávy SCP z celého světa<br />podle čísla, štítku nebo nálady",
+        "title": "Hledat zprávy SCP",
         "lede": "Procházejte přes 24 000 zpráv SCP z oficiálních stránek po celém světě. Čtěte na oficiálním webu nebo v aplikaci SCP docs pro iOS.",
         "search_lbl": "Hledat články SCP", "search_ph": "Číslo, název nebo štítek (např. 173)", "search_btn": "Hledat",
         "chips": [("?mode=popular", "#Top"), ("?mode=short", "#Krátké"), ("?kind=Tale", "#Příběhy"), ("?kind=Canon", "#Kánony"), ("?kind=GoI", "#GoI")],
@@ -197,7 +197,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "de": {
         "kicker": "SUCHE · 24.000+ SCP-BERICHTE",
-        "title": "Finde SCP-Berichte weltweit<br />nach Nummer, Tag oder Stimmung",
+        "title": "SCP-Berichte suchen",
         "lede": "Durchsuche über 24.000 SCP-Berichte offizieller Seiten weltweit. Lies direkt auf der offiziellen Quellseite oder in der SCP docs iOS-App.",
         "search_lbl": "SCP-Artikel suchen", "search_ph": "Nummer, Titel oder Tag (z. B. 173, memetisch)", "search_btn": "Suchen",
         "chips": [("?mode=popular", "#Top"), ("?mode=short", "#Kurz"), ("?kind=Tale", "#Geschichten"), ("?kind=Canon", "#Kanons"), ("?kind=GoI", "#GoI")],
@@ -220,7 +220,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "it": {
         "kicker": "RICERCA · 24.000+ RAPPORTI SCP",
-        "title": "Cerca rapporti SCP dal mondo<br />per numero, tag o atmosfera",
+        "title": "Cerca rapporti SCP",
         "lede": "Esplora oltre 24.000 rapporti SCP dai siti ufficiali nel mondo. Leggi sulla pagina sorgente ufficiale o nell'app iOS SCP docs.",
         "search_lbl": "Cerca articoli SCP", "search_ph": "Numero, titolo o tag (es. 173, memetico)", "search_btn": "Cerca",
         "chips": [("?mode=popular", "#Più votati"), ("?mode=short", "#Brevi"), ("?kind=Tale", "#Racconti"), ("?kind=Canon", "#Canoni"), ("?kind=GoI", "#GdI")],
@@ -243,7 +243,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "pt-BR": {
         "kicker": "BUSCA · 24.000+ RELATÓRIOS SCP",
-        "title": "Encontre relatórios SCP do mundo<br />por número, tag ou clima",
+        "title": "Buscar relatórios SCP",
         "lede": "Explore mais de 24.000 relatórios SCP de sites oficiais no mundo todo. Leia na página oficial de origem ou no app iOS SCP docs.",
         "search_lbl": "Buscar artigos SCP", "search_ph": "Número, título ou tag (ex. 173, memético)", "search_btn": "Buscar",
         "chips": [("?mode=popular", "#Mais votados"), ("?mode=short", "#Curtos"), ("?kind=Tale", "#Contos"), ("?kind=Canon", "#Cânones"), ("?kind=GoI", "#GdI")],
@@ -266,7 +266,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "th": {
         "kicker": "ค้นหา · รายงาน SCP กว่า 24,000 เรื่อง",
-        "title": "ค้นหารายงาน SCP จากทั่วโลก<br />ตามรหัส แท็ก หรืออารมณ์",
+        "title": "ค้นหารายงาน SCP ทั่วโลก",
         "lede": "ค้นหารายงาน SCP กว่า 24,000 เรื่องจากเว็บไซต์ทางการทั่วโลก อ่านได้ทันทีบนหน้าต้นฉบับทางการ หรือในแอป iOS SCP docs",
         "search_lbl": "ค้นหาบทความ SCP", "search_ph": "รหัส ชื่อ หรือแท็ก (เช่น 173, humanoid)", "search_btn": "ค้นหา",
         "chips": [("?mode=popular", "#ยอดนิยม"), ("?mode=short", "#อ่านสั้น"), ("?kind=Tale", "#เรื่องสั้น"), ("?kind=Canon", "#แคนนอน"), ("?kind=GoI", "#GoI")],
@@ -289,7 +289,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "vi": {
         "kicker": "TÌM KIẾM · HƠN 24.000 HỒ SƠ SCP",
-        "title": "Tìm hồ sơ SCP toàn cầu<br />theo mã số, thẻ hoặc cảm xúc",
+        "title": "Tìm hồ sơ SCP toàn cầu",
         "lede": "Khám phá hơn 24.000 hồ sơ SCP từ các trang chính thức trên toàn thế giới. Đọc trực tiếp tại trang gốc hoặc trong ứng dụng SCP docs trên iOS.",
         "search_lbl": "Tìm bài viết SCP", "search_ph": "Mã số, tiêu đề hoặc thẻ (VD: 173, kinh-dị)", "search_btn": "Tìm kiếm",
         "chips": [("?mode=popular", "#Nổi bật"), ("?mode=short", "#Đọc nhanh"), ("?kind=Tale", "#Truyện"), ("?kind=Canon", "#Canon"), ("?kind=GoI", "#GoI")],
@@ -312,7 +312,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "zh-Hans": {
         "kicker": "检索 · 24,000+ 篇 SCP 报告",
-        "title": "按编号、标签与氛围<br />检索全球 SCP 报告",
+        "title": "检索全球 SCP 报告",
         "lede": "一站式浏览来自全球官方站点的 24,000+ 篇 SCP 报告。找到心仪条目后，可前往官方源站或在 SCP docs iOS 应用中舒适阅读。",
         "search_lbl": "搜索 SCP 条目", "search_ph": "编号、标题或标签（如：173、模因）", "search_btn": "搜索",
         "chips": [("?mode=popular", "#高分"), ("?mode=short", "#短篇"), ("?kind=Tale", "#故事"), ("?kind=Canon", "#设定"), ("?kind=GoI", "#GoI")],
@@ -335,7 +335,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "zh-Hant": {
         "kicker": "檢索 · 24,000+ 篇 SCP 報告",
-        "title": "依編號、標籤與氛圍<br />探索全球 SCP 報告",
+        "title": "探索全球 SCP 報告",
         "lede": "跨站探索來自全球官方網站的 24,000+ 篇 SCP 報告。找到感興趣的作品後，可前往官方源站或在 SCP docs iOS App 中流暢閱讀。",
         "search_lbl": "搜尋 SCP 文章", "search_ph": "編號、標題或標籤（例：173、模因）", "search_btn": "搜尋",
         "chips": [("?mode=popular", "#高分"), ("?mode=short", "#短篇"), ("?kind=Tale", "#故事"), ("?kind=Canon", "#設定"), ("?kind=GoI", "#GoI")],
@@ -358,7 +358,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "tr": {
         "kicker": "ARAMA · 24.000+ SCP RAPORU",
-        "title": "Dünyadan SCP raporlarını<br />numara, etiket veya havaya göre bul",
+        "title": "SCP raporlarını ara",
         "lede": "Dünya genelindeki resmi sitelerden 24.000'den fazla SCP raporunu keşfet. Bulduğun makaleleri resmi kaynak sayfada veya SCP docs iOS uygulamasında oku.",
         "search_lbl": "SCP makalelerini ara", "search_ph": "Numara, başlık veya etiket (örn. 173)", "search_btn": "Ara",
         "chips": [("?mode=popular", "#Yüksek puan"), ("?mode=short", "#Kısa"), ("?kind=Tale", "#Hikaye"), ("?kind=Canon", "#Kanon"), ("?kind=GoI", "#GoI")],
@@ -381,7 +381,7 @@ HOME_V3_COPY: dict[str, dict[str, object]] = {
     },
     "id": {
         "kicker": "PENCARIAN · 24.000+ LAPORAN SCP",
-        "title": "Cari laporan SCP dari seluruh dunia<br />lewat nomor, tag, atau suasana",
+        "title": "Cari laporan SCP",
         "lede": "Jelajahi 24.000+ laporan SCP dari situs resmi di seluruh dunia. Baca langsung di halaman sumber resmi atau di aplikasi iOS SCP docs.",
         "search_lbl": "Cari artikel SCP", "search_ph": "Nomor, judul, atau tag (mis. 173, humanoid)", "search_btn": "Cari",
         "chips": [("?mode=popular", "#Populer"), ("?mode=short", "#Singkat"), ("?kind=Tale", "#Kisah"), ("?kind=Canon", "#Kanon"), ("?kind=GoI", "#GoI")],
