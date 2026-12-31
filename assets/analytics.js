@@ -50,20 +50,20 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
     const COPY = {
       en: {
-        title: "Help improve SCP Docs",
-        body: "With your permission, Google Analytics measures page views and feature use. It is not loaded until you accept.",
-        accept: "Allow analytics",
-        decline: "Not now",
+        title: "Analytics",
+        body: "Use Google Analytics to improve this site?",
+        accept: "Allow",
+        decline: "Decline",
         settings: "Analytics settings",
-        privacy: "Privacy details",
+        privacy: "Privacy",
       },
       ja: {
-        title: "サイト改善のためのアクセス解析",
-        body: "同意した場合のみ、Google Analyticsでページ閲覧や機能の利用状況を計測します。同意するまで解析機能は読み込まれません。",
-        accept: "アクセス解析を許可",
+        title: "アクセス解析",
+        body: "アクセス解析（Google Analytics）に同意しますか？",
+        accept: "許可",
         decline: "許可しない",
         settings: "アクセス解析の設定",
-        privacy: "詳しい取扱い",
+        privacy: "詳細",
       },
       fr: { title: "Aidez-nous à améliorer SCP Docs", body: "Avec votre accord, Google Analytics mesure les pages consultées et l’utilisation des fonctions. Il n’est chargé qu’après votre consentement.", accept: "Autoriser l’analyse", decline: "Pas maintenant", settings: "Paramètres d’analyse", privacy: "Détails de confidentialité" },
       ru: { title: "Помогите улучшить SCP Docs", body: "С вашего согласия Google Analytics измеряет просмотры страниц и использование функций. Он не загружается до вашего согласия.", accept: "Разрешить аналитику", decline: "Не сейчас", settings: "Настройки аналитики", privacy: "О конфиденциальности" },
@@ -231,7 +231,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
     }
 
     document.addEventListener("submit", event => {
-      const form = event.target.closest?.("#catalog-search, .hero-catalog-search");
+      const form = event.target.closest?.("#catalog-search, .hero-catalog-search, form.q");
       if (!form) return;
       const term = SCPDocsAnalyticsCore.safeSearchTerm(new FormData(form).get("q"));
       track("search", {

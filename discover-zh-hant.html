@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-zh-hant.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP 報告搜尋、推薦與解說指南</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>語言</summary>
+            <summary>繁體中文</summary>
             <div class="language-options" aria-label="語言選擇">
             <a href="discover.html" lang="en">EN</a>
             <a href="discover-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="discover-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-zh-hant.html" aria-current="page">搜尋</a>
+            <a href="recommend-zh-hant.html">推薦</a>
+            <a href="reading-zh-hant.html">書單</a>
+            <a href="links-zh-hant.html">解說</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
             <a href="index-zh-hant.html">首頁</a>
-            <a href="discover-zh-hant.html" aria-current="page">搜尋文章</a>
-            <a href="recommend-zh-hant.html">依喜好挑選</a>
-            <a href="reading-zh-hant.html">主題選讀</a>
-            <a href="links-zh-hant.html">解說導覽</a>
             <a href="features-zh-hant.html">功能</a>
             <a href="support-zh-hant.html">支援</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-zh-hant.html">版本紀錄</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -190,150 +188,114 @@
           <button id="search-reset" class="search-reset" type="button" disabled hidden>清除條件</button>
         </div>
         <div id="search-results" class="search-results-grid">
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">unknown-mother-goose</p>
-              <p class="discovery-meta">Tale · Wiki +10</p>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/unknown-mother-goose" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">不為人知的鵝媽媽童謠</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +10</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/unknown-mother-goose" target="_blank" rel="noopener noreferrer">不為人知的鵝媽媽童謠</a></h3>
-            <div class="discovery-tags"><span>site-zh-12</span><span>site-zh-47</span><span>原創</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/unknown-mother-goose" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-005" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">假如你沒有轉發這篇文檔給十個朋友，那麼…………</b>
+                <small class="art-row-meta"><i>SCP-ZH-005</i> ・ SCP-ZH-TR ・ Keter ・ +90</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-zh-005</p>
-              <p class="discovery-meta">SCP-ZH-TR · keter · Wiki +90</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-999" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">人們欠他個總統席位</b>
+                <small class="art-row-meta"><i>SCP-ZH-999</i> ・ SCP-ZH-TR ・ Thaumiel ・ +71</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/scp-zh-005" target="_blank" rel="noopener noreferrer">假如你沒有轉發這篇文檔給十個朋友，那麼…………</a></h3>
-            <div class="discovery-tags"><span>原創</span><span>模因</span><span>民俗怪談</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/scp-zh-005" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-3999" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">我為一切及我之事所包圍</b>
+                <small class="art-row-meta"><i>SCP-3999</i> ・ Apollyon ・ +50</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-zh-999</p>
-              <p class="discovery-meta">SCP-ZH-TR · thaumiel · Wiki +71</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-024" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">收容室ZH-S12-E-024實驗紀錄</b>
+                <small class="art-row-meta"><i>SCP-ZH-024</i> ・ SCP-ZH-TR ・ Euclid ・ +44</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/scp-zh-999" target="_blank" rel="noopener noreferrer">人們欠他個總統席位</a></h3>
-            <div class="discovery-tags"><span>meta</span><span>zh999</span><span>人形</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/scp-zh-999" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-5000" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">為什麼？</b>
+                <small class="art-row-meta"><i>SCP-5000</i> ・ Safe ・ +42</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-3999</p>
-              <p class="discovery-meta">SCP · apollyon · Wiki +50</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-105" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">不孝子</b>
+                <small class="art-row-meta"><i>SCP-ZH-105</i> ・ SCP-ZH-TR ・ Euclid ・ +84</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/scp-3999" target="_blank" rel="noopener noreferrer">我為一切及我之事所包圍</a></h3>
-            <div class="discovery-tags"><span>en-3000</span><span>k級情景</span><span>meta</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/scp-3999" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/anomalous-item-hk-police-helmet" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">異常項目紀錄：「防暴警察頭盔」</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +33</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-zh-024</p>
-              <p class="discovery-meta">SCP-ZH-TR · euclid · Wiki +44</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/the-bottle-in-restroom" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">廁所裡的致命模因</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +38</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/scp-zh-024" target="_blank" rel="noopener noreferrer">收容室ZH-S12-E-024實驗紀錄</a></h3>
-            <div class="discovery-tags"><span>meta</span><span>site-zh-12</span><span>原創</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/scp-zh-024" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-970" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">錢少的很可憐的藝術家</b>
+                <small class="art-row-meta"><i>SCP-ZH-970</i> ・ SCP-ZH-TR ・ Euclid ・ +16</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-5000</p>
-              <p class="discovery-meta">SCP · safe · Wiki +42</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-059" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">無形的奴隸與反抗</b>
+                <small class="art-row-meta"><i>SCP-ZH-059</i> ・ SCP-ZH-TR ・ Safe ・ +21</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/scp-5000" target="_blank" rel="noopener noreferrer">為什麼？</a></h3>
-            <div class="discovery-tags"><span>bright博士</span><span>en-5000</span><span>gears博士</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/scp-5000" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-348" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">[禁止訪問]</b>
+                <small class="art-row-meta"><i>SCP-ZH-348</i> ・ SCP-ZH-TR ・ Euclid ・ +5</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-zh-105</p>
-              <p class="discovery-meta">SCP-ZH-TR · euclid · Wiki +84</p>
-            </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/scp-zh-105" target="_blank" rel="noopener noreferrer">不孝子</a></h3>
-            <div class="discovery-tags"><span>不可移動</span><span>原創</span><span>地下</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/scp-zh-105" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">anomalous-item-hk-police-helmet</p>
-              <p class="discovery-meta">Tale · Wiki +33</p>
-            </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/anomalous-item-hk-police-helmet" target="_blank" rel="noopener noreferrer">異常項目紀錄：「防暴警察頭盔」</a></h3>
-            <div class="discovery-tags"><span>2021夏季競賽</span><span>site-zh-25</span><span>原創</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/anomalous-item-hk-police-helmet" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">the-bottle-in-restroom</p>
-              <p class="discovery-meta">Tale · Wiki +38</p>
-            </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/the-bottle-in-restroom" target="_blank" rel="noopener noreferrer">廁所裡的致命模因</a></h3>
-            <div class="discovery-tags"><span>ad博士</span><span>apoyn博士</span><span>site-zh-12</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/the-bottle-in-restroom" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-zh-970</p>
-              <p class="discovery-meta">SCP-ZH-TR · euclid · Wiki +16</p>
-            </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/scp-zh-970" target="_blank" rel="noopener noreferrer">錢少的很可憐的藝術家</a></h3>
-            <div class="discovery-tags"><span>2025夏季競賽</span><span>awcy</span><span>動物</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/scp-zh-970" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-zh-059</p>
-              <p class="discovery-meta">SCP-ZH-TR · safe · Wiki +21</p>
-            </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/scp-zh-059" target="_blank" rel="noopener noreferrer">無形的奴隸與反抗</a></h3>
-            <div class="discovery-tags"><span>zh999</span><span>原創</span><span>基金會製造</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/scp-zh-059" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-zh-348</p>
-              <p class="discovery-meta">SCP-ZH-TR · euclid · Wiki +5</p>
-            </div>
-            <h3><a href="https://scp-zh-tr.wikidot.com/scp-zh-348" target="_blank" rel="noopener noreferrer">[禁止訪問]</a></h3>
-            <div class="discovery-tags"><span>26年越中瘋狂大戰</span><span>化學性</span><span>原創</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-zh-tr.wikidot.com/scp-zh-348" target="_blank" rel="noopener noreferrer">在官方維基閱讀 ↗</a>
-            </div>
-            
-          </article>
+          </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>
         <noscript><p class="card">搜尋目錄需要啟用 JavaScript。</p></noscript>
@@ -362,26 +324,7 @@
       </section>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">在 X 追蹤每日 SCP Spotlight</h2>
-        <p class="sidebar-x-desc">追蹤 @SCPdocs，每天接收來自全球官方網站的精選 SCP 卡片與更新資訊。</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>在 X 追蹤 @SCPdocs</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>在 App Store 查看 App</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -393,21 +336,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — 搜尋文章
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-zh-hant.html">支援</a>
+          <a href="changelog-zh-hant.html">版本紀錄 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-zh-hant.html">隱私</a>
           <a href="terms-zh-hant.html">條款</a>
           <a href="rating-safety-zh-hant.html">安全</a>
-          <a href="changelog-zh-hant.html">版本紀錄</a>
+          <a href="mailto:scpdocs_admin@proton.me">聯絡</a>
         </div>
-        </div>
-        <div>
-          聯絡: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-zh-hant.html">返回首頁</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

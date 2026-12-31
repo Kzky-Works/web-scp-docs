@@ -1,6 +1,27 @@
 """Complete 17-language copy for navigation, discover, recommend, and links pages."""
 from __future__ import annotations
 
+# Compact 4-tab nav labels for all 17 locales (fit cleanly in 4 equal columns at 390px without wrapping or scrolling).
+NAV_SHORT: dict[str, tuple[str, str, str, str]] = {
+    "en": ("Search", "Taste", "Lists", "Links"),
+    "ja": ("探す", "おすすめ", "テーマ", "解説"),
+    "fr": ("Chercher", "Goûts", "Thèmes", "Liens"),
+    "ru": ("Поиск", "Подбор", "Темы", "Ссылки"),
+    "ko": ("검색", "추천", "테마", "해설"),
+    "es": ("Buscar", "Gustos", "Temas", "Enlaces"),
+    "pl": ("Szukaj", "Gust", "Tematy", "Linki"),
+    "cs": ("Hledat", "Výběr", "Témata", "Odkazy"),
+    "de": ("Suche", "Stil", "Themen", "Links"),
+    "it": ("Cerca", "Gusti", "Temi", "Link"),
+    "pt-BR": ("Buscar", "Gosto", "Temas", "Links"),
+    "th": ("ค้นหา", "แนะนำ", "ธีม", "ลิงก์"),
+    "vi": ("Tìm", "Gu đọc", "Chủ đề", "Liên kết"),
+    "zh-Hans": ("搜索", "推荐", "书单", "解说"),
+    "zh-Hant": ("搜尋", "推薦", "書單", "解說"),
+    "tr": ("Ara", "Seç", "Tema", "Link"),
+    "id": ("Cari", "Selera", "Tema", "Tautan"),
+}
+
 # Extra nav labels for all 17 site locales (keeps ja/en exact).
 NAV_TOOLS: dict[str, dict[str, str]] = {
     "en": {"discover": "Search", "recommend": "Pick by Taste", "links": "Links", "newest": "Newest", "mobile_cta": "Get the app"},

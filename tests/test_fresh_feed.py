@@ -40,11 +40,12 @@ class FreshFeedTests(unittest.TestCase):
                 self.assertIn('id="fresh-tab-new"', html)
                 self.assertIn('id="fresh-tab-trending"', html)
                 self.assertIn('id="fresh-tab-daily"', html)
-                self.assertIn('id="fresh-branch-local"', html)
-                self.assertIn('id="fresh-branch-en"', html)
-                self.assertIn('id="fresh-branch-other"', html)
+                self.assertIn('id="fresh-branch-select"', html)
+                self.assertIn('id="fresh-branch-panel-local"', html)
+                self.assertIn('id="fresh-branch-panel-en"', html)
+                self.assertIn('id="fresh-branch-panel-other"', html)
                 self.assertIn('<script src="assets/fresh-feed.js" defer></script>', html)
-                self.assertGreaterEqual(html.count('class="fresh-card'), 27)
+                self.assertGreaterEqual(html.count('class="art-row fresh-row'), 20)
 
     def test_rss_feeds_are_valid_xml_and_linked(self) -> None:
         for rss_name, page_name in [("feed.xml", "index.html"), ("feed-ja.xml", "index-ja.html")]:

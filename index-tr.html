@@ -68,19 +68,14 @@
   <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-tr.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP raporları için arama, seçki ve rehber</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Dil</summary>
+            <summary>Türkçe</summary>
             <div class="language-options" aria-label="Dil seçimi">
             <a href="index.html" lang="en">EN</a>
             <a href="index-ja.html" lang="ja">日本語</a>
@@ -101,446 +96,310 @@
             <a href="index-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-tr.html" aria-current="page">Ana Sayfa</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-tr.html">Ara</a>
-            <a href="recommend-tr.html">Zevke göre</a>
-            <a href="reading-tr.html">Seçkiler</a>
-            <a href="links-tr.html">Bağlantılar</a>
+            <a href="recommend-tr.html">Seç</a>
+            <a href="reading-tr.html">Tema</a>
+            <a href="links-tr.html">Link</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-tr.html">Ana Sayfa</a>
             <a href="features-tr.html">Özellikler</a>
             <a href="support-tr.html">Destek</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-tr.html">Sürüm geçmişi</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
 
 
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">ARAMA · 24.000+ SCP RAPORU</p>
-        <h1 id="hero-title" class="v3-title">Dünyadan SCP raporlarını<br />numara, etiket veya havaya göre bul</h1>
-        <p class="v3-lede">Dünya genelindeki resmi sitelerden 24.000&#x27;den fazla SCP raporunu keşfet. Bulduğun makaleleri resmi kaynak sayfada veya SCP docs iOS uygulamasında oku.</p>
-        <form class="v3-search" action="discover-tr.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">SCP makalelerini ara</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="Numara, başlık veya etiket (örn. 173)" autocomplete="off" />
-          <button type="submit">Ara</button>
-        </form>
-        <div class="v3-chips" aria-label="SCP makalelerini ara">
-          <a href="discover-tr.html?mode=popular">#Yüksek puan</a><a href="discover-tr.html?mode=short">#Kısa</a><a href="discover-tr.html?kind=Tale">#Hikaye</a><a href="discover-tr.html?kind=Canon">#Kanon</a><a href="discover-tr.html?kind=GoI">#GoI</a>
-        </div>
-        <p class="v3-apphint">iOS uygulaması da mevcut. <a href="#app">Uygulamayı gör ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">Dünyadan SCP raporlarını numara, etiket veya havaya göre bul</h1>
+      <form class="q" action="discover-tr.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">SCP makalelerini ara</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="Numara, başlık veya etiket (örn. 173)" autocomplete="off" />
+        <button type="submit">Ara</button>
+      </form>
+      <p class="eg">örn.<a href="discover-tr.html?q=173">173</a><a href="discover-tr.html?mode=popular">Yüksek puan</a><a href="discover-tr.html?mode=short">Kısa</a><a href="discover-tr.html?kind=Tale">Hikaye</a><a href="discover-tr.html?kind=Canon">Kanon</a><a href="discover-tr.html?kind=GoI">GoI</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">BU SİTEDE NELER VAR</p>
-        <h2 id="tools-title" class="v3-h2">Sıradaki SCP&#x27;yi bulmanın 4 yolu</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-tr.html"><b>Filtreli arama</b><span>Etiket, nesne sınıfı, uzunluk ve puana göre filtrele</span><i>Kataloğu aç →</i></a>
-          <a class="v3-tool" href="recommend-tr.html"><b>Zevke göre seç</b><span>Sevdiğin SCP&#x27;lerden veya atmosfer ve temalardan bul</span><i>Başla →</i></a>
-          <a class="v3-tool" href="reading-tr.html"><b>Temalı listeler</b><span>Korku, kısa okumalar, bilim kurgu ve klasikler</span><i>Temalara bak →</i></a>
-          <a class="v3-tool" href="links-tr.html"><b>Bağlantılar &amp; rehberler</b><span>2.300+ doğrulanmış açıklama ve video bağlantısı</span><i>Bağlantıları gör →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">Atmosfere göre seç</h2>
+        <div class="mood">
+          <a href="reading-tr.html?theme=horror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/></svg><span>Korku</span></a>
+          <a href="reading-tr.html?theme=short"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Kısa okumalar</span></a>
+          <a href="reading-tr.html?theme=emotional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>Duygusal</span></a>
+          <a href="reading-tr.html?theme=folklore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg><span>Folklor</span></a>
+          <a href="reading-tr.html?theme=scifi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg><span>Bilimkurgu</span></a>
+          <a href="reading-tr.html?theme=safe_gentle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6 0 10-3 10-9M14 11c-5 0-7-3-7-7 5 0 7 3 7 7zM14 13c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>Korkutmayan / Sakin</span></a>
+          <a href="reading-tr.html?theme=underread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Gözden kaçanlar</span></a>
+          <a href="reading-tr.html?theme=starter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Buradan başla</span></a>
         </div>
+        <a class="more" href="recommend-tr.html">Kararsız mısın? Zevkine göre seç →</a>
       </section>
 
       <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">GÜNLÜK ARŞİV AKIŞI · 2026-12-07</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">Yeni ve Öne Çıkan SCP&#x27;ler</h2>
-            <p class="fresh-feed-lede">Her gün otomatik olarak güncellenir: yeni eklenenler, son dönemde yükselenler ve günün seçkisi.</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">Yeni ve Öne Çıkan SCP&#x27;ler</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="Branch">
+            <option value="local">TR Şubesi</option>
+            <option value="en_main">EN Ana Şube</option>
+            <option value="other">Diğer Şubeler</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="Yeni ve Öne Çıkan SCP&#x27;ler">
+        <div class="seg" role="tablist" aria-label="Yeni ve Öne Çıkan SCP&#x27;ler">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">Yeni Eklenenler</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">Öne Çıkanlar</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">Günün Seçkisi</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">TR Şubesi</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">EN Ana Şube</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">Diğer Şubeler</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Apollyon</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+11</span><time datetime="2025-04-19">2025-04-19</time></div>
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-013" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">17 Tarikatı</b>
+                  <small class="art-row-meta"><i>SCP-TR-013</i> ・ Apollyon ・ +11 ・ 2025-04-19</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-013" target="_blank" rel="noopener noreferrer">SCP-TR-013 — 17 Tarikatı</a></h3>
-              <div class="fresh-tags"><span>17-tarikatı</span><span>k-sınıfı-senaryo</span><span>seri-tr</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=73ea9abe455f220b3ead2bb1&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDEz">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-013" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
+              <a class="art-row-app" href="open/?id=73ea9abe455f220b3ead2bb1&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDEz">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-088" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Ütopya</b>
+                  <small class="art-row-meta"><i>SCP-TR-088</i> ・ Safe ・ +9 ・ 2025-01-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+9</span><time datetime="2025-01-29">2025-01-29</time></div>
+              <a class="art-row-app" href="open/?id=9c856cfa505691da700f3b6a&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDg4">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-008" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Zamansal Geçit</b>
+                  <small class="art-row-meta"><i>SCP-TR-008</i> ・ Euclid ・ +7 ・ 2025-01-28</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-088" target="_blank" rel="noopener noreferrer">SCP-TR-088 — Ütopya</a></h3>
-              <div class="fresh-tags"><span>dr-georg-wessely</span><span>güvenli</span><span>memetik</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=9c856cfa505691da700f3b6a&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDg4">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-088" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
+              <a class="art-row-app" href="open/?id=54cc81d44266975c997b3107&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDA4">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-007" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">KAOS KIVILCIMI</b>
+                  <small class="art-row-meta"><i>SCP-TR-007</i> ・ Apollyon ・ +14 ・ 2025-09-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2025-01-28">2025-01-28</time></div>
+              <a class="art-row-app" href="open/?id=e7d67605126ff2eb2aa3bb12&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDA3">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-091" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Karşı Amnezi</b>
+                  <small class="art-row-meta"><i>SCP-TR-091</i> ・ Euclid ・ +11 ・ 2024-10-16</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-008" target="_blank" rel="noopener noreferrer">SCP-TR-008 — Zamansal Geçit</a></h3>
-              <div class="fresh-tags"><span>dr-georg-wessely</span><span>gerçeklik-bükücü</span><span>metamemetik</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=54cc81d44266975c997b3107&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDA4">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-008" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Apollyon</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2025-09-01">2025-09-01</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-007" target="_blank" rel="noopener noreferrer">SCP-TR-007 — KAOS KIVILCIMI</a></h3>
-              <div class="fresh-tags"><span>araştırmacı-shawn</span><span>bilişsel-tehlike</span><span>bulut</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e7d67605126ff2eb2aa3bb12&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDA3">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-007" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+11</span><time datetime="2024-10-16">2024-10-16</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-091" target="_blank" rel="noopener noreferrer">SCP-TR-091 — Karşı Amnezi</a></h3>
-              <div class="fresh-tags"><span>antimemetik</span><span>bilişsel-tehlike</span><span>seri-tr</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=be5223df20d77b8a62a803e6&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDkx">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-091" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2024-07-16">2024-07-16</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-061" target="_blank" rel="noopener noreferrer">SCP-TR-061 — Özgür Kuş</a></h3>
-              <div class="fresh-tags"><span>arcana-merkezi</span><span>insansı</span><span>mutasyon</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=bd8aae4083217e36beda078d&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDYx">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-061" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=be5223df20d77b8a62a803e6&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDkx">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                  <small class="art-row-meta"><i>SCP-9496</i> ・ +18 ・ 2026-12-02</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">SCP-9496 — Up Helly Aa: You Know You Want It</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
+              <a class="art-row-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Time Out</b>
+                  <small class="art-row-meta"><i>SCP-9488</i> ・ +5 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-12-01">2026-12-01</time></div>
+              <a class="art-row-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">When It Reaches</b>
+                  <small class="art-row-meta"><i>SCP-9362</i> ・ +8 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">SCP-9488 — Time Out</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
+              <a class="art-row-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">That Was Not the Wind</b>
+                  <small class="art-row-meta"><i>SCP-9420</i> ・ +14 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bistro Bundle</b>
+                  <small class="art-row-meta"><i>SCP-EN</i> ・ +7 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">SCP-9362 — When It Reaches</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">SCP-9420 — That Was Not the Wind</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">bistro-bundle — Bistro Bundle</a></h3>
-              <div class="fresh-tags"><span>doctor-kondraki</span><span>draven-kondraki</span><span>researcher-talloran</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+12</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">holy-fire — Holy Fire</a></h3>
-              <div class="fresh-tags"><span>doctor-everwood</span><span>researcher-rex</span><span>samara-maclear</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">dado的超糕效吐真剂</b>
+                  <small class="art-row-meta"><i>SCP-CN-4324</i> ・ Safe ・ +4 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
+              <a class="art-row-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">回归文字本义</b>
+                  <small class="art-row-meta"><i>SCP-CN-4318</i> ・ Safe ・ +2 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">O Que Teria Acontecido à Isabela Hoffmann?</b>
+                  <small class="art-row-meta"><i>SCP-006-PT</i> ・ Safe ・ +4 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
+              <a class="art-row-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">VPN Mental</b>
+                  <small class="art-row-meta"><i>SCP-146-PT</i> ・ Safe ・ +3 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=2594f8ae8d375555846d7044&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTE0Ni1wdA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">四十九手</b>
+                  <small class="art-row-meta"><i>SCP-3630-JP</i> ・ Euclid ・ +29 ・ 2026-11-28</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
-              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+3</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">SCP-146-PT — VPN Mental</a></h3>
-              <div class="fresh-tags"><span>afeta-mente</span><span>artefato</span><span>conhecimento</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=2594f8ae8d375555846d7044&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTE0Ni1wdA">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+29</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">SCP-3630-JP — 四十九手</a></h3>
-              <div class="fresh-tags"><span>中毒</span><span>性的</span><span>生殖</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e845cd484f97421973c0f3d9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTM2MzAtanA">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-27">2026-11-27</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1835-ko" target="_blank" rel="noopener noreferrer">SCP-1835-KO — 공명침강윤허의 마법소녀 아리엘 디</a></h3>
-              <div class="fresh-tags"><span>2026-별칭경연</span><span>매체</span><span>배일호-박사</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=d3e16fc396dfd09d9321323a&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTgzNS1rbw">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1835-ko" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=e845cd484f97421973c0f3d9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTM2MzAtanA">App</a>
             </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+116</span><time datetime="2025-03-18">2025-03-18</time></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-001" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Şiir</b>
+                  <small class="art-row-meta"><i>SCP-TR-001</i> ・ +116 ・ 2025-03-18</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-001" target="_blank" rel="noopener noreferrer">SCP-TR-001 — Şiir</a></h3>
-              <div class="fresh-tags"><span>seri-tr</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=9004078303a9f9c6c78839cb&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDAx">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-001" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
+              <a class="art-row-app" href="open/?id=9004078303a9f9c6c78839cb&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDAx">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-049" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Koşan Kurt</b>
+                  <small class="art-row-meta"><i>SCP-TR-049</i> ・ Euclid ・ +57 ・ 2024-09-28</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+57</span><time datetime="2024-09-28">2024-09-28</time></div>
+              <a class="art-row-app" href="open/?id=075098ad18979f4dbb3e3da2&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDQ5">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-002" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Zaman Suçlusu</b>
+                  <small class="art-row-meta"><i>SCP-TR-002</i> ・ Neutralized ・ +29 ・ 2021-02-23</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-049" target="_blank" rel="noopener noreferrer">SCP-TR-049 — Koşan Kurt</a></h3>
-              <div class="fresh-tags"><span>bilişsel-tehlike</span><span>canlı</span><span>hareketli</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=075098ad18979f4dbb3e3da2&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDQ5">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-049" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
+              <a class="art-row-app" href="open/?id=704fafc662e32f019ccaf31d&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDAy">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-090" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Derinde Yatan</b>
+                  <small class="art-row-meta"><i>SCP-TR-090</i> ・ Keter ・ +23 ・ 2020-05-27</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Neutralized</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+29</span><time datetime="2021-02-23">2021-02-23</time></div>
+              <a class="art-row-app" href="open/?id=168adc406ab735c8a158a53e&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDkw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-005" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">&quot;It&#x27;s Not Even Over&quot;</b>
+                  <small class="art-row-meta"><i>SCP-TR-005</i> ・ Safe ・ +22 ・ 2023-06-14</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-002" target="_blank" rel="noopener noreferrer">SCP-TR-002 — Zaman Suçlusu</a></h3>
-              <div class="fresh-tags"><span>insansı</span><span>nötralize-edildi</span><span>seri-tr</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=704fafc662e32f019ccaf31d&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDAy">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-002" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+23</span><time datetime="2020-05-27">2020-05-27</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-090" target="_blank" rel="noopener noreferrer">SCP-TR-090 — Derinde Yatan</a></h3>
-              <div class="fresh-tags"><span>akıllı</span><span>bulaşıcı</span><span>duyarlı</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=168adc406ab735c8a158a53e&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDkw">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-090" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+22</span><time datetime="2023-06-14">2023-06-14</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-005" target="_blank" rel="noopener noreferrer">SCP-TR-005 — &quot;It&#x27;s Not Even Over&quot;</a></h3>
-              <div class="fresh-tags"><span>güvenli</span><span>seri-tr</span><span>silah</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=399393eb5b5ba3998d18f1d7&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDA1">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-005" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TR</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2020-12-09">2020-12-09</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-tr-044" target="_blank" rel="noopener noreferrer">SCP-TR-044 — ᓁᕰᓿᘟѺᗥϠϞᐝЉᙰᔒѪՁ</a></h3>
-              <div class="fresh-tags"><span>seri-tr</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=2a7bcb085b781889b41029db&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDQ0">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-tr-044" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=399393eb5b5ba3998d18f1d7&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtdHItMDA1">App</a>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">Her gün otomatik olarak yenilenir (2026-12-07)</p>
-          <div class="fresh-grid fresh-grid-daily">
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+91</span></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-2521" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">●●|●●●●●|●●|●</b>
+                  <small class="art-row-meta"><i>SCP-2521</i> ・ +91</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Açıklama</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=1FQHMEihE9c" target="_blank" rel="noopener noreferrer">SCP Türkiye (YouTube) ↗</a></div></details>
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-2521" target="_blank" rel="noopener noreferrer">SCP-2521 — ●●|●●●●●|●●|●</a></h3>
-              <div class="fresh-tags"><span>bilgi-tehlikesi</span><span>insansı</span><span>meta</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7d9fe3b16a2203c9b1400aa3&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtMjUyMQ">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-2521" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
+              <a class="art-row-app" href="open/?id=7d9fe3b16a2203c9b1400aa3&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtMjUyMQ">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-343" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">&quot;Tanrı&quot;</b>
+                  <small class="art-row-meta"><i>SCP-343</i> ・ Safe ・ +30</small>
+                </a>
+                
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Açıklama:</span><a href="https://www.youtube.com/watch?v=1FQHMEihE9c" target="_blank" rel="noopener noreferrer">SCP Türkiye (YouTube) ↗</a></div>
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+30</span></div>
+              <a class="art-row-app" href="open/?id=10e2388f2c6d66ddd1970ebd&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtMzQz">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpvakfi.wikidot.com/olagandisi-olaylar" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Olağandışı Olaylar</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +35</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/scp-343" target="_blank" rel="noopener noreferrer">SCP-343 — &quot;Tanrı&quot;</a></h3>
-              <div class="fresh-tags"><span>canlı</span><span>ektoentropik</span><span>essokinetik</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=10e2388f2c6d66ddd1970ebd&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9zY3AtMzQz">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/scp-343" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+35</span></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpvakfi.wikidot.com/olagandisi-olaylar" target="_blank" rel="noopener noreferrer">olagandisi-olaylar — Olağandışı Olaylar</a></h3>
-              <div class="fresh-tags"><span>hikaye</span><span>işbirliği</span><span>ses</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=52f4af96d81028ff3c1e1906&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9vbGFnYW5kaXNpLW9sYXlsYXI">SCP Docs&#x27;ta aç</a>
-                <a class="fresh-action-wiki" href="https://scpvakfi.wikidot.com/olagandisi-olaylar" target="_blank" rel="noopener noreferrer">Resmi Wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=52f4af96d81028ff3c1e1906&amp;source=aHR0cHM6Ly9zY3B2YWtmaS53aWtpZG90LmNvbS9vbGFnYW5kaXNpLW9sYXlsYXI">App</a>
+            </div>
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          <a class="fresh-rss-link" href="links-tr.html">Bağlantılar</a>
-          
-          <a class="fresh-more-link" href="discover-tr.html?sort=newest">Koleksiyonlara göz at →</a>
-        </div>
+        <a class="more" href="discover-tr.html?sort=newest">Koleksiyonlara göz at →</a>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
@@ -549,53 +408,23 @@
         </div>
       </aside>
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">YENİ MİSİN?</p><h2 id="about-title" class="v3-h2">SCP Vakfı nedir?</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">SCP Vakfı nedir?</h2>
         <div>
           <p>SCP Vakfı, anormal nesneleri ve olayları güvence altına alan, saklayan ve koruyan kurgusal bir organizasyon etrafında yazılmış ortak bir kurgu arşividir.</p>
-          <p>Yeni başlıyorsan Zevke göre seç aracını veya #Yüksek puan listesini dene.</p>
-
-          <p class="v3-note">Eserler CC BY-SA 3.0 ile yayımlanır. Metinler, yazarlık ve lisanslar resmi kaynak sayfalarda esas alınır.</p>
+          <div class="about-links"><a href="reading-tr.html">Atmosfere göre seç →</a></div>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">SCP DOCS UYGULAMASI · iPhone / iPad · Ücretsiz</p>
-          <h2 id="app-title" class="v3-h2">SCP docs iOS uygulamasını dene</h2>
+          <h2 id="app-title">SCP docs iOS uygulamasını dene</h2>
           <p>Dünya genelindeki resmi sitelerden SCP raporlarını iPhone ve iPad&#x27;de temiz, tutarlı bir düzenle oku.</p>
-          <ul>
-            <li>Sigma-9 ve Dossier dahil 5 tema ile rahat okuyucu</li>
-            <li>Okumaya devam et, favoriler, sonra oku ve özelleştirilebilir Ana Sayfa</li>
-            <li>Diğer dillerdeki resmi siteler için uygulama içi çeviri</li>
-            <li>Hesap gerekmez, otomatik iCloud eşitleme</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store&#x27;dan Ücretsiz İndir</a>
-            <a class="v3-more" href="features-tr.html">Tüm özellikleri gör →</a>
-          </div>
+          <a class="btn-solid" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store&#x27;dan Ücretsiz İndir</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-tr.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="Son güncellemeler">
-        <div>
-          <p class="v3-kicker">SÜRÜM GEÇMİŞİ</p>
-          <h2 class="v3-h3">Son güncellemeler</h2>
-          <div class="v3-log">
-<div class="v3-log-row"><div><strong>6.3.2</strong><time datetime="2026-12-27">2026-12-27</time></div><ul><li>Yeni makalelerden haberdar olmak için yazarları, etiketleri ve kanonları takip edin (1 ücretsiz)</li><li>Eserleri ve profiliyle yeni yazar sayfaları</li><li>Japonca makaleleri sesli okumak için yapay zekâ sesleri (Meimei Himari, Aoyama Ryusei) – Premium</li><li>İlerleme çubuğu, önceki/sonraki makale, karıştırma, tekrar ve uyku zamanlayıcısı olan yeni sesli okuma oynatıcısı; kilit ekranından da kullanılabilir – Premium</li><li>Ayarlar’dan geri bildirim ve hata bildirimi gönderin</li><li>Hata düzeltmeleri ve görünüm iyileştirmeleri</li></ul></div>
-<div class="v3-log-row"><div><strong>6.3.1</strong><time datetime="2026-12-21">2026-12-21</time></div><ul><li>Makalelerdeki bazı kutuların iPhone’da fazla dar görünmesi düzeltildi</li><li>Diğer iyileştirmeler ve hata düzeltmeleri</li></ul></div>
-          </div>
-          <p><a href="changelog-tr.html">Tüm sürüm geçmişi →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">Günlük SCP Spotlight</h2>
-          <div class="v3-xcard"><p>Her gün dünya genelindeki resmi sitelerden seçilen SCP önerileri.</p>
-            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs&#x27;u takip et ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-tr.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
@@ -608,21 +437,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Ana Sayfa
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-tr.html">Destek</a>
+          <a href="changelog-tr.html">Sürüm geçmişi 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-tr.html">Gizlilik</a>
           <a href="terms-tr.html">Koşullar</a>
           <a href="rating-safety-tr.html">Güvenlik</a>
-          <a href="changelog-tr.html">Sürüm geçmişi</a>
+          <a href="mailto:scpdocs_admin@proton.me">İletişim</a>
         </div>
-        </div>
-        <div>
-          İletişim: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-tr.html">Ana sayfaya dön</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

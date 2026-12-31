@@ -536,9 +536,8 @@ if (typeof document !== "undefined") {
       head.className = "quiz-result-head";
       head.innerHTML = `
         <div>
-          <p class="section-label" style="margin:0 0 6px;">${UI.resultEyebrow}</p>
           <h3 class="quiz-question" style="margin:0;">${UI.resultTitle}</h3>
-          <p class="ft-muted" style="margin:6px 0 0;">${UI.poolInfo(totalPool)}</p>
+          <p class="ft-muted" style="margin:4px 0 0;">${UI.poolInfo(totalPool)}</p>
         </div>
       `;
       section.append(head);
@@ -551,11 +550,43 @@ if (typeof document !== "undefined") {
       }
 
       const grid = document.createElement("div");
-      grid.className = "quiz-results-grid";
+      grid.className = "art-rows";
       for (const pick of picks) {
         const article = pick.article;
-        const card = document.createElement("article");
-        card.className = "search-result-card";
+        const card = document.createElement("div");
+        card.className = "art-row";
+        const mainWrap = document.createElement("div");
+        mainWrap.className = "art-row-main";
+
+        const link = document.createElement("a");
+        link.className = "art-row-link";
+        link.href = article.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const titleEl = document.createElement("b");
+        titleEl.className = "art-row-title";
+        titleEl.textContent = article.title;
+
+        const metaParts = [];
+        if (article.objectClass) {
+          const oc = String(article.objectClass);
+          metaParts.push(oc.charAt(0).toUpperCase() + oc.slice(1));
+        }
+        const est = SCPDocsRecommendCore.estimateReadingTime(article.characters, locale);
+        if (est) metaParts.push(est);
+        const sc = Number(article.score || 0);
+        metaParts.push(`${sc > 0 ? "+" : ""}${sc.toLocaleString(numLocale)}`);
+
+        const metaEl = document.createElement("small");
+        metaEl.className = "art-row-meta";
+        const codeEl = document.createElement("i");
+        codeEl.textContent = article.id.toUpperCase();
+        metaEl.append(codeEl);
+        if (metaParts.length > 0) metaEl.append(` ・ ${metaParts.join(" ・ ")}`);
+
+        link.append(titleEl, metaEl);
+        mainWrap.append(link);
 
         // Match reason badges
         const badges = document.createElement("div");
@@ -574,72 +605,26 @@ if (typeof document !== "undefined") {
           b.textContent = lbl;
           badges.append(b);
         }
-        if (badges.childElementCount > 0) card.append(badges);
-
-        const heading = document.createElement("div");
-        heading.className = "search-result-heading";
-        const idEl = document.createElement("p");
-        idEl.className = "discovery-file";
-        idEl.textContent = article.id.toUpperCase();
-        const metaParts = [article.kind];
-        if (article.objectClass) metaParts.push(article.objectClass);
-        const est = SCPDocsRecommendCore.estimateReadingTime(article.characters, locale);
-        if (est) metaParts.push(est);
-        metaParts.push(`Wiki ${Number(article.score || 0) > 0 ? "+" : ""}${Number(article.score || 0).toLocaleString(numLocale)}`);
-        const metaEl = document.createElement("p");
-        metaEl.className = "discovery-meta";
-        metaEl.textContent = metaParts.join(" · ");
-        heading.append(idEl, metaEl);
-
-        const titleEl = document.createElement("h4");
-        titleEl.className = "quiz-card-title";
-        const link = document.createElement("a");
-        link.textContent = article.title;
-        link.href = isAppleMobile() ? SCPDocsRecommendCore.articleAppURL(article, window.location.href) : article.url;
-        if (!isAppleMobile()) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        }
-        titleEl.append(link);
-
-        card.append(heading, titleEl);
+        if (badges.childElementCount > 0) mainWrap.append(badges);
 
         if (article.reason) {
           const reasonP = document.createElement("p");
           reasonP.className = "reading-list-reason";
           reasonP.textContent = article.reason;
-          card.append(reasonP);
+          mainWrap.append(reasonP);
         }
 
-        const tagsEl = document.createElement("div");
-        tagsEl.className = "discovery-tags";
-        for (const tag of (article.tags || []).slice(0, 4)) {
-          const span = document.createElement("span");
-          span.textContent = tag;
-          tagsEl.append(span);
+        if (typeof SCPDocsExplainerLinks !== "undefined") {
+          SCPDocsExplainerLinks.attachExplainers(mainWrap, article, locale);
         }
-        card.append(tagsEl);
+        card.append(mainWrap);
 
-        const actions = document.createElement("div");
-        actions.className = "discovery-actions";
         if (isAppleMobile()) {
           const appBtn = document.createElement("a");
-          appBtn.className = "pill pill-primary";
+          appBtn.className = "art-row-app";
           appBtn.href = SCPDocsRecommendCore.articleAppURL(article, window.location.href);
-          appBtn.textContent = UI.openApp;
-          actions.append(appBtn);
-        }
-        const wikiBtn = document.createElement("a");
-        wikiBtn.className = "pill";
-        wikiBtn.href = article.url;
-        wikiBtn.target = "_blank";
-        wikiBtn.rel = "noopener noreferrer";
-        wikiBtn.textContent = UI.openOfficial;
-        actions.append(wikiBtn);
-
-        card.append(actions);
-        if (typeof SCPDocsExplainerLinks !== "undefined") {
-          SCPDocsExplainerLinks.attachExplainers(card, article, locale);
+          appBtn.textContent = locale === "ja" ? "アプリ" : (locale === "ko" ? "앱" : "App");
+          card.append(appBtn);
         }
         grid.append(card);
       }
@@ -669,11 +654,10 @@ if (typeof document !== "undefined") {
       upsell.className = "taste-app-upsell";
       upsell.innerHTML = `
         <div>
-          <p class="section-label" style="margin:0 0 4px;">${UI.appUpsellKicker}</p>
-          <h4 style="margin:0 0 6px;color:var(--navy);font-family:var(--font-serif);font-size:19px;">${UI.appUpsellTitle}</h4>
+          <h4 style="margin:0 0 6px;color:var(--ink);font-family:var(--font-serif);font-size:18px;">${UI.appUpsellTitle}</h4>
           <p style="margin:0;color:var(--ink-soft);font-size:14px;line-height:1.6;">${UI.appUpsellDesc}</p>
         </div>
-        <a class="btn-primary" href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer"><span class="btn-main">${UI.appUpsellBtn}</span></a>
+        <a class="btn-solid" href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer">${UI.appUpsellBtn}</a>
       `;
       section.append(upsell);
 

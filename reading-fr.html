@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-fr.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Recherche, sélections et guides SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Language</summary>
+            <summary>Français</summary>
             <div class="language-options" aria-label="Sélection de la langue">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-fr.html">Accueil</a>
-            <a href="discover-fr.html">Recherche</a>
-            <a href="recommend-fr.html">Par goût</a>
-            <a href="reading-fr.html" aria-current="page">Sélections</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-fr.html">Chercher</a>
+            <a href="recommend-fr.html">Goûts</a>
+            <a href="reading-fr.html" aria-current="page">Thèmes</a>
             <a href="links-fr.html">Liens</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-fr.html">Accueil</a>
             <a href="features-fr.html">Fonctionnalités</a>
             <a href="support-fr.html">Assistance</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-fr.html">Historique des versions</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="fr" data-reading-assets="fr">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">Recommandations SCP / Français</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">Choisissez votre prochaine lecture.</span></h1>
-        <p class="hero-lede">16 sélections classées par catégorie : créations francophones, SCP-001, horreur, lectures douces, science-fiction, créatures et formats courts.</p>
-        <a class="home-text-link" href="index-fr.html">Retour à l'accueil →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">Choisissez votre prochaine lecture</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">Choisir une sélection</h2>
-            <p>Filtrez par catégorie ou ouvrez un thème pour afficher ses articles.</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />LISTES</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Choisir une sélection">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>Choisir une sélection <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Choisir une sélection">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">Tout <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">Débuter &amp; classiques <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">Ambiance <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">Univers &amp; groupes <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">Thèmes &amp; formats <span class="reading-cat-count">4</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="Choisir une sélection">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="Choisir une sélection">
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="true"><strong>Pour commencer</strong><span>12 articles</span></button>
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="false"><strong>Créations FR</strong><span>12 articles</span></button>
           <button type="button" data-reading-theme="short" data-reading-category="entry" aria-pressed="false"><strong>Formats courts</strong><span>12 articles</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>Science-fiction</strong><span>12 articles</span></button>
           <button type="button" data-reading-theme="creatures" data-reading-category="motif" aria-pressed="false"><strong>Créatures et animaux</strong><span>12 articles</span></button>
           <button type="button" data-reading-theme="medical" data-reading-category="motif" aria-pressed="false"><strong>Science et médecine</strong><span>12 articles</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">Pour commencer</p>
-              <h3>Une première visite de la Fondation</h3>
+              <h2>Une première visite de la Fondation</h2>
               <p>Des rapports accessibles et variés pour découvrir le format.</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,109 +162,109 @@
               <button type="button" class="reading-share-btn" data-reading-share="starter">Copier le lien</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-173</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">La Statue - L&#x27;original</a></h4>
-                <p class="reading-list-meta">SCP traduit · euclid · ~3 min · 2,953 car. · Wiki +316</p>
-                <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=c8YNs4Zov6Y" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">La Statue - L&#x27;original</b>
+                  <small class="art-row-meta"><i>SCP-173</i> ・ Euclid ・ ~3 min ・ +316</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Explication</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=c8YNs4Zov6Y" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-049</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-049" target="_blank" rel="noopener noreferrer">Le Docteur de peste</a></h4>
-                <p class="reading-list-meta">SCP traduit · euclid · ~19 min · 21,174 car. · Wiki +103</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-049" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Le Docteur de peste</b>
+                  <small class="art-row-meta"><i>SCP-049</i> ・ Euclid ・ ~19 min ・ +103</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-055</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-055" target="_blank" rel="noopener noreferrer">[Inconnu]</a></h4>
-                <p class="reading-list-meta">SCP traduit · keter · ~5 min · 5,506 car. · Wiki +90</p>
-                <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=zaNjMYAa3Yg" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-055" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">[Inconnu]</b>
+                  <small class="art-row-meta"><i>SCP-055</i> ・ Keter ・ ~5 min ・ +90</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Explication</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=zaNjMYAa3Yg" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-076</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-076" target="_blank" rel="noopener noreferrer">&quot;Able&quot;</a></h4>
-                <p class="reading-list-meta">SCP traduit · keter · ~8 min · 8,740 car. · Wiki +89</p>
-                <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=RlDyEwTsOfM" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-076" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">&quot;Able&quot;</b>
+                  <small class="art-row-meta"><i>SCP-076</i> ・ Keter ・ ~8 min ・ +89</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Explication</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=RlDyEwTsOfM" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-087</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-087" target="_blank" rel="noopener noreferrer">La Cage d&#x27;escalier</a></h4>
-                <p class="reading-list-meta">SCP traduit · euclid · ~3 min · 2,855 car. · Wiki +71</p>
-                <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=5w4S_pmf89M" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-087" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">La Cage d&#x27;escalier</b>
+                  <small class="art-row-meta"><i>SCP-087</i> ・ Euclid ・ ~3 min ・ +71</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Explication</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=5w4S_pmf89M" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-093</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-093" target="_blank" rel="noopener noreferrer">Objet de la Mer rouge</a></h4>
-                <p class="reading-list-meta">SCP traduit · euclid · ~6 min · 6,560 car. · Wiki +23</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-093" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Objet de la Mer rouge</b>
+                  <small class="art-row-meta"><i>SCP-093</i> ・ Euclid ・ ~6 min ・ +23</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-096</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer">&quot;L&#x27;Homme timide&quot;</a></h4>
-                <p class="reading-list-meta">SCP traduit · euclid · ~7 min · 7,355 car. · Wiki +137</p>
-                <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=kvXuRwZSkdo" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">&quot;L&#x27;Homme timide&quot;</b>
+                  <small class="art-row-meta"><i>SCP-096</i> ・ Euclid ・ ~7 min ・ +137</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Explication</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=kvXuRwZSkdo" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-3008</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-3008" target="_blank" rel="noopener noreferrer">Un bon vieil Ikea ordinaire et parfaitement normal</a></h4>
-                <p class="reading-list-meta">SCP traduit · euclid · ~20 min · 22,346 car. · Wiki +78</p>
-                <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=rh7rMWGF3AU" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-3008" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Un bon vieil Ikea ordinaire et parfaitement normal</b>
+                  <small class="art-row-meta"><i>SCP-3008</i> ・ Euclid ・ ~20 min ・ +78</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Explication</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=rh7rMWGF3AU" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-348</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-348" target="_blank" rel="noopener noreferrer">Un cadeau de papa</a></h4>
-                <p class="reading-list-meta">SCP traduit · safe · ~5 min · 5,819 car. · Wiki +16</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-348" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Un cadeau de papa</b>
+                  <small class="art-row-meta"><i>SCP-348</i> ・ Safe ・ ~5 min ・ +16</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-682</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-682" target="_blank" rel="noopener noreferrer">Reptile difficile à détruire</a></h4>
-                <p class="reading-list-meta">SCP traduit · keter · ~6 min · 6,562 car. · Wiki +141</p>
-                <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=nUj9hCTGhrY" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-682" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Reptile difficile à détruire</b>
+                  <small class="art-row-meta"><i>SCP-682</i> ・ Keter ・ ~6 min ・ +141</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Explication</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=nUj9hCTGhrY" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-914</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-914" target="_blank" rel="noopener noreferrer">Le Mécanisme d&#x27;horlogerie</a></h4>
-                <p class="reading-list-meta">SCP traduit · safe · ~5 min · 5,313 car. · Wiki +66</p>
-                <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=EXP1zmLLRxI" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-914" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Le Mécanisme d&#x27;horlogerie</b>
+                  <small class="art-row-meta"><i>SCP-914</i> ・ Safe ・ ~5 min ・ +66</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Explication</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=EXP1zmLLRxI" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-999</p>
-                <h4><a href="https://fondationscp.wikidot.com/scp-999" target="_blank" rel="noopener noreferrer">Le Monstre chatouilleur</a></h4>
-                <p class="reading-list-meta">SCP traduit · safe · ~5 min · 5,731 car. · Wiki +82</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-999" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Le Monstre chatouilleur</b>
+                  <small class="art-row-meta"><i>SCP-999</i> ・ Safe ・ ~5 min ・ +82</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -299,26 +288,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Sélections SCP quotidiennes sur X</h2>
-        <p class="sidebar-x-desc">Suivez @SCPdocs pour des cartes SCP Spotlight quotidiennes issues des sites officiels du monde entier et les nouveautés de l’app.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Suivre @SCPdocs sur X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Voir SCP Docs sur l’App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -330,21 +300,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Sélections de lecture
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-fr.html">Assistance</a>
+          <a href="changelog-fr.html">Historique des versions 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-fr.html">Confidentialité</a>
           <a href="terms-fr.html">Conditions</a>
           <a href="rating-safety-fr.html">Sécurité</a>
-          <a href="changelog-fr.html">Historique des versions</a>
+          <a href="mailto:scpdocs_admin@proton.me">Contact</a>
         </div>
-        </div>
-        <div>
-          Contact: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-fr.html">Retour à l'accueil</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

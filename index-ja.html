@@ -69,19 +69,14 @@
   <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-ja.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP報告書の検索・おすすめ・解説ガイド</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">アプリ</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Language</summary>
+            <summary>日本語</summary>
             <div class="language-options" aria-label="言語切り替え">
             <a href="index.html" lang="en">EN</a>
             <a href="index-ja.html" aria-current="true" lang="ja">日本語</a>
@@ -102,447 +97,310 @@
             <a href="index-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-ja.html" aria-current="page">ホーム</a>
-            <a href="discover-ja.html">記事を探す</a>
-            <a href="recommend-ja.html">好みから選ぶ</a>
-            <a href="reading-ja.html">テーマで読む</a>
-            <a href="links-ja.html">解説リンク集</a>
+          <button type="button" class="hdr-menu-btn" aria-label="メニュー" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-ja.html">探す</a>
+            <a href="recommend-ja.html">おすすめ</a>
+            <a href="reading-ja.html">テーマ</a>
+            <a href="links-ja.html">解説</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-ja.html">ホーム</a>
             <a href="features-ja.html">アプリ</a>
             <a href="support-ja.html">サポート</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-ja.html">更新履歴</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
 
 
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">SEARCH · 24,000+ SCP REPORTS</p>
-        <h1 id="hero-title" class="v3-title">世界中のSCP報告書を<br />番号・タグ・気分で探す</h1>
-        <p class="v3-lede">各国の公式サイトにある24,000本以上の報告書を横断して探せます。見つけた記事は公式サイトで、またはSCP docsアプリで読めます。</p>
-        <form class="v3-search" action="discover-ja.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">SCP記事を検索</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="番号・タイトル・タグ（例：173、ミーム）" autocomplete="off" />
-          <button type="submit">検索</button>
-        </form>
-        <div class="v3-chips" aria-label="よく使う絞り込み">
-          <a href="discover-ja.html?mode=popular">#高評価</a><a href="discover-ja.html?mode=short">#短く読める</a>
-          <a href="discover-ja.html?kind=Tale">#Tale</a><a href="discover-ja.html?kind=Canon">#カノン</a><a href="discover-ja.html?kind=GoI">#要注意団体</a>
-        </div>
-        <p class="v3-apphint">iOSアプリもあります。<a href="#app">アプリを見る ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">世界中のSCP報告書を探す</h1>
+      <form class="q" action="discover-ja.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">SCP記事を検索</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="番号・タイトル・タグ" autocomplete="off" />
+        <button type="submit">検索</button>
+      </form>
+      <p class="eg">例<a href="discover-ja.html?q=173">173</a><a href="discover-ja.html?q=%E3%83%9F%E3%83%BC%E3%83%A0">ミーム</a><a href="discover-ja.html?mode=popular">高評価</a><a href="discover-ja.html?kind=Tale">Tale</a><a href="discover-ja.html?kind=GoI">要注意団体</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">このサイトでできること</p>
-        <h2 id="tools-title" class="v3-h2">4つの方法でSCPを探せます</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-ja.html"><b>条件で探す</b><span>タグ、オブジェクトクラス、長さ、評価で絞り込み</span><i>記事を探す →</i></a>
-          <a class="v3-tool" href="recommend-ja.html"><b>好みから選ぶ</b><span>好きなSCPや怖さ・読後感・雰囲気から近い5本を提案</span><i>好みから探す →</i></a>
-          <a class="v3-tool" href="reading-ja.html"><b>テーマで読む</b><span>ホラー、短編、SFなど、気分に合う一覧から選ぶ</span><i>テーマを見る →</i></a>
-          <a class="v3-tool" href="links-ja.html"><b>解説リンク集</b><span>記事ごとの解説ページや動画を2,300件以上</span><i>解説を探す →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">気分で選ぶ</h2>
+        <div class="mood">
+          <a href="reading-ja.html?theme=horror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/></svg><span>ホラー</span></a>
+          <a href="reading-ja.html?theme=short-reads"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>短く読める</span></a>
+          <a href="reading-ja.html?theme=emotional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>心に残る</span></a>
+          <a href="reading-ja.html?theme=funny-warm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v1M15 9v1"/></svg><span>笑える・楽しい</span></a>
+          <a href="reading-ja.html?theme=urban-legend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg><span>怪談・都市伝説</span></a>
+          <a href="reading-ja.html?theme=time-space"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg><span>時間・宇宙・SF</span></a>
+          <a href="reading-ja.html?theme=not-scary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6 0 10-3 10-9M14 11c-5 0-7-3-7-7 5 0 7 3 7 7zM14 13c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>怖くない・癒やし</span></a>
+          <a href="reading-ja.html?theme=long-reads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>読み応え</span></a>
         </div>
+        <a class="more" href="recommend-ja.html">決められないときは、好みからSCPを選ぶ →</a>
       </section>
 
       <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">DAILY ARCHIVE FEED · 毎朝自動更新 · 2026-12-07</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">新着・話題のSCP</h2>
-            <p class="fresh-feed-lede">SCP-JP・翻訳SCP・SCP-INTの公開カタログから毎日自動更新。新着記事、最近評価が伸びている話題作、日替わりピックアップをすぐチェックできます。</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">新着・話題のSCP</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="支部">
+            <option value="local">日本支部 (SCP-JP)</option>
+            <option value="en_main">英語本家 (EN)</option>
+            <option value="other">その他海外</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="新着・話題のSCP">
+        <div class="seg" role="tablist" aria-label="新着・話題のSCP">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">新着</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">話題</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">ピックアップ</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">日本支部 (SCP-JP)</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">英語本家 (EN)</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">その他海外</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+29</span><time datetime="2026-11-28">2026-11-28</time></div>
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">四十九手</b>
+                  <small class="art-row-meta"><i>SCP-3630-JP</i> ・ Euclid ・ +29 ・ 2026-11-28</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">SCP-3630-JP — 四十九手</a></h3>
-              <div class="fresh-tags"><span>中毒</span><span>性的</span><span>生殖</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e845cd484f97421973c0f3d9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTM2MzAtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
+              <a class="art-row-app" href="open/?id=e845cd484f97421973c0f3d9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTM2MzAtanA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4158-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">カエデの仔</b>
+                  <small class="art-row-meta"><i>SCP-4158-JP</i> ・ Euclid ・ +25 ・ 2026-11-23</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+25</span><time datetime="2026-11-23">2026-11-23</time></div>
+              <a class="art-row-app" href="open/?id=a9c0c189722f695399a33007&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQxNTgtanA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4526-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">月見の爬虫類</b>
+                  <small class="art-row-meta"><i>SCP-4526-JP</i> ・ Euclid ・ +15 ・ 2026-11-23</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4158-jp" target="_blank" rel="noopener noreferrer">SCP-4158-JP — カエデの仔</a></h3>
-              <div class="fresh-tags"><span>xmas2026</span><span>樹木</span><span>生殖</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=a9c0c189722f695399a33007&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQxNTgtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4158-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
+              <a class="art-row-app" href="open/?id=06d900359c7c3aac5a892a8f&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQ1MjYtanA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4051-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">現代のコンプライアンスに適応したサンタクロース</b>
+                  <small class="art-row-meta"><i>SCP-4051-JP</i> ・ Euclid ・ +43 ・ 2026-11-23</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+15</span><time datetime="2026-11-23">2026-11-23</time></div>
+              <a class="art-row-app" href="open/?id=4ff3100ac92c8eeec875a872&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQwNTEtanA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4210-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">えがお まみれる おもいでアルバム</b>
+                  <small class="art-row-meta"><i>SCP-4210-JP</i> ・ Safe ・ +33 ・ 2026-11-21</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4526-jp" target="_blank" rel="noopener noreferrer">SCP-4526-JP — 月見の爬虫類</a></h3>
-              <div class="fresh-tags"><span>動物</span><span>変容</span><span>月</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=06d900359c7c3aac5a892a8f&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQ1MjYtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4526-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+43</span><time datetime="2026-11-23">2026-11-23</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4051-jp" target="_blank" rel="noopener noreferrer">SCP-4051-JP — 現代のコンプライアンスに適応したサンタクロース</a></h3>
-              <div class="fresh-tags"><span>xmas2026</span><span>サイト-81kk</span><span>交換</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ff3100ac92c8eeec875a872&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQwNTEtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4051-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+33</span><time datetime="2026-11-21">2026-11-21</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4210-jp" target="_blank" rel="noopener noreferrer">SCP-4210-JP — えがお まみれる おもいでアルバム</a></h3>
-              <div class="fresh-tags"><span>写真</span><span>精神影響</span><span>視覚</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4881efc9ebf2a6de2a9e7af2&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQyMTAtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4210-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+31</span><time datetime="2026-11-21">2026-11-21</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4273-jp" target="_blank" rel="noopener noreferrer">SCP-4273-JP — 生命の鎖</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=f776eb2b42a88a2feea3ba3c&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQyNzMtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4273-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=4881efc9ebf2a6de2a9e7af2&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQyMTAtanA">アプリ</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                  <small class="art-row-meta"><i>SCP-9496</i> ・ +18 ・ 2026-12-02</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>解説あり</summary><div class="art-row-exp-links"><a href="https://dic.pixiv.net/a/SCP-9496" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div></details>
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">SCP-9496 — Up Helly Aa: You Know You Want It</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
+              <a class="art-row-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Time Out</b>
+                  <small class="art-row-meta"><i>SCP-9488</i> ・ +5 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://dic.pixiv.net/a/SCP-9496" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-12-01">2026-12-01</time></div>
+              <a class="art-row-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">When It Reaches</b>
+                  <small class="art-row-meta"><i>SCP-9362</i> ・ +8 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">SCP-9488 — Time Out</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
+              <a class="art-row-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">That Was Not the Wind</b>
+                  <small class="art-row-meta"><i>SCP-9420</i> ・ +14 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bistro Bundle</b>
+                  <small class="art-row-meta"><i>SCP-EN</i> ・ +7 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">SCP-9362 — When It Reaches</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">SCP-9420 — That Was Not the Wind</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">bistro-bundle — Bistro Bundle</a></h3>
-              <div class="fresh-tags"><span>doctor-kondraki</span><span>draven-kondraki</span><span>researcher-talloran</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+12</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">holy-fire — Holy Fire</a></h3>
-              <div class="fresh-tags"><span>doctor-everwood</span><span>researcher-rex</span><span>samara-maclear</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">アプリ</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+13</span><time datetime="2026-11-28">2026-11-28</time></div>
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-1106-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">곰熊문扉곰熊문扉곰熊문扉</b>
+                  <small class="art-row-meta"><i>SCP-1106-KO</i> ・ Euclid ・ +13 ・ 2026-11-28</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-1106-ko" target="_blank" rel="noopener noreferrer">SCP-1106-KO — 곰熊문扉곰熊문扉곰熊문扉</a></h3>
-              <div class="fresh-tags"><span>クマ</span><span>サムデチョン</span><span>ミーム</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=9c14c9a80697469d26e661e9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTExMDYta28">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-1106-ko" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
+              <a class="art-row-app" href="open/?id=9c14c9a80697469d26e661e9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTExMDYta28">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-195-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">ミサゴ観光旅客</b>
+                  <small class="art-row-meta"><i>SCP-195-KO</i> ・ Euclid ・ +7 ・ 2026-11-26</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-26">2026-11-26</time></div>
+              <a class="art-row-app" href="open/?id=ce095b33f6914bb564017c85&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTE5NS1rbw">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-826-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Homo sapiens</b>
+                  <small class="art-row-meta"><i>SCP-826-KO</i> ・ Euclid ・ +10 ・ 2026-11-22</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-195-ko" target="_blank" rel="noopener noreferrer">SCP-195-KO — ミサゴ観光旅客</a></h3>
-              <div class="fresh-tags"><span>2020-08コンテスト</span><span>ループ</span><span>動物</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ce095b33f6914bb564017c85&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTE5NS1rbw">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-195-ko" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
+              <a class="art-row-app" href="open/?id=40b66b194e66246ec55e92ec&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTgyNi1rbw">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">dado的超糕效吐真剂</b>
+                  <small class="art-row-meta"><i>SCP-CN-4324</i> ・ Safe ・ +4 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+10</span><time datetime="2026-11-22">2026-11-22</time></div>
+              <a class="art-row-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">回归文字本义</b>
+                  <small class="art-row-meta"><i>SCP-CN-4318</i> ・ Safe ・ +2 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-826-ko" target="_blank" rel="noopener noreferrer">SCP-826-KO — Homo sapiens</a></h3>
-              <div class="fresh-tags"><span>2020-08コンテスト</span><span>人間型</span><span>生殖</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=40b66b194e66246ec55e92ec&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTgyNi1rbw">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-826-ko" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
-              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">アプリ</a>
             </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Esoteric-class</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+96</span><time datetime="2026-11-15">2026-11-15</time></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-2850-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">無期脱走</b>
+                  <small class="art-row-meta"><i>SCP-2850-JP</i> ・ Esoteric-class ・ +96 ・ 2026-11-15</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-2850-jp" target="_blank" rel="noopener noreferrer">SCP-2850-JP — 無期脱走</a></h3>
-              <div class="fresh-tags"><span>xmas2026</span><span>人間型</span><span>生命</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=b226c319b53c7361627e5e39&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTI4NTAtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-2850-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
+              <a class="art-row-app" href="open/?id=b226c319b53c7361627e5e39&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTI4NTAtanA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4168-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">怪奇！ゾンビ鳥！！</b>
+                  <small class="art-row-meta"><i>SCP-4168-JP</i> ・ Euclid ・ +53 ・ 2026-11-05</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+53</span><time datetime="2026-11-05">2026-11-05</time></div>
+              <a class="art-row-app" href="open/?id=5bcee32b34c9097a6b8328bf&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQxNjgtanA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4460-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">あなたの耳の中にいるキモい虫 〜クモの巻〜</b>
+                  <small class="art-row-meta"><i>SCP-4460-JP</i> ・ Euclid ・ +45 ・ 2026-11-09</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4168-jp" target="_blank" rel="noopener noreferrer">SCP-4168-JP — 怪奇！ゾンビ鳥！！</a></h3>
-              <div class="fresh-tags"><span>xmas2026</span><span>サメ殴りセンター</span><span>人工</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5bcee32b34c9097a6b8328bf&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQxNjgtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4168-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
+              <a class="art-row-app" href="open/?id=8cafdbadc20e557105c7882d&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQ0NjAtanA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4707-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">ナノアダムとナノイブ</b>
+                  <small class="art-row-meta"><i>SCP-4707-JP</i> ・ Safe ・ +40 ・ 2026-11-17</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+45</span><time datetime="2026-11-09">2026-11-09</time></div>
+              <a class="art-row-app" href="open/?id=d1039709bb1e70699f56e32e&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQ3MDctanA">アプリ</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-2252-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">♡夢魔兎ヴィーナ·カルバノグ♡</b>
+                  <small class="art-row-meta"><i>SCP-2252-JP</i> ・ Keter ・ +40 ・ 2026-08-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4460-jp" target="_blank" rel="noopener noreferrer">SCP-4460-JP — あなたの耳の中にいるキモい虫 〜クモの巻〜</a></h3>
-              <div class="fresh-tags"><span>xmas2026</span><span>クモ</span><span>夜行性</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=8cafdbadc20e557105c7882d&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQ0NjAtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4460-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+40</span><time datetime="2026-11-17">2026-11-17</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4707-jp" target="_blank" rel="noopener noreferrer">SCP-4707-JP — ナノアダムとナノイブ</a></h3>
-              <div class="fresh-tags"><span>人工</span><span>人間型</span><span>化学</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=d1039709bb1e70699f56e32e&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQ3MDctanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4707-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+40</span><time datetime="2026-08-29">2026-08-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-2252-jp" target="_blank" rel="noopener noreferrer">SCP-2252-JP — ♡夢魔兎ヴィーナ·カルバノグ♡</a></h3>
-              <div class="fresh-tags"><span>pamwac</span><span>ただの夢</span><span>ウサギ</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e39ceecfc6945c65ae9833e6&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTIyNTItanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-2252-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+36</span><time datetime="2026-11-08">2026-11-08</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-4401-jp" target="_blank" rel="noopener noreferrer">SCP-4401-JP — 自分勝手な等身大</a></h3>
-              <div class="fresh-tags"><span>xmas2026</span><span>不定形</span><span>中毒</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=905751e6a5783d64b3cc17c0&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTQ0MDEtanA">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-4401-jp" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=e39ceecfc6945c65ae9833e6&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTIyNTItanA">アプリ</a>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">高評価カタログから毎日自動で入れ替わります (2026-12-07)</p>
-          <div class="fresh-grid fresh-grid-daily">
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">翻訳SCP</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+127</span></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-3041" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">赤いナイフ</b>
+                  <small class="art-row-meta"><i>SCP-3041</i> ・ Safe ・ +127</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-3041" target="_blank" rel="noopener noreferrer">SCP-3041 — 赤いナイフ</a></h3>
-              <div class="fresh-tags"><span>サイコホラー</span><span>ホラー</span><span>反ミーム</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=87f44d5f3ca66419c128affb&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTMwNDE">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-3041" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
+              <a class="art-row-app" href="open/?id=87f44d5f3ca66419c128affb&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTMwNDE">アプリ</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-3179" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">子孫</b>
+                  <small class="art-row-meta"><i>SCP-3179</i> ・ Keter ・ +45</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>解説あり</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=mUm-7_VMiHU" target="_blank" rel="noopener noreferrer">404studio (YouTube) ↗</a></div></details>
               </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+45</span></div>
+              <a class="art-row-app" href="open/?id=09c26a64c9564c500285e22c&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTMxNzk">アプリ</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-5001" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">神聖にして侵すべからず</b>
+                  <small class="art-row-meta"><i>SCP-5001</i> ・ Thaumiel ・ +43</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>解説あり</summary><div class="art-row-exp-links"><a href="https://dic.pixiv.net/a/SCP-5001" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div></details>
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-3179" target="_blank" rel="noopener noreferrer">SCP-3179 — 子孫</a></h3>
-              <div class="fresh-tags"><span>不定形</span><span>地球外</span><span>壊れた神の教会</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=09c26a64c9564c500285e22c&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTMxNzk">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-3179" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://www.youtube.com/watch?v=mUm-7_VMiHU" target="_blank" rel="noopener noreferrer">404studio (YouTube) ↗</a></div>
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span><span class="fresh-class">Thaumiel</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+43</span></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-5001" target="_blank" rel="noopener noreferrer">SCP-5001 — 神聖にして侵すべからず</a></h3>
-              <div class="fresh-tags"><span>5000</span><span>gru-p-部局</span><span>mc&amp;d</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=0bbed1a5431347ff27dbf821&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTUwMDE">SCP Docsで開く</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-5001" target="_blank" rel="noopener noreferrer">公式Wikiで読む ↗</a>
-              </div>
-              <div class="explainer-links"><span class="explainer-links-label">解説:</span><a href="https://dic.pixiv.net/a/SCP-5001" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
-            </article>
+              <a class="art-row-app" href="open/?id=0bbed1a5431347ff27dbf821&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTUwMDE">アプリ</a>
+            </div>
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          <a class="fresh-rss-link" href="links-ja.html">解説リンク集</a>
-          <a class="fresh-rss-link" href="feed-ja.xml">RSS</a>
-          <a class="fresh-more-link" href="discover-ja.html?sort=newest">新着をすべて見る →</a>
-        </div>
+        <a class="more" href="discover-ja.html?sort=newest">新着をすべて見る →</a>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="広告" data-ad-name="本文間・横長広告" data-ad-size="レスポンシブ横長" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
@@ -551,57 +409,28 @@
         </div>
       </aside>
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">はじめての方へ</p><h2 id="about-title" class="v3-h2">SCPってなに？</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">SCPってなに？</h2>
         <div>
-          <p>SCP財団は、異常な物体や現象を「確保・収容・保護」する架空の組織を舞台にした共同創作です。世界中の書き手が、報告書の形で作品を書いて公開しています。</p>
-          <p>まずは「好みから選ぶ」か「#高評価」から読んでみるのがおすすめです。</p>
-          <div class="v3-guide-links" aria-label="SCP入門ガイド">
-            <a href="guide-classes-ja.html">オブジェクトクラス一覧 →</a>
-            <a href="guide-glossary-ja.html">SCP用語集・初心者ガイド →</a>
-            <a href="guide-goi-ja.html">要注意団体（GoI）一覧 →</a>
+          <p>SCP財団は、異常な物体や現象を「確保・収容・保護」する架空の組織を舞台にした共同創作です。世界中の書き手が、報告書の形で作品を公開しています。</p>
+          <div class="about-links" aria-label="SCP入門ガイド">
+            <a href="reading-ja.html?theme=first-steps">最初の一歩</a>
+            <a href="guide-glossary-ja.html">用語集</a>
+            <a href="guide-classes-ja.html">オブジェクトクラス</a>
+            <a href="guide-goi-ja.html">要注意団体</a>
           </div>
-          <p class="v3-note">作品は CC BY-SA 3.0 で公開されています。本文・著者・ライセンスは各提供元サイト（公式サイト）が正本です。</p>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">SCP DOCS APP · iPhone / iPad · 無料</p>
-          <h2 id="app-title" class="v3-h2">SCP docs の iOS アプリもぜひお試しください</h2>
-          <p>iPhone・iPadで、世界中のSCP報告書を同じ見やすい形で読めます。</p>
-          <ul>
-            <li>どの支部の記事も同じ見やすいレイアウトで表示</li>
-            <li>続きから読む、お気に入り、後で読む</li>
-            <li>海外支部の記事も日本語に翻訳して読める</li>
-            <li>アカウント登録なし、iCloudで自動同期</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Storeで入手（無料）</a>
-            <a class="v3-more" href="features-ja.html">アプリの機能を詳しく見る →</a>
-          </div>
+          <h2 id="app-title">SCP docs の iOS アプリもぜひお試しください</h2>
+          <p>続きから読む、お気に入り、日本語への翻訳。アカウント登録はいりません。</p>
+          <a class="btn-solid" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Storeで入手（無料）</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-ja.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-ja.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="更新履歴とX">
-        <div>
-          <p class="v3-kicker">更新履歴</p>
-          <h2 class="v3-h3">最近のアップデート</h2>
-          <div class="v3-log">
-<div class="v3-log-row"><div><strong>6.3.2</strong><time datetime="2026-12-27">2026-12-27</time></div><ul><li>作者・タグ・カノンをフォローすると、新しい記事を通知でお知らせします（無料は1件まで）</li><li>作者のページを追加しました（作品一覧と自己紹介）</li><li>日本語の読み上げに AI の声（冥鳴ひまり・青山龍星）を追加しました（Premium）</li><li>読み上げプレーヤーを追加しました。シークバー、前後の記事、ランダム、繰り返し、スリープタイマーに対応し、ロック画面からも操作できます（Premium）</li><li>設定から、ご意見や不具合を送れるようにしました</li><li>そのほか、バグや表示の不具合を修正しました</li></ul></div>
-<div class="v3-log-row"><div><strong>6.3.1</strong><time datetime="2026-12-21">2026-12-21</time></div><ul><li>スマートフォンで、記事内の一部の囲み枠が細くなりすぎる不具合を修正しました</li><li>そのほか、細かな改善と不具合の修正</li></ul></div>
-          </div>
-          <p><a href="changelog-ja.html">すべての更新履歴 →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">毎日のSCP Spotlight</h2>
-          <div class="v3-xcard"><p>世界中の公式サイトから選んだSCPを毎日紹介しています。</p>
-            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs をフォロー ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-ja.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-ja.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="広告" data-ad-name="フッター直前・横長広告" data-ad-size="レスポンシブ横長" data-ad-slot-id="8233692049">
@@ -614,21 +443,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — ホーム
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-ja.html">サポート</a>
+          <a href="changelog-ja.html">更新履歴 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-ja.html">プライバシー</a>
           <a href="terms-ja.html">利用規約</a>
           <a href="rating-safety-ja.html">安全方針</a>
-          <a href="changelog-ja.html">更新履歴</a>
+          <a href="mailto:scpdocs_admin@proton.me">連絡先</a>
         </div>
-        </div>
-        <div>
-          連絡先: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-ja.html">ホームへ戻る</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">作品は CC BY-SA 3.0。本文・著者・ライセンスは各提供元サイト（公式サイト）が正本です。 &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

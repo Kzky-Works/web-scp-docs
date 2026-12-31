@@ -420,6 +420,85 @@ def _changelog_rows(lang: str, limit: int = 2) -> str:
     return "\n".join(rows)
 
 
+MOOD_ICONS: dict[str, str] = {
+    "h": '<path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/>',
+    "s": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+    "e": '<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/>',
+    "f": '<circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v1M15 9v1"/>',
+    "u": '<path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/>',
+    "t": '<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/>',
+    "c": '<path d="M4 20c6 0 10-3 10-9M14 11c-5 0-7-3-7-7 5 0 7 3 7 7zM14 13c0-4 3-6 7-6 0 4-3 6-7 6z"/>',
+    "l": '<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',
+}
+
+JA_MOOD_TILES: list[tuple[str, str, str]] = [
+    ("horror", "h", "ホラー"),
+    ("short-reads", "s", "短く読める"),
+    ("emotional", "e", "心に残る"),
+    ("funny-warm", "f", "笑える・楽しい"),
+    ("urban-legend", "u", "怪談・都市伝説"),
+    ("time-space", "t", "時間・宇宙・SF"),
+    ("not-scary", "c", "怖くない・癒やし"),
+    ("long-reads", "l", "読み応え"),
+]
+
+GLOBAL_MOOD_ORDER: list[tuple[str, str]] = [
+    ("horror", "h"), ("short", "s"), ("emotional", "e"), ("funny", "f"),
+    ("folklore", "u"), ("scifi", "t"), ("safe_gentle", "c"), ("long", "l"),
+    ("underread", "l"), ("starter", "s"), ("tales", "l"), ("creatures", "c"),
+]
+
+MOOD_SECTION_COPY: dict[str, tuple[str, str, str]] = {
+    "ja": ("気分で選ぶ", "決められないときは、好みからSCPを選ぶ →", "例"),
+    "en": ("Browse by mood", "Not sure? Pick SCPs by taste →", "e.g."),
+    "fr": ("Choisir par ambiance", "Indécis ? Choisir par goût →", "ex."),
+    "ru": ("Выбрать по настроению", "Не знаете что почитать? Подбор по вкусу →", "напр."),
+    "ko": ("기분으로 고르기", "고르기 어렵다면 취향으로 추천받기 →", "예"),
+    "es": ("Elegir por ambiente", "¿Indeciso? Elegir SCP por gustos →", "ej."),
+    "pl": ("Wybierz według klimatu", "Nie wiesz co wybrać? Dobierz według gustu →", "np."),
+    "cs": ("Vybrat podle nálady", "Nevíte? Výběr SCP podle chuti →", "např."),
+    "de": ("Nach Stimmung wählen", "Unsicher? SCP nach Geschmack finden →", "z. B."),
+    "it": ("Scegli per atmosfera", "Indeciso? Scegli SCP per gusti →", "es."),
+    "pt-BR": ("Escolher pelo clima", "Em dúvida? Escolha SCP pelo gosto →", "ex."),
+    "th": ("เลือกตามอารมณ์", "เลือกไม่ถูก? ลองเลือกตามความชอบ →", "เช่น"),
+    "vi": ("Chọn theo không khí", "Chưa chọn được? Gợi ý theo gu đọc →", "VD"),
+    "zh-Hans": ("按氛围挑选", "拿不定主意？按喜好与内容挑选 →", "例"),
+    "zh-Hant": ("依氛圍挑選", "拿不定主意？依喜好與內容挑選 →", "例"),
+    "tr": ("Atmosfere göre seç", "Kararsız mısın? Zevkine göre seç →", "örn."),
+    "id": ("Pilih sesuai suasana", "Bingung? Pilih SCP sesuai selera →", "mis."),
+}
+
+
+def _mood_grid_html(lang: str, reading_href: str) -> str:
+    import json
+    from pathlib import Path
+
+    f = escape
+    if lang == "ja":
+        items = JA_MOOD_TILES
+    else:
+        rec_path = Path(__file__).resolve().parents[1] / "assets" / f"recommendations-{lang.lower()}.json"
+        by_id: dict[str, str] = {}
+        if rec_path.is_file():
+            payload = json.loads(rec_path.read_text(encoding="utf-8"))
+            for t in payload.get("themes") or []:
+                by_id[str(t["id"])] = str(t["label"])
+        items = []
+        for tid, icon_key in GLOBAL_MOOD_ORDER:
+            if tid in by_id:
+                items.append((tid, icon_key, by_id[tid]))
+            if len(items) >= 8:
+                break
+        if len(items) in (7, 5):
+            items = items[:-1]
+
+    tiles = []
+    for tid, icon_key, label in items:
+        svg = f'<svg viewBox="0 0 24 24" aria-hidden="true">{MOOD_ICONS[icon_key]}</svg>'
+        tiles.append(f'          <a href="{f(reading_href)}?theme={f(tid)}">{svg}<span>{f(label)}</span></a>')
+    return "\n".join(tiles)
+
+
 def build_ja_body(g) -> str:
     from fresh_feed_ui import render_fresh_feed_section
 
@@ -427,88 +506,50 @@ def build_ja_body(g) -> str:
     mid_ad = g["ad_slot_html"]("mid", variant="banner", name="本文間・横長広告", size="レスポンシブ横長", aria_label="広告")
     bottom_ad = g["ad_slot_html"]("bottom", variant="banner", name="フッター直前・横長広告", size="レスポンシブ横長", aria_label="広告")
     fresh_feed = render_fresh_feed_section("ja")
+    mood_tiles = _mood_grid_html("ja", "reading-ja.html")
     return f"""
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">SEARCH · 24,000+ SCP REPORTS</p>
-        <h1 id="hero-title" class="v3-title">世界中のSCP報告書を<br />番号・タグ・気分で探す</h1>
-        <p class="v3-lede">各国の公式サイトにある24,000本以上の報告書を横断して探せます。見つけた記事は公式サイトで、またはSCP docsアプリで読めます。</p>
-        <form class="v3-search" action="discover-ja.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">SCP記事を検索</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="番号・タイトル・タグ（例：173、ミーム）" autocomplete="off" />
-          <button type="submit">検索</button>
-        </form>
-        <div class="v3-chips" aria-label="よく使う絞り込み">
-          <a href="discover-ja.html?mode=popular">#高評価</a><a href="discover-ja.html?mode=short">#短く読める</a>
-          <a href="discover-ja.html?kind=Tale">#Tale</a><a href="discover-ja.html?kind=Canon">#カノン</a><a href="discover-ja.html?kind=GoI">#要注意団体</a>
-        </div>
-        <p class="v3-apphint">iOSアプリもあります。<a href="#app">アプリを見る ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">世界中のSCP報告書を探す</h1>
+      <form class="q" action="discover-ja.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">SCP記事を検索</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="番号・タイトル・タグ" autocomplete="off" />
+        <button type="submit">検索</button>
+      </form>
+      <p class="eg">例<a href="discover-ja.html?q=173">173</a><a href="discover-ja.html?q=%E3%83%9F%E3%83%BC%E3%83%A0">ミーム</a><a href="discover-ja.html?mode=popular">高評価</a><a href="discover-ja.html?kind=Tale">Tale</a><a href="discover-ja.html?kind=GoI">要注意団体</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">このサイトでできること</p>
-        <h2 id="tools-title" class="v3-h2">4つの方法でSCPを探せます</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-ja.html"><b>条件で探す</b><span>タグ、オブジェクトクラス、長さ、評価で絞り込み</span><i>記事を探す →</i></a>
-          <a class="v3-tool" href="recommend-ja.html"><b>好みから選ぶ</b><span>好きなSCPや怖さ・読後感・雰囲気から近い5本を提案</span><i>好みから探す →</i></a>
-          <a class="v3-tool" href="reading-ja.html"><b>テーマで読む</b><span>ホラー、短編、SFなど、気分に合う一覧から選ぶ</span><i>テーマを見る →</i></a>
-          <a class="v3-tool" href="links-ja.html"><b>解説リンク集</b><span>記事ごとの解説ページや動画を2,300件以上</span><i>解説を探す →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">気分で選ぶ</h2>
+        <div class="mood">
+{mood_tiles}
         </div>
+        <a class="more" href="recommend-ja.html">決められないときは、好みからSCPを選ぶ →</a>
       </section>
 
 {fresh_feed}
       {mid_ad}
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">はじめての方へ</p><h2 id="about-title" class="v3-h2">SCPってなに？</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">SCPってなに？</h2>
         <div>
-          <p>SCP財団は、異常な物体や現象を「確保・収容・保護」する架空の組織を舞台にした共同創作です。世界中の書き手が、報告書の形で作品を書いて公開しています。</p>
-          <p>まずは「好みから選ぶ」か「#高評価」から読んでみるのがおすすめです。</p>
-          <div class="v3-guide-links" aria-label="SCP入門ガイド">
-            <a href="guide-classes-ja.html">オブジェクトクラス一覧 →</a>
-            <a href="guide-glossary-ja.html">SCP用語集・初心者ガイド →</a>
-            <a href="guide-goi-ja.html">要注意団体（GoI）一覧 →</a>
+          <p>SCP財団は、異常な物体や現象を「確保・収容・保護」する架空の組織を舞台にした共同創作です。世界中の書き手が、報告書の形で作品を公開しています。</p>
+          <div class="about-links" aria-label="SCP入門ガイド">
+            <a href="reading-ja.html?theme=first-steps">最初の一歩</a>
+            <a href="guide-glossary-ja.html">用語集</a>
+            <a href="guide-classes-ja.html">オブジェクトクラス</a>
+            <a href="guide-goi-ja.html">要注意団体</a>
           </div>
-          <p class="v3-note">作品は CC BY-SA 3.0 で公開されています。本文・著者・ライセンスは各提供元サイト（公式サイト）が正本です。</p>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">SCP DOCS APP · iPhone / iPad · 無料</p>
-          <h2 id="app-title" class="v3-h2">SCP docs の iOS アプリもぜひお試しください</h2>
-          <p>iPhone・iPadで、世界中のSCP報告書を同じ見やすい形で読めます。</p>
-          <ul>
-            <li>どの支部の記事も同じ見やすいレイアウトで表示</li>
-            <li>続きから読む、お気に入り、後で読む</li>
-            <li>海外支部の記事も日本語に翻訳して読める</li>
-            <li>アカウント登録なし、iCloudで自動同期</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="{app_store}" target="_blank" rel="noopener noreferrer">App Storeで入手（無料）</a>
-            <a class="v3-more" href="features-ja.html">アプリの機能を詳しく見る →</a>
-          </div>
+          <h2 id="app-title">SCP docs の iOS アプリもぜひお試しください</h2>
+          <p>続きから読む、お気に入り、日本語への翻訳。アカウント登録はいりません。</p>
+          <a class="btn-solid" href="{app_store}" target="_blank" rel="noopener noreferrer">App Storeで入手（無料）</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-ja.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-ja.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="更新履歴とX">
-        <div>
-          <p class="v3-kicker">更新履歴</p>
-          <h2 class="v3-h3">最近のアップデート</h2>
-          <div class="v3-log">
-{_changelog_rows("ja")}
-          </div>
-          <p><a href="changelog-ja.html">すべての更新履歴 →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">毎日のSCP Spotlight</h2>
-          <div class="v3-xcard"><p>世界中の公式サイトから選んだSCPを毎日紹介しています。</p>
-            <a href="{g['X_URL']}" target="_blank" rel="noopener noreferrer">@SCPdocs をフォロー ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-ja.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-ja.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       {bottom_ad}
@@ -526,92 +567,67 @@ def build_locale_body(lang: str, g) -> str:
     discover_href = pf("discover", lang)
     recommend_href = pf("recommend", lang)
     reading_href = pf("reading", lang)
-    links_href = pf("links", lang)
-    features_href = pf("features", lang)
-    changelog_href = pf("changelog", lang)
     app_store = g["APP_STORE_URL"]
     mid_ad = g["ad_slot_html"]("mid", variant="banner", name="In-Content Ad", size="Responsive Horizontal", aria_label="Advertisement")
     bottom_ad = g["ad_slot_html"]("bottom", variant="banner", name="Footer Ad", size="Responsive Horizontal", aria_label="Advertisement")
     fresh_feed = render_fresh_feed_section(lang)
-    chips_html = "".join(f'<a href="{discover_href}{qs}">{f(lbl)}</a>' for qs, lbl in c["chips"])
-    bullets_html = "\n".join(f"            <li>{f(item)}</li>" for item in c["app_li"])
+    mood_heading, mood_more, eg_prefix = MOOD_SECTION_COPY.get(lang, MOOD_SECTION_COPY["en"])
+    mood_tiles = _mood_grid_html(lang, reading_href)
+    chips_html = "".join(
+        f'<a href="{discover_href}{qs}">{f(lbl.lstrip("#"))}</a>'
+        for qs, lbl in c["chips"]
+    )
     home_shot = g["screenshot_path"](lang, "home")
     reader_shot = g["screenshot_path"](lang, "reader")
-    t1, t2, t3, t4 = c["t1"], c["t2"], c["t3"], c["t4"]
+    h1_plain = str(c["title"]).replace("<br />", " ").replace("<br>", " ")
+    en_guide_links = (
+        '<div class="about-links" aria-label="SCP Reference Guides">'
+        '<a href="reading.html?theme=starter">First steps</a>'
+        '<a href="guide-glossary.html">Glossary</a>'
+        '<a href="guide-classes.html">Object Classes</a>'
+        '<a href="guide-goi.html">Groups of Interest</a>'
+        '</div>'
+        if lang == "en" else
+        f'<div class="about-links"><a href="{reading_href}">{f(mood_heading)} →</a></div>'
+    )
     return f"""
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">{f(c['kicker'])}</p>
-        <h1 id="hero-title" class="v3-title">{c['title']}</h1>
-        <p class="v3-lede">{f(c['lede'])}</p>
-        <form class="v3-search" action="{discover_href}" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">{f(c['search_lbl'])}</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="{f(c['search_ph'])}" autocomplete="off" />
-          <button type="submit">{f(c['search_btn'])}</button>
-        </form>
-        <div class="v3-chips" aria-label="{f(c['search_lbl'])}">
-          {chips_html}
-        </div>
-        <p class="v3-apphint">{f(c['app_hint'])} <a href="#app">{f(c['app_hint_link'])}</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">{f(h1_plain)}</h1>
+      <form class="q" action="{discover_href}" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">{f(c['search_lbl'])}</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="{f(c['search_ph'])}" autocomplete="off" />
+        <button type="submit">{f(c['search_btn'])}</button>
+      </form>
+      <p class="eg">{f(eg_prefix)}<a href="{discover_href}?q=173">173</a>{chips_html}</p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">{f(c['tools_k'])}</p>
-        <h2 id="tools-title" class="v3-h2">{f(c['tools_h'])}</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="{discover_href}"><b>{f(t1[0])}</b><span>{f(t1[1])}</span><i>{f(t1[2])}</i></a>
-          <a class="v3-tool" href="{recommend_href}"><b>{f(t2[0])}</b><span>{f(t2[1])}</span><i>{f(t2[2])}</i></a>
-          <a class="v3-tool" href="{reading_href}"><b>{f(t3[0])}</b><span>{f(t3[1])}</span><i>{f(t3[2])}</i></a>
-          <a class="v3-tool" href="{links_href}"><b>{f(t4[0])}</b><span>{f(t4[1])}</span><i>{f(t4[2])}</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">{f(mood_heading)}</h2>
+        <div class="mood">
+{mood_tiles}
         </div>
+        <a class="more" href="{recommend_href}">{f(mood_more)}</a>
       </section>
 
 {fresh_feed}
       {mid_ad}
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">{f(c['about_k'])}</p><h2 id="about-title" class="v3-h2">{f(c['about_h'])}</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">{f(c['about_h'])}</h2>
         <div>
           <p>{f(c['about_p1'])}</p>
-          <p>{f(c['about_p2'])}</p>
-{('          <div class="v3-guide-links" aria-label="SCP Reference Guides"><a href="guide-classes.html">Object Classes Guide →</a><a href="guide-glossary.html">SCP Glossary &amp; Guide →</a><a href="guide-goi.html">Groups of Interest (GoI) →</a></div>' if lang == "en" else "")}
-          <p class="v3-note">{f(c['about_note'])}</p>
+          {en_guide_links}
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">{f(c['app_k'])}</p>
-          <h2 id="app-title" class="v3-h2">{f(c['app_h'])}</h2>
+          <h2 id="app-title">{f(c['app_h'])}</h2>
           <p>{f(c['app_p'])}</p>
-          <ul>
-{bullets_html}
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="{app_store}" target="_blank" rel="noopener noreferrer">{f(c['app_store_btn'])}</a>
-            <a class="v3-more" href="{features_href}">{f(c['app_more_btn'])}</a>
-          </div>
+          <a class="btn-solid" href="{app_store}" target="_blank" rel="noopener noreferrer">{f(c['app_store_btn'])}</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="{home_shot}" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="{reader_shot}" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="{f(c['log_h'])}">
-        <div>
-          <p class="v3-kicker">{f(c['log_k'])}</p>
-          <h2 class="v3-h3">{f(c['log_h'])}</h2>
-          <div class="v3-log">
-{_changelog_rows(lang)}
-          </div>
-          <p><a href="{changelog_href}">{f(c['log_all'])}</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">{f(c['x_k'])}</p>
-          <h2 class="v3-h3">{f(c['x_h'])}</h2>
-          <div class="v3-xcard"><p>{f(c['x_p'])}</p>
-            <a href="{g['X_URL']}" target="_blank" rel="noopener noreferrer">{f(c['x_cta'])}</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="{home_shot}" alt="" width="600" height="1304" loading="lazy" />
+          <img src="{reader_shot}" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       {bottom_ad}

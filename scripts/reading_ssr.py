@@ -146,6 +146,8 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
     global_reasons = payload.get("articleReasons") or {}
     resolved = [by_id[aid] for aid in (first.get("articleIds") or []) if aid in by_id]
 
+    import re
+    scp_re = re.compile(r"^scp-(?:[a-z]{2,3}-)?\d+(?:-[a-z0-9]+)*$", re.I)
     rows: list[str] = []
     for idx, article in enumerate(resolved, start=1):
         aid = str(article["id"])
@@ -163,6 +165,22 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
         elif aid in global_reasons and global_reasons[aid]:
             reason_text = str(global_reasons[aid])
 
+        is_scp = bool(scp_re.match(aid))
+        kind_labels = ui.get("kind_labels") or {}
+        code_label = aid.upper() if is_scp else str(kind_labels.get(article.get("kindKey")) or article.get("kind") or "Tale")
+        meta_parts: list[str] = []
+        if article.get("objectClass"):
+            meta_parts.append(str(article["objectClass"]).capitalize())
+        chars = int(article.get("characters") or 0)
+        if chars:
+            est = _format_reading_time(chars, lang, ui)
+            if est:
+                meta_parts.append(est)
+        score = int(article.get("score") or 0)
+        if score != 0 or article.get("kind") != "Canon":
+            meta_parts.append(f"{'+' if score > 0 else ''}{score}")
+        meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
+
         note_html = f'\n                <p class="reading-list-reason">{f(reason_text)}</p>{credit_html}' if reason_text else ""
         scp_href = scp_page_href(aid, lang)
         detail_lbl = "解説・詳細ページ →" if lang == "ja" else ("해설·상세 페이지 →" if lang == "ko" else "Explainer & Guide Page →")
@@ -173,12 +191,12 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
         explainer_html = _explainer_links_html(article, lang)
         explainer_line = f"\n                {explainer_html}" if explainer_html else ""
         rows.append(
-            f"""            <li class="reading-list-article">
-              <span class="reading-list-number">{idx:02d}</span>
-              <div>
-                <p class="reading-list-file">{f(aid)}</p>
-                <h4><a href="{f(str(article['url']))}" target="_blank" rel="noopener noreferrer">{f(str(article['title']))}</a></h4>
-                <p class="reading-list-meta">{f(_format_detail(article, lang, ui))}</p>{note_html}{scp_link_html}{explainer_line}
+            f"""            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="{f(str(article['url']))}" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">{f(str(article['title']))}</b>
+                  <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
+                </a>{note_html}{scp_link_html}{explainer_line}
               </div>
             </li>"""
         )
@@ -190,8 +208,7 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
 
     panel_html = f"""          <div class="reading-list-header">
             <div>
-              <p class="section-label">{f(str(first['label']))}</p>
-              <h3>{f(str(first['title']))}</h3>
+              <h2>{f(str(first['title']))}</h2>
               <p>{f(str(first['description']))}</p>
             </div>
             <div class="reading-list-header-actions">
@@ -199,13 +216,12 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
               <button type="button" class="reading-share-btn" data-reading-share="{f(str(first['id']))}">{f(ui['share_button'])}</button>{dedicated_link}
             </div>
           </div>
-          <ol class="reading-list-articles">
+          <ol class="reading-list-articles art-rows">
 {chr(10).join(rows)}
           </ol>"""
 
     directory_html = ""
     if lang in {"ja", "en"}:
-        dir_kicker = "DIRECT COLLECTION PAGES"
         dir_heading = "各テーマの専用ページ（全24選書）" if lang == "ja" else "Direct Collection Pages (All 16 Shelves)"
         dir_links = "\n".join(
             f'            <a class="reading-dir-link" href="reading/{lang}/{f(str(t["id"]))}.html">'
@@ -214,7 +230,6 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
             for t in themes
         )
         directory_html = f"""        <section class="reading-directory" aria-labelledby="reading-directory-title">
-          <p class="section-label">{dir_kicker}</p>
           <h2 id="reading-directory-title" class="guide-strip-heading">{f(dir_heading)}</h2>
           <div class="reading-directory-grid">
 {dir_links}

@@ -87,7 +87,7 @@ class RecommendationListTests(unittest.TestCase):
         self.assertNotIn('id="reading-theme-list"', discover)
         self.assertIn('href="reading-ja.html"', discover)
         self.assertLess(discover.index('href="reading-ja.html"'), discover.index('class="discovery-console search-console"'))
-        self.assertIn('class="v3-tool" href="reading-ja.html"', home)
+        self.assertIn('href="reading-ja.html?theme=horror"', home)
 
     def test_detailed_search_and_theme_reading_have_equal_weight(self):
         for filename in ["discover-ja.html"]:
@@ -95,7 +95,7 @@ class RecommendationListTests(unittest.TestCase):
                 html = (ROOT / filename).read_text(encoding="utf-8")
                 self.assertIn('id="catalog-search"', html)
                 self.assertIn('id="tag-toggle-btn"', html)
-                self.assertIn("テーマで読む", html)
+                self.assertIn('href="reading-ja.html"', html)
 
     def test_japanese_generator_preserves_the_home_entry(self):
         source = (ROOT / "scripts" / "generate_pages.py").read_text(encoding="utf-8")

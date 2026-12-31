@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-id.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Pencarian, pilihan, dan panduan laporan SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Bahasa</summary>
+            <summary>Indonesia</summary>
             <div class="language-options" aria-label="Pilihan bahasa">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" aria-current="true" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-id.html">Beranda</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-id.html">Cari</a>
-            <a href="recommend-id.html">Sesuai selera</a>
-            <a href="reading-id.html" aria-current="page">Pilihan bacaan</a>
+            <a href="recommend-id.html">Selera</a>
+            <a href="reading-id.html" aria-current="page">Tema</a>
             <a href="links-id.html">Tautan</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-id.html">Beranda</a>
             <a href="features-id.html">Fitur</a>
             <a href="support-id.html">Dukungan</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-id.html">Riwayat versi</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="id" data-reading-assets="id">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">Rekomendasi SCP / Bahasa Indonesia</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">Temukan bacaan SCP berikutnya.</span></h1>
-        <p class="hero-lede">16 daftar tematik: karya asli SCP-ID, SCP-001, cerita rakyat, horor, bacaan ringan, humor, kisah, dan fiksi ilmiah.</p>
-        <a class="home-text-link" href="index-id.html">Kembali ke beranda →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">Temukan bacaan SCP berikutnya</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">Pilih tema</h2>
-            <p>Saring menurut kategori atau pilih tema untuk melihat daftar artikelnya.</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />DAFTAR</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Pilih tema">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>Pilih tema <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Pilih tema">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">Semua <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">Mulai &amp; klasik <span class="reading-cat-count">5</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">Suasana <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">Dunia &amp; kelompok <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">Tema &amp; format <span class="reading-cat-count">3</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="Pilih tema">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="Pilih tema">
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="true"><strong>Karya asli Indonesia</strong><span>12 artikel</span></button>
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="false"><strong>Mulai dari sini</strong><span>12 artikel</span></button>
           <button type="button" data-reading-theme="short" data-reading-category="entry" aria-pressed="false"><strong>Bacaan singkat</strong><span>12 artikel</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>Fiksi ilmiah</strong><span>12 artikel</span></button>
           <button type="button" data-reading-theme="creatures" data-reading-category="motif" aria-pressed="false"><strong>Makhluk dan hewan</strong><span>12 artikel</span></button>
           <button type="button" data-reading-theme="medical" data-reading-category="motif" aria-pressed="false"><strong>Sains dan medis</strong><span>12 artikel</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">Karya asli Indonesia</p>
-              <h3>Karya asli Indonesia</h3>
+              <h2>Karya asli Indonesia</h2>
               <p>Pilihan karya orisinal unggulan dari cabang SCP-ID.</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,101 +162,101 @@
               <button type="button" class="reading-share-btn" data-reading-share="local">Salin tautan</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-015-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-015-id" target="_blank" rel="noopener noreferrer">Antaboga Gandarwara Jaya Wijaya</a></h4>
-                <p class="reading-list-meta">SCP-ID · keter · ~31 mnt · 34,365 karakter · Wiki +31</p>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-015-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Antaboga Gandarwara Jaya Wijaya</b>
+                  <small class="art-row-meta"><i>SCP-015-ID</i> ・ Keter ・ ~31 mnt ・ +31</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-010-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-010-id" target="_blank" rel="noopener noreferrer">Apa Yang Kau Lihat?</a></h4>
-                <p class="reading-list-meta">SCP-ID · safe · ~18 mnt · 20,327 karakter · Wiki +30</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-010-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Apa Yang Kau Lihat?</b>
+                  <small class="art-row-meta"><i>SCP-010-ID</i> ・ Safe ・ ~18 mnt ・ +30</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-099-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-099-id" target="_blank" rel="noopener noreferrer">Ajoen-ajoen</a></h4>
-                <p class="reading-list-meta">SCP-ID · safe · ~15 mnt · 16,972 karakter · Wiki +28</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-099-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Ajoen-ajoen</b>
+                  <small class="art-row-meta"><i>SCP-099-ID</i> ・ Safe ・ ~15 mnt ・ +28</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-003-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-003-id" target="_blank" rel="noopener noreferrer">Waifumu nyata mz</a></h4>
-                <p class="reading-list-meta">SCP-ID · safe · ~12 mnt · 12,903 karakter · Wiki +28</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-003-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Waifumu nyata mz</b>
+                  <small class="art-row-meta"><i>SCP-003-ID</i> ・ Safe ・ ~12 mnt ・ +28</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-017-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-017-id" target="_blank" rel="noopener noreferrer">Pasar Malam</a></h4>
-                <p class="reading-list-meta">SCP-ID · euclid · ~6 mnt · 6,355 karakter · Wiki +27</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-017-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Pasar Malam</b>
+                  <small class="art-row-meta"><i>SCP-017-ID</i> ・ Euclid ・ ~6 mnt ・ +27</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-005-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-005-id" target="_blank" rel="noopener noreferrer">Nyonya Baguette</a></h4>
-                <p class="reading-list-meta">SCP-ID · safe · ~14 mnt · 15,713 karakter · Wiki +25</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-005-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Nyonya Baguette</b>
+                  <small class="art-row-meta"><i>SCP-005-ID</i> ・ Safe ・ ~14 mnt ・ +25</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-022-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-022-id" target="_blank" rel="noopener noreferrer">Hanya Layangan Jatuh Semata</a></h4>
-                <p class="reading-list-meta">SCP-ID · safe · ~11 mnt · 11,757 karakter · Wiki +24</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-022-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Hanya Layangan Jatuh Semata</b>
+                  <small class="art-row-meta"><i>SCP-022-ID</i> ・ Safe ・ ~11 mnt ・ +24</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-008-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-008-id" target="_blank" rel="noopener noreferrer">Oalah, Anjing!</a></h4>
-                <p class="reading-list-meta">SCP-ID · safe · ~3 mnt · 3,168 karakter · Wiki +21</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-008-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Oalah, Anjing!</b>
+                  <small class="art-row-meta"><i>SCP-008-ID</i> ・ Safe ・ ~3 mnt ・ +21</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-012-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-012-id" target="_blank" rel="noopener noreferrer">Panen Raya! Panen Raya!</a></h4>
-                <p class="reading-list-meta">SCP-ID · keter · ~14 mnt · 15,119 karakter · Wiki +19</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-012-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Panen Raya! Panen Raya!</b>
+                  <small class="art-row-meta"><i>SCP-012-ID</i> ・ Keter ・ ~14 mnt ・ +19</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-066-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-066-id" target="_blank" rel="noopener noreferrer">Manunggaling Kawula Yaldabaoth (Artikel ini sedang dalam penulisan ulang)</a></h4>
-                <p class="reading-list-meta">SCP-ID · safe · ~16 mnt · 17,254 karakter · Wiki +18</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-066-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Manunggaling Kawula Yaldabaoth (Artikel ini sedang dalam penulisan ulang)</b>
+                  <small class="art-row-meta"><i>SCP-066-ID</i> ・ Safe ・ ~16 mnt ・ +18</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-096-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-096-id" target="_blank" rel="noopener noreferrer">Penjaga Makam Gunung Semeru</a></h4>
-                <p class="reading-list-meta">SCP-ID · euclid · ~10 mnt · 10,999 karakter · Wiki +16</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-096-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Penjaga Makam Gunung Semeru</b>
+                  <small class="art-row-meta"><i>SCP-096-ID</i> ・ Euclid ・ ~10 mnt ・ +16</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-082-id</p>
-                <h4><a href="https://scp-id.wikidot.com/scp-082-id" target="_blank" rel="noopener noreferrer">Malam-Malam Lampau</a></h4>
-                <p class="reading-list-meta">SCP-ID · thaumiel · ~8 mnt · 8,803 karakter · Wiki +16</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-id.wikidot.com/scp-082-id" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Malam-Malam Lampau</b>
+                  <small class="art-row-meta"><i>SCP-082-ID</i> ・ Thaumiel ・ ~8 mnt ・ +16</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -291,26 +280,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">SCP Spotlight harian di X</h2>
-        <p class="sidebar-x-desc">Ikuti @SCPdocs untuk kartu SCP Spotlight harian dari situs resmi di seluruh dunia dan info pembaruan aplikasi.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Ikuti @SCPdocs di X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Lihat SCP Docs di App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -322,21 +292,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Pilihan bacaan
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-id.html">Dukungan</a>
+          <a href="changelog-id.html">Riwayat versi 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-id.html">Privasi</a>
           <a href="terms-id.html">Ketentuan</a>
           <a href="rating-safety-id.html">Keamanan</a>
-          <a href="changelog-id.html">Riwayat versi</a>
+          <a href="mailto:scpdocs_admin@proton.me">Kontak</a>
         </div>
-        </div>
-        <div>
-          Kontak: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-id.html">Kembali ke beranda</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

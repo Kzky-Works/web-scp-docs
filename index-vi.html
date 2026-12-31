@@ -68,19 +68,14 @@
   <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-vi.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Tìm kiếm, gợi ý và hướng dẫn hồ sơ SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Ngôn ngữ</summary>
+            <summary>Tiếng Việt</summary>
             <div class="language-options" aria-label="Chọn ngôn ngữ">
             <a href="index.html" lang="en">EN</a>
             <a href="index-ja.html" lang="ja">日本語</a>
@@ -101,446 +96,310 @@
             <a href="index-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-vi.html" aria-current="page">Trang chủ</a>
-            <a href="discover-vi.html">Tìm bài</a>
-            <a href="recommend-vi.html">Theo gu đọc</a>
-            <a href="reading-vi.html">Tuyển tập</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-vi.html">Tìm</a>
+            <a href="recommend-vi.html">Gu đọc</a>
+            <a href="reading-vi.html">Chủ đề</a>
             <a href="links-vi.html">Liên kết</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-vi.html">Trang chủ</a>
             <a href="features-vi.html">Tính năng</a>
             <a href="support-vi.html">Hỗ trợ</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-vi.html">Lịch sử phiên bản</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
 
 
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">TÌM KIẾM · HƠN 24.000 HỒ SƠ SCP</p>
-        <h1 id="hero-title" class="v3-title">Tìm hồ sơ SCP toàn cầu<br />theo mã số, thẻ hoặc cảm xúc</h1>
-        <p class="v3-lede">Khám phá hơn 24.000 hồ sơ SCP từ các trang chính thức trên toàn thế giới. Đọc trực tiếp tại trang gốc hoặc trong ứng dụng SCP docs trên iOS.</p>
-        <form class="v3-search" action="discover-vi.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">Tìm bài viết SCP</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="Mã số, tiêu đề hoặc thẻ (VD: 173, kinh-dị)" autocomplete="off" />
-          <button type="submit">Tìm kiếm</button>
-        </form>
-        <div class="v3-chips" aria-label="Tìm bài viết SCP">
-          <a href="discover-vi.html?mode=popular">#Nổi bật</a><a href="discover-vi.html?mode=short">#Đọc nhanh</a><a href="discover-vi.html?kind=Tale">#Truyện</a><a href="discover-vi.html?kind=Canon">#Canon</a><a href="discover-vi.html?kind=GoI">#GoI</a>
-        </div>
-        <p class="v3-apphint">Có sẵn ứng dụng iOS. <a href="#app">Xem ứng dụng ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">Tìm hồ sơ SCP toàn cầu theo mã số, thẻ hoặc cảm xúc</h1>
+      <form class="q" action="discover-vi.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">Tìm bài viết SCP</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="Mã số, tiêu đề hoặc thẻ (VD: 173, kinh-dị)" autocomplete="off" />
+        <button type="submit">Tìm kiếm</button>
+      </form>
+      <p class="eg">VD<a href="discover-vi.html?q=173">173</a><a href="discover-vi.html?mode=popular">Nổi bật</a><a href="discover-vi.html?mode=short">Đọc nhanh</a><a href="discover-vi.html?kind=Tale">Truyện</a><a href="discover-vi.html?kind=Canon">Canon</a><a href="discover-vi.html?kind=GoI">GoI</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">TÍNH NĂNG TRÊN TRANG</p>
-        <h2 id="tools-title" class="v3-h2">4 cách tìm bài SCP tiếp theo</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-vi.html"><b>Tìm kiếm &amp; lọc</b><span>Lọc theo thẻ, phân loại, độ dài và điểm Wiki</span><i>Mở danh mục →</i></a>
-          <a class="v3-tool" href="recommend-vi.html"><b>Chọn theo gu đọc</b><span>Chọn từ SCP yêu thích hoặc kết hợp không khí &amp; chủ đề</span><i>Khám phá →</i></a>
-          <a class="v3-tool" href="reading-vi.html"><b>Bộ sưu tập chủ đề</b><span>Danh sách kinh dị, đọc nhanh, khoa học viễn tưởng</span><i>Xem chủ đề →</i></a>
-          <a class="v3-tool" href="links-vi.html"><b>Liên kết &amp; giải thích</b><span>Hơn 2.300 liên kết bài và video giải thích uy tín</span><i>Khám phá →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">Chọn theo không khí</h2>
+        <div class="mood">
+          <a href="reading-vi.html?theme=horror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/></svg><span>Kinh dị</span></a>
+          <a href="reading-vi.html?theme=short"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Đọc nhanh</span></a>
+          <a href="reading-vi.html?theme=emotional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>Đọng lại cảm xúc</span></a>
+          <a href="reading-vi.html?theme=folklore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg><span>Dân gian</span></a>
+          <a href="reading-vi.html?theme=scifi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg><span>Khoa học viễn tưởng</span></a>
+          <a href="reading-vi.html?theme=safe_gentle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6 0 10-3 10-9M14 11c-5 0-7-3-7-7 5 0 7 3 7 7zM14 13c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>Không đáng sợ / Nhẹ nhàng</span></a>
+          <a href="reading-vi.html?theme=underread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Ít được chú ý</span></a>
+          <a href="reading-vi.html?theme=starter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Bắt đầu từ đây</span></a>
         </div>
+        <a class="more" href="recommend-vi.html">Chưa chọn được? Gợi ý theo gu đọc →</a>
       </section>
 
       <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">CẬP NHẬT HẰNG NGÀY · 2026-12-07</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">SCP mới &amp; nổi bật</h2>
-            <p class="fresh-feed-lede">Tự động cập nhật mỗi ngày từ danh mục SCP: bài viết mới, tác phẩm được đánh giá cao gần đây và gợi ý hôm nay.</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">SCP mới &amp; nổi bật</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="Branch">
+            <option value="local">Nhánh VN</option>
+            <option value="en_main">Nhánh chính EN</option>
+            <option value="other">Các nhánh khác</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="SCP mới &amp; nổi bật">
+        <div class="seg" role="tablist" aria-label="SCP mới &amp; nổi bật">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">Mới nhất</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">Nổi bật</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">Gợi ý hôm nay</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">Nhánh VN</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">Nhánh chính EN</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">Các nhánh khác</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-VN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+9</span><time datetime="2026-08-13">2026-08-13</time></div>
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-011-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bút Địa Cầu</b>
+                  <small class="art-row-meta"><i>SCP-011-VN</i> ・ Safe ・ +9 ・ 2026-08-13</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/scp-011-vn" target="_blank" rel="noopener noreferrer">SCP-011-VN — Bút Địa Cầu</a></h3>
-              <div class="fresh-tags"><span>có-thể-viết-lại</span><span>dụng-cụ</span><span>scp-vn</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=2bec90fe1c556a083138ebbe&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTAxMS12bg">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/scp-011-vn" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
+              <a class="art-row-app" href="open/?id=2bec90fe1c556a083138ebbe&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTAxMS12bg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-179-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Tình Mẹ Vĩnh Cửu</b>
+                  <small class="art-row-meta"><i>SCP-179-VN</i> ・ +8 ・ 2026-11-23</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-VN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-23">2026-11-23</time></div>
+              <a class="art-row-app" href="open/?id=c4af25a56e68db1519a7bcbb&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTE3OS12bg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-189-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Hiệp Sĩ Bóng Tối</b>
+                  <small class="art-row-meta"><i>SCP-189-VN</i> ・ Safe ・ +10 ・ 2026-11-22</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/scp-179-vn" target="_blank" rel="noopener noreferrer">SCP-179-VN — Tình Mẹ Vĩnh Cửu</a></h3>
-              <div class="fresh-tags"><span>chất-lỏng</span><span>cây-gỗ</span><span>pending</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=c4af25a56e68db1519a7bcbb&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTE3OS12bg">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/scp-179-vn" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
+              <a class="art-row-app" href="open/?id=5b64741dd597d2a50dfb4671&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTE4OS12bg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-145-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Câu Chuyện Cúc Cu</b>
+                  <small class="art-row-meta"><i>SCP-145-VN</i> ・ Keter ・ +8 ・ 2026-11-22</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-VN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+10</span><time datetime="2026-11-22">2026-11-22</time></div>
+              <a class="art-row-app" href="open/?id=99dcf181f83fca4aeb5c19f5&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTE0NS12bg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-129-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">căn phòng mã B13.</b>
+                  <small class="art-row-meta"><i>SCP-129-VN</i> ・ Safe ・ +9 ・ 2026-11-22</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/scp-189-vn" target="_blank" rel="noopener noreferrer">SCP-189-VN — Hiệp Sĩ Bóng Tối</a></h3>
-              <div class="fresh-tags"><span>biểu-diễn</span><span>kỳ-ảo</span><span>linh-hồn</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5b64741dd597d2a50dfb4671&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTE4OS12bg">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/scp-189-vn" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-VN</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-22">2026-11-22</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/scp-145-vn" target="_blank" rel="noopener noreferrer">SCP-145-VN — Câu Chuyện Cúc Cu</a></h3>
-              <div class="fresh-tags"><span>bắt-chước</span><span>chim</span><span>chưa-quản-thúc</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=99dcf181f83fca4aeb5c19f5&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTE0NS12bg">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/scp-145-vn" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-VN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+9</span><time datetime="2026-11-22">2026-11-22</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/scp-129-vn" target="_blank" rel="noopener noreferrer">SCP-129-VN — căn phòng mã B13.</a></h3>
-              <div class="fresh-tags"><span>bí-ẩn</span><span>công-trình</span><span>giấc-ngủ</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=94cffafdc4425c03dbdaec4d&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTEyOS12bg">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/scp-129-vn" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-VN</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-21">2026-11-21</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/scp-119-vn" target="_blank" rel="noopener noreferrer">SCP-119-VN — Leche en polvo</a></h3>
-              <div class="fresh-tags"><span>bò</span><span>còn-sống</span><span>gây-nghiện</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=dd36ce5105045fb79572468f&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTExOS12bg">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/scp-119-vn" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=94cffafdc4425c03dbdaec4d&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTEyOS12bg">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                  <small class="art-row-meta"><i>SCP-9496</i> ・ +18 ・ 2026-12-02</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">SCP-9496 — Up Helly Aa: You Know You Want It</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
+              <a class="art-row-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Time Out</b>
+                  <small class="art-row-meta"><i>SCP-9488</i> ・ +5 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-12-01">2026-12-01</time></div>
+              <a class="art-row-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">When It Reaches</b>
+                  <small class="art-row-meta"><i>SCP-9362</i> ・ +8 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">SCP-9488 — Time Out</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
+              <a class="art-row-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">That Was Not the Wind</b>
+                  <small class="art-row-meta"><i>SCP-9420</i> ・ +14 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bistro Bundle</b>
+                  <small class="art-row-meta"><i>SCP-EN</i> ・ +7 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">SCP-9362 — When It Reaches</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">SCP-9420 — That Was Not the Wind</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">bistro-bundle — Bistro Bundle</a></h3>
-              <div class="fresh-tags"><span>doctor-kondraki</span><span>draven-kondraki</span><span>researcher-talloran</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+12</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">holy-fire — Holy Fire</a></h3>
-              <div class="fresh-tags"><span>doctor-everwood</span><span>researcher-rex</span><span>samara-maclear</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+9</span><time datetime="2026-11-22">2026-11-22</time></div>
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/express" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Chuyển Phát Nhanh</b>
+                  <small class="art-row-meta"><i>SCP-INT</i> ・ +9 ・ 2026-11-22</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/express" target="_blank" rel="noopener noreferrer">express — Chuyển Phát Nhanh</a></h3>
-              <div class="fresh-tags"><span>quốc-tế</span><span>truyện</span><span>vn-zh-combat26</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f8eeb73bb7299fff409cffc&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vZXhwcmVzcw">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/express" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
+              <a class="art-row-app" href="open/?id=5f8eeb73bb7299fff409cffc&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vZXhwcmVzcw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/la-propuesta-de-nico-j" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Đề xuất của Nico Trên Hành Trình Dẫn Tới Sự Điên Loạn</b>
+                  <small class="art-row-meta"><i>SCP-INT</i> ・ +8 ・ 2026-10-21</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-10-21">2026-10-21</time></div>
+              <a class="art-row-app" href="open/?id=9b075ad852a0e575dec21e9a&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vbGEtcHJvcHVlc3RhLWRlLW5pY28tag">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/woodenwolf-drop-little-pearls" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Lại Mơ Tưởng Nữa Rồi</b>
+                  <small class="art-row-meta"><i>SCP-INT</i> ・ +15 ・ 2026-09-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/la-propuesta-de-nico-j" target="_blank" rel="noopener noreferrer">la-propuesta-de-nico-j — Đề xuất của Nico Trên Hành Trình Dẫn Tới Sự Điên Loạn</a></h3>
-              <div class="fresh-tags"><span>hài</span><span>meta</span><span>phân-loại-huyền-bí</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=9b075ad852a0e575dec21e9a&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vbGEtcHJvcHVlc3RhLWRlLW5pY28tag">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/la-propuesta-de-nico-j" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
+              <a class="art-row-app" href="open/?id=610bcc88d704314064036430&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vd29vZGVud29sZi1kcm9wLWxpdHRsZS1wZWFybHM">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">dado的超糕效吐真剂</b>
+                  <small class="art-row-meta"><i>SCP-CN-4324</i> ・ Safe ・ +4 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+15</span><time datetime="2026-09-29">2026-09-29</time></div>
+              <a class="art-row-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">回归文字本义</b>
+                  <small class="art-row-meta"><i>SCP-CN-4318</i> ・ Safe ・ +2 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/woodenwolf-drop-little-pearls" target="_blank" rel="noopener noreferrer">woodenwolf-drop-little-pearls — Lại Mơ Tưởng Nữa Rồi</a></h3>
-              <div class="fresh-tags"><span>af2025-cn</span><span>bustling-outside-world</span><span>quốc-tế</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=610bcc88d704314064036430&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vd29vZGVud29sZi1kcm9wLWxpdHRsZS1wZWFybHM">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/woodenwolf-drop-little-pearls" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
-              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">App</a>
             </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+22</span><time datetime="2026-03-08">2026-03-08</time></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-5242" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">TẬP TIN</b>
+                  <small class="art-row-meta"><i>SCP-5242</i> ・ +22 ・ 2026-03-08</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/scp-5242" target="_blank" rel="noopener noreferrer">SCP-5242 — TẬP TIN</a></h3>
-              <div class="fresh-tags"><span>khuyết-danh</span><span>meta</span><span>nghịch-loạn-giao-tiếp</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=bc30fa38c4b4d86bb564351c&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTUyNDI">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/scp-5242" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
+              <a class="art-row-app" href="open/?id=bc30fa38c4b4d86bb564351c&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTUyNDI">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/aic-vn-list-probably" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Danh Sách Tổng hợp các AIC Việt Nam, có lẽ là dị ó</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +18 ・ 2026-09-04</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-09-04">2026-09-04</time></div>
+              <a class="art-row-app" href="open/?id=46d165c0faab4734c8116e24&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vYWljLXZuLWxpc3QtcHJvYmFibHk">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/ma-dao-thanh-cong-tai-ong-mat-ngua" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Mã Đáo Thành Công – Tái Ông Mất Ngựa</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +16 ・ 2026-06-18</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/aic-vn-list-probably" target="_blank" rel="noopener noreferrer">aic-vn-list-probably — Danh Sách Tổng hợp các AIC Việt Nam, có lẽ là dị ó</a></h3>
-              <div class="fresh-tags"><span>hài-hước</span><span>hợp-tác</span><span>minh-họa</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=46d165c0faab4734c8116e24&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vYWljLXZuLWxpc3QtcHJvYmFibHk">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/aic-vn-list-probably" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
+              <a class="art-row-app" href="open/?id=63e8e03cb00d05f38a29a59f&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vbWEtZGFvLXRoYW5oLWNvbmctdGFpLW9uZy1tYXQtbmd1YQ">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/oh-but-you-are-alone" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Trùng hợp thay, ông cũng ở một mình.</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +16 ・ 2026-04-20</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+16</span><time datetime="2026-06-18">2026-06-18</time></div>
+              <a class="art-row-app" href="open/?id=3cd1e175f8860f77493724dc&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vb2gtYnV0LXlvdS1hcmUtYWxvbmU">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/the-house-cleaning-lady" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Cô Linh Dọn Nhà</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +16 ・ 2026-04-09</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/ma-dao-thanh-cong-tai-ong-mat-ngua" target="_blank" rel="noopener noreferrer">ma-dao-thanh-cong-tai-ong-mat-ngua — Mã Đáo Thành Công – Tái Ông Mất Ngựa</a></h3>
-              <div class="fresh-tags"><span>bùi-anh-đức</span><span>giám-đốc-nguyễn-dương</span><span>giám-đốc-vũ-quỳnh-thư</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=63e8e03cb00d05f38a29a59f&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vbWEtZGFvLXRoYW5oLWNvbmctdGFpLW9uZy1tYXQtbmd1YQ">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/ma-dao-thanh-cong-tai-ong-mat-ngua" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+16</span><time datetime="2026-04-20">2026-04-20</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/oh-but-you-are-alone" target="_blank" rel="noopener noreferrer">oh-but-you-are-alone — Trùng hợp thay, ông cũng ở một mình.</a></h3>
-              <div class="fresh-tags"><span>goivncon26</span><span>truyện-vn</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=3cd1e175f8860f77493724dc&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vb2gtYnV0LXlvdS1hcmUtYWxvbmU">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/oh-but-you-are-alone" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+16</span><time datetime="2026-04-09">2026-04-09</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/the-house-cleaning-lady" target="_blank" rel="noopener noreferrer">the-house-cleaning-lady — Cô Linh Dọn Nhà</a></h3>
-              <div class="fresh-tags"><span>buồn-vui-lẫn-lộn</span><span>goivncon26</span><span>truyện-vn</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=db0768c02b0ce2ced46c310e&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vdGhlLWhvdXNlLWNsZWFuaW5nLWxhZHk">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/the-house-cleaning-lady" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+15</span><time datetime="2026-09-29">2026-09-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/woodenwolf-drop-little-pearls" target="_blank" rel="noopener noreferrer">woodenwolf-drop-little-pearls — Lại Mơ Tưởng Nữa Rồi</a></h3>
-              <div class="fresh-tags"><span>af2025-cn</span><span>bustling-outside-world</span><span>quốc-tế</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=610bcc88d704314064036430&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vd29vZGVud29sZi1kcm9wLWxpdHRsZS1wZWFybHM">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/woodenwolf-drop-little-pearls" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=db0768c02b0ce2ced46c310e&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vdGhlLWhvdXNlLWNsZWFuaW5nLWxhZHk">App</a>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">Tự động xoay vòng mỗi ngày (2026-12-07)</p>
-          <div class="fresh-grid fresh-grid-daily">
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-VN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+87</span></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-002-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Đám Tang</b>
+                  <small class="art-row-meta"><i>SCP-002-VN</i> ・ Safe ・ +87</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/scp-002-vn" target="_blank" rel="noopener noreferrer">SCP-002-VN — Đám Tang</a></h3>
-              <div class="fresh-tags"><span>công-trình</span><span>dạng-người</span><span>linh-hồn</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=af27b5a7b3b6aa7401d6c3bd&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTAwMi12bg">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/scp-002-vn" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
+              <a class="art-row-app" href="open/?id=af27b5a7b3b6aa7401d6c3bd&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTAwMi12bg">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-084-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Con Ếch Làm Nền Tư Bản</b>
+                  <small class="art-row-meta"><i>SCP-084-VN</i> ・ +30</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-VN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+30</span></div>
+              <a class="art-row-app" href="open/?id=7594142633f65b8d04552963&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTA4NC12bg">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/doi-ta-khi-la-giay" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Đời ta khi là giấy</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +40</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/scp-084-vn" target="_blank" rel="noopener noreferrer">SCP-084-VN — Con Ếch Làm Nền Tư Bản</a></h3>
-              <div class="fresh-tags"><span>feralfes2024</span><span>loài</span><span>lưỡng-cư</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7594142633f65b8d04552963&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vc2NwLTA4NC12bg">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/scp-084-vn" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+40</span></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-vn.wikidot.com/doi-ta-khi-la-giay" target="_blank" rel="noopener noreferrer">doi-ta-khi-la-giay — Đời ta khi là giấy</a></h3>
-              <div class="fresh-tags"><span>buồn-vui-lẫn-lộn</span><span>imgexcon25</span><span>ngôi-thứ-nhất</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=3671293b7423694085d06d5f&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vZG9pLXRhLWtoaS1sYS1naWF5">Mở trong SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-vn.wikidot.com/doi-ta-khi-la-giay" target="_blank" rel="noopener noreferrer">Wiki chính thức ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=3671293b7423694085d06d5f&amp;source=aHR0cHM6Ly9zY3Atdm4ud2lraWRvdC5jb20vZG9pLXRhLWtoaS1sYS1naWF5">App</a>
+            </div>
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          <a class="fresh-rss-link" href="links-vi.html">Liên kết</a>
-          
-          <a class="fresh-more-link" href="discover-vi.html?sort=newest">Xem tuyển tập →</a>
-        </div>
+        <a class="more" href="discover-vi.html?sort=newest">Xem tuyển tập →</a>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
@@ -549,53 +408,23 @@
         </div>
       </aside>
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">MỚI BIẾT ĐẾN SCP?</p><h2 id="about-title" class="v3-h2">Tổ Chức SCP là gì?</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">Tổ Chức SCP là gì?</h2>
         <div>
           <p>Tổ Chức SCP là kho sáng tác cộng đồng xoay quanh một tổ chức hư cấu chuyên lưu giữ, quản thúc và bảo vệ các vật thể cùng hiện tượng dị thường, được viết dưới dạng hồ sơ báo cáo.</p>
-          <p>Nếu mới bắt đầu, hãy thử Chọn theo gu đọc hoặc mục #Nổi bật.</p>
-
-          <p class="v3-note">Tác phẩm phát hành theo giấy phép CC BY-SA 3.0. Toàn văn, tác giả và giấy phép thuộc về các trang wiki chính thức.</p>
+          <div class="about-links"><a href="reading-vi.html">Chọn theo không khí →</a></div>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">ỨNG DỤNG SCP DOCS · iPhone / iPad · Miễn phí</p>
-          <h2 id="app-title" class="v3-h2">Trải nghiệm ứng dụng SCP docs trên iOS</h2>
+          <h2 id="app-title">Trải nghiệm ứng dụng SCP docs trên iOS</h2>
           <p>Đọc hồ sơ SCP từ các trang chính thức toàn cầu với bố cục rõ ràng, đồng nhất trên iPhone và iPad.</p>
-          <ul>
-            <li>Trình đọc thoải mái với 5 giao diện gồm Sigma-9 và Dossier</li>
-            <li>Đọc tiếp, yêu thích, đọc sau và tùy chỉnh Trang chủ</li>
-            <li>Dịch ngay trong ứng dụng các bài viết từ trang chính thức quốc tế</li>
-            <li>Không cần tài khoản, tự động đồng bộ qua iCloud</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Tải trên App Store (Miễn phí)</a>
-            <a class="v3-more" href="features-vi.html">Xem đầy đủ tính năng →</a>
-          </div>
+          <a class="btn-solid" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Tải trên App Store (Miễn phí)</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-vi.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="Cập nhật gần đây">
-        <div>
-          <p class="v3-kicker">LỊCH SỬ CẬP NHẬT</p>
-          <h2 class="v3-h3">Cập nhật gần đây</h2>
-          <div class="v3-log">
-<div class="v3-log-row"><div><strong>6.3.2</strong><time datetime="2026-12-27">2026-12-27</time></div><ul><li>Theo dõi tác giả, thẻ và canon để nhận thông báo bài viết mới (miễn phí 1 mục)</li><li>Trang tác giả mới với danh sách tác phẩm và giới thiệu</li><li>Giọng AI để đọc to bài viết tiếng Nhật (Meimei Himari, Aoyama Ryusei) – Premium</li><li>Trình phát đọc to mới với thanh tua, bài viết trước/tiếp theo, ngẫu nhiên, lặp lại và hẹn giờ tắt, điều khiển được cả trên màn hình khóa – Premium</li><li>Gửi góp ý và báo lỗi từ Cài đặt</li><li>Sửa lỗi và cải thiện hiển thị</li></ul></div>
-<div class="v3-log-row"><div><strong>6.3.1</strong><time datetime="2026-12-21">2026-12-21</time></div><ul><li>Sửa lỗi một số khung trong bài viết hiển thị quá hẹp trên iPhone</li><li>Các cải tiến và sửa lỗi khác</li></ul></div>
-          </div>
-          <p><a href="changelog-vi.html">Xem toàn bộ lịch sử →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">SCP Spotlight mỗi ngày</h2>
-          <div class="v3-xcard"><p>Mỗi ngày giới thiệu các hồ sơ SCP chọn lọc từ các trang chính thức toàn cầu.</p>
-            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">Theo dõi @SCPdocs ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-vi.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
@@ -608,21 +437,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Trang chủ
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-vi.html">Hỗ trợ</a>
+          <a href="changelog-vi.html">Lịch sử phiên bản 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-vi.html">Quyền riêng tư</a>
           <a href="terms-vi.html">Điều khoản</a>
           <a href="rating-safety-vi.html">An toàn</a>
-          <a href="changelog-vi.html">Lịch sử phiên bản</a>
+          <a href="mailto:scpdocs_admin@proton.me">Liên hệ</a>
         </div>
-        </div>
-        <div>
-          Liên hệ: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-vi.html">Về trang chủ</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

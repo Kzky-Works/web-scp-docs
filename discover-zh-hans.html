@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-zh-hans.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP 报告检索、推荐与解说指南</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>语言</summary>
+            <summary>简体中文</summary>
             <div class="language-options" aria-label="语言选择">
             <a href="discover.html" lang="en">EN</a>
             <a href="discover-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="discover-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-zh-hans.html" aria-current="page">搜索</a>
+            <a href="recommend-zh-hans.html">推荐</a>
+            <a href="reading-zh-hans.html">书单</a>
+            <a href="links-zh-hans.html">解说</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
             <a href="index-zh-hans.html">首页</a>
-            <a href="discover-zh-hans.html" aria-current="page">搜索条目</a>
-            <a href="recommend-zh-hans.html">按喜好挑选</a>
-            <a href="reading-zh-hans.html">主题书单</a>
-            <a href="links-zh-hans.html">解说导航</a>
             <a href="features-zh-hans.html">功能</a>
             <a href="support-zh-hans.html">支持</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-zh-hans.html">版本历史</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -190,150 +188,114 @@
           <button id="search-reset" class="search-reset" type="button" disabled hidden>清空条件</button>
         </div>
         <div id="search-results" class="search-results-grid">
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-2006</p>
-              <p class="discovery-meta">SCP · keter · Wiki +156</p>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-2006" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">太吓人啦</b>
+                <small class="art-row-meta"><i>SCP-2006</i> ・ Keter ・ +156</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/scp-2006" target="_blank" rel="noopener noreferrer">太吓人啦</a></h3>
-            <div class="discovery-tags"><span>不可摧毁</span><span>喜剧</span><span>太吓人啦</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/scp-2006" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/d-class-orientation" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">D级人员指南</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +55</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">d-class-orientation</p>
-              <p class="discovery-meta">Tale · Wiki +55</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/psychic-lecture-of-goc" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">全球超自然联盟-灵能者主题讲座</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +23</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/d-class-orientation" target="_blank" rel="noopener noreferrer">D级人员指南</a></h3>
-            <div class="discovery-tags"><span>指南</span><span>故事</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/d-class-orientation" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/yuejiang" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">万千越江</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +18</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">psychic-lecture-of-goc</p>
-              <p class="discovery-meta">Tale · Wiki +23</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/baxixinjing" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">巴西百日目睹之怪现状</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +16</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/psychic-lecture-of-goc" target="_blank" rel="noopener noreferrer">全球超自然联盟-灵能者主题讲座</a></h3>
-            <div class="discovery-tags"><span>2026新人竞赛</span><span>全球超自然联盟</span><span>原创</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/psychic-lecture-of-goc" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-2063" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">回顾未来</b>
+                <small class="art-row-meta"><i>SCP-2063</i> ・ Euclid ・ +14</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">yuejiang</p>
-              <p class="discovery-meta">Tale · Wiki +18</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-6002" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">芸芸众生</b>
+                <small class="art-row-meta"><i>SCP-6002</i> ・ Keter ・ +94</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/yuejiang" target="_blank" rel="noopener noreferrer">万千越江</a></h3>
-            <div class="discovery-tags"><span>2026新人竞赛</span><span>原创</span><span>故事</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/yuejiang" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/song-of-homeland" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">思乡曲</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +33</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">baxixinjing</p>
-              <p class="discovery-meta">Tale · Wiki +16</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/birds-0039" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">BIRDS-039</b>
+                <small class="art-row-meta"><i>GoI</i> ・ +35</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/baxixinjing" target="_blank" rel="noopener noreferrer">巴西百日目睹之怪现状</a></h3>
-            <div class="discovery-tags"><span>全球超自然联盟</span><span>原创</span><span>故事</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/baxixinjing" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">dado的超糕效吐真剂</b>
+                <small class="art-row-meta"><i>SCP-CN-4324</i> ・ SCP-CN ・ Safe ・ +4</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-2063</p>
-              <p class="discovery-meta">SCP · euclid · Wiki +14</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">回归文字本义</b>
+                <small class="art-row-meta"><i>SCP-CN-4318</i> ・ SCP-CN ・ Safe ・ +2</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/scp-2063" target="_blank" rel="noopener noreferrer">回顾未来</a></h3>
-            <div class="discovery-tags"><span>2000</span><span>听觉影响</span><span>天空</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/scp-2063" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4972" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Alex Thorley和温度控制面板</b>
+                <small class="art-row-meta"><i>SCP-CN-4972</i> ・ SCP-CN ・ +17</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-6002</p>
-              <p class="discovery-meta">SCP · keter · Wiki +94</p>
-            </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/scp-6002" target="_blank" rel="noopener noreferrer">芸芸众生</a></h3>
-            <div class="discovery-tags"><span>6000</span><span>k级情景</span><span>全球超自然联盟</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/scp-6002" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">song-of-homeland</p>
-              <p class="discovery-meta">Tale · Wiki +33</p>
-            </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/song-of-homeland" target="_blank" rel="noopener noreferrer">思乡曲</a></h3>
-            <div class="discovery-tags"><span>原创</span><span>故事</span><span>荏苒荒凉</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/song-of-homeland" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">birds-0039</p>
-              <p class="discovery-meta">GoI · Wiki +35</p>
-            </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/birds-0039" target="_blank" rel="noopener noreferrer">BIRDS-039</a></h3>
-            <div class="discovery-tags"><span>goi格式</span><span>spi</span><span>全球超自然联盟</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/birds-0039" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-cn-4324</p>
-              <p class="discovery-meta">SCP-CN · safe · Wiki +4</p>
-            </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">dado的超糕效吐真剂</a></h3>
-            <div class="discovery-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-cn-4318</p>
-              <p class="discovery-meta">SCP-CN · safe · Wiki +2</p>
-            </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">回归文字本义</a></h3>
-            <div class="discovery-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-cn-4972</p>
-              <p class="discovery-meta">SCP-CN · Wiki +17</p>
-            </div>
-            <h3><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4972" target="_blank" rel="noopener noreferrer">Alex Thorley和温度控制面板</a></h3>
-            <div class="discovery-tags"><span>alex-thorley</span><span>site-cn-34</span><span>原创</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-cn.wikidot.com/scp-cn-4972" target="_blank" rel="noopener noreferrer">在官方维基阅读 ↗</a>
-            </div>
-            
-          </article>
+          </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>
         <noscript><p class="card">搜索目录需要启用 JavaScript。</p></noscript>
@@ -362,26 +324,7 @@
       </section>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">在 X 上关注每日 SCP Spotlight</h2>
-        <p class="sidebar-x-desc">关注 @SCPdocs，获取来自全球官方站点的每日精选 SCP 卡片与应用更新。</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>在 X 上关注 @SCPdocs</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>在 App Store 查看应用</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -393,21 +336,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — 搜索条目
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-zh-hans.html">支持</a>
+          <a href="changelog-zh-hans.html">版本历史 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-zh-hans.html">隐私</a>
           <a href="terms-zh-hans.html">条款</a>
           <a href="rating-safety-zh-hans.html">安全</a>
-          <a href="changelog-zh-hans.html">版本历史</a>
+          <a href="mailto:scpdocs_admin@proton.me">联系</a>
         </div>
-        </div>
-        <div>
-          联系: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-zh-hans.html">返回首页</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-pl.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Wyszukiwarka, polecenia i przewodniki SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Język</summary>
+            <summary>Polski</summary>
             <div class="language-options" aria-label="Wybór języka">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-pl.html">Start</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-pl.html">Szukaj</a>
-            <a href="recommend-pl.html">Według gustu</a>
-            <a href="reading-pl.html" aria-current="page">Zestawy</a>
+            <a href="recommend-pl.html">Gust</a>
+            <a href="reading-pl.html" aria-current="page">Tematy</a>
             <a href="links-pl.html">Linki</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-pl.html">Start</a>
             <a href="features-pl.html">Funkcje</a>
             <a href="support-pl.html">Wsparcie</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-pl.html">Historia wersji</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="pl" data-reading-assets="pl">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">Polecane SCP / Polski</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">Wybierz następną lekturę.</span></h1>
-        <p class="hero-lede">16 zestawów podzielonych na kategorie: polskie oryginały, SCP-001, groza, historia, humor, opowieści i science fiction.</p>
-        <a class="home-text-link" href="index-pl.html">Powrót na stronę główną →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">Wybierz następną lekturę</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">Wybierz zestaw</h2>
-            <p>Filtruj według kategorii lub otwórz temat, aby zobaczyć listę tekstów.</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />ZESTAWÓW</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Wybierz zestaw">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>Wybierz zestaw <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Wybierz zestaw">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">Wszystkie <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">Start i klasyki <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">Klimat <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">Świat i grupy <span class="reading-cat-count">5</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">Motywy i formy <span class="reading-cat-count">3</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="Wybierz zestaw">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="Wybierz zestaw">
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="true"><strong>Polskie klasyki</strong><span>12 tekstów</span></button>
           <button type="button" data-reading-theme="local_more" data-reading-category="entry" aria-pressed="false"><strong>Więcej z PL</strong><span>12 tekstów</span></button>
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="false"><strong>Na początek</strong><span>12 tekstów</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="mind" data-reading-category="motif" aria-pressed="false"><strong>Pamięć i informacja</strong><span>12 tekstów</span></button>
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>Science fiction</strong><span>12 tekstów</span></button>
           <button type="button" data-reading-theme="creatures" data-reading-category="motif" aria-pressed="false"><strong>Stworzenia i zwierzęta</strong><span>12 tekstów</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">Polskie klasyki</p>
-              <h3>Polskie klasyki</h3>
+              <h2>Polskie klasyki</h2>
               <p>Najbardziej cenione oryginalne obiekty polskiej filii.</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,104 +162,104 @@
               <button type="button" class="reading-share-btn" data-reading-share="local">Kopiuj link</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-pl-126</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-126" target="_blank" rel="noopener noreferrer">Związek Socjalistycznych Republik Ziemskich</a></h4>
-                <p class="reading-list-meta">SCP-PL · thaumiel · ~29 min · 31,395 zn. · Wiki +128</p>
-                <div class="explainer-links"><span class="explainer-links-label">Omówienie:</span><a href="https://www.youtube.com/watch?v=lqP3w1M4c5I" target="_blank" rel="noopener noreferrer">piofli (YouTube) ↗</a></div>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-126" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Związek Socjalistycznych Republik Ziemskich</b>
+                  <small class="art-row-meta"><i>SCP-PL-126</i> ・ Thaumiel ・ ~29 min ・ +128</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Omówienie</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=lqP3w1M4c5I" target="_blank" rel="noopener noreferrer">piofli (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-pl-002</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-002" target="_blank" rel="noopener noreferrer">Cząstka Złego Humoru</a></h4>
-                <p class="reading-list-meta">SCP-PL · keter · ~7 min · 7,819 zn. · Wiki +122</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-002" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Cząstka Złego Humoru</b>
+                  <small class="art-row-meta"><i>SCP-PL-002</i> ・ Keter ・ ~7 min ・ +122</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-pl-003</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-003" target="_blank" rel="noopener noreferrer">Atreusz.exe</a></h4>
-                <p class="reading-list-meta">SCP-PL · safe · ~8 min · 8,693 zn. · Wiki +100</p>
-                <div class="explainer-links"><span class="explainer-links-label">Omówienie:</span><a href="https://www.youtube.com/watch?v=Y-TooPlUju0" target="_blank" rel="noopener noreferrer">piofli (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-003" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Atreusz.exe</b>
+                  <small class="art-row-meta"><i>SCP-PL-003</i> ・ Safe ・ ~8 min ・ +100</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Omówienie</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=Y-TooPlUju0" target="_blank" rel="noopener noreferrer">piofli (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-pl-004</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-004" target="_blank" rel="noopener noreferrer">Obiekt zupełnie nieszkodliwy</a></h4>
-                <p class="reading-list-meta">SCP-PL · safe · ~15 min · 16,340 zn. · Wiki +99</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-004" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Obiekt zupełnie nieszkodliwy</b>
+                  <small class="art-row-meta"><i>SCP-PL-004</i> ・ Safe ・ ~15 min ・ +99</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-pl-200</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-200" target="_blank" rel="noopener noreferrer">Odpowiedzialna lektura</a></h4>
-                <p class="reading-list-meta">SCP-PL · keter · ~49 min · 53,689 zn. · Wiki +70</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-200" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Odpowiedzialna lektura</b>
+                  <small class="art-row-meta"><i>SCP-PL-200</i> ・ Keter ・ ~49 min ・ +70</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-pl-029</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-029" target="_blank" rel="noopener noreferrer">Groźne Nic</a></h4>
-                <p class="reading-list-meta">SCP-PL · euclid · ~4 min · 4,189 zn. · Wiki +69</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-029" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Groźne Nic</b>
+                  <small class="art-row-meta"><i>SCP-PL-029</i> ・ Euclid ・ ~4 min ・ +69</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-pl-208</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-208" target="_blank" rel="noopener noreferrer">masc na bul d*py od dado</a></h4>
-                <p class="reading-list-meta">SCP-PL · safe · ~6 min · 6,197 zn. · Wiki +67</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-208" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">masc na bul d*py od dado</b>
+                  <small class="art-row-meta"><i>SCP-PL-208</i> ・ Safe ・ ~6 min ・ +67</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-pl-043</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-043" target="_blank" rel="noopener noreferrer">&quot;Efekt Domina&quot;</a></h4>
-                <p class="reading-list-meta">SCP-PL · euclid · ~6 min · 6,916 zn. · Wiki +67</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-043" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">&quot;Efekt Domina&quot;</b>
+                  <small class="art-row-meta"><i>SCP-PL-043</i> ・ Euclid ・ ~6 min ・ +67</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-pl-007</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-007" target="_blank" rel="noopener noreferrer">Podmiot szczęśliwie nieistniejący</a></h4>
-                <p class="reading-list-meta">SCP-PL · euclid · ~7 min · 7,473 zn. · Wiki +61</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-007" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Podmiot szczęśliwie nieistniejący</b>
+                  <small class="art-row-meta"><i>SCP-PL-007</i> ・ Euclid ・ ~7 min ・ +61</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-pl-066</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-066" target="_blank" rel="noopener noreferrer">Klapa w składziku</a></h4>
-                <p class="reading-list-meta">SCP-PL · euclid · ~10 min · 10,939 zn. · Wiki +60</p>
-                <div class="explainer-links"><span class="explainer-links-label">Omówienie:</span><a href="https://www.youtube.com/watch?v=LiP6c-wFBuM" target="_blank" rel="noopener noreferrer">piofli (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-066" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Klapa w składziku</b>
+                  <small class="art-row-meta"><i>SCP-PL-066</i> ・ Euclid ・ ~10 min ・ +60</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Omówienie</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=LiP6c-wFBuM" target="_blank" rel="noopener noreferrer">piofli (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-pl-067</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-067" target="_blank" rel="noopener noreferrer">Pies, który podróżował w czasie</a></h4>
-                <p class="reading-list-meta">SCP-PL · keter · ~10 min · 10,714 zn. · Wiki +58</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-067" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Pies, który podróżował w czasie</b>
+                  <small class="art-row-meta"><i>SCP-PL-067</i> ・ Keter ・ ~10 min ・ +58</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-pl-106</p>
-                <h4><a href="https://scp-pl.wikidot.com/scp-pl-106" target="_blank" rel="noopener noreferrer">Tak przemija chwała tego świata</a></h4>
-                <p class="reading-list-meta">SCP-PL · apollyon · ~18 min · 20,077 zn. · Wiki +52</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-106" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Tak przemija chwała tego świata</b>
+                  <small class="art-row-meta"><i>SCP-PL-106</i> ・ Apollyon ・ ~18 min ・ +52</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -294,26 +283,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Codzienne SCP Spotlight na X</h2>
-        <p class="sidebar-x-desc">Obserwuj @SCPdocs, aby codziennie odkrywać karty SCP Spotlight z oficjalnych stron z całego świata i nowości w aplikacji.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Obserwuj @SCPdocs na X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Zobacz SCP Docs w App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -325,21 +295,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Zestawy do czytania
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-pl.html">Wsparcie</a>
+          <a href="changelog-pl.html">Historia wersji 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-pl.html">Prywatność</a>
           <a href="terms-pl.html">Warunki</a>
           <a href="rating-safety-pl.html">Bezpieczeństwo</a>
-          <a href="changelog-pl.html">Historia wersji</a>
+          <a href="mailto:scpdocs_admin@proton.me">Kontakt</a>
         </div>
-        </div>
-        <div>
-          Kontakt: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-pl.html">Powrót na stronę główną</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

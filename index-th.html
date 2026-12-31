@@ -68,19 +68,14 @@
   <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-th.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">ค้นหา แนะนำ และคู่มือรายงาน SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>ภาษา</summary>
+            <summary>ไทย</summary>
             <div class="language-options" aria-label="ตัวเลือกภาษา">
             <a href="index.html" lang="en">EN</a>
             <a href="index-ja.html" lang="ja">日本語</a>
@@ -101,446 +96,310 @@
             <a href="index-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-th.html" aria-current="page">หน้าหลัก</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-th.html">ค้นหา</a>
-            <a href="recommend-th.html">เลือกตามชอบ</a>
-            <a href="reading-th.html">บทความน่าอ่าน</a>
-            <a href="links-th.html">ลิงก์อธิบาย</a>
+            <a href="recommend-th.html">แนะนำ</a>
+            <a href="reading-th.html">ธีม</a>
+            <a href="links-th.html">ลิงก์</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-th.html">หน้าหลัก</a>
             <a href="features-th.html">คุณสมบัติ</a>
             <a href="support-th.html">ฝ่ายช่วยเหลือ</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-th.html">ประวัติเวอร์ชัน</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
 
 
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">ค้นหา · รายงาน SCP กว่า 24,000 เรื่อง</p>
-        <h1 id="hero-title" class="v3-title">ค้นหารายงาน SCP จากทั่วโลก<br />ตามรหัส แท็ก หรืออารมณ์</h1>
-        <p class="v3-lede">ค้นหารายงาน SCP กว่า 24,000 เรื่องจากเว็บไซต์ทางการทั่วโลก อ่านได้ทันทีบนหน้าต้นฉบับทางการ หรือในแอป iOS SCP docs</p>
-        <form class="v3-search" action="discover-th.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">ค้นหาบทความ SCP</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="รหัส ชื่อ หรือแท็ก (เช่น 173, humanoid)" autocomplete="off" />
-          <button type="submit">ค้นหา</button>
-        </form>
-        <div class="v3-chips" aria-label="ค้นหาบทความ SCP">
-          <a href="discover-th.html?mode=popular">#ยอดนิยม</a><a href="discover-th.html?mode=short">#อ่านสั้น</a><a href="discover-th.html?kind=Tale">#เรื่องสั้น</a><a href="discover-th.html?kind=Canon">#แคนนอน</a><a href="discover-th.html?kind=GoI">#GoI</a>
-        </div>
-        <p class="v3-apphint">มีแอปสำหรับ iOS ด้วย <a href="#app">ดูรายละเอียดแอป ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">ค้นหารายงาน SCP จากทั่วโลก ตามรหัส แท็ก หรืออารมณ์</h1>
+      <form class="q" action="discover-th.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">ค้นหาบทความ SCP</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="รหัส ชื่อ หรือแท็ก (เช่น 173, humanoid)" autocomplete="off" />
+        <button type="submit">ค้นหา</button>
+      </form>
+      <p class="eg">เช่น<a href="discover-th.html?q=173">173</a><a href="discover-th.html?mode=popular">ยอดนิยม</a><a href="discover-th.html?mode=short">อ่านสั้น</a><a href="discover-th.html?kind=Tale">เรื่องสั้น</a><a href="discover-th.html?kind=Canon">แคนนอน</a><a href="discover-th.html?kind=GoI">GoI</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">สิ่งที่ทำได้บนเว็บนี้</p>
-        <h2 id="tools-title" class="v3-h2">4 วิธีค้นหาบทความ SCP ถัดไป</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-th.html"><b>ค้นหาและกรอง</b><span>กรองด้วยแท็ก ระดับวัตถุ ความยาว และคะแนน</span><i>เปิดแค็ตตาล็อก →</i></a>
-          <a class="v3-tool" href="recommend-th.html"><b>เลือกตามความชอบ</b><span>เริ่มจาก SCP ที่ชอบ หรือผสมผสานความหลอนและธีม</span><i>เลือกเลย →</i></a>
-          <a class="v3-tool" href="reading-th.html"><b>อ่านตามธีม</b><span>รวมลิสต์แนวสยองขวัญ อ่านสั้น และไซไฟ</span><i>ดูธีมทั้งหมด →</i></a>
-          <a class="v3-tool" href="links-th.html"><b>ลิงก์และคู่มืออธิบาย</b><span>รวมลิงก์อธิบายที่ตรวจสอบแล้วกว่า 2,300 เรื่อง</span><i>ดูลิงก์ →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">เลือกตามอารมณ์</h2>
+        <div class="mood">
+          <a href="reading-th.html?theme=horror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/></svg><span>สยองขวัญ</span></a>
+          <a href="reading-th.html?theme=short"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>อ่านสั้นๆ</span></a>
+          <a href="reading-th.html?theme=emotional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>เรื่องที่ติดอยู่ในใจ</span></a>
+          <a href="reading-th.html?theme=funny"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v1M15 9v1"/></svg><span>อารมณ์ขัน</span></a>
+          <a href="reading-th.html?theme=folklore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg><span>ตำนานและความเชื่อ</span></a>
+          <a href="reading-th.html?theme=scifi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg><span>ไซไฟ</span></a>
+          <a href="reading-th.html?theme=safe_gentle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6 0 10-3 10-9M14 11c-5 0-7-3-7-7 5 0 7 3 7 7zM14 13c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>ไม่น่ากลัว / อ่านสบาย</span></a>
+          <a href="reading-th.html?theme=underread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>เรื่องที่อาจพลาด</span></a>
         </div>
+        <a class="more" href="recommend-th.html">เลือกไม่ถูก? ลองเลือกตามความชอบ →</a>
       </section>
 
       <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">อัปเดตรายวัน · 2026-12-07</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">SCP มาใหม่และกำลังมาแรง</h2>
-            <p class="fresh-feed-lede">อัปเดตอัตโนมัติทุกวันจากแค็ตตาล็อก SCP: บทความใหม่ ผลงานยอดนิยมล่าสุด และบทความแนะนำประจำวัน</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">SCP มาใหม่และกำลังมาแรง</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="Branch">
+            <option value="local">สาขา TH</option>
+            <option value="en_main">สาขาหลัก EN</option>
+            <option value="other">สาขาต่างประเทศอื่น</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="SCP มาใหม่และกำลังมาแรง">
+        <div class="seg" role="tablist" aria-label="SCP มาใหม่และกำลังมาแรง">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">มาใหม่</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">กำลังมาแรง</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">แนะนำวันนี้</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">สาขา TH</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">สาขาหลัก EN</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">สาขาต่างประเทศอื่น</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-11-23">2026-11-23</time></div>
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-045-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">นิยายเชิงประสบการณ์</b>
+                  <small class="art-row-meta"><i>SCP-045-TH</i> ・ Safe ・ +5 ・ 2026-11-23</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-045-th" target="_blank" rel="noopener noreferrer">SCP-045-TH — นิยายเชิงประสบการณ์</a></h3>
-              <div class="fresh-tags"><span>knowing-publishing</span><span>scp-th</span><span>สิ่งพิมพ์</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1743ac87ed47413b63f11c8b&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTA0NS10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-045-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
+              <a class="art-row-app" href="open/?id=1743ac87ed47413b63f11c8b&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTA0NS10aA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-036-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">คล้ายกินรี</b>
+                  <small class="art-row-meta"><i>SCP-036-TH</i> ・ Euclid ・ +5 ・ 2026-11-22</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-11-22">2026-11-22</time></div>
+              <a class="art-row-app" href="open/?id=36685ec2d2314ba5f5ef79d6&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAzNi10aA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-444-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">เอกอัครราชทูตจากกาลอวกาศ</b>
+                  <small class="art-row-meta"><i>SCP-444-TH</i> ・ Thaumiel ・ +5 ・ 2026-04-04</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-036-th" target="_blank" rel="noopener noreferrer">SCP-036-TH — คล้ายกินรี</a></h3>
-              <div class="fresh-tags"><span>doctor-chan</span><span>marshall-carter-and-dark</span><span>scp-th</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=36685ec2d2314ba5f5ef79d6&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAzNi10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-036-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
+              <a class="art-row-app" href="open/?id=d70ce98b5cad679b784b2bb3&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTQ0NC10aA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-093-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">SKY LIGHT 5000W.</b>
+                  <small class="art-row-meta"><i>SCP-093-TH</i> ・ Safe ・ +5 ・ 2026-02-24</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Thaumiel</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-04-04">2026-04-04</time></div>
+              <a class="art-row-app" href="open/?id=80b88a1abf244446e8dcf043&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTA5My10aA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-414-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">ผู้ถักทอโชคชะตา</b>
+                  <small class="art-row-meta"><i>SCP-414-TH</i> ・ Euclid ・ +9 ・ 2024-11-23</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-444-th" target="_blank" rel="noopener noreferrer">SCP-444-TH — เอกอัครราชทูตจากกาลอวกาศ</a></h3>
-              <div class="fresh-tags"><span>scp-th</span><span>thegiantesses</span><span>คล้ายมนุษย์</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=d70ce98b5cad679b784b2bb3&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTQ0NC10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-444-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-02-24">2026-02-24</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-093-th" target="_blank" rel="noopener noreferrer">SCP-093-TH — SKY LIGHT 5000W.</a></h3>
-              <div class="fresh-tags"><span>factory</span><span>scp-th</span><span>site29a</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=80b88a1abf244446e8dcf043&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTA5My10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-093-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+9</span><time datetime="2024-11-23">2024-11-23</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-414-th" target="_blank" rel="noopener noreferrer">SCP-414-TH — ผู้ถักทอโชคชะตา</a></h3>
-              <div class="fresh-tags"><span>empathic</span><span>physics</span><span>planet</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=add20068d11863b4db423fe7&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTQxNC10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-414-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Apollyon</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+11</span><time datetime="2025-12-02">2025-12-02</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-630-th" target="_blank" rel="noopener noreferrer">SCP-630-TH — ดาวเคราะห์ปริศนาในวงโคจรระบบสุริยะ</a></h3>
-              <div class="fresh-tags"><span>anomalie</span><span>doctor-peach</span><span>dothis-s-proposal</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=036b2f45218b9ab3d3b9881f&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTYzMC10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-630-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=add20068d11863b4db423fe7&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTQxNC10aA">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                  <small class="art-row-meta"><i>SCP-9496</i> ・ +18 ・ 2026-12-02</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">SCP-9496 — Up Helly Aa: You Know You Want It</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
+              <a class="art-row-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Time Out</b>
+                  <small class="art-row-meta"><i>SCP-9488</i> ・ +5 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-12-01">2026-12-01</time></div>
+              <a class="art-row-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">When It Reaches</b>
+                  <small class="art-row-meta"><i>SCP-9362</i> ・ +8 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">SCP-9488 — Time Out</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
+              <a class="art-row-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">That Was Not the Wind</b>
+                  <small class="art-row-meta"><i>SCP-9420</i> ・ +14 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bistro Bundle</b>
+                  <small class="art-row-meta"><i>SCP-EN</i> ・ +7 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">SCP-9362 — When It Reaches</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">SCP-9420 — That Was Not the Wind</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">bistro-bundle — Bistro Bundle</a></h3>
-              <div class="fresh-tags"><span>doctor-kondraki</span><span>draven-kondraki</span><span>researcher-talloran</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+12</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">holy-fire — Holy Fire</a></h3>
-              <div class="fresh-tags"><span>doctor-everwood</span><span>researcher-rex</span><span>samara-maclear</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">dado的超糕效吐真剂</b>
+                  <small class="art-row-meta"><i>SCP-CN-4324</i> ・ Safe ・ +4 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
+              <a class="art-row-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">回归文字本义</b>
+                  <small class="art-row-meta"><i>SCP-CN-4318</i> ・ Safe ・ +2 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">O Que Teria Acontecido à Isabela Hoffmann?</b>
+                  <small class="art-row-meta"><i>SCP-006-PT</i> ・ Safe ・ +4 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
+              <a class="art-row-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">VPN Mental</b>
+                  <small class="art-row-meta"><i>SCP-146-PT</i> ・ Safe ・ +3 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=2594f8ae8d375555846d7044&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTE0Ni1wdA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">四十九手</b>
+                  <small class="art-row-meta"><i>SCP-3630-JP</i> ・ Euclid ・ +29 ・ 2026-11-28</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
-              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+3</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">SCP-146-PT — VPN Mental</a></h3>
-              <div class="fresh-tags"><span>afeta-mente</span><span>artefato</span><span>conhecimento</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=2594f8ae8d375555846d7044&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTE0Ni1wdA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+29</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">SCP-3630-JP — 四十九手</a></h3>
-              <div class="fresh-tags"><span>中毒</span><span>性的</span><span>生殖</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e845cd484f97421973c0f3d9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTM2MzAtanA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-27">2026-11-27</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1835-ko" target="_blank" rel="noopener noreferrer">SCP-1835-KO — 공명침강윤허의 마법소녀 아리엘 디</a></h3>
-              <div class="fresh-tags"><span>2026-별칭경연</span><span>매체</span><span>배일호-박사</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=d3e16fc396dfd09d9321323a&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTgzNS1rbw">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1835-ko" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=e845cd484f97421973c0f3d9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTM2MzAtanA">App</a>
             </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+33</span><time datetime="2026-10-20">2026-10-20</time></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-055-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">วันที่ไม่มีวันจบของดร.ไวเนอร์</b>
+                  <small class="art-row-meta"><i>SCP-055-TH</i> ・ Euclid ・ +33 ・ 2026-10-20</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-055-th" target="_blank" rel="noopener noreferrer">SCP-055-TH — วันที่ไม่มีวันจบของดร.ไวเนอร์</a></h3>
-              <div class="fresh-tags"><span>scp-th</span><span>การนอนหลับ</span><span>ปรากฏการณ์</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=57e5af01f1c7e3409729e120&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTA1NS10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-055-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
+              <a class="art-row-app" href="open/?id=57e5af01f1c7e3409729e120&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTA1NS10aA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-014-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">นาย &quot;ว่างเปล่า&quot;</b>
+                  <small class="art-row-meta"><i>SCP-014-TH</i> ・ Safe ・ +32 ・ 2026-10-19</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+32</span><time datetime="2026-10-19">2026-10-19</time></div>
+              <a class="art-row-app" href="open/?id=7de40e39db5e69fcb70c5ace&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAxNC10aA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-002-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">วิทยุสื่ออนาคตของวิล</b>
+                  <small class="art-row-meta"><i>SCP-002-TH</i> ・ Neutralized ・ +32 ・ 2026-10-19</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-014-th" target="_blank" rel="noopener noreferrer">SCP-014-TH — นาย &quot;ว่างเปล่า&quot;</a></h3>
-              <div class="fresh-tags"><span>dothis-s-proposal</span><span>scp-th</span><span>site20</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de40e39db5e69fcb70c5ace&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAxNC10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-014-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
+              <a class="art-row-app" href="open/?id=af210e2e457c5cb11ac50bc0&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAwMi10aA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-056-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">เป็นผีที่อีกโลก</b>
+                  <small class="art-row-meta"><i>SCP-056-TH</i> ・ Safe ・ +30 ・ 2026-11-10</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Neutralized</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+32</span><time datetime="2026-10-19">2026-10-19</time></div>
+              <a class="art-row-app" href="open/?id=e646a40a99eb5c296cf89f95&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTA1Ni10aA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-022-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">หัวใจแห่งกลีบกุหลาบ</b>
+                  <small class="art-row-meta"><i>SCP-022-TH</i> ・ Safe ・ +30 ・ 2026-11-05</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-002-th" target="_blank" rel="noopener noreferrer">SCP-002-TH — วิทยุสื่ออนาคตของวิล</a></h3>
-              <div class="fresh-tags"><span>scp-th</span><span>site29a</span><span>คลื่นเสียง</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=af210e2e457c5cb11ac50bc0&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAwMi10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-002-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+30</span><time datetime="2026-11-10">2026-11-10</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-056-th" target="_blank" rel="noopener noreferrer">SCP-056-TH — เป็นผีที่อีกโลก</a></h3>
-              <div class="fresh-tags"><span>scp-th</span><span>site29a</span><span>ทางศาสนา</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e646a40a99eb5c296cf89f95&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTA1Ni10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-056-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+30</span><time datetime="2026-11-05">2026-11-05</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-022-th" target="_blank" rel="noopener noreferrer">SCP-022-TH — หัวใจแห่งกลีบกุหลาบ</a></h3>
-              <div class="fresh-tags"><span>royer-house</span><span>scp-th</span><span>siterh31</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ce1a93a3ad3709df7a2a7388&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAyMi10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-022-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+29</span><time datetime="2026-10-19">2026-10-19</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-009-th" target="_blank" rel="noopener noreferrer">SCP-009-TH — หุ่นจำลองกายวิภาค</a></h3>
-              <div class="fresh-tags"><span>scp-th</span><span>site29a</span><span>คล้ายมนุษย์</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5b2c1def93b39a037beb9c21&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAwOS10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-009-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=ce1a93a3ad3709df7a2a7388&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAyMi10aA">App</a>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">เปลี่ยนรายการแนะนำอัตโนมัติทุกวัน (2026-12-07)</p>
-          <div class="fresh-grid fresh-grid-daily">
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-TH</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+17</span></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/scp-006-th" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">โรครู</b>
+                  <small class="art-row-meta"><i>SCP-006-TH</i> ・ Keter ・ +17</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/scp-006-th" target="_blank" rel="noopener noreferrer">SCP-006-TH — โรครู</a></h3>
-              <div class="fresh-tags"><span>bioarea78</span><span>scp-th</span><span>ชีวภัย</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e1638c841d3e50d3f325ab53&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAwNi10aA">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/scp-006-th" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
+              <a class="art-row-app" href="open/?id=e1638c841d3e50d3f325ab53&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2NwLTAwNi10aA">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/site-66-part-1" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">ไซต์-66 ตอนที่ 1</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +26</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+26</span></div>
+              <a class="art-row-app" href="open/?id=c90db5ed27a9071c45d2f6e3&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2l0ZS02Ni1wYXJ0LTE">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-th.wikidot.com/crack-crack-vrooom" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">กรอบ..ครื...ด</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +20</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/site-66-part-1" target="_blank" rel="noopener noreferrer">site-66-part-1 — ไซต์-66 ตอนที่ 1</a></h3>
-              <div class="fresh-tags"><span>horror-foundation</span><span>tale-th</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=c90db5ed27a9071c45d2f6e3&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vc2l0ZS02Ni1wYXJ0LTE">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/site-66-part-1" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+20</span></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-th.wikidot.com/crack-crack-vrooom" target="_blank" rel="noopener noreferrer">crack-crack-vrooom — กรอบ..ครื...ด</a></h3>
-              <div class="fresh-tags"><span>tale-th</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=dd68b5719e614f15fcb4e56d&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vY3JhY2stY3JhY2stdnJvb29t">เปิดใน SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-th.wikidot.com/crack-crack-vrooom" target="_blank" rel="noopener noreferrer">วิกิทางการ ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=dd68b5719e614f15fcb4e56d&amp;source=aHR0cHM6Ly9zY3AtdGgud2lraWRvdC5jb20vY3JhY2stY3JhY2stdnJvb29t">App</a>
+            </div>
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          <a class="fresh-rss-link" href="links-th.html">ลิงก์อธิบาย</a>
-          
-          <a class="fresh-more-link" href="discover-th.html?sort=newest">ดูคอลเลกชันทั้งหมด →</a>
-        </div>
+        <a class="more" href="discover-th.html?sort=newest">ดูคอลเลกชันทั้งหมด →</a>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
@@ -549,53 +408,23 @@
         </div>
       </aside>
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">เพิ่งเริ่มต้น?</p><h2 id="about-title" class="v3-h2">สถาบัน SCP คืออะไร?</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">สถาบัน SCP คืออะไร?</h2>
         <div>
           <p>สถาบัน SCP คือคลังงานเขียนร่วมกันเกี่ยวกับองค์กรสมมติที่ทำหน้าที่กักกันและปกป้องวัตถุและปรากฏการณ์ผิดปกติ โดยเขียนในรูปแบบรายงานทางการ</p>
-          <p>หากเพิ่งเริ่มต้น ลองใช้เครื่องมือเลือกตามความชอบ หรือเริ่มจาก #ยอดนิยม</p>
-
-          <p class="v3-note">ผลงานเผยแพร่ภายใต้สัญญาอนุญาต CC BY-SA 3.0 เนื้อหา ผู้เขียน และลิขสิทธิ์ยึดตามเว็บไซต์ทางการต้นฉบับ</p>
+          <div class="about-links"><a href="reading-th.html">เลือกตามอารมณ์ →</a></div>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">แอป SCP DOCS · iPhone / iPad · ฟรี</p>
-          <h2 id="app-title" class="v3-h2">ลองใช้แอป SCP docs บน iOS</h2>
+          <h2 id="app-title">ลองใช้แอป SCP docs บน iOS</h2>
           <p>อ่านรายงาน SCP จากเว็บไซต์ทางการทั่วโลกในรูปแบบที่อ่านง่ายเหมือนกันบน iPhone และ iPad</p>
-          <ul>
-            <li>หน้าอ่านสบายตาพร้อม 5 สกิน รวม Sigma-9 และ Dossier</li>
-            <li>อ่านต่อจากเดิม รายการโปรด อ่านภายหลัง และปรับแต่งหน้าหลักได้</li>
-            <li>แปลภาษาในแอปสำหรับบทความจากเว็บไซต์ทางการต่างประเทศ</li>
-            <li>ไม่ต้องสมัครบัญชี ซิงก์ผ่าน iCloud อัตโนมัติ</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">ดาวน์โหลดบน App Store (ฟรี)</a>
-            <a class="v3-more" href="features-th.html">ดูคุณสมบัติทั้งหมด →</a>
-          </div>
+          <a class="btn-solid" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">ดาวน์โหลดบน App Store (ฟรี)</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-th.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="อัปเดตล่าสุด">
-        <div>
-          <p class="v3-kicker">ประวัติอัปเดต</p>
-          <h2 class="v3-h3">อัปเดตล่าสุด</h2>
-          <div class="v3-log">
-<div class="v3-log-row"><div><strong>6.3.2</strong><time datetime="2026-12-27">2026-12-27</time></div><ul><li>ติดตามผู้เขียน แท็ก และแคนนอน เพื่อรับการแจ้งเตือนบทความใหม่ (ฟรี 1 รายการ)</li><li>หน้าผู้เขียนใหม่ พร้อมรายการผลงานและแนะนำตัว</li><li>เสียง AI สำหรับอ่านออกเสียงบทความภาษาญี่ปุ่น (Meimei Himari, Aoyama Ryusei) – Premium</li><li>เครื่องเล่นอ่านออกเสียงใหม่ มีแถบเลื่อน บทความก่อนหน้า/ถัดไป สุ่ม เล่นซ้ำ และตั้งเวลาปิด ควบคุมได้จากหน้าจอล็อกด้วย – Premium</li><li>ส่งความคิดเห็นและรายงานข้อบกพร่องได้จากการตั้งค่า</li><li>แก้ไขข้อบกพร่องและปรับปรุงการแสดงผล</li></ul></div>
-<div class="v3-log-row"><div><strong>6.3.1</strong><time datetime="2026-12-21">2026-12-21</time></div><ul><li>แก้ไขกรอบบางส่วนในบทความที่แสดงแคบเกินไปบน iPhone</li><li>การปรับปรุงและแก้ไขข้อบกพร่องอื่นๆ</li></ul></div>
-          </div>
-          <p><a href="changelog-th.html">ดูประวัติทั้งหมด →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">SCP Spotlight ประจำวัน</h2>
-          <div class="v3-xcard"><p>คัดสรรบทความ SCP น่าสนใจจากเว็บไซต์ทางการทั่วโลกทุกวัน</p>
-            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">ติดตาม @SCPdocs ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-th.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
@@ -608,21 +437,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — หน้าหลัก
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-th.html">ฝ่ายช่วยเหลือ</a>
+          <a href="changelog-th.html">ประวัติเวอร์ชัน 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-th.html">ความเป็นส่วนตัว</a>
           <a href="terms-th.html">ข้อกำหนด</a>
           <a href="rating-safety-th.html">ความปลอดภัย</a>
-          <a href="changelog-th.html">ประวัติเวอร์ชัน</a>
+          <a href="mailto:scpdocs_admin@proton.me">ติดต่อ</a>
         </div>
-        </div>
-        <div>
-          ติดต่อ: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-th.html">กลับสู่หน้าหลัก</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

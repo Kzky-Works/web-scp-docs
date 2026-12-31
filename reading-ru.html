@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-ru.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Поиск, подборки и разборы статей SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Язык</summary>
+            <summary>Русский</summary>
             <div class="language-options" aria-label="Выбор языка">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-ru.html">Главная</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-ru.html">Поиск</a>
-            <a href="recommend-ru.html">По вкусу</a>
-            <a href="reading-ru.html" aria-current="page">Подборки</a>
+            <a href="recommend-ru.html">Подбор</a>
+            <a href="reading-ru.html" aria-current="page">Темы</a>
             <a href="links-ru.html">Ссылки</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-ru.html">Главная</a>
             <a href="features-ru.html">Возможности</a>
             <a href="support-ru.html">Поддержка</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-ru.html">История версий</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="ru" data-reading-assets="ru">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">Рекомендации SCP / Русский</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">Выберите, что читать дальше.</span></h1>
-        <p class="hero-lede">16 тематических подборок по категориям: русские оригиналы, SCP-001, хоррор, научная фантастика, классы Кетер/Таумиэль, рассказы и недооценённые работы.</p>
-        <a class="home-text-link" href="index-ru.html">Назад на главную →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">Выберите, что читать дальше</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">Выберите подборку</h2>
-            <p>Фильтруйте по категории или откройте тему, чтобы увидеть список статей.</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />СПИСКОВ</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Выберите подборку">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>Выберите подборку <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Выберите подборку">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">Все <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">Старт и классика <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">Настроение <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">Лор и группы <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">Мотивы и формы <span class="reading-cat-count">4</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="Выберите подборку">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="Выберите подборку">
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="true"><strong>Русские фавориты</strong><span>12 статей</span></button>
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="false"><strong>Для начала</strong><span>12 статей</span></button>
           <button type="button" data-reading-theme="local_more" data-reading-category="entry" aria-pressed="false"><strong>Ещё из RU</strong><span>12 статей</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>Научная фантастика</strong><span>12 статей</span></button>
           <button type="button" data-reading-theme="medical" data-reading-category="motif" aria-pressed="false"><strong>Медицина и биология</strong><span>12 статей</span></button>
           <button type="button" data-reading-theme="creatures" data-reading-category="motif" aria-pressed="false"><strong>Существа и животные</strong><span>12 статей</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">Русские фавориты</p>
-              <h3>Русские фавориты</h3>
+              <h2>Русские фавориты</h2>
               <p>Знаковые оригинальные объекты русского филиала.</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,101 +162,101 @@
               <button type="button" class="reading-share-btn" data-reading-share="local">Скопировать ссылку</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-1537-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1537-ru" target="_blank" rel="noopener noreferrer">Власть достойных</a></h4>
-                <p class="reading-list-meta">SCP-RU · ~38 мин · 41,462 знак. · Wiki +4</p>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1537-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Власть достойных</b>
+                  <small class="art-row-meta"><i>SCP-1537-RU</i> ・ ~38 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-1550-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1550-ru" target="_blank" rel="noopener noreferrer">Она / Я / Изделие</a></h4>
-                <p class="reading-list-meta">SCP-RU · neutralized · ~42 мин · 46,060 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1550-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Она / Я / Изделие</b>
+                  <small class="art-row-meta"><i>SCP-1550-RU</i> ・ Neutralized ・ ~42 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-1491-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1491-ru" target="_blank" rel="noopener noreferrer">Ꙙнемфилг мок сꙕлхур</a></h4>
-                <p class="reading-list-meta">SCP-RU · euclid · &lt; 1 мин · 168 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1491-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Ꙙнемфилг мок сꙕлхур</b>
+                  <small class="art-row-meta"><i>SCP-1491-RU</i> ・ Euclid ・ &lt; 1 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-1483-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1483-ru" target="_blank" rel="noopener noreferrer">У злых волков экстразелёные глаза</a></h4>
-                <p class="reading-list-meta">SCP-RU · euclid · ~13 мин · 14,593 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1483-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">У злых волков экстразелёные глаза</b>
+                  <small class="art-row-meta"><i>SCP-1483-RU</i> ・ Euclid ・ ~13 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-1451-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1451-ru" target="_blank" rel="noopener noreferrer">Плоть от плоти нашего Бога</a></h4>
-                <p class="reading-list-meta">SCP-RU · euclid · &lt; 1 мин · 123 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1451-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Плоть от плоти нашего Бога</b>
+                  <small class="art-row-meta"><i>SCP-1451-RU</i> ・ Euclid ・ &lt; 1 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-1503-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1503-ru" target="_blank" rel="noopener noreferrer">Человек, что продал мир</a></h4>
-                <p class="reading-list-meta">SCP-RU · keter · ~27 мин · 29,781 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1503-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Человек, что продал мир</b>
+                  <small class="art-row-meta"><i>SCP-1503-RU</i> ・ Keter ・ ~27 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-1094-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1094-ru" target="_blank" rel="noopener noreferrer">Страх. Боль. Кобальт</a></h4>
-                <p class="reading-list-meta">SCP-RU · safe · ~10 мин · 10,741 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1094-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Страх. Боль. Кобальт</b>
+                  <small class="art-row-meta"><i>SCP-1094-RU</i> ・ Safe ・ ~10 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-1467-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1467-ru" target="_blank" rel="noopener noreferrer">Увольнение с позором</a></h4>
-                <p class="reading-list-meta">SCP-RU · keter · &lt; 1 мин · 652 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1467-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Увольнение с позором</b>
+                  <small class="art-row-meta"><i>SCP-1467-RU</i> ・ Keter ・ &lt; 1 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-1174-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1174-ru" target="_blank" rel="noopener noreferrer">Посмертно утопленные</a></h4>
-                <p class="reading-list-meta">SCP-RU · safe · ~12 мин · 13,053 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1174-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Посмертно утопленные</b>
+                  <small class="art-row-meta"><i>SCP-1174-RU</i> ・ Safe ・ ~12 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-1466-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1466-ru" target="_blank" rel="noopener noreferrer">Очередь за солнцем в холодном углу</a></h4>
-                <p class="reading-list-meta">SCP-RU · neutralized · ~18 мин · 20,119 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1466-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Очередь за солнцем в холодном углу</b>
+                  <small class="art-row-meta"><i>SCP-1466-RU</i> ・ Neutralized ・ ~18 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-1475-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1475-ru" target="_blank" rel="noopener noreferrer">Оторвись от экрана, займись чем-то полезным</a></h4>
-                <p class="reading-list-meta">SCP-RU · keter · &lt; 1 мин · 212 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1475-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Оторвись от экрана, займись чем-то полезным</b>
+                  <small class="art-row-meta"><i>SCP-1475-RU</i> ・ Keter ・ &lt; 1 мин ・ +4</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-1477-ru</p>
-                <h4><a href="https://scpfoundation.net/scp-1477-ru" target="_blank" rel="noopener noreferrer">Кружка, документ, бумага, принтер</a></h4>
-                <p class="reading-list-meta">SCP-RU · neutralized · ~5 мин · 5,941 знак. · Wiki +4</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1477-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Кружка, документ, бумага, принтер</b>
+                  <small class="art-row-meta"><i>SCP-1477-RU</i> ・ Neutralized ・ ~5 мин ・ +4</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -291,26 +280,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Ежедневные подборки SCP в X</h2>
-        <p class="sidebar-x-desc">Подписывайтесь на @SCPdocs: ежедневные карточки SCP Spotlight с официальных сайтов со всего мира и новости обновлений.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Подписаться на @SCPdocs в X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>SCP Docs в App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -322,21 +292,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Подборки
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-ru.html">Поддержка</a>
+          <a href="changelog-ru.html">История версий 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-ru.html">Конфиденциальность</a>
           <a href="terms-ru.html">Условия</a>
           <a href="rating-safety-ru.html">Безопасность</a>
-          <a href="changelog-ru.html">История версий</a>
+          <a href="mailto:scpdocs_admin@proton.me">Контакт</a>
         </div>
-        </div>
-        <div>
-          Контакт: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-ru.html">Назад на главную</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

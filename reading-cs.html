@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-cs.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Vyhledávání, výběry a průvodci SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Jazyk</summary>
+            <summary>Čeština</summary>
             <div class="language-options" aria-label="Výběr jazyka">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-cs.html">Domů</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-cs.html">Hledat</a>
-            <a href="recommend-cs.html">Podle chuti</a>
-            <a href="reading-cs.html" aria-current="page">Výběry</a>
+            <a href="recommend-cs.html">Výběr</a>
+            <a href="reading-cs.html" aria-current="page">Témata</a>
             <a href="links-cs.html">Odkazy</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-cs.html">Domů</a>
             <a href="features-cs.html">Funkce</a>
             <a href="support-cs.html">Podpora</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-cs.html">Historie verzí</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="cs" data-reading-assets="cs">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">Doporučení SCP / Čeština</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">Vyberte si další článek.</span></h1>
-        <p class="hero-lede">16 výběrů rozdělených do kategorií: česká tvorba, SCP-001, horor, krátké čtení, humor, sci-fi a delší příběhy.</p>
-        <a class="home-text-link" href="index-cs.html">Zpět na domovskou stránku →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">Vyberte si další článek</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">Vyberte výběr</h2>
-            <p>Filtrujte podle kategorie nebo otevřete téma pro seznam článků.</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />VÝBĚRŮ</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Vyberte výběr">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>Vyberte výběr <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Vyberte výběr">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">Vše <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">Start a klasika <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">Nálada <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">Svět a skupiny <span class="reading-cat-count">5</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">Motivy a formy <span class="reading-cat-count">3</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="Vyberte výběr">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="Vyberte výběr">
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="true"><strong>České výběry</strong><span>12 článků</span></button>
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="false"><strong>Na začátek</strong><span>12 článků</span></button>
           <button type="button" data-reading-theme="short" data-reading-category="entry" aria-pressed="false"><strong>Krátké</strong><span>12 článků</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="mind" data-reading-category="motif" aria-pressed="false"><strong>Paměť a informace</strong><span>12 článků</span></button>
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>Sci-fi</strong><span>12 článků</span></button>
           <button type="button" data-reading-theme="creatures" data-reading-category="motif" aria-pressed="false"><strong>Tvorové a zvířata</strong><span>12 článků</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">České výběry</p>
-              <h3>České výběry</h3>
+              <h2>České výběry</h2>
               <p>Výrazné původní články z české pobočky SCP.</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,101 +162,101 @@
               <button type="button" class="reading-share-btn" data-reading-share="local">Kopírovat odkaz</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-555-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-555-cs" target="_blank" rel="noopener noreferrer">PPP-555-CS</a></h4>
-                <p class="reading-list-meta">SCP-CS · ~6 min · 7,140 znaků · Wiki +35</p>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-555-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">PPP-555-CS</b>
+                  <small class="art-row-meta"><i>SCP-555-CS</i> ・ ~6 min ・ +35</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-034-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-034-cs" target="_blank" rel="noopener noreferrer">Můj zapomenutý poklad</a></h4>
-                <p class="reading-list-meta">SCP-CS · euclid · ~18 min · 19,405 znaků · Wiki +30</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-034-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Můj zapomenutý poklad</b>
+                  <small class="art-row-meta"><i>SCP-034-CS</i> ・ Euclid ・ ~18 min ・ +30</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-019-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-019-cs" target="_blank" rel="noopener noreferrer">Muž beze jména</a></h4>
-                <p class="reading-list-meta">SCP-CS · keter · ~7 min · 7,747 znaků · Wiki +25</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-019-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Muž beze jména</b>
+                  <small class="art-row-meta"><i>SCP-019-CS</i> ・ Keter ・ ~7 min ・ +25</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-023-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-023-cs" target="_blank" rel="noopener noreferrer">Proč mi jenom nedá pokoj?</a></h4>
-                <p class="reading-list-meta">SCP-CS · euclid · ~12 min · 13,391 znaků · Wiki +22</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-023-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Proč mi jenom nedá pokoj?</b>
+                  <small class="art-row-meta"><i>SCP-023-CS</i> ・ Euclid ・ ~12 min ・ +22</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-003-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-003-cs" target="_blank" rel="noopener noreferrer">[Zadejte vaší krevní skupinu]</a></h4>
-                <p class="reading-list-meta">SCP-CS · safe · ~3 min · 3,602 znaků · Wiki +20</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-003-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">[Zadejte vaší krevní skupinu]</b>
+                  <small class="art-row-meta"><i>SCP-003-CS</i> ・ Safe ・ ~3 min ・ +20</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-500-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-500-cs" target="_blank" rel="noopener noreferrer">CHYBA: NEPLATNÝ ODKAZ</a></h4>
-                <p class="reading-list-meta">SCP-CS · ~7 min · 7,360 znaků · Wiki +19</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-500-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">CHYBA: NEPLATNÝ ODKAZ</b>
+                  <small class="art-row-meta"><i>SCP-500-CS</i> ・ ~7 min ・ +19</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-230-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-230-cs" target="_blank" rel="noopener noreferrer">Světlohra</a></h4>
-                <p class="reading-list-meta">SCP-CS · euclid · ~15 min · 16,671 znaků · Wiki +19</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-230-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Světlohra</b>
+                  <small class="art-row-meta"><i>SCP-230-CS</i> ・ Euclid ・ ~15 min ・ +19</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-002-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-002-cs" target="_blank" rel="noopener noreferrer">Tak co jsme provedli tentokrát?</a></h4>
-                <p class="reading-list-meta">SCP-CS · safe · ~18 min · 20,106 znaků · Wiki +19</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-002-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Tak co jsme provedli tentokrát?</b>
+                  <small class="art-row-meta"><i>SCP-002-CS</i> ・ Safe ・ ~18 min ・ +19</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-200-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-200-cs" target="_blank" rel="noopener noreferrer">Druhý život</a></h4>
-                <p class="reading-list-meta">SCP-CS · thaumiel · ~11 min · 12,213 znaků · Wiki +18</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-200-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Druhý život</b>
+                  <small class="art-row-meta"><i>SCP-200-CS</i> ・ Thaumiel ・ ~11 min ・ +18</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-082-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-082-cs" target="_blank" rel="noopener noreferrer">Vězeň frekvence</a></h4>
-                <p class="reading-list-meta">SCP-CS · euclid · ~4 min · 3,951 znaků · Wiki +18</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-082-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Vězeň frekvence</b>
+                  <small class="art-row-meta"><i>SCP-082-CS</i> ・ Euclid ・ ~4 min ・ +18</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-063-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-063-cs" target="_blank" rel="noopener noreferrer">Ahoj, já jsem Jim.</a></h4>
-                <p class="reading-list-meta">SCP-CS · euclid · ~5 min · 5,565 znaků · Wiki +18</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-063-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Ahoj, já jsem Jim.</b>
+                  <small class="art-row-meta"><i>SCP-063-CS</i> ・ Euclid ・ ~5 min ・ +18</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-608-cs</p>
-                <h4><a href="https://scp-cs.wikidot.com/scp-608-cs" target="_blank" rel="noopener noreferrer">Zatraceně dobrá káva</a></h4>
-                <p class="reading-list-meta">SCP-CS · safe · ~3 min · 2,880 znaků · Wiki +17</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-608-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Zatraceně dobrá káva</b>
+                  <small class="art-row-meta"><i>SCP-608-CS</i> ・ Safe ・ ~3 min ・ +17</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -291,26 +280,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Denní výběry SCP na X</h2>
-        <p class="sidebar-x-desc">Sledujte @SCPdocs pro denní karty SCP Spotlight z oficiálních webů z celého světa a novinky o aktualizacích.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Sledovat @SCPdocs na X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Zobrazit SCP Docs v App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -322,21 +292,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Výběry ke čtení
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-cs.html">Podpora</a>
+          <a href="changelog-cs.html">Historie verzí 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-cs.html">Soukromí</a>
           <a href="terms-cs.html">Podmínky</a>
           <a href="rating-safety-cs.html">Bezpečnost</a>
-          <a href="changelog-cs.html">Historie verzí</a>
+          <a href="mailto:scpdocs_admin@proton.me">Kontakt</a>
         </div>
-        </div>
-        <div>
-          Kontakt: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-cs.html">Zpět na domovskou stránku</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

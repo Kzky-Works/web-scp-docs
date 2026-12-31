@@ -486,59 +486,94 @@ if (typeof document !== "undefined") {
       activeTagName.textContent = state.tag;
     }
 
+    const SCP_ID_RE = /^scp-(?:[a-z]{2,3}-)?\d+(?:-(?:jp|ko|fr|ru|cn|es|pl|cs|de|it|pt|pt-br|th|vn|zh|zh-tr|tr|id|ua|int|j|ex|arc|d|cu|v)){0,2}$/i;
+    const NON_SCP_KINDS = new Set(["Tale", "Canon", "GoI", "共同制作", "Collaboration"]);
+    const CJK_LOCALES = new Set(["ja", "ko", "zh-hans", "zh-hant"]);
+
+    function isCanonicalScp(article) {
+      const id = String(article.id || "").trim();
+      return SCP_ID_RE.test(id) && !NON_SCP_KINDS.has(String(article.kind || ""));
+    }
+
+    function displayCode(article) {
+      if (isCanonicalScp(article)) return String(article.id).trim().toUpperCase();
+      return String(article.kind || "Tale");
+    }
+
+    function readingTime(chars) {
+      const n = Number(chars || 0);
+      if (!Number.isFinite(n) || n <= 0) return "";
+      const cpm = CJK_LOCALES.has(locale) ? 550 : 1100;
+      if (n < cpm) return locale === "ja" ? "1分未満" : "< 1 min";
+      const mins = Math.max(1, Math.round(n / cpm));
+      return locale === "ja" ? `約${mins}分` : `~${mins} min`;
+    }
+
+    function appBtnLabel() {
+      if (locale === "ja") return "アプリ";
+      if (locale === "ko") return "앱";
+      if (locale === "zh-hans" || locale === "zh-hant") return "App";
+      return "App";
+    }
+
     function articleCard(article) {
-      const card = document.createElement("article");
-      card.className = "search-result-card";
+      const row = document.createElement("div");
+      row.className = "art-row";
+      row.dataset.articleId = article.id;
 
-      const heading = document.createElement("div");
-      heading.className = "search-result-heading";
-      const file = document.createElement("p");
-      file.className = "discovery-file";
-      file.textContent = article.id;
-      const meta = document.createElement("p");
-      meta.className = "discovery-meta";
-      meta.textContent = detail(article);
-      heading.append(file, meta);
+      const mainWrap = document.createElement("div");
+      mainWrap.className = "art-row-main";
 
-      const title = document.createElement("h3");
-      const titleLink = document.createElement("a");
-      titleLink.textContent = article.title;
-      configureArticleLink(titleLink, article);
-      title.append(titleLink);
+      const link = document.createElement("a");
+      link.className = "art-row-link";
+      link.href = article.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
 
-      const tags = document.createElement("div");
-      tags.className = "discovery-tags";
-      for (const tag of (article.tags || []).slice(0, 6)) {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.textContent = tag;
-        chip.addEventListener("click", () => applyTag(tag));
-        tags.append(chip);
+      const titleEl = document.createElement("b");
+      titleEl.className = "art-row-title";
+      titleEl.textContent = article.title;
+
+      const metaEl = document.createElement("small");
+      metaEl.className = "art-row-meta";
+      const codeEl = document.createElement("i");
+      codeEl.textContent = displayCode(article);
+      metaEl.append(codeEl);
+
+      const extras = [];
+      if (isCanonicalScp(article) && article.kind && article.kind !== "SCP") {
+        extras.push(article.kind);
+      }
+      if (article.objectClass) {
+        const oc = String(article.objectClass);
+        extras.push(oc.charAt(0).toUpperCase() + oc.slice(1));
+      }
+      const rt = readingTime(article.characters);
+      if (rt) extras.push(rt);
+      const sc = Number(article.score || 0);
+      extras.push(`${sc > 0 ? "+" : ""}${sc}`);
+      if (extras.length > 0) {
+        metaEl.append(` ・ ${extras.join(" ・ ")}`);
       }
 
-      const actions = document.createElement("div");
-      actions.className = "discovery-actions";
+      link.append(titleEl, metaEl);
+      mainWrap.append(link);
+
+      if (typeof SCPDocsExplainerLinks !== "undefined") {
+        SCPDocsExplainerLinks.attachExplainers(mainWrap, article, locale);
+      }
+      row.append(mainWrap);
+
       if (isAppleMobile()) {
         const app = document.createElement("a");
-        app.className = "pill pill-primary";
+        app.className = "art-row-app";
         app.href = appURL(article);
-        app.textContent = UI.openApp;
+        app.textContent = appBtnLabel();
         app.addEventListener("click", event => openInstalledApp(event, article));
-        actions.append(app);
+        row.append(app);
       }
-      const official = document.createElement("a");
-      official.className = "pill";
-      official.href = article.url;
-      official.target = "_blank";
-      official.rel = "noopener noreferrer";
-      official.textContent = UI.openOfficial;
-      actions.append(official);
 
-      card.append(heading, title, tags, actions);
-      if (typeof SCPDocsExplainerLinks !== "undefined") {
-        SCPDocsExplainerLinks.attachExplainers(card, article, locale);
-      }
-      return card;
+      return row;
     }
 
     function pageButton(label, page, disabled = false, current = false) {

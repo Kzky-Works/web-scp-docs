@@ -68,19 +68,14 @@
   <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-ru.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Поиск, подборки и разборы статей SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Язык</summary>
+            <summary>Русский</summary>
             <div class="language-options" aria-label="Выбор языка">
             <a href="index.html" lang="en">EN</a>
             <a href="index-ja.html" lang="ja">日本語</a>
@@ -101,446 +96,310 @@
             <a href="index-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-ru.html" aria-current="page">Главная</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-ru.html">Поиск</a>
-            <a href="recommend-ru.html">По вкусу</a>
-            <a href="reading-ru.html">Подборки</a>
+            <a href="recommend-ru.html">Подбор</a>
+            <a href="reading-ru.html">Темы</a>
             <a href="links-ru.html">Ссылки</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-ru.html">Главная</a>
             <a href="features-ru.html">Возможности</a>
             <a href="support-ru.html">Поддержка</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-ru.html">История версий</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
 
 
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">ПОИСК · 24 000+ СТАТЕЙ SCP</p>
-        <h1 id="hero-title" class="v3-title">Ищите статьи SCP со всего мира<br />по номеру, тегам и настроению</h1>
-        <p class="v3-lede">Более 24 000 отчётов SCP с официальных сайтов по всему миру. Читайте на официальном сайте или в приложении SCP docs для iOS.</p>
-        <form class="v3-search" action="discover-ru.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">Поиск статей SCP</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="Номер, название или тег (напр. 173)" autocomplete="off" />
-          <button type="submit">Найти</button>
-        </form>
-        <div class="v3-chips" aria-label="Поиск статей SCP">
-          <a href="discover-ru.html?mode=popular">#Топ</a><a href="discover-ru.html?mode=short">#Короткие</a><a href="discover-ru.html?kind=Tale">#Рассказы</a><a href="discover-ru.html?kind=Canon">#Каноны</a><a href="discover-ru.html?kind=GoI">#СО</a>
-        </div>
-        <p class="v3-apphint">Есть приложение для iOS. <a href="#app">О приложении ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">Ищите статьи SCP со всего мира по номеру, тегам и настроению</h1>
+      <form class="q" action="discover-ru.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">Поиск статей SCP</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="Номер, название или тег (напр. 173)" autocomplete="off" />
+        <button type="submit">Найти</button>
+      </form>
+      <p class="eg">напр.<a href="discover-ru.html?q=173">173</a><a href="discover-ru.html?mode=popular">Топ</a><a href="discover-ru.html?mode=short">Короткие</a><a href="discover-ru.html?kind=Tale">Рассказы</a><a href="discover-ru.html?kind=Canon">Каноны</a><a href="discover-ru.html?kind=GoI">СО</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">ВОЗМОЖНОСТИ САЙТА</p>
-        <h2 id="tools-title" class="v3-h2">4 способа найти следующий SCP</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-ru.html"><b>Поиск по фильтрам</b><span>Теги, класс объекта, объём и рейтинг</span><i>Открыть поиск →</i></a>
-          <a class="v3-tool" href="recommend-ru.html"><b>Подбор по вкусу</b><span>По любимым SCP или сочетанию страха, тем и формата</span><i>Подобрать →</i></a>
-          <a class="v3-tool" href="reading-ru.html"><b>Подборки по темам</b><span>Хоррор, короткие тексты, фантастика</span><i>Смотреть темы →</i></a>
-          <a class="v3-tool" href="links-ru.html"><b>Ссылки и разборы</b><span>2 300+ проверенных разборов и видео</span><i>К ссылкам →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">Выбрать по настроению</h2>
+        <div class="mood">
+          <a href="reading-ru.html?theme=horror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/></svg><span>Хоррор</span></a>
+          <a href="reading-ru.html?theme=short"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Короткое чтение</span></a>
+          <a href="reading-ru.html?theme=emotional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>Эмоциональные истории</span></a>
+          <a href="reading-ru.html?theme=scifi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg><span>Научная фантастика</span></a>
+          <a href="reading-ru.html?theme=long"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Длинные тексты</span></a>
+          <a href="reading-ru.html?theme=underread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Недооценённое</span></a>
+          <a href="reading-ru.html?theme=starter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Для начала</span></a>
+          <a href="reading-ru.html?theme=tales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Рассказы</span></a>
         </div>
+        <a class="more" href="recommend-ru.html">Не знаете что почитать? Подбор по вкусу →</a>
       </section>
 
       <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">ЕЖЕДНЕВНАЯ ЛЕНТА · 2026-12-07</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">Новые и популярные SCP</h2>
-            <p class="fresh-feed-lede">Обновляется автоматически каждый день: свежие статьи, набирающие рейтинг работы и ежедневная подборка.</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">Новые и популярные SCP</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="Branch">
+            <option value="local">Филиал RU</option>
+            <option value="en_main">Английский (EN)</option>
+            <option value="other">Другие филиалы</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="Новые и популярные SCP">
+        <div class="seg" role="tablist" aria-label="Новые и популярные SCP">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">Новинки</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">В тренде</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">Выбор дня</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">Филиал RU</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">Английский (EN)</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">Другие филиалы</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-RU</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+3</span><time datetime="2026-10-27">2026-10-27</time></div>
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1439-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">полный графин карфентанила🩸</b>
+                  <small class="art-row-meta"><i>SCP-1439-RU</i> ・ Keter ・ +3 ・ 2026-10-27</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/scp-1439-ru" target="_blank" rel="noopener noreferrer">SCP-1439-RU — полный графин карфентанила🩸</a></h3>
-              <div class="fresh-tags"><span>аномалия:производство</span><span>класс:кетер</span><span>свойство:механизм</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=a6659e1c72f9c7eb25abb360&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMTQzOS1ydQ">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/scp-1439-ru" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
+              <a class="art-row-app" href="open/?id=a6659e1c72f9c7eb25abb360&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMTQzOS1ydQ">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/stories-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Рассказы русскоязычного филиала</b>
+                  <small class="art-row-meta"><i>SCP</i> ・ 2026-11-17</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span></div>
-                <div class="fresh-stats"><time datetime="2026-11-17">2026-11-17</time></div>
+              <a class="art-row-app" href="open/?id=f203663bb5ee03cef5c9c631&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zdG9yaWVzLXJ1">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1170-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Анима Сола</b>
+                  <small class="art-row-meta"><i>SCP-1170-RU</i> ・ Safe ・ +3 ・ 2021-12-31</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/stories-ru" target="_blank" rel="noopener noreferrer">stories-ru — Рассказы русскоязычного филиала</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=f203663bb5ee03cef5c9c631&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zdG9yaWVzLXJ1">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/stories-ru" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
+              <a class="art-row-app" href="open/?id=2858a3f90ea472dbf045ea31&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMTE3MC1ydQ">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1050-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Урбанистика несбывшихся ожиданий</b>
+                  <small class="art-row-meta"><i>SCP-1050-RU</i> ・ Euclid ・ +4 ・ 2021-07-24</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-RU</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+3</span><time datetime="2021-12-31">2021-12-31</time></div>
+              <a class="art-row-app" href="open/?id=b8e4966d99f06d117ecc507c&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMTA1MC1ydQ">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-1028-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Спички</b>
+                  <small class="art-row-meta"><i>SCP-1028-RU</i> ・ Euclid ・ +4 ・ 2021-05-28</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/scp-1170-ru" target="_blank" rel="noopener noreferrer">SCP-1170-RU — Анима Сола</a></h3>
-              <div class="fresh-tags"><span>аномалия:превращение</span><span>класс:безопасный</span><span>конкурс:малая_форма2022</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=2858a3f90ea472dbf045ea31&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMTE3MC1ydQ">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/scp-1170-ru" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-RU</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2021-07-24">2021-07-24</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/scp-1050-ru" target="_blank" rel="noopener noreferrer">SCP-1050-RU — Урбанистика несбывшихся ожиданий</a></h3>
-              <div class="fresh-tags"><span>аномалия:временной</span><span>аномалия:меметический</span><span>аномалия:парадокс</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=b8e4966d99f06d117ecc507c&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMTA1MC1ydQ">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/scp-1050-ru" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-RU</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2021-05-28">2021-05-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/scp-1028-ru" target="_blank" rel="noopener noreferrer">SCP-1028-RU — Спички</a></h3>
-              <div class="fresh-tags"><span>аномалия:мета</span><span>аномалия:превращение</span><span>жанр:трагедия</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=15a04bc87f2a686ee299bab4&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMTAyOC1ydQ">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/scp-1028-ru" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-RU</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2020-09-16">2020-09-16</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/scp-1355-ru" target="_blank" rel="noopener noreferrer">SCP-1355-RU — Да. Нет. Семь.</a></h3>
-              <div class="fresh-tags"><span>класс:безопасный</span><span>структура:_одобрено_амс</span><span>структура:объект</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=8bbbbc347f73e45694d0151b&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMTM1NS1ydQ">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/scp-1355-ru" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=15a04bc87f2a686ee299bab4&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMTAyOC1ydQ">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                  <small class="art-row-meta"><i>SCP-9496</i> ・ +18 ・ 2026-12-02</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">SCP-9496 — Up Helly Aa: You Know You Want It</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
+              <a class="art-row-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Time Out</b>
+                  <small class="art-row-meta"><i>SCP-9488</i> ・ +5 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-12-01">2026-12-01</time></div>
+              <a class="art-row-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">When It Reaches</b>
+                  <small class="art-row-meta"><i>SCP-9362</i> ・ +8 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">SCP-9488 — Time Out</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
+              <a class="art-row-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">That Was Not the Wind</b>
+                  <small class="art-row-meta"><i>SCP-9420</i> ・ +14 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bistro Bundle</b>
+                  <small class="art-row-meta"><i>SCP-EN</i> ・ +7 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">SCP-9362 — When It Reaches</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">SCP-9420 — That Was Not the Wind</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">bistro-bundle — Bistro Bundle</a></h3>
-              <div class="fresh-tags"><span>doctor-kondraki</span><span>draven-kondraki</span><span>researcher-talloran</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+12</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">holy-fire — Holy Fire</a></h3>
-              <div class="fresh-tags"><span>doctor-everwood</span><span>researcher-rex</span><span>samara-maclear</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2019-10-27">2019-10-27</time></div>
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-067-ua-arc" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Комната исчезновения</b>
+                  <small class="art-row-meta"><i>SCP-067-UA-ARC</i> ・ Safe ・ +5 ・ 2019-10-27</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/scp-067-ua-arc" target="_blank" rel="noopener noreferrer">SCP-067-UA-ARC — Комната исчезновения</a></h3>
-              <div class="fresh-tags"><span>класс:безопасный</span><span>свойство:локация</span><span>структура:объект</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=b9c5bdd09556736be0707472&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMDY3LXVhLWFyYw">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/scp-067-ua-arc" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
+              <a class="art-row-app" href="open/?id=b9c5bdd09556736be0707472&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMDY3LXVhLWFyYw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-018-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Разрешение</b>
+                  <small class="art-row-meta"><i>SCP-018-DE</i> ・ Euclid ・ +5 ・ 2017-02-14</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2017-02-14">2017-02-14</time></div>
+              <a class="art-row-app" href="open/?id=c2ceb3d98b2fd5005ec04728&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMDE4LWRl">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/scp-es-027" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Штука в трубе</b>
+                  <small class="art-row-meta"><i>SCP-ES-027</i> ・ Euclid ・ +5 ・ 2016-04-14</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/scp-018-de" target="_blank" rel="noopener noreferrer">SCP-018-DE — Разрешение</a></h3>
-              <div class="fresh-tags"><span>аномалия:пси_воздействие</span><span>класс:евклид</span><span>структура:объект</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=c2ceb3d98b2fd5005ec04728&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtMDE4LWRl">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/scp-018-de" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
+              <a class="art-row-app" href="open/?id=25760284fba7fc4341646731&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtZXMtMDI3">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">dado的超糕效吐真剂</b>
+                  <small class="art-row-meta"><i>SCP-CN-4324</i> ・ Safe ・ +4 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2016-04-14">2016-04-14</time></div>
+              <a class="art-row-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">回归文字本义</b>
+                  <small class="art-row-meta"><i>SCP-CN-4318</i> ・ Safe ・ +2 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/scp-es-027" target="_blank" rel="noopener noreferrer">SCP-ES-027 — Штука в трубе</a></h3>
-              <div class="fresh-tags"><span>класс:евклид</span><span>свойство:локация</span><span>свойство:существо</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=25760284fba7fc4341646731&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9zY3AtZXMtMDI3">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/scp-es-027" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
-              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">App</a>
             </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2016-12-06">2016-12-06</time></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/grant-request-for-genetically-engineering-low-cost-organic-a" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">ЗАЯВКА НА ГРАНТ ДЛЯ ГЕННОГО ИНЖИНИРИНГА ДЕШЁВЫХ ОРГАНИЧЕСКИХ АВТОМАТОВ-РАБОТНИКОВ СО СЛОЖНЫМ ИСКУССТВЕННЫМ ИНТЕЛЛЕКТОМ</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +5 ・ 2016-12-06</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/grant-request-for-genetically-engineering-low-cost-organic-a" target="_blank" rel="noopener noreferrer">grant-request-for-genetically-engineering-low-cost-organic-a — ЗАЯВКА НА ГРАНТ ДЛЯ ГЕННОГО ИНЖИНИРИНГА ДЕШЁВЫХ ОРГАНИЧЕСКИХ АВТОМАТОВ-РАБОТНИКОВ СО СЛОЖНЫМ ИСКУССТВЕННЫМ ИНТЕЛЛЕКТОМ</a></h3>
-              <div class="fresh-tags"><span>структура:свор_формат</span><span>филиал:en</span><span>хаб_цикл:третий_закон</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=c38181dd1a4f4dee297e67fe&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9ncmFudC1yZXF1ZXN0LWZvci1nZW5ldGljYWxseS1lbmdpbmVlcmluZy1sb3ctY29zdC1vcmdhbmljLWE">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/grant-request-for-genetically-engineering-low-cost-organic-a" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
+              <a class="art-row-app" href="open/?id=c38181dd1a4f4dee297e67fe&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9ncmFudC1yZXF1ZXN0LWZvci1nZW5ldGljYWxseS1lbmdpbmVlcmluZy1sb3ctY29zdC1vcmdhbmljLWE">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/grant-request-for-the-manufacture-of-devices-to-regulate" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">ЗАЯВКА НА ГРАНТ ДЛЯ ИЗГОТОВЛЕНИЯ УСТРОЙСТВ ДЛЯ РЕГУЛИРОВКИ КОЭФФИЦИЕНТА ЮМОВ В ЛОКАЛИЗОВАННОМ УЧАСТКЕ РЕАЛЬНОСТИ</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +5 ・ 2019-09-19</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2019-09-19">2019-09-19</time></div>
+              <a class="art-row-app" href="open/?id=dbad5494702ffaa2a38434e0&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9ncmFudC1yZXF1ZXN0LWZvci10aGUtbWFudWZhY3R1cmUtb2YtZGV2aWNlcy10by1yZWd1bGF0ZQ">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/0-texts-found" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">По запросу найдено (0) результатов</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +5 ・ 2020-06-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/grant-request-for-the-manufacture-of-devices-to-regulate" target="_blank" rel="noopener noreferrer">grant-request-for-the-manufacture-of-devices-to-regulate — ЗАЯВКА НА ГРАНТ ДЛЯ ИЗГОТОВЛЕНИЯ УСТРОЙСТВ ДЛЯ РЕГУЛИРОВКИ КОЭФФИЦИЕНТА ЮМОВ В ЛОКАЛИЗОВАННОМ УЧАСТКЕ РЕАЛЬНОСТИ</a></h3>
-              <div class="fresh-tags"><span>структура:свор_формат</span><span>филиал:en</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=dbad5494702ffaa2a38434e0&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9ncmFudC1yZXF1ZXN0LWZvci10aGUtbWFudWZhY3R1cmUtb2YtZGV2aWNlcy10by1yZWd1bGF0ZQ">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/grant-request-for-the-manufacture-of-devices-to-regulate" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
+              <a class="art-row-app" href="open/?id=d74aa417fb2af1151245ec03&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC8wLXRleHRzLWZvdW5k">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/4r-hub" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Четвертый Рейх</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +5 ・ 2021-01-16</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2020-06-29">2020-06-29</time></div>
+              <a class="art-row-app" href="open/?id=ed0402b45c5d9de3e6e08ef5&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC80ci1odWI">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/progress-institute-hub" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Досье НИИ &quot;Прогресс&quot;</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +5 ・ 2020-01-17</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/0-texts-found" target="_blank" rel="noopener noreferrer">0-texts-found — По запросу найдено (0) результатов</a></h3>
-              <div class="fresh-tags"><span>со_лпи:длань_змея</span><span>структура:свор_формат</span><span>филиал:en</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=d74aa417fb2af1151245ec03&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC8wLXRleHRzLWZvdW5k">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/0-texts-found" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2021-01-16">2021-01-16</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/4r-hub" target="_blank" rel="noopener noreferrer">4r-hub — Четвертый Рейх</a></h3>
-              <div class="fresh-tags"><span>перевод:к_вычитке</span><span>со_лпи:четвертый_рейх</span><span>структура:хаб</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ed0402b45c5d9de3e6e08ef5&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC80ci1odWI">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/4r-hub" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2020-01-17">2020-01-17</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/progress-institute-hub" target="_blank" rel="noopener noreferrer">progress-institute-hub — Досье НИИ &quot;Прогресс&quot;</a></h3>
-              <div class="fresh-tags"><span>со_лпи:нии_прогресс</span><span>структура:_одобрено_амс</span><span>структура:лор</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=3942c905ca23b8168afb485a&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9wcm9ncmVzcy1pbnN0aXR1dGUtaHVi">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/progress-institute-hub" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2020-07-16">2020-07-16</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/arcadia-hub" target="_blank" rel="noopener noreferrer">arcadia-hub — Руководство по Аркадии</a></h3>
-              <div class="fresh-tags"><span>перевод:к_вычитке</span><span>со_лпи:аркадия</span><span>структура:хаб</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=66a74e936f9563d75e5e365d&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9hcmNhZGlhLWh1Yg">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/arcadia-hub" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=3942c905ca23b8168afb485a&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9wcm9ncmVzcy1pbnN0aXR1dGUtaHVi">App</a>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">Обновляется каждый день автоматически (2026-12-07)</p>
-          <div class="fresh-grid fresh-grid-daily">
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/board-meeting-transcript" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Интерлюдия: Выдержка</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +5</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/board-meeting-transcript" target="_blank" rel="noopener noreferrer">board-meeting-transcript — Интерлюдия: Выдержка</a></h3>
-              <div class="fresh-tags"><span>со_лпи:развлечудов</span><span>структура:рассказ</span><span>филиал:en</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=a4a3710660a0ccb314ac0647&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9ib2FyZC1tZWV0aW5nLXRyYW5zY3JpcHQ">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/board-meeting-transcript" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
+              <a class="art-row-app" href="open/?id=a4a3710660a0ccb314ac0647&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9ib2FyZC1tZWV0aW5nLXRyYW5zY3JpcHQ">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/i-autarch" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Я, Аутарх</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +5</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span></div>
+              <a class="art-row-app" href="open/?id=2f9bbbba185d16a4de6e07c2&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9pLWF1dGFyY2g">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpfoundation.net/down-the-silver-river" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Вниз по серебряной реке</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +5</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/i-autarch" target="_blank" rel="noopener noreferrer">i-autarch — Я, Аутарх</a></h3>
-              <div class="fresh-tags"><span>структура:рассказ</span><span>филиал:en</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=2f9bbbba185d16a4de6e07c2&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9pLWF1dGFyY2g">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/i-autarch" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpfoundation.net/down-the-silver-river" target="_blank" rel="noopener noreferrer">down-the-silver-river — Вниз по серебряной реке</a></h3>
-              <div class="fresh-tags"><span>со_лпи:твп</span><span>со_лпи:црб</span><span>структура:рассказ</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=f3864fe78302ad01360dd105&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9kb3duLXRoZS1zaWx2ZXItcml2ZXI">Открыть в SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scpfoundation.net/down-the-silver-river" target="_blank" rel="noopener noreferrer">Официальная вики ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=f3864fe78302ad01360dd105&amp;source=aHR0cHM6Ly9zY3Bmb3VuZGF0aW9uLm5ldC9kb3duLXRoZS1zaWx2ZXItcml2ZXI">App</a>
+            </div>
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          <a class="fresh-rss-link" href="links-ru.html">Ссылки</a>
-          
-          <a class="fresh-more-link" href="discover-ru.html?sort=newest">Подборки по темам →</a>
-        </div>
+        <a class="more" href="discover-ru.html?sort=newest">Подборки по темам →</a>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
@@ -549,53 +408,23 @@
         </div>
       </aside>
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">НОВИЧКАМ</p><h2 id="about-title" class="v3-h2">Что такое SCP Foundation?</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">Что такое SCP Foundation?</h2>
         <div>
           <p>SCP Foundation — это коллективный литературный проект о вымышленной организации, обеспечивающей содержание аномальных объектов и явлений. Авторы по всему миру пишут тексты в формате научных и секретных отчётов.</p>
-          <p>Если вы только начинаете, попробуйте «Подбор по вкусу» или раздел #Топ.</p>
-
-          <p class="v3-note">Материалы публикуются по лицензии CC BY-SA 3.0. Первоисточником текста, авторства и лицензии остаются официальные сайты.</p>
+          <div class="about-links"><a href="reading-ru.html">Выбрать по настроению →</a></div>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">ПРИЛОЖЕНИЕ SCP DOCS · iPhone / iPad · Бесплатно</p>
-          <h2 id="app-title" class="v3-h2">Попробуйте приложение SCP docs для iOS</h2>
+          <h2 id="app-title">Попробуйте приложение SCP docs для iOS</h2>
           <p>Читайте отчёты SCP с официальных сайтов мира в едином удобном оформлении на iPhone и iPad.</p>
-          <ul>
-            <li>Комфортный ридер с 5 темами, включая Sigma-9 и Dossier</li>
-            <li>Продолжение чтения, избранное, «прочитать позже» и настройка главной</li>
-            <li>Встроенный перевод статей с зарубежных официальных сайтов</li>
-            <li>Без регистрации, автоматическая синхронизация через iCloud</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Скачать в App Store (бесплатно)</a>
-            <a class="v3-more" href="features-ru.html">Все возможности приложения →</a>
-          </div>
+          <a class="btn-solid" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Скачать в App Store (бесплатно)</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-ru.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-ru.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="Последние обновления">
-        <div>
-          <p class="v3-kicker">ОБНОВЛЕНИЯ</p>
-          <h2 class="v3-h3">Последние обновления</h2>
-          <div class="v3-log">
-<div class="v3-log-row"><div><strong>6.3.2</strong><time datetime="2026-12-27">2026-12-27</time></div><ul><li>Подписывайтесь на авторов, теги и каноны и получайте уведомления о новых статьях (1 бесплатно)</li><li>Новые страницы авторов с их работами и профилем</li><li>ИИ-голоса для чтения вслух японских статей (Meimei Himari, Aoyama Ryusei) — Premium</li><li>Новый плеер чтения вслух: перемотка, предыдущая/следующая статья, случайный порядок, повтор и таймер сна, в том числе на экране блокировки — Premium</li><li>Отзывы и сообщения об ошибках можно отправить из Настроек</li><li>Исправления ошибок и улучшения отображения</li></ul></div>
-<div class="v3-log-row"><div><strong>6.3.1</strong><time datetime="2026-12-21">2026-12-21</time></div><ul><li>Исправлено: некоторые блоки в статьях отображались слишком узкими на iPhone</li><li>Прочие улучшения и исправления ошибок</li></ul></div>
-          </div>
-          <p><a href="changelog-ru.html">Вся история версий →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">Ежедневный SCP Spotlight</h2>
-          <div class="v3-xcard"><p>Каждый день делимся интересными объектами с официальных сайтов SCP.</p>
-            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">Подписаться на @SCPdocs ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-ru.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-ru.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
@@ -608,21 +437,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Главная
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-ru.html">Поддержка</a>
+          <a href="changelog-ru.html">История версий 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-ru.html">Конфиденциальность</a>
           <a href="terms-ru.html">Условия</a>
           <a href="rating-safety-ru.html">Безопасность</a>
-          <a href="changelog-ru.html">История версий</a>
+          <a href="mailto:scpdocs_admin@proton.me">Контакт</a>
         </div>
-        </div>
-        <div>
-          Контакт: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-ru.html">Назад на главную</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

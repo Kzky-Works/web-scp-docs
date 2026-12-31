@@ -68,19 +68,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-id.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Pencarian, pilihan, dan panduan laporan SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Bahasa</summary>
+            <summary>Indonesia</summary>
             <div class="language-options" aria-label="Pilihan bahasa">
             <a href="links.html" lang="en">EN</a>
             <a href="links-ja.html" lang="ja">日本語</a>
@@ -101,17 +96,20 @@
             <a href="links-id.html" aria-current="true" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-id.html">Beranda</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-id.html">Cari</a>
-            <a href="recommend-id.html">Sesuai selera</a>
-            <a href="reading-id.html">Pilihan bacaan</a>
+            <a href="recommend-id.html">Selera</a>
+            <a href="reading-id.html">Tema</a>
             <a href="links-id.html" aria-current="page">Tautan</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-id.html">Beranda</a>
             <a href="features-id.html">Fitur</a>
             <a href="support-id.html">Dukungan</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-id.html">Riwayat versi</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -119,43 +117,27 @@
     <div class="site-shell">
 
     <main class="main-pad links-page">
-      <a class="release-notice-bar" href="features-id.html"><span class="release-notice-tag">NEW</span><span class="release-notice-text">6.3.2 dirilis: ikuti penulis, tag &amp; kanon, suara AI Jepang, dan pemutar bacaan baru</span><span class="release-notice-arrow" aria-hidden="true">→</span></a>
-      <section class="hero search-catalog-hero" aria-labelledby="links-title">
-        <p class="section-label">SCP Portal / Directory</p>
-        <h1 id="links-title" class="hero-title">Tautan &amp; <span class="accent nowrap">Penjelasan SCP.</span></h1>
-        <p class="hero-lede">Arsip resmi SCP Wiki, panduan pemula, dan sumber penjelasan tepercaya dalam satu halaman.</p>
-        <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="id" data-discover-href="discover-id.html" role="search">
-          <label for="explainer-lookup-query">Langsung menuju penjelasan terverifikasi berdasarkan nomor SCP (2.300+ SCP)</label>
-          <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="mis. 173, SCP-3001, SCP-5000" autocomplete="off" />
-            <button type="submit">Cek tautan</button>
-          </div>
-          <div class="lookup-presets" aria-label="SCP">
-            <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
-            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
-            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
-            <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
-            <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
-            <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
-          </div>
-          <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
-        </form>
-      </section>
-
-      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOS app">
-        <div class="links-app-shots">
-          <img src="assets/images/home-id.png" alt="SCP Docs Home" width="600" height="1304" loading="lazy" />
-          <img src="assets/images/reader-en.png" alt="SCP Docs Reader" width="600" height="1304" loading="lazy" />
+      <h1 id="links-title" class="page-h1">Tautan &amp; Penjelasan</h1>
+      <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="id" data-discover-href="discover-id.html" role="search">
+        <label class="visually-hidden" for="explainer-lookup-query">Langsung menuju penjelasan terverifikasi berdasarkan nomor SCP (2.300+ SCP)</label>
+        <div class="q">
+          <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="mis. 173, SCP-3001, SCP-5000" autocomplete="off" />
+          <button type="submit">Cek tautan</button>
         </div>
-        <h3 class="links-app-title">Sudah paham ringkasannya? Baca berkas lengkap di SCP Docs.</h3>
-        <p class="links-app-desc">Baca arsip resmi dunia dengan tata letak rapi, tag jelas, dan terjemahan dalam aplikasi.</p>
-        <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Lihat di App Store ↗</a>
-      </section>
+        <div class="lookup-presets" aria-label="SCP">
+          <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
+          <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+          <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
+          <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
+          <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
+          <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
+        </div>
+        <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
+      </form>
 
 
 
       <section class="links-section" aria-labelledby="links-explainers-id">
-        <p class="section-label">Community Explainers</p>
         <h2 id="links-explainers-id" class="section-title-lg">Sumber penjelasan SCP tepercaya</h2>
         <p class="lede">Saat sebuah laporan menyembunyikan ceritanya di balik sensor atau kanon mendalam, sumber ini membantu memahaminya.</p>
         <div class="links-grid">
@@ -250,35 +232,7 @@
         <p class="scope-note">Situs eksternal dikelola secara independen. Wiki resmi tetap menjadi rujukan utama untuk teks, penulis, dan lisensi CC BY-SA 3.0.</p>
       </section>
 
-      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Links Directory Bottom Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
-        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
-        <div class="ad-slot-frame">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
-        </div>
-      </aside>
-    </main>
-
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">SCP Spotlight harian di X</h2>
-        <p class="sidebar-x-desc">Ikuti @SCPdocs untuk kartu SCP Spotlight harian dari situs resmi di seluruh dunia dan info pembaruan aplikasi.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Ikuti @SCPdocs di X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Lihat SCP Docs di App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <section class="links-app-showcase links-app-showcase-sidebar" aria-label="SCP Docs iOS app">
+      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOS app">
         <div class="links-app-shots">
           <img src="assets/images/home-id.png" alt="SCP Docs Home" width="600" height="1304" loading="lazy" />
           <img src="assets/images/reader-en.png" alt="SCP Docs Reader" width="600" height="1304" loading="lazy" />
@@ -287,6 +241,15 @@
         <p class="links-app-desc">Baca arsip resmi dunia dengan tata letak rapi, tag jelas, dan terjemahan dalam aplikasi.</p>
         <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Lihat di App Store ↗</a>
       </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Links Directory Bottom Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
+        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
+        <div class="ad-slot-frame">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+        </div>
+      </aside>
+    </main>
+
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -298,21 +261,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Tautan & Penjelasan
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-id.html">Dukungan</a>
+          <a href="changelog-id.html">Riwayat versi 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-id.html">Privasi</a>
           <a href="terms-id.html">Ketentuan</a>
           <a href="rating-safety-id.html">Keamanan</a>
-          <a href="changelog-id.html">Riwayat versi</a>
+          <a href="mailto:scpdocs_admin@proton.me">Kontak</a>
         </div>
-        </div>
-        <div>
-          Kontak: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-id.html">Kembali ke beranda</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

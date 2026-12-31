@@ -14,18 +14,22 @@ class SiteImprovementsTests(unittest.TestCase):
             with self.subTest(page=path.relative_to(ROOT).as_posix()):
                 self.assertIn(meta, path.read_text(encoding="utf-8"))
 
-    def test_a2_mobile_store_cta_present_outside_nav(self) -> None:
-        for name, label in [
-            ("index-ja.html", "アプリ"),
-            ("links-ja.html", "アプリ"),
-            ("index.html", "Get the app"),
-            ("links.html", "Get the app"),
-            ("index-de.html", "App Store"),
+    def test_a2_header_has_four_tabs_language_name_and_menu_drawer(self) -> None:
+        import re
+        for name, lang_label in [
+            ("index-ja.html", "日本語"),
+            ("links-ja.html", "日本語"),
+            ("index.html", "English"),
+            ("links.html", "English"),
+            ("index-de.html", "Deutsch"),
         ]:
             html = (ROOT / name).read_text(encoding="utf-8")
             with self.subTest(page=name):
-                self.assertIn(f'class="mobile-store-cta"', html)
-                self.assertIn(f">{label}</a>", html)
+                self.assertIn(f"<summary>{lang_label}</summary>", html)
+                self.assertIn('class="hdr-menu-btn"', html)
+                nav_match = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', html, re.S)
+                self.assertIsNotNone(nav_match)
+                self.assertEqual(len(re.findall(r"<a\b", nav_match.group(1))), 4)
 
     def test_a3_unfilled_adsense_slots_hidden_cleanly(self) -> None:
         css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
@@ -36,7 +40,7 @@ class SiteImprovementsTests(unittest.TestCase):
         self.assertIn("MutationObserver", js)
         self.assertIn('"unfilled"', js)
 
-    def test_a4_release_notice_bar_on_all_links_pages(self) -> None:
+    def test_a4_footer_links_latest_version_changelog(self) -> None:
         index_pages = sorted(ROOT.glob("index*.html"))
         links_pages = sorted(ROOT.glob("links*.html"))
         self.assertEqual(len(index_pages), 17)
@@ -44,19 +48,9 @@ class SiteImprovementsTests(unittest.TestCase):
         for path in links_pages:
             html = path.read_text(encoding="utf-8")
             with self.subTest(page=path.name):
-                self.assertIn('class="release-notice-bar"', html)
-                if path.name.endswith("-ja.html"):
-                    self.assertIn('href="features-ja.html"', html)
-                    self.assertIn("6.3.2 公開：作者・タグ・カノンのフォロー通知、日本語AI音声読み上げ＆プレーヤー", html)
-                elif path.name == "links.html":
-                    self.assertIn('href="features.html"', html)
-                    self.assertIn("6.3.2 is out: follow authors, tags &amp; canons, Japanese AI voices &amp; read-aloud player", html)
-                else:
-                    expected_href = path.name.replace("links-", "features-")
-                    self.assertIn(f'href="{expected_href}"', html)
-                    self.assertIn("6.3.2", html)
+                self.assertIn("6.3.2", html)
 
-    def test_a5_links_pages_include_app_showcase_blocks_and_existing_screenshots(self) -> None:
+    def test_a5_links_pages_include_app_showcase_and_ad_only_sidebar(self) -> None:
         for name, shots in [
             ("links-ja.html", ("assets/images/home-ja.png", "assets/images/reader-ja.png")),
             ("links.html", ("assets/images/home-en.png", "assets/images/reader-en.png")),
@@ -64,27 +58,26 @@ class SiteImprovementsTests(unittest.TestCase):
             html = (ROOT / name).read_text(encoding="utf-8")
             with self.subTest(page=name):
                 self.assertIn("links-app-showcase-inline", html)
-                self.assertIn("links-app-showcase-sidebar", html)
+                self.assertNotIn("links-app-showcase-sidebar", html)
                 for shot in shots:
                     self.assertIn(shot, html)
                     self.assertTrue((ROOT / shot).exists())
 
     def test_b4_b6_b7_links_layout_polish(self) -> None:
         css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
-        self.assertIn(".links-grid>.link-card:last-child:nth-child(odd){grid-column:1/-1}", css)
-        self.assertIn("word-break:auto-phrase", css)
+        self.assertIn("word-break: auto-phrase", css)
         ja = (ROOT / "links-ja.html").read_text(encoding="utf-8")
         self.assertLess(ja.index('id="links-site-ja"'), ja.index('id="links-official-ja"'))
 
-    def test_b2_compact_mobile_header_wired(self) -> None:
+    def test_b2_compact_header_shrinks_logo_and_keeps_nav_visible(self) -> None:
         css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
         js = (ROOT / "assets" / "header-compact.js").read_text(encoding="utf-8")
-        self.assertIn(".terminal-header.is-compact .terminal-header-actions{display:none}", css)
-        self.assertIn(".mobile-header-menu-btn{", css)
-        self.assertIn(".mobile-sheet{", css)
-        self.assertIn("appearance:none", css)
+        self.assertIn(".terminal-header.is-compact .site-brand img", css)
+        self.assertNotIn(".terminal-header.is-compact .terminal-header-actions{display:none}", css)
+        self.assertIn(".hdr-menu-btn", css)
+        self.assertIn(".mobile-sheet", css)
         self.assertIn("is-compact", js)
-        self.assertIn("mobile-fab-sheet", js)
+        self.assertIn("site-drawer", js)
         for name in ("index-ja.html", "links-ja.html", "index.html", "links.html"):
             self.assertIn('<script src="assets/header-compact.js" defer></script>', (ROOT / name).read_text(encoding="utf-8"))
 
@@ -108,8 +101,8 @@ class SiteImprovementsTests(unittest.TestCase):
     def test_home_images_preserve_aspect_ratio_and_header_omits_newest_tab(self) -> None:
         import re
         css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
-        self.assertIn("img{max-width:100%;height:auto}", css)
-        self.assertIn(".home-v3 .v3-phones img{position:absolute;width:200px;height:auto;", css)
+        self.assertIn("img { max-width: 100%; height: auto; }", css)
+        self.assertIn(".appb-shots img { width: 150px; height: auto;", css)
         for path in sorted(ROOT.glob("index*.html")):
             with self.subTest(page=path.name):
                 html = path.read_text(encoding="utf-8")

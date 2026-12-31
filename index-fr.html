@@ -68,19 +68,14 @@
   <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-fr.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Recherche, sélections et guides SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Language</summary>
+            <summary>Français</summary>
             <div class="language-options" aria-label="Sélection de la langue">
             <a href="index.html" lang="en">EN</a>
             <a href="index-ja.html" lang="ja">日本語</a>
@@ -101,446 +96,310 @@
             <a href="index-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-fr.html" aria-current="page">Accueil</a>
-            <a href="discover-fr.html">Recherche</a>
-            <a href="recommend-fr.html">Par goût</a>
-            <a href="reading-fr.html">Sélections</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-fr.html">Chercher</a>
+            <a href="recommend-fr.html">Goûts</a>
+            <a href="reading-fr.html">Thèmes</a>
             <a href="links-fr.html">Liens</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-fr.html">Accueil</a>
             <a href="features-fr.html">Fonctionnalités</a>
             <a href="support-fr.html">Assistance</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-fr.html">Historique des versions</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
 
 
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">RECHERCHE · 24 000+ RAPPORTS SCP</p>
-        <h1 id="hero-title" class="v3-title">Explorez les rapports SCP<br />par numéro, tag ou ambiance</h1>
-        <p class="v3-lede">Parcourez plus de 24 000 rapports SCP issus des sites officiels du monde entier. Lisez sur la page source officielle ou dans l&#x27;app iOS SCP docs.</p>
-        <form class="v3-search" action="discover-fr.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">Rechercher des articles SCP</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="Numéro, titre ou tag (ex. 173, mémétique)" autocomplete="off" />
-          <button type="submit">Rechercher</button>
-        </form>
-        <div class="v3-chips" aria-label="Rechercher des articles SCP">
-          <a href="discover-fr.html?mode=popular">#Mieux notés</a><a href="discover-fr.html?mode=short">#Courts</a><a href="discover-fr.html?kind=Tale">#Contes</a><a href="discover-fr.html?kind=Canon">#Canons</a><a href="discover-fr.html?kind=GoI">#GoI</a>
-        </div>
-        <p class="v3-apphint">Également sur iOS. <a href="#app">Voir l&#x27;app ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">Explorez les rapports SCP par numéro, tag ou ambiance</h1>
+      <form class="q" action="discover-fr.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">Rechercher des articles SCP</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="Numéro, titre ou tag (ex. 173, mémétique)" autocomplete="off" />
+        <button type="submit">Rechercher</button>
+      </form>
+      <p class="eg">ex.<a href="discover-fr.html?q=173">173</a><a href="discover-fr.html?mode=popular">Mieux notés</a><a href="discover-fr.html?mode=short">Courts</a><a href="discover-fr.html?kind=Tale">Contes</a><a href="discover-fr.html?kind=Canon">Canons</a><a href="discover-fr.html?kind=GoI">GoI</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">SUR CE SITE</p>
-        <h2 id="tools-title" class="v3-h2">4 façons de trouver votre prochain SCP</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-fr.html"><b>Recherche avancée</b><span>Filtrer par tag, classe d&#x27;objet, longueur et note</span><i>Chercher →</i></a>
-          <a class="v3-tool" href="recommend-fr.html"><b>Choisir par goût</b><span>Partez d&#x27;un SCP aimé ou combinez ambiance et thèmes</span><i>Explorer →</i></a>
-          <a class="v3-tool" href="reading-fr.html"><b>Sélections par thème</b><span>Horreur, lectures courtes, SF et classiques</span><i>Voir les thèmes →</i></a>
-          <a class="v3-tool" href="links-fr.html"><b>Liens &amp; Explications</b><span>2 300+ liens vérifiés vers des analyses et vidéos</span><i>Explorer →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">Choisir par ambiance</h2>
+        <div class="mood">
+          <a href="reading-fr.html?theme=horror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/></svg><span>Horreur</span></a>
+          <a href="reading-fr.html?theme=short"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Formats courts</span></a>
+          <a href="reading-fr.html?theme=emotional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>Émotion</span></a>
+          <a href="reading-fr.html?theme=funny"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v1M15 9v1"/></svg><span>Humour</span></a>
+          <a href="reading-fr.html?theme=scifi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg><span>Science-fiction</span></a>
+          <a href="reading-fr.html?theme=safe_gentle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6 0 10-3 10-9M14 11c-5 0-7-3-7-7 5 0 7 3 7 7zM14 13c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>Sans horreur / Doux</span></a>
+          <a href="reading-fr.html?theme=underread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>À redécouvrir</span></a>
+          <a href="reading-fr.html?theme=starter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Pour commencer</span></a>
         </div>
+        <a class="more" href="recommend-fr.html">Indécis ? Choisir par goût →</a>
       </section>
 
       <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">FLUX QUOTIDIEN · 2026-12-07</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">SCP récents et tendances</h2>
-            <p class="fresh-feed-lede">Mis à jour automatiquement chaque jour : nouvelles publications, articles populaires récents et sélections du jour.</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">SCP récents et tendances</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="Branch">
+            <option value="local">Branche FR</option>
+            <option value="en_main">Branche EN</option>
+            <option value="other">Autres branches</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="SCP récents et tendances">
+        <div class="seg" role="tablist" aria-label="SCP récents et tendances">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">Nouveautés</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">Tendances</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">Sélection du jour</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">Branche FR</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">Branche EN</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">Autres branches</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-FR</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-10-16">2026-10-16</time></div>
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-880-fr" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Un endroit pour fumer</b>
+                  <small class="art-row-meta"><i>SCP-880-FR</i> ・ +5 ・ 2026-10-16</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-880-fr" target="_blank" rel="noopener noreferrer">SCP-880-FR — Un endroit pour fumer</a></h3>
-              <div class="fresh-tags"><span>cfrko2026</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ff10e555952a632d302d20db&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTg4MC1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-880-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
+              <a class="art-row-app" href="open/?id=ff10e555952a632d302d20db&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTg4MC1mcg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-749-fr" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">L&#x27;Herbe à Tigres</b>
+                  <small class="art-row-meta"><i>SCP-749-FR</i> ・ Keter ・ +10 ・ 2026-10-16</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-FR</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+10</span><time datetime="2026-10-16">2026-10-16</time></div>
+              <a class="art-row-app" href="open/?id=ad2bb0378ebc88a94a274a6e&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTc0OS1mcg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-822-fr" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">L&#x27;histoire est réécrite par ceux qui l&#x27;effacent</b>
+                  <small class="art-row-meta"><i>SCP-822-FR</i> ・ Keter ・ +10 ・ 2026-10-13</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-749-fr" target="_blank" rel="noopener noreferrer">SCP-749-FR — L&#x27;Herbe à Tigres</a></h3>
-              <div class="fresh-tags"><span>animal</span><span>aérien</span><span>biologique</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ad2bb0378ebc88a94a274a6e&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTc0OS1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-749-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
+              <a class="art-row-app" href="open/?id=f7ee5c93e806f31021b34048&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTgyMi1mcg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-871-fr" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">L&#x27;armée de Yogwi</b>
+                  <small class="art-row-meta"><i>SCP-871-FR</i> ・ +10 ・ 2026-10-16</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-FR</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+10</span><time datetime="2026-10-13">2026-10-13</time></div>
+              <a class="art-row-app" href="open/?id=51d0743beac4a7d870baa1a0&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTg3MS1mcg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-842-fr" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Et impossible de voir leurs visages</b>
+                  <small class="art-row-meta"><i>SCP-842-FR</i> ・ +13 ・ 2026-10-10</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-822-fr" target="_blank" rel="noopener noreferrer">SCP-822-FR — L&#x27;histoire est réécrite par ceux qui l&#x27;effacent</a></h3>
-              <div class="fresh-tags"><span>cfrko2026</span><span>la-fin-de-la-mascarade</span><span>mémoire</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=f7ee5c93e806f31021b34048&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTgyMi1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-822-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+10</span><time datetime="2026-10-16">2026-10-16</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-871-fr" target="_blank" rel="noopener noreferrer">SCP-871-FR — L&#x27;armée de Yogwi</a></h3>
-              <div class="fresh-tags"><span>bâtiment</span><span>cfrko2026</span><span>classe-ésotérique</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=51d0743beac4a7d870baa1a0&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTg3MS1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-871-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-FR</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+13</span><time datetime="2026-10-10">2026-10-10</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-842-fr" target="_blank" rel="noopener noreferrer">SCP-842-FR — Et impossible de voir leurs visages</a></h3>
-              <div class="fresh-tags"><span>blanc</span><span>cfrko2026</span><span>classe-ésotérique</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=a35d6e3972a65ae7def45361&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTg0Mi1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-842-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-FR</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+11</span><time datetime="2026-10-02">2026-10-02</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-803-fr" target="_blank" rel="noopener noreferrer">SCP-803-FR — Kkokdus Purificateurs</a></h3>
-              <div class="fresh-tags"><span>cadavre</span><span>cfrko2026</span><span>jaune</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7761aff9960c496ae8bfbe6e&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTgwMy1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-803-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=a35d6e3972a65ae7def45361&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTg0Mi1mcg">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                  <small class="art-row-meta"><i>SCP-9496</i> ・ +18 ・ 2026-12-02</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">SCP-9496 — Up Helly Aa: You Know You Want It</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
+              <a class="art-row-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Time Out</b>
+                  <small class="art-row-meta"><i>SCP-9488</i> ・ +5 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-12-01">2026-12-01</time></div>
+              <a class="art-row-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">When It Reaches</b>
+                  <small class="art-row-meta"><i>SCP-9362</i> ・ +8 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">SCP-9488 — Time Out</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
+              <a class="art-row-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">That Was Not the Wind</b>
+                  <small class="art-row-meta"><i>SCP-9420</i> ・ +14 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bistro Bundle</b>
+                  <small class="art-row-meta"><i>SCP-EN</i> ・ +7 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">SCP-9362 — When It Reaches</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">SCP-9420 — That Was Not the Wind</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">bistro-bundle — Bistro Bundle</a></h3>
-              <div class="fresh-tags"><span>doctor-kondraki</span><span>draven-kondraki</span><span>researcher-talloran</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+12</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">holy-fire — Holy Fire</a></h3>
-              <div class="fresh-tags"><span>doctor-everwood</span><span>researcher-rex</span><span>samara-maclear</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+9</span><time datetime="2026-10-27">2026-10-27</time></div>
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-097-int" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">La Malédiction du radiomancien</b>
+                  <small class="art-row-meta"><i>SCP-097-INT</i> ・ +9 ・ 2026-10-27</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-097-int" target="_blank" rel="noopener noreferrer">SCP-097-INT — La Malédiction du radiomancien</a></h3>
-              <div class="fresh-tags"><span>classe-ésotérique</span><span>co-écrit</span><span>corail</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=52e019ccc1618db10b8910d6&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTA5Ny1pbnQ">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-097-int" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
+              <a class="art-row-app" href="open/?id=52e019ccc1618db10b8910d6&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTA5Ny1pbnQ">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-104-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">La Terreur oubliée du Mésozoïque</b>
+                  <small class="art-row-meta"><i>SCP-104-CS</i> ・ Safe ・ +6 ・ 2026-09-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+6</span><time datetime="2026-09-29">2026-09-29</time></div>
+              <a class="art-row-app" href="open/?id=9a097d492d0cf12bffb47b9d&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTEwNC1jcw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-pl-380" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Ne sꙮis pas effrayé</b>
+                  <small class="art-row-meta"><i>SCP-PL-380</i> ・ +5 ・ 2026-09-13</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-104-cs" target="_blank" rel="noopener noreferrer">SCP-104-CS — La Terreur oubliée du Mésozoïque</a></h3>
-              <div class="fresh-tags"><span>animal</span><span>antimémétique</span><span>dinosaure</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=9a097d492d0cf12bffb47b9d&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTEwNC1jcw">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-104-cs" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
+              <a class="art-row-app" href="open/?id=8c47c2fcff123eef91c8f966&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLXBsLTM4MA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">dado的超糕效吐真剂</b>
+                  <small class="art-row-meta"><i>SCP-CN-4324</i> ・ Safe ・ +4 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-09-13">2026-09-13</time></div>
+              <a class="art-row-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">回归文字本义</b>
+                  <small class="art-row-meta"><i>SCP-CN-4318</i> ・ Safe ・ +2 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-pl-380" target="_blank" rel="noopener noreferrer">SCP-PL-380 — Ne sꙮis pas effrayé</a></h3>
-              <div class="fresh-tags"><span>auditif</span><span>comité-d-éthique</span><span>compulsion</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=8c47c2fcff123eef91c8f966&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLXBsLTM4MA">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-pl-380" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
-              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">App</a>
             </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+25</span><time datetime="2026-11-07">2026-11-07</time></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/operation-o" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Opération ◙|○</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +25 ・ 2026-11-07</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/operation-o" target="_blank" rel="noopener noreferrer">operation-o — Opération ◙|○</a></h3>
-              <div class="fresh-tags"><span>conte</span><span>fanart</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=2e759a0afe4f69a3f8f0b0e3&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vb3BlcmF0aW9uLW8">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/operation-o" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
+              <a class="art-row-app" href="open/?id=2e759a0afe4f69a3f8f0b0e3&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vb3BlcmF0aW9uLW8">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/personne-n-ira-au-paradis" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Personne n&#x27;ira au Paradis</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +23 ・ 2026-10-16</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+23</span><time datetime="2026-10-16">2026-10-16</time></div>
+              <a class="art-row-app" href="open/?id=b88576986defebde48605ab4&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vcGVyc29ubmUtbi1pcmEtYXUtcGFyYWRpcw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-776-fr" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Le berger des songes</b>
+                  <small class="art-row-meta"><i>SCP-776-FR</i> ・ +16 ・ 2026-10-31</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/personne-n-ira-au-paradis" target="_blank" rel="noopener noreferrer">personne-n-ira-au-paradis — Personne n&#x27;ira au Paradis</a></h3>
-              <div class="fresh-tags"><span>cfrko2026</span><span>club-de-minuit</span><span>conte</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=b88576986defebde48605ab4&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vcGVyc29ubmUtbi1pcmEtYXUtcGFyYWRpcw">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/personne-n-ira-au-paradis" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
+              <a class="art-row-app" href="open/?id=70c782da0919629fbc5a708e&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTc3Ni1mcg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/fauchera-bien-qui-fauchera-le-dernier" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Fauchera bien qui fauchera le dernier</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +14 ・ 2026-10-16</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-FR</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+16</span><time datetime="2026-10-31">2026-10-31</time></div>
+              <a class="art-row-app" href="open/?id=d2ab47fabcf9cacb29275851&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vZmF1Y2hlcmEtYmllbi1xdWktZmF1Y2hlcmEtbGUtZGVybmllcg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/nullification-par-le-crane" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Maggie &quot;Duwukins&quot; Devillette</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +14 ・ 2026-10-16</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-776-fr" target="_blank" rel="noopener noreferrer">SCP-776-FR — Le berger des songes</a></h3>
-              <div class="fresh-tags"><span>classe-ésotérique</span><span>conscient</span><span>daleth</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=70c782da0919629fbc5a708e&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTc3Ni1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-776-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-10-16">2026-10-16</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/fauchera-bien-qui-fauchera-le-dernier" target="_blank" rel="noopener noreferrer">fauchera-bien-qui-fauchera-le-dernier — Fauchera bien qui fauchera le dernier</a></h3>
-              <div class="fresh-tags"><span>cfrko2026</span><span>conte</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=d2ab47fabcf9cacb29275851&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vZmF1Y2hlcmEtYmllbi1xdWktZmF1Y2hlcmEtbGUtZGVybmllcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/fauchera-bien-qui-fauchera-le-dernier" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-10-16">2026-10-16</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/nullification-par-le-crane" target="_blank" rel="noopener noreferrer">nullification-par-le-crane — Maggie &quot;Duwukins&quot; Devillette</a></h3>
-              <div class="fresh-tags"><span>cfrko2026</span><span>format-gdi</span><span>reine-noire</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=fa31a11254cd586a5dc8a91d&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vbnVsbGlmaWNhdGlvbi1wYXItbGUtY3JhbmU">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/nullification-par-le-crane" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-FR</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+234</span><time datetime="2026-08-02">2026-08-02</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-101-fr" target="_blank" rel="noopener noreferrer">SCP-101-FR — V@us ête$ içi</a></h3>
-              <div class="fresh-tags"><span>adaptatif</span><span>connaissance</span><span>conscient</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=23092d82888edc6ec5e6a4db&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTEwMS1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-101-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=QpOwAN2gwQQ" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
-            </article>
+              <a class="art-row-app" href="open/?id=fa31a11254cd586a5dc8a91d&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vbnVsbGlmaWNhdGlvbi1wYXItbGUtY3JhbmU">App</a>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">Renouvelé chaque jour automatiquement (2026-12-07)</p>
-          <div class="fresh-grid fresh-grid-daily">
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+141</span></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-682" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Reptile difficile à détruire</b>
+                  <small class="art-row-meta"><i>SCP-682</i> ・ Keter ・ +141</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Explication</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=nUj9hCTGhrY" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></details>
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-682" target="_blank" rel="noopener noreferrer">SCP-682 — Reptile difficile à détruire</a></h3>
-              <div class="fresh-tags"><span>adaptatif</span><span>audio</span><span>auto-réparant</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=a8828c9fca0760d34c4cb29f&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTY4Mg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-682" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
+              <a class="art-row-app" href="open/?id=a8828c9fca0760d34c4cb29f&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTY4Mg">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-404-fr" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Un Calvaire de tout temps</b>
+                  <small class="art-row-meta"><i>SCP-404-FR</i> ・ Euclid ・ +57</small>
+                </a>
+                
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">Audio / Explication:</span><a href="https://www.youtube.com/watch?v=nUj9hCTGhrY" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div>
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-FR</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+57</span></div>
+              <a class="art-row-app" href="open/?id=0b1880d3a2e4ba086af663a1&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTQwNC1mcg">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-412-fr" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Fusil à balles mortes</b>
+                  <small class="art-row-meta"><i>SCP-412-FR</i> ・ Safe ・ +43</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-404-fr" target="_blank" rel="noopener noreferrer">SCP-404-FR — Un Calvaire de tout temps</a></h3>
-              <div class="fresh-tags"><span>aleph</span><span>c404fr</span><span>euclide</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=0b1880d3a2e4ba086af663a1&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTQwNC1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-404-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+43</span></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://fondationscp.wikidot.com/scp-412-fr" target="_blank" rel="noopener noreferrer">SCP-412-FR — Fusil à balles mortes</a></h3>
-              <div class="fresh-tags"><span>arme</span><span>bleu</span><span>extra-dimensionnel</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=f5d60924bc28d623c688f701&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTQxMi1mcg">Ouvrir dans SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://fondationscp.wikidot.com/scp-412-fr" target="_blank" rel="noopener noreferrer">Wiki officiel ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=f5d60924bc28d623c688f701&amp;source=aHR0cHM6Ly9mb25kYXRpb25zY3Aud2lraWRvdC5jb20vc2NwLTQxMi1mcg">App</a>
+            </div>
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          <a class="fresh-rss-link" href="links-fr.html">Liens</a>
-          
-          <a class="fresh-more-link" href="discover-fr.html?sort=newest">Voir les collections →</a>
-        </div>
+        <a class="more" href="discover-fr.html?sort=newest">Voir les collections →</a>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
@@ -549,53 +408,23 @@
         </div>
       </aside>
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">NOUVEAU ?</p><h2 id="about-title" class="v3-h2">Qu&#x27;est-ce que la Fondation SCP ?</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">Qu&#x27;est-ce que la Fondation SCP ?</h2>
         <div>
           <p>La Fondation SCP est une œuvre de fiction collaborative dédiée à une organisation chargée de sécuriser, contenir et protéger des anomalies. Des auteurs du monde entier publient sous forme de rapports de confinement.</p>
-          <p>Pour commencer, essayez Choisir par goût ou les articles #Mieux notés.</p>
-
-          <p class="v3-note">Les œuvres sont publiées sous licence CC BY-SA 3.0. Textes, auteurs et licences font foi sur chaque site officiel source.</p>
+          <div class="about-links"><a href="reading-fr.html">Choisir par ambiance →</a></div>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">APP SCP DOCS · iPhone / iPad · Gratuit</p>
-          <h2 id="app-title" class="v3-h2">Essayez l&#x27;app iOS SCP docs</h2>
+          <h2 id="app-title">Essayez l&#x27;app iOS SCP docs</h2>
           <p>Lisez les rapports SCP des sites officiels du monde entier dans une mise en page claire sur iPhone et iPad.</p>
-          <ul>
-            <li>Lecteur épuré avec 5 thèmes dont Sigma-9 et Dossier</li>
-            <li>Reprise de lecture, favoris, à lire plus tard et accueil personnalisable</li>
-            <li>Traduction intégrée pour lire les sites officiels étrangers</li>
-            <li>Sans compte requis, synchronisation iCloud automatique</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Télécharger sur l&#x27;App Store (Gratuit)</a>
-            <a class="v3-more" href="features-fr.html">Découvrir toutes les fonctions →</a>
-          </div>
+          <a class="btn-solid" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Télécharger sur l&#x27;App Store (Gratuit)</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-fr.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-fr.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="Mises à jour récentes">
-        <div>
-          <p class="v3-kicker">HISTORIQUE</p>
-          <h2 class="v3-h3">Mises à jour récentes</h2>
-          <div class="v3-log">
-<div class="v3-log-row"><div><strong>6.3.2</strong><time datetime="2026-12-27">2026-12-27</time></div><ul><li>Suivez des auteurs, des tags et des canons pour être averti des nouveaux articles (1 suivi gratuit)</li><li>Nouvelles pages d’auteur avec leurs œuvres et leur profil</li><li>Voix IA pour la lecture à voix haute des articles japonais (Meimei Himari, Aoyama Ryusei) – Premium</li><li>Nouveau lecteur audio avec barre de progression, article précédent/suivant, aléatoire, répétition et minuterie de veille, aussi sur l’écran verrouillé – Premium</li><li>Envoyez vos avis et signalements de bugs depuis les Réglages</li><li>Corrections de bugs et améliorations de l’affichage</li></ul></div>
-<div class="v3-log-row"><div><strong>6.3.1</strong><time datetime="2026-12-21">2026-12-21</time></div><ul><li>Correction de certains encadrés d’articles trop étroits sur iPhone</li><li>Autres améliorations et corrections de bugs</li></ul></div>
-          </div>
-          <p><a href="changelog-fr.html">Tout l&#x27;historique →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">SCP Spotlight quotidien</h2>
-          <div class="v3-xcard"><p>Chaque jour, un SCP sélectionné parmi les sites officiels du monde entier.</p>
-            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">Suivre @SCPdocs ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-fr.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-fr.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
@@ -608,21 +437,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Accueil
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-fr.html">Assistance</a>
+          <a href="changelog-fr.html">Historique des versions 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-fr.html">Confidentialité</a>
           <a href="terms-fr.html">Conditions</a>
           <a href="rating-safety-fr.html">Sécurité</a>
-          <a href="changelog-fr.html">Historique des versions</a>
+          <a href="mailto:scpdocs_admin@proton.me">Contact</a>
         </div>
-        </div>
-        <div>
-          Contact: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-fr.html">Retour à l'accueil</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

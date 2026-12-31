@@ -68,19 +68,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-ja.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP報告書の検索・おすすめ・解説ガイド</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">アプリ</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Language</summary>
+            <summary>日本語</summary>
             <div class="language-options" aria-label="言語切り替え">
             <a href="links.html" lang="en">EN</a>
             <a href="links-ja.html" aria-current="true" lang="ja">日本語</a>
@@ -101,17 +96,20 @@
             <a href="links-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
+          <button type="button" class="hdr-menu-btn" aria-label="メニュー" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-ja.html">探す</a>
+            <a href="recommend-ja.html">おすすめ</a>
+            <a href="reading-ja.html">テーマ</a>
+            <a href="links-ja.html" aria-current="page">解説</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
             <a href="index-ja.html">ホーム</a>
-            <a href="discover-ja.html">記事を探す</a>
-            <a href="recommend-ja.html">好みから選ぶ</a>
-            <a href="reading-ja.html">テーマで読む</a>
-            <a href="links-ja.html" aria-current="page">解説リンク集</a>
             <a href="features-ja.html">アプリ</a>
             <a href="support-ja.html">サポート</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-ja.html">更新履歴</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -119,38 +117,23 @@
     <div class="site-shell">
 
     <main class="main-pad links-page">
-      <a class="release-notice-bar" href="features-ja.html"><span class="release-notice-tag">NEW</span><span class="release-notice-text">6.3.2 公開：作者・タグ・カノンのフォロー通知、日本語AI音声読み上げ＆プレーヤー</span><span class="release-notice-arrow" aria-hidden="true">→</span></a>
-      <section class="hero search-catalog-hero" aria-labelledby="links-title">
-        <p class="section-label">SCP Portal / Directory</p>
-        <h1 id="links-title" class="hero-title">SCP<span class="accent">解説・リンク集。</span></h1>
-        <p class="hero-lede">公式Wiki・入門ガイドから、評判の高い外部解説サイト・定番動画まで1ページにまとめました。</p>
-        <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="ja" role="search">
-          <label for="explainer-lookup-query">SCP番号から解説ページ・解説動画へダイレクトに移動（確認済み2,300件超）</label>
-          <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="例：173、SCP-040-JP、SCP-3001" autocomplete="off" />
-            <button type="submit">解説ページを確認</button>
-          </div>
-          <div class="lookup-presets" aria-label="定番SCPの例">
-            <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
-            <button type="button" data-lookup-preset="SCP-040-JP">SCP-040-JP</button>
-            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
-            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
-            <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
-            <button type="button" data-lookup-preset="SCP-2000">SCP-2000</button>
-          </div>
-          <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
-        </form>
-      </section>
-
-      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOSアプリ紹介">
-        <div class="links-app-shots">
-          <img src="assets/images/home-ja.png" alt="SCP Docs ホーム画面（日本語）" width="600" height="1304" loading="lazy" />
-          <img src="assets/images/reader-ja.png" alt="SCP Docs リーダー画面（日本語）" width="600" height="1304" loading="lazy" />
+      <h1 id="links-title" class="page-h1">SCP解説・リンク集</h1>
+      <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="ja" role="search">
+        <label class="visually-hidden" for="explainer-lookup-query">SCP番号から解説ページ・解説動画を確認</label>
+        <div class="q">
+          <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="番号を入力（例：173、040-JP、3001）" autocomplete="off" />
+          <button type="submit">解説を確認</button>
         </div>
-        <h3 class="links-app-title">解説で概要をつかんだら、本文は <span class="nowrap">SCP Docs</span> で。</h3>
-        <p class="links-app-desc">全支部の記事を読みやすく整えて表示／明快なタグで探せる</p>
-        <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store で見る ↗</a>
-      </section>
+        <div class="lookup-presets" aria-label="定番SCPの例">
+          <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
+          <button type="button" data-lookup-preset="SCP-040-JP">SCP-040-JP</button>
+          <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+          <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
+          <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
+          <button type="button" data-lookup-preset="SCP-2000">SCP-2000</button>
+        </div>
+        <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
+      </form>
 
       <section class="links-section" aria-labelledby="popular-scp-pages-ja">
         <p class="section-label">DIRECT SCP GUIDES</p>
@@ -194,8 +177,7 @@
       </section>
 
       <section class="links-section" aria-labelledby="links-explainers-ja">
-        <p class="section-label">Japanese Explainers &amp; Video Channels</p>
-        <h2 id="links-explainers-ja" class="section-title-lg">わかりやすい日本語のSCP解説サイト・定番動画</h2>
+        <h2 id="links-explainers-ja" class="section-title-lg">日本語のSCP解説サイト・動画</h2>
         <p class="lede">「本文が難解で意味がつかめない」「背景設定や元ネタを知りたい」というときに頼りになる、評判の高い解説サイトと定番YouTubeチャンネルです。</p>
         <div class="links-grid">
           <a class="link-card link-card-featured" href="https://w.atwiki.jp/aniwotawiki/pages/28674.html" target="_blank" rel="noopener noreferrer">
@@ -382,35 +364,7 @@
 
       <p class="scope-note">※ 各外部解説サイトは第三者が運営する独立したウェブサイトです。記事本文・著者表示・CC BY-SA 3.0ライセンスの正本は各SCP公式Wikiをご参照ください。</p>
 
-      <aside class="ad-slot ad-slot-banner" aria-label="広告" data-ad-name="リンク集・下部横長広告" data-ad-size="レスポンシブ横長" data-ad-slot-id="8233692049">
-        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
-        <div class="ad-slot-frame">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
-        </div>
-      </aside>
-    </main>
-
-    <aside class="site-sidebar" aria-label="X公式アカウントと広告">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">毎日のSCP Spotlightと最新アップデートをXで配信中</h2>
-        <p class="sidebar-x-desc">世界中の公式サイトから選んだ毎日のSCP紹介カード、未翻訳の注目記事、アプリのアップデート情報を @SCPdocs で発信しています。</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>@SCPdocs をXでフォロー</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>iPhone・iPadアプリを見る</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <section class="links-app-showcase links-app-showcase-sidebar" aria-label="SCP Docs iOSアプリ紹介">
+      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOSアプリ紹介">
         <div class="links-app-shots">
           <img src="assets/images/home-ja.png" alt="SCP Docs ホーム画面（日本語）" width="600" height="1304" loading="lazy" />
           <img src="assets/images/reader-ja.png" alt="SCP Docs リーダー画面（日本語）" width="600" height="1304" loading="lazy" />
@@ -419,6 +373,15 @@
         <p class="links-app-desc">全支部の記事を読みやすく整えて表示／明快なタグで探せる</p>
         <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store で見る ↗</a>
       </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="広告" data-ad-name="リンク集・下部横長広告" data-ad-size="レスポンシブ横長" data-ad-slot-id="8233692049">
+        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
+        <div class="ad-slot-frame">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+        </div>
+      </aside>
+    </main>
+
+    <aside class="site-sidebar" aria-label="広告">
       <aside class="ad-slot ad-slot-sidebar" aria-label="広告" data-ad-name="追従サイドバー広告" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -430,21 +393,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — 解説・リンク集
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-ja.html">サポート</a>
+          <a href="changelog-ja.html">更新履歴 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-ja.html">プライバシー</a>
           <a href="terms-ja.html">利用規約</a>
           <a href="rating-safety-ja.html">安全方針</a>
-          <a href="changelog-ja.html">更新履歴</a>
+          <a href="mailto:scpdocs_admin@proton.me">連絡先</a>
         </div>
-        </div>
-        <div>
-          連絡先: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-ja.html">ホームへ戻る</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">作品は CC BY-SA 3.0。本文・著者・ライセンスは各提供元サイト（公式サイト）が正本です。 &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

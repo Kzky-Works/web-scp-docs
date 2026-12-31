@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-zh-hans.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP 报告检索、推荐与解说指南</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>语言</summary>
+            <summary>简体中文</summary>
             <div class="language-options" aria-label="语言选择">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-zh-hans.html">搜索</a>
+            <a href="recommend-zh-hans.html">推荐</a>
+            <a href="reading-zh-hans.html" aria-current="page">书单</a>
+            <a href="links-zh-hans.html">解说</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
             <a href="index-zh-hans.html">首页</a>
-            <a href="discover-zh-hans.html">搜索条目</a>
-            <a href="recommend-zh-hans.html">按喜好挑选</a>
-            <a href="reading-zh-hans.html" aria-current="page">主题书单</a>
-            <a href="links-zh-hans.html">解说导航</a>
             <a href="features-zh-hans.html">功能</a>
             <a href="support-zh-hans.html">支持</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-zh-hans.html">版本历史</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="zh-Hans" data-reading-assets="zh-hans">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">SCP recommendations / 简体中文</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">找到下一篇想读的SCP。</span></h1>
-        <p class="hero-lede">16份分类书单：中文原创、SCP-001提案、宇宙科幻、校园与日常、恐怖、轻松治愈、长篇故事与设定组织。</p>
-        <a class="home-text-link" href="index-zh-hans.html">返回首页 →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">找到下一篇想读的SCP</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">选择一个书单</h2>
-            <p>按分类筛选或点击主题即可查看文章列表。</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />书单</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="选择一个书单">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>选择一个书单 <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="选择一个书单">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">全部 <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">入门与经典 <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">氛围与风格 <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">世界观与组织 <span class="reading-cat-count">5</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">题材与形式 <span class="reading-cat-count">3</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="选择一个书单">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="选择一个书单">
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="true"><strong>中文原创代表作</strong><span>12 篇</span></button>
           <button type="button" data-reading-theme="local_more" data-reading-category="entry" aria-pressed="false"><strong>更多中文原创</strong><span>12 篇</span></button>
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="false"><strong>从这里开始</strong><span>12 篇</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>宇宙与科幻</strong><span>12 篇</span></button>
           <button type="button" data-reading-theme="mind" data-reading-category="motif" aria-pressed="false"><strong>记忆与信息</strong><span>12 篇</span></button>
           <button type="button" data-reading-theme="campus" data-reading-category="motif" aria-pressed="false"><strong>校园与日常</strong><span>12 篇</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">中文原创代表作</p>
-              <h3>中文原创代表作</h3>
+              <h2>中文原创代表作</h2>
               <p>中文分部诞生的高分代表与人气佳作。</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,101 +162,101 @@
               <button type="button" class="reading-share-btn" data-reading-share="local">复制书单链接</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-cn-2000</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-2000" target="_blank" rel="noopener noreferrer">混沌理论</a></h4>
-                <p class="reading-list-meta">SCP-CN · 约 2分钟 · 1,373 字 · Wiki +5794</p>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-2000" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">混沌理论</b>
+                  <small class="art-row-meta"><i>SCP-CN-2000</i> ・ 约 2分钟 ・ +5794</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-cn-1109</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-1109" target="_blank" rel="noopener noreferrer">朗基努斯计划</a></h4>
-                <p class="reading-list-meta">SCP-CN · thaumiel · 约 4分钟 · 2,049 字 · Wiki +3850</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-1109" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">朗基努斯计划</b>
+                  <small class="art-row-meta"><i>SCP-CN-1109</i> ・ Thaumiel ・ 约 4分钟 ・ +3850</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-cn-2801</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-2801" target="_blank" rel="noopener noreferrer">尛熋-CN⚠2801</a></h4>
-                <p class="reading-list-meta">SCP-CN · keter · 约 155分钟 · 85,014 字 · Wiki +3366</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-2801" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">尛熋-CN⚠2801</b>
+                  <small class="art-row-meta"><i>SCP-CN-2801</i> ・ Keter ・ 约 155分钟 ・ +3366</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-cn-1000</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-1000" target="_blank" rel="noopener noreferrer">2300</a></h4>
-                <p class="reading-list-meta">SCP-CN · 约 6分钟 · 3,121 字 · Wiki +2838</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-1000" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">2300</b>
+                  <small class="art-row-meta"><i>SCP-CN-1000</i> ・ 约 6分钟 ・ +2838</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-cn-2999</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-2999" target="_blank" rel="noopener noreferrer">Observator Ex Machina</a></h4>
-                <p class="reading-list-meta">SCP-CN · thaumiel · 约 38分钟 · 21,099 字 · Wiki +2835</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-2999" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Observator Ex Machina</b>
+                  <small class="art-row-meta"><i>SCP-CN-2999</i> ・ Thaumiel ・ 约 38分钟 ・ +2835</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-cn-4000</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4000" target="_blank" rel="noopener noreferrer">宇宙尽头的小屋</a></h4>
-                <p class="reading-list-meta">SCP-CN · keter · 约 98分钟 · 53,854 字 · Wiki +2663</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4000" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">宇宙尽头的小屋</b>
+                  <small class="art-row-meta"><i>SCP-CN-4000</i> ・ Keter ・ 约 98分钟 ・ +2663</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-cn-3000</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-3000" target="_blank" rel="noopener noreferrer">众节点永垂不朽</a></h4>
-                <p class="reading-list-meta">SCP-CN · thaumiel · 约 121分钟 · 66,342 字 · Wiki +2334</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-3000" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">众节点永垂不朽</b>
+                  <small class="art-row-meta"><i>SCP-CN-3000</i> ・ Thaumiel ・ 约 121分钟 ・ +2334</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-cn-1559</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-1559" target="_blank" rel="noopener noreferrer">青鸟</a></h4>
-                <p class="reading-list-meta">SCP-CN · thaumiel · 约 7分钟 · 3,823 字 · Wiki +2209</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-1559" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">青鸟</b>
+                  <small class="art-row-meta"><i>SCP-CN-1559</i> ・ Thaumiel ・ 约 7分钟 ・ +2209</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-cn-066</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-066" target="_blank" rel="noopener noreferrer">SCP-CN-066居然对八旬老人做出这种不知羞耻的……</a></h4>
-                <p class="reading-list-meta">SCP-CN · euclid · 约 9分钟 · 4,920 字 · Wiki +1762</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-066" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">SCP-CN-066居然对八旬老人做出这种不知羞耻的……</b>
+                  <small class="art-row-meta"><i>SCP-CN-066</i> ・ Euclid ・ 约 9分钟 ・ +1762</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-cn-3999</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-3999" target="_blank" rel="noopener noreferrer">跨越天堂</a></h4>
-                <p class="reading-list-meta">SCP-CN · safe · 约 18分钟 · 9,959 字 · Wiki +1656</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-3999" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">跨越天堂</b>
+                  <small class="art-row-meta"><i>SCP-CN-3999</i> ・ Safe ・ 约 18分钟 ・ +1656</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-cn-2982</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-2982" target="_blank" rel="noopener noreferrer">第三中学</a></h4>
-                <p class="reading-list-meta">SCP-CN · euclid · 约 7分钟 · 3,821 字 · Wiki +1465</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-2982" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">第三中学</b>
+                  <small class="art-row-meta"><i>SCP-CN-2982</i> ・ Euclid ・ 约 7分钟 ・ +1465</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-cn-985</p>
-                <h4><a href="https://scp-wiki-cn.wikidot.com/scp-cn-985" target="_blank" rel="noopener noreferrer">考试鲨</a></h4>
-                <p class="reading-list-meta">SCP-CN · safe · 约 7分钟 · 3,794 字 · Wiki +1362</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-985" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">考试鲨</b>
+                  <small class="art-row-meta"><i>SCP-CN-985</i> ・ Safe ・ 约 7分钟 ・ +1362</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -291,26 +280,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">在 X 上关注每日 SCP Spotlight</h2>
-        <p class="sidebar-x-desc">关注 @SCPdocs，获取来自全球官方站点的每日精选 SCP 卡片与应用更新。</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>在 X 上关注 @SCPdocs</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>在 App Store 查看应用</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -322,21 +292,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — 主题书单
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-zh-hans.html">支持</a>
+          <a href="changelog-zh-hans.html">版本历史 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-zh-hans.html">隐私</a>
           <a href="terms-zh-hans.html">条款</a>
           <a href="rating-safety-zh-hans.html">安全</a>
-          <a href="changelog-zh-hans.html">版本历史</a>
+          <a href="mailto:scpdocs_admin@proton.me">联系</a>
         </div>
-        </div>
-        <div>
-          联系: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-zh-hans.html">返回首页</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

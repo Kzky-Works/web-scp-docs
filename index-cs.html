@@ -68,19 +68,14 @@
   <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-cs.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Vyhledávání, výběry a průvodci SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Jazyk</summary>
+            <summary>Čeština</summary>
             <div class="language-options" aria-label="Výběr jazyka">
             <a href="index.html" lang="en">EN</a>
             <a href="index-ja.html" lang="ja">日本語</a>
@@ -101,446 +96,310 @@
             <a href="index-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-cs.html" aria-current="page">Domů</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-cs.html">Hledat</a>
-            <a href="recommend-cs.html">Podle chuti</a>
-            <a href="reading-cs.html">Výběry</a>
+            <a href="recommend-cs.html">Výběr</a>
+            <a href="reading-cs.html">Témata</a>
             <a href="links-cs.html">Odkazy</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-cs.html">Domů</a>
             <a href="features-cs.html">Funkce</a>
             <a href="support-cs.html">Podpora</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-cs.html">Historie verzí</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
 
 
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">HLEDÁNÍ · 24 000+ ZPRÁV SCP</p>
-        <h1 id="hero-title" class="v3-title">Hledejte zprávy SCP z celého světa<br />podle čísla, štítku nebo nálady</h1>
-        <p class="v3-lede">Procházejte přes 24 000 zpráv SCP z oficiálních stránek po celém světě. Čtěte na oficiálním webu nebo v aplikaci SCP docs pro iOS.</p>
-        <form class="v3-search" action="discover-cs.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">Hledat články SCP</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="Číslo, název nebo štítek (např. 173)" autocomplete="off" />
-          <button type="submit">Hledat</button>
-        </form>
-        <div class="v3-chips" aria-label="Hledat články SCP">
-          <a href="discover-cs.html?mode=popular">#Top</a><a href="discover-cs.html?mode=short">#Krátké</a><a href="discover-cs.html?kind=Tale">#Příběhy</a><a href="discover-cs.html?kind=Canon">#Kánony</a><a href="discover-cs.html?kind=GoI">#GoI</a>
-        </div>
-        <p class="v3-apphint">K dispozici také na iOS. <a href="#app">Zobrazit aplikaci ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">Hledejte zprávy SCP z celého světa podle čísla, štítku nebo nálady</h1>
+      <form class="q" action="discover-cs.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">Hledat články SCP</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="Číslo, název nebo štítek (např. 173)" autocomplete="off" />
+        <button type="submit">Hledat</button>
+      </form>
+      <p class="eg">např.<a href="discover-cs.html?q=173">173</a><a href="discover-cs.html?mode=popular">Top</a><a href="discover-cs.html?mode=short">Krátké</a><a href="discover-cs.html?kind=Tale">Příběhy</a><a href="discover-cs.html?kind=Canon">Kánony</a><a href="discover-cs.html?kind=GoI">GoI</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">CO ZDE MŮŽETE DĚLAT</p>
-        <h2 id="tools-title" class="v3-h2">4 způsoby, jak najít další SCP</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-cs.html"><b>Hledání s filtry</b><span>Štítky, třída objektu, délka a hodnocení</span><i>Hledat →</i></a>
-          <a class="v3-tool" href="recommend-cs.html"><b>Výběr podle chuti</b><span>Začněte oblíbeným SCP nebo kombinujte prvky obsahu</span><i>Vybrat →</i></a>
-          <a class="v3-tool" href="reading-cs.html"><b>Tematické výběry</b><span>Horor, krátké čtení, sci-fi a klasiky</span><i>Procházet →</i></a>
-          <a class="v3-tool" href="links-cs.html"><b>Odkazy a rozbory</b><span>Přes 2 300 ověřených odkazů na rozbory a videa</span><i>Otevřít odkazy →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">Vybrat podle nálady</h2>
+        <div class="mood">
+          <a href="reading-cs.html?theme=horror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/></svg><span>Horor</span></a>
+          <a href="reading-cs.html?theme=short"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Krátké</span></a>
+          <a href="reading-cs.html?theme=emotional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>Emoce</span></a>
+          <a href="reading-cs.html?theme=funny"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v1M15 9v1"/></svg><span>Humor a absurdita</span></a>
+          <a href="reading-cs.html?theme=scifi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg><span>Sci-fi</span></a>
+          <a href="reading-cs.html?theme=safe_gentle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6 0 10-3 10-9M14 11c-5 0-7-3-7-7 5 0 7 3 7 7zM14 13c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>Klidné a milé</span></a>
+          <a href="reading-cs.html?theme=underread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Přehlížené</span></a>
+          <a href="reading-cs.html?theme=starter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Na začátek</span></a>
         </div>
+        <a class="more" href="recommend-cs.html">Nevíte? Výběr SCP podle chuti →</a>
       </section>
 
       <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">DENNÍ PŘEHLED · 2026-12-07</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">Nové a oblíbené SCP</h2>
-            <p class="fresh-feed-lede">Automaticky aktualizováno každý den: nové články, rostoucí tipy a dnešní výběr.</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">Nové a oblíbené SCP</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="Branch">
+            <option value="local">Větev CS</option>
+            <option value="en_main">Anglická (EN)</option>
+            <option value="other">Ostatní větve</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="Nové a oblíbené SCP">
+        <div class="seg" role="tablist" aria-label="Nové a oblíbené SCP">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">Novinky</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">Trendy</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">Výběr dne</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">Větev CS</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">Anglická (EN)</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">Ostatní větve</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CS</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+1</span><time datetime="2026-11-05">2026-11-05</time></div>
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-128-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Krásné nebe</b>
+                  <small class="art-row-meta"><i>SCP-128-CS</i> ・ Safe ・ +1 ・ 2026-11-05</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-128-cs" target="_blank" rel="noopener noreferrer">SCP-128-CS — Krásné nebe</a></h3>
-              <div class="fresh-tags"><span>kognitohazard</span><span>lokace</span><span>pozorování</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e5799c6a3168486fa7753443&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTEyOC1jcw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-128-cs" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
+              <a class="art-row-app" href="open/?id=e5799c6a3168486fa7753443&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTEyOC1jcw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-410-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Kaňka inkoustu ve tvaru srdce</b>
+                  <small class="art-row-meta"><i>SCP-410-CS</i> ・ +14 ・ 2026-11-22</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CS</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-22">2026-11-22</time></div>
+              <a class="art-row-app" href="open/?id=833571c8375b271aded2b4b3&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTQxMC1jcw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-114-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Angry Birds</b>
+                  <small class="art-row-meta"><i>SCP-114-CS</i> ・ Neutralized ・ +9 ・ 2026-11-16</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-410-cs" target="_blank" rel="noopener noreferrer">SCP-410-CS — Kaňka inkoustu ve tvaru srdce</a></h3>
-              <div class="fresh-tags"><span>cs-soutěž-7</span><span>dokument</span><span>ezoterická-třída</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=833571c8375b271aded2b4b3&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTQxMC1jcw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-410-cs" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
+              <a class="art-row-app" href="open/?id=534f085646ebd44075e83396&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTExNC1jcw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-968-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Mise Kosmava</b>
+                  <small class="art-row-meta"><i>SCP-968-CS</i> ・ Euclid ・ +7 ・ 2026-11-13</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CS</span><span class="fresh-class">Neutralized</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+9</span><time datetime="2026-11-16">2026-11-16</time></div>
+              <a class="art-row-app" href="open/?id=8fe092f96452e2f76fafa562&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTk2OC1jcw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-803-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Vrstvy Hrůzy</b>
+                  <small class="art-row-meta"><i>SCP-803-CS</i> ・ Euclid ・ +7 ・ 2026-10-24</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-114-cs" target="_blank" rel="noopener noreferrer">SCP-114-CS — Angry Birds</a></h3>
-              <div class="fresh-tags"><span>hra</span><span>lokace</span><span>ostrov</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=534f085646ebd44075e83396&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTExNC1jcw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-114-cs" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CS</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-13">2026-11-13</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-968-cs" target="_blank" rel="noopener noreferrer">SCP-968-CS — Mise Kosmava</a></h3>
-              <div class="fresh-tags"><span>lokace</span><span>mimozemské</span><span>radioaktivní</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=8fe092f96452e2f76fafa562&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTk2OC1jcw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-968-cs" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CS</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-10-24">2026-10-24</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-803-cs" target="_blank" rel="noopener noreferrer">SCP-803-CS — Vrstvy Hrůzy</a></h3>
-              <div class="fresh-tags"><span>horor</span><span>kognitohazard</span><span>korekce</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5c304eb587518018f4a746db&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTgwMy1jcw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-803-cs" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CS</span><span class="fresh-class">Neutralized</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+15</span><time datetime="2026-10-19">2026-10-19</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-117-cs" target="_blank" rel="noopener noreferrer">SCP-117-CS — Nekonečná želva</a></h3>
-              <div class="fresh-tags"><span>gru-divize-p</span><span>oheň</span><span>plazovité</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=3c4ea62c74649f2470ebb78c&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTExNy1jcw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-117-cs" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5c304eb587518018f4a746db&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTgwMy1jcw">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                  <small class="art-row-meta"><i>SCP-9496</i> ・ +18 ・ 2026-12-02</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">SCP-9496 — Up Helly Aa: You Know You Want It</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
+              <a class="art-row-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Time Out</b>
+                  <small class="art-row-meta"><i>SCP-9488</i> ・ +5 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-12-01">2026-12-01</time></div>
+              <a class="art-row-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">When It Reaches</b>
+                  <small class="art-row-meta"><i>SCP-9362</i> ・ +8 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">SCP-9488 — Time Out</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
+              <a class="art-row-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">That Was Not the Wind</b>
+                  <small class="art-row-meta"><i>SCP-9420</i> ・ +14 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bistro Bundle</b>
+                  <small class="art-row-meta"><i>SCP-EN</i> ・ +7 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">SCP-9362 — When It Reaches</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">SCP-9420 — That Was Not the Wind</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">bistro-bundle — Bistro Bundle</a></h3>
-              <div class="fresh-tags"><span>doctor-kondraki</span><span>draven-kondraki</span><span>researcher-talloran</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+12</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">holy-fire — Holy Fire</a></h3>
-              <div class="fresh-tags"><span>doctor-everwood</span><span>researcher-rex</span><span>samara-maclear</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-09-23">2026-09-23</time></div>
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-005-sk" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Singularita tvorí hrdinov.</b>
+                  <small class="art-row-meta"><i>SCP-005-SK</i> ・ Safe ・ +5 ・ 2026-09-23</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-005-sk" target="_blank" rel="noopener noreferrer">SCP-005-SK — Singularita tvorí hrdinov.</a></h3>
-              <div class="fresh-tags"><span>ezoterická-třída</span><span>humanoid</span><span>inteligentní</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5464bc136458722575fef2ff&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTAwNS1zaw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-005-sk" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
+              <a class="art-row-app" href="open/?id=5464bc136458722575fef2ff&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTAwNS1zaw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-1040-ru" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Rádio &quot;Pravdy&quot; SCP-1033-RU - Kruh Ochrany SCP-1040-RU - Vylepšená Puška SCP-1054-RU - Hejno</b>
+                  <small class="art-row-meta"><i>SCP-1040-RU</i> ・ Safe ・ +5 ・ 2023-11-09</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2023-11-09">2023-11-09</time></div>
+              <a class="art-row-app" href="open/?id=212ceec668317d1d86376a03&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTEwNDAtcnU">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-002-sk" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">&quot;O5-8, Anglické víno a Tatry.&quot;</b>
+                  <small class="art-row-meta"><i>SCP-002-SK</i> ・ Thaumiel ・ +6 ・ 2021-12-27</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-1040-ru" target="_blank" rel="noopener noreferrer">Rádio &quot;Pravdy&quot; SCP-1033-RU - Kruh Ochrany SCP-1040-RU - Vylepšená Puška SCP-1054-RU - Hejno</a></h3>
-              <div class="fresh-tags"><span>korekce</span><span>mezinárodní</span><span>pravděpodobnost</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=212ceec668317d1d86376a03&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTEwNDAtcnU">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-1040-ru" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
+              <a class="art-row-app" href="open/?id=5bbc0c44d06c26dc5bf376d0&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTAwMi1zaw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">dado的超糕效吐真剂</b>
+                  <small class="art-row-meta"><i>SCP-CN-4324</i> ・ Safe ・ +4 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Thaumiel</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+6</span><time datetime="2021-12-27">2021-12-27</time></div>
+              <a class="art-row-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">回归文字本义</b>
+                  <small class="art-row-meta"><i>SCP-CN-4318</i> ・ Safe ・ +2 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-002-sk" target="_blank" rel="noopener noreferrer">SCP-002-SK — &quot;O5-8, Anglické víno a Tatry.&quot;</a></h3>
-              <div class="fresh-tags"><span>dokument</span><span>korekce</span><span>slovenské</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5bbc0c44d06c26dc5bf376d0&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTAwMi1zaw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-002-sk" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
-              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">App</a>
             </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+10</span><time datetime="2026-11-06">2026-11-06</time></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/eticky-kvartet" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Etický kvartet</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +10 ・ 2026-11-06</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/eticky-kvartet" target="_blank" rel="noopener noreferrer">eticky-kvartet — Etický kvartet</a></h3>
-              <div class="fresh-tags"><span>agentka-d&#x27;ammas</span><span>komedie</span><span>české</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1d49145504dbf4bbc3c579f9&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vZXRpY2t5LWt2YXJ0ZXQ">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/eticky-kvartet" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
+              <a class="art-row-app" href="open/?id=1d49145504dbf4bbc3c579f9&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vZXRpY2t5LWt2YXJ0ZXQ">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-019-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Muž beze jména</b>
+                  <small class="art-row-meta"><i>SCP-019-CS</i> ・ Keter ・ +25 ・ 2026-07-11</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CS</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+25</span><time datetime="2026-07-11">2026-07-11</time></div>
+              <a class="art-row-app" href="open/?id=845ec09c746f0e21226fe71e&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTAxOS1jcw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/proc-ztracis-cas-ctenim-url-nemas-snad-nic-lepsiho-na-praci" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">V Oblasti-91 se pořád něco děje</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +22 ・ 2026-11-11</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-019-cs" target="_blank" rel="noopener noreferrer">SCP-019-CS — Muž beze jména</a></h3>
-              <div class="fresh-tags"><span>bezejmenní</span><span>cs-soutěž-6</span><span>humanoid</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=845ec09c746f0e21226fe71e&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTAxOS1jcw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-019-cs" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
+              <a class="art-row-app" href="open/?id=c29c98dcaf57ca6f529fefe6&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vcHJvYy16dHJhY2lzLWNhcy1jdGVuaW0tdXJsLW5lbWFzLXNuYWQtbmljLWxlcHNpaG8tbmEtcHJhY2k">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-1730" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Co se stalo Oblasti-13?</b>
+                  <small class="art-row-meta"><i>SCP-1730</i> ・ Neutralized ・ +21 ・ 2026-09-23</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+22</span><time datetime="2026-11-11">2026-11-11</time></div>
+              <a class="art-row-app" href="open/?id=4db36904487ac38ebd5d1976&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTE3MzA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-4205" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">V Očích Diváka 🖳</b>
+                  <small class="art-row-meta"><i>SCP-4205</i> ・ +21 ・ 2026-05-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/proc-ztracis-cas-ctenim-url-nemas-snad-nic-lepsiho-na-praci" target="_blank" rel="noopener noreferrer">proc-ztracis-cas-ctenim-url-nemas-snad-nic-lepsiho-na-praci — V Oblasti-91 se pořád něco děje</a></h3>
-              <div class="fresh-tags"><span>crack-fic</span><span>cs-crack-fic</span><span>interaktivní</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=c29c98dcaf57ca6f529fefe6&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vcHJvYy16dHJhY2lzLWNhcy1jdGVuaW0tdXJsLW5lbWFzLXNuYWQtbmljLWxlcHNpaG8tbmEtcHJhY2k">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/proc-ztracis-cas-ctenim-url-nemas-snad-nic-lepsiho-na-praci" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span><span class="fresh-class">Neutralized</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+21</span><time datetime="2026-09-23">2026-09-23</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-1730" target="_blank" rel="noopener noreferrer">SCP-1730 — Co se stalo Oblasti-13?</a></h3>
-              <div class="fresh-tags"><span>budova</span><span>extradimenzionální</span><span>klaun-bobble</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4db36904487ac38ebd5d1976&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTE3MzA">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-1730" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+21</span><time datetime="2026-05-29">2026-05-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-4205" target="_blank" rel="noopener noreferrer">SCP-4205 — V Očích Diváka 🖳</a></h3>
-              <div class="fresh-tags"><span>cliche2019</span><span>doktor-bright</span><span>ezoterická-třída</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=033a8003359124b6a0e5de0b&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTQyMDU">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-4205" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CS</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+17</span><time datetime="2026-08-05">2026-08-05</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-118-cs" target="_blank" rel="noopener noreferrer">SCP-118-CS — Ze života Fiatu</a></h3>
-              <div class="fresh-tags"><span>hmyz</span><span>korekce</span><span>roj</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=b565cf3fd9dabc3b563d6c76&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTExOC1jcw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-118-cs" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=033a8003359124b6a0e5de0b&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTQyMDU">App</a>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">Každý den se automaticky obměňuje (2026-12-07)</p>
-          <div class="fresh-grid fresh-grid-daily">
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/komunitnipsani2023" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Komunitní psaní 2023</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +14</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/komunitnipsani2023" target="_blank" rel="noopener noreferrer">komunitnipsani2023 — Komunitní psaní 2023</a></h3>
-              <div class="fresh-tags"><span>absurdní-fikce</span><span>crack-fic</span><span>joke</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e71eff73d495a927c2795125&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20va29tdW5pdG5pcHNhbmkyMDIz">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/komunitnipsani2023" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
+              <a class="art-row-app" href="open/?id=e71eff73d495a927c2795125&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20va29tdW5pdG5pcHNhbmkyMDIz">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-018-cs" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Nejste sami</b>
+                  <small class="art-row-meta"><i>SCP-018-CS</i> ・ Euclid ・ +5</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CS</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span></div>
+              <a class="art-row-app" href="open/?id=9102cf034c0783ba7c4cc171&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTAxOC1jcw">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-cs.wikidot.com/wowwee-u-kild-ursefl" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">haha zabil ses</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +8</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/scp-018-cs" target="_blank" rel="noopener noreferrer">SCP-018-CS — Nejste sami</a></h3>
-              <div class="fresh-tags"><span>cs-soutěž-6</span><span>geologické</span><span>korekce</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=9102cf034c0783ba7c4cc171&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vc2NwLTAxOC1jcw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/scp-018-cs" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-cs.wikidot.com/wowwee-u-kild-ursefl" target="_blank" rel="noopener noreferrer">wowwee-u-kild-ursefl — haha zabil ses</a></h3>
-              <div class="fresh-tags"><span>agent-green</span><span>are-we-cool-yet</span><span>isabel-v</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=68b1c948daa6d3848f4b51be&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vd293d2VlLXUta2lsZC11cnNlZmw">Otevřít v SCP Docs</a>
-                <a class="fresh-action-wiki" href="https://scp-cs.wikidot.com/wowwee-u-kild-ursefl" target="_blank" rel="noopener noreferrer">Oficiální wiki ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=68b1c948daa6d3848f4b51be&amp;source=aHR0cHM6Ly9zY3AtY3Mud2lraWRvdC5jb20vd293d2VlLXUta2lsZC11cnNlZmw">App</a>
+            </div>
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          <a class="fresh-rss-link" href="links-cs.html">Odkazy</a>
-          
-          <a class="fresh-more-link" href="discover-cs.html?sort=newest">Tematické výběry →</a>
-        </div>
+        <a class="more" href="discover-cs.html?sort=newest">Tematické výběry →</a>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
@@ -549,53 +408,23 @@
         </div>
       </aside>
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">JSTE TU POPRVÉ?</p><h2 id="about-title" class="v3-h2">Co je SCP Nadace?</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">Co je SCP Nadace?</h2>
         <div>
           <p>SCP Nadace je komunitní literární archiv o fiktivní organizaci, která zajišťuje, zadržuje a chrání anomální objekty a jevy. Autoři po celém světě publikují příběhy ve formě oficiálních zpráv.</p>
-          <p>Pro začátek vyzkoušejte Výběr podle chuti nebo štítek #Top.</p>
-
-          <p class="v3-note">Díla jsou publikována pod licencí CC BY-SA 3.0. Texty, autorství a licence jsou závazné na jednotlivých oficiálních stránkách.</p>
+          <div class="about-links"><a href="reading-cs.html">Vybrat podle nálady →</a></div>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">APLIKACE SCP DOCS · iPhone / iPad · Zdarma</p>
-          <h2 id="app-title" class="v3-h2">Vyzkoušejte aplikaci SCP docs pro iOS</h2>
+          <h2 id="app-title">Vyzkoušejte aplikaci SCP docs pro iOS</h2>
           <p>Čtěte zprávy SCP z oficiálních webů po celém světě v jednotném přehledném vzhledu na iPhonu a iPadu.</p>
-          <ul>
-            <li>Přehledná čtečka s 5 tématy včetně Sigma-9 a Dossier</li>
-            <li>Pokračovat ve čtení, oblíbené, na později a vlastní domovská obrazovka</li>
-            <li>Překlad přímo v aplikaci pro zahraniční oficiální stránky</li>
-            <li>Bez registrace, automatická synchronizace přes iCloud</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Stáhnout v App Store (Zdarma)</a>
-            <a class="v3-more" href="features-cs.html">Zobrazit všechny funkce →</a>
-          </div>
+          <a class="btn-solid" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Stáhnout v App Store (Zdarma)</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-cs.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="Nedávné aktualizace">
-        <div>
-          <p class="v3-kicker">HISTORIE VERZÍ</p>
-          <h2 class="v3-h3">Nedávné aktualizace</h2>
-          <div class="v3-log">
-<div class="v3-log-row"><div><strong>6.3.2</strong><time datetime="2026-12-27">2026-12-27</time></div><ul><li>Sledujte autory, štítky a kánony a dostávejte upozornění na nové články (1 zdarma)</li><li>Nové stránky autorů s jejich díly a profilem</li><li>Hlasy AI pro předčítání japonských článků (Meimei Himari, Aoyama Ryusei) – Premium</li><li>Nový přehrávač předčítání s posuvníkem, předchozím/dalším článkem, náhodným pořadím, opakováním a časovačem vypnutí, i na zamčené obrazovce – Premium</li><li>Zpětnou vazbu a hlášení chyb lze poslat z Nastavení</li><li>Opravy chyb a zobrazení</li></ul></div>
-<div class="v3-log-row"><div><strong>6.3.1</strong><time datetime="2026-12-21">2026-12-21</time></div><ul><li>Opraveno příliš úzké zobrazení některých rámečků v článcích na iPhonu</li><li>Další vylepšení a opravy chyb</li></ul></div>
-          </div>
-          <p><a href="changelog-cs.html">Celá historie verzí →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">Denní SCP Spotlight</h2>
-          <div class="v3-xcard"><p>Každý den představujeme vybrané SCP z oficiálních webů po světě.</p>
-            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">Sledovat @SCPdocs ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-cs.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
@@ -608,21 +437,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Domů
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-cs.html">Podpora</a>
+          <a href="changelog-cs.html">Historie verzí 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-cs.html">Soukromí</a>
           <a href="terms-cs.html">Podmínky</a>
           <a href="rating-safety-cs.html">Bezpečnost</a>
-          <a href="changelog-cs.html">Historie verzí</a>
+          <a href="mailto:scpdocs_admin@proton.me">Kontakt</a>
         </div>
-        </div>
-        <div>
-          Kontakt: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-cs.html">Zpět na domovskou stránku</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

@@ -68,19 +68,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Search, picks and guides for SCP reports</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Get the app</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Language</summary>
+            <summary>English</summary>
             <div class="language-options" aria-label="Language switcher">
             <a href="links.html" aria-current="true" lang="en">EN</a>
             <a href="links-ja.html" lang="ja">日本語</a>
@@ -101,17 +96,20 @@
             <a href="links-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index.html">Home</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover.html">Search</a>
-            <a href="recommend.html">Pick by Taste</a>
-            <a href="reading.html">Collections</a>
+            <a href="recommend.html">Taste</a>
+            <a href="reading.html">Lists</a>
             <a href="links.html" aria-current="page">Links</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index.html">Home</a>
             <a href="features.html">Features</a>
             <a href="support.html">Support</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog.html">Version History</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -119,38 +117,23 @@
     <div class="site-shell">
 
     <main class="main-pad links-page">
-      <a class="release-notice-bar" href="features.html"><span class="release-notice-tag">NEW</span><span class="release-notice-text">6.3.2 is out: follow authors, tags &amp; canons, Japanese AI voices &amp; read-aloud player</span><span class="release-notice-arrow" aria-hidden="true">→</span></a>
-      <section class="hero search-catalog-hero" aria-labelledby="links-title">
-        <p class="section-label">SCP Portal / Directory</p>
-        <h1 id="links-title" class="hero-title">SCP <span class="accent">Links &amp; Explainers.</span></h1>
-        <p class="hero-lede">Official SCP Wiki archives, newcomer guides, and trusted community explainers in one directory.</p>
-        <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="en" role="search">
-          <label for="explainer-lookup-query">Jump directly to verified SCPDeclassified &amp; YouTube breakdowns (2,300+ SCPs indexed)</label>
-          <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-3001" placeholder="e.g. 3001, SCP-5000, SCP-093" autocomplete="off" />
-            <button type="submit">Check direct links</button>
-          </div>
-          <div class="lookup-presets" aria-label="Verified SCP explainer examples">
-            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
-            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
-            <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
-            <button type="button" data-lookup-preset="SCP-2317">SCP-2317</button>
-            <button type="button" data-lookup-preset="SCP-3999">SCP-3999</button>
-            <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
-          </div>
-          <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
-        </form>
-      </section>
-
-      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOS app preview">
-        <div class="links-app-shots">
-          <img src="assets/images/home-en.png" alt="SCP Docs Home screen" width="600" height="1304" loading="lazy" />
-          <img src="assets/images/reader-en.png" alt="SCP Docs Reader screen" width="600" height="1304" loading="lazy" />
+      <h1 id="links-title" class="page-h1">SCP Links &amp; Explainers</h1>
+      <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="en" role="search">
+        <label class="visually-hidden" for="explainer-lookup-query">Look up verified SCP explainers by number</label>
+        <div class="q">
+          <input id="explainer-lookup-query" type="search" value="SCP-3001" placeholder="Enter SCP number (e.g. 3001, 5000, 093)" autocomplete="off" />
+          <button type="submit">Check links</button>
         </div>
-        <h3 class="links-app-title">Got the breakdown? Read the full file in SCP Docs.</h3>
-        <p class="links-app-desc">Clean reading across official SCP sites worldwide, with clear tags and search.</p>
-        <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">View on App Store ↗</a>
-      </section>
+        <div class="lookup-presets" aria-label="Verified SCP explainer examples">
+          <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
+          <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+          <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
+          <button type="button" data-lookup-preset="SCP-2317">SCP-2317</button>
+          <button type="button" data-lookup-preset="SCP-3999">SCP-3999</button>
+          <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
+        </div>
+        <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
+      </form>
 
       <section class="links-section" aria-labelledby="popular-scp-pages-en">
         <p class="section-label">DIRECT SCP GUIDES</p>
@@ -194,7 +177,6 @@
       </section>
 
       <section class="links-section" aria-labelledby="links-explainers-en">
-        <p class="section-label">Community Explainers &amp; Deep Dives</p>
         <h2 id="links-explainers-en" class="section-title-lg">Trusted SCP explanation hubs</h2>
         <p class="lede">When an article hides its story behind redactions, formats, or deep canon lore, these community-trusted hubs break it down clearly.</p>
         <div class="links-grid">
@@ -343,35 +325,7 @@
         <p class="scope-note">External explainer websites and channels are independently operated third-party resources. Official article text, author credits, and CC BY-SA 3.0 licensing remain authoritative on the official SCP Wikis.</p>
       </section>
 
-      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Links Directory Bottom Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
-        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
-        <div class="ad-slot-frame">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
-        </div>
-      </aside>
-    </main>
-
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Daily SCP picks &amp; multi-branch discoveries on X</h2>
-        <p class="sidebar-x-desc">Follow @SCPdocs for daily visual SCP Spotlight cards, cross-branch gems from official SCP sites worldwide, and app release updates.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Follow @SCPdocs on X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Get SCP Docs on App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <section class="links-app-showcase links-app-showcase-sidebar" aria-label="SCP Docs iOS app preview">
+      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOS app preview">
         <div class="links-app-shots">
           <img src="assets/images/home-en.png" alt="SCP Docs Home screen" width="600" height="1304" loading="lazy" />
           <img src="assets/images/reader-en.png" alt="SCP Docs Reader screen" width="600" height="1304" loading="lazy" />
@@ -380,6 +334,15 @@
         <p class="links-app-desc">Clean reading across official SCP sites worldwide, with clear tags and search.</p>
         <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">View on App Store ↗</a>
       </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Links Directory Bottom Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
+        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
+        <div class="ad-slot-frame">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+        </div>
+      </aside>
+    </main>
+
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -391,21 +354,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Links & Explainers
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support.html">Support</a>
+          <a href="changelog.html">Version History 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
           <a href="rating-safety.html">Safety</a>
-          <a href="changelog.html">Version History</a>
+          <a href="mailto:scpdocs_admin@proton.me">Contact</a>
         </div>
-        </div>
-        <div>
-          Contact: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index.html">Back to home</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

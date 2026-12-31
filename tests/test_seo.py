@@ -91,10 +91,10 @@ class SeoTests(unittest.TestCase):
 
     def test_reading_pages_pre_render_themes_and_articles_statically_for_seo(self) -> None:
         for name, expected_snippets in [
-            ("reading-ja.html", ["食べもの・飲みもの", "ホラー", "SCP-001 提言", 'class="reading-list-articles"', 'class="reading-list-reason"', "scp-173"]),
-            ("reading.html", ["Start here", 'class="reading-list-articles"', "scp-173"]),
-            ("reading-ko.html", ["한국어 창작 대표작", 'class="reading-list-articles"', "namu.wiki/w/SCP-"]),
-            ("reading-de.html", ['class="reading-list-articles"', "youtube.com/watch?v="]),
+            ("reading-ja.html", ["食べもの・飲みもの", "ホラー", "SCP-001 提言", "reading-list-articles", 'class="reading-list-reason"', "scp-173"]),
+            ("reading.html", ["Start here", "reading-list-articles", "scp-173"]),
+            ("reading-ko.html", ["한국어 창작 대표작", "reading-list-articles", "namu.wiki/w/SCP-"]),
+            ("reading-de.html", ["reading-list-articles", "youtube.com/watch?v="]),
         ]:
             html = (ROOT / name).read_text(encoding="utf-8")
             with self.subTest(page=name):
@@ -143,7 +143,7 @@ class SeoTests(unittest.TestCase):
             scp173_ja = (site_root / "scp" / "ja" / "scp-173.html").read_text(encoding="utf-8")
             self.assertIn("scp-summary-callout", scp173_ja)
             self.assertIn("reading/ja/first-steps.html", scp173_ja)
-            self.assertIn("関連するSCP", scp173_ja)
+            self.assertIn("近い作品", scp173_ja)
             self.assertIn("guide-classes-ja.html#", scp173_ja)
             # Check reading shelf page links to /scp/ja/
             not_scary = (site_root / "reading" / "ja" / "not-scary.html").read_text(encoding="utf-8")

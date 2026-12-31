@@ -68,19 +68,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-zh-hans.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP 报告检索、推荐与解说指南</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>语言</summary>
+            <summary>简体中文</summary>
             <div class="language-options" aria-label="语言选择">
             <a href="links.html" lang="en">EN</a>
             <a href="links-ja.html" lang="ja">日本語</a>
@@ -101,17 +96,20 @@
             <a href="links-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-zh-hans.html">搜索</a>
+            <a href="recommend-zh-hans.html">推荐</a>
+            <a href="reading-zh-hans.html">书单</a>
+            <a href="links-zh-hans.html" aria-current="page">解说</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
             <a href="index-zh-hans.html">首页</a>
-            <a href="discover-zh-hans.html">搜索条目</a>
-            <a href="recommend-zh-hans.html">按喜好挑选</a>
-            <a href="reading-zh-hans.html">主题书单</a>
-            <a href="links-zh-hans.html" aria-current="page">解说导航</a>
             <a href="features-zh-hans.html">功能</a>
             <a href="support-zh-hans.html">支持</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-zh-hans.html">版本历史</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -119,43 +117,27 @@
     <div class="site-shell">
 
     <main class="main-pad links-page">
-      <a class="release-notice-bar" href="features-zh-hans.html"><span class="release-notice-tag">NEW</span><span class="release-notice-text">6.3.2 已发布：支持关注作者、标签和正典，新增日语 AI 语音与朗读播放器</span><span class="release-notice-arrow" aria-hidden="true">→</span></a>
-      <section class="hero search-catalog-hero" aria-labelledby="links-title">
-        <p class="section-label">SCP Portal / Directory</p>
-        <h1 id="links-title" class="hero-title">SCP <span class="accent nowrap">解说与导航。</span></h1>
-        <p class="hero-lede">将官方维基、新人指南、萌娘百科与全球精选解说站整合在一页，方便快速直达。</p>
-        <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="zh-hans" data-discover-href="discover-zh-hans.html" role="search">
-          <label for="explainer-lookup-query">输入 SCP 编号直达已核验的解说页面与视频（已收录 2,300+ 篇）</label>
-          <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="例如：173、SCP-3001、SCP-5000" autocomplete="off" />
-            <button type="submit">查询直达链接</button>
-          </div>
-          <div class="lookup-presets" aria-label="SCP">
-            <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
-            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
-            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
-            <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
-            <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
-            <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
-          </div>
-          <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
-        </form>
-      </section>
-
-      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOS app">
-        <div class="links-app-shots">
-          <img src="assets/images/home-zh-hans.png" alt="SCP Docs Home" width="600" height="1304" loading="lazy" />
-          <img src="assets/images/reader-en.png" alt="SCP Docs Reader" width="600" height="1304" loading="lazy" />
+      <h1 id="links-title" class="page-h1">解说导航</h1>
+      <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="zh-hans" data-discover-href="discover-zh-hans.html" role="search">
+        <label class="visually-hidden" for="explainer-lookup-query">输入 SCP 编号直达已核验的解说页面与视频（已收录 2,300+ 篇）</label>
+        <div class="q">
+          <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="例如：173、SCP-3001、SCP-5000" autocomplete="off" />
+          <button type="submit">查询直达链接</button>
         </div>
-        <h3 class="links-app-title">看完解说概要，在 SCP Docs 阅读完整原文。</h3>
-        <p class="links-app-desc">清爽浏览全球官方站点文档，支持清晰标签与应用内翻译。</p>
-        <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">在 App Store 查看 ↗</a>
-      </section>
+        <div class="lookup-presets" aria-label="SCP">
+          <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
+          <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+          <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
+          <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
+          <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
+          <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
+        </div>
+        <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
+      </form>
 
 
 
       <section class="links-section" aria-labelledby="links-explainers-zh-hans">
-        <p class="section-label">Community Explainers</p>
         <h2 id="links-explainers-zh-hans" class="section-title-lg">精选 SCP 解说与百科站点</h2>
         <p class="lede">遇到涂黑、隐喻或复杂设定时，这些高口碑解说站与百科能帮你理清脉络。</p>
         <div class="links-grid">
@@ -255,35 +237,7 @@
         <p class="scope-note">各外部解说网站均为第三方独立运营。文章正文、作者署名与 CC BY-SA 3.0 许可协议请以各官方维基为正本。</p>
       </section>
 
-      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Links Directory Bottom Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
-        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
-        <div class="ad-slot-frame">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
-        </div>
-      </aside>
-    </main>
-
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">在 X 上关注每日 SCP Spotlight</h2>
-        <p class="sidebar-x-desc">关注 @SCPdocs，获取来自全球官方站点的每日精选 SCP 卡片与应用更新。</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>在 X 上关注 @SCPdocs</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>在 App Store 查看应用</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <section class="links-app-showcase links-app-showcase-sidebar" aria-label="SCP Docs iOS app">
+      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOS app">
         <div class="links-app-shots">
           <img src="assets/images/home-zh-hans.png" alt="SCP Docs Home" width="600" height="1304" loading="lazy" />
           <img src="assets/images/reader-en.png" alt="SCP Docs Reader" width="600" height="1304" loading="lazy" />
@@ -292,6 +246,15 @@
         <p class="links-app-desc">清爽浏览全球官方站点文档，支持清晰标签与应用内翻译。</p>
         <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">在 App Store 查看 ↗</a>
       </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Links Directory Bottom Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
+        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
+        <div class="ad-slot-frame">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+        </div>
+      </aside>
+    </main>
+
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -303,21 +266,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — 解说导航
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-zh-hans.html">支持</a>
+          <a href="changelog-zh-hans.html">版本历史 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-zh-hans.html">隐私</a>
           <a href="terms-zh-hans.html">条款</a>
           <a href="rating-safety-zh-hans.html">安全</a>
-          <a href="changelog-zh-hans.html">版本历史</a>
+          <a href="mailto:scpdocs_admin@proton.me">联系</a>
         </div>
-        </div>
-        <div>
-          联系: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-zh-hans.html">返回首页</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

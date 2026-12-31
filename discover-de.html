@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-de.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Suche, Empfehlungen & Guides für SCP-Berichte</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Sprache</summary>
+            <summary>Deutsch</summary>
             <div class="language-options" aria-label="Sprachauswahl">
             <a href="discover.html" lang="en">EN</a>
             <a href="discover-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="discover-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-de.html">Startseite</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-de.html" aria-current="page">Suche</a>
-            <a href="recommend-de.html">Nach Stil</a>
-            <a href="reading-de.html">Leseauswahl</a>
+            <a href="recommend-de.html">Stil</a>
+            <a href="reading-de.html">Themen</a>
             <a href="links-de.html">Links</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-de.html">Startseite</a>
             <a href="features-de.html">Funktionen</a>
             <a href="support-de.html">Support</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-de.html">Versionsverlauf</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -190,150 +188,114 @@
           <button id="search-reset" class="search-reset" type="button" disabled hidden>Filter zurücksetzen</button>
         </div>
         <div id="search-results" class="search-results-grid">
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-173</p>
-              <p class="discovery-meta">SCP · euclid · Wiki +96</p>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Die Skulptur – Das Original</b>
+                <small class="art-row-meta"><i>SCP-173</i> ・ Euclid ・ +96</small>
+              </a>
+              <details class="explainer-links art-row-exp"><summary>Erklärung</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=qx3qCHGijrI" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></details>
             </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">Die Skulptur – Das Original</a></h3>
-            <div class="discovery-tags"><span>beobachtung</span><span>die-skulptur</span><span>ectoentropisch</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Der Schüchterne Mann</b>
+                <small class="art-row-meta"><i>SCP-096</i> ・ Euclid ・ +35</small>
+              </a>
+              
             </div>
-            <div class="explainer-links"><span class="explainer-links-label">Erklärung / Audio:</span><a href="https://www.youtube.com/watch?v=qx3qCHGijrI" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div>
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-096</p>
-              <p class="discovery-meta">SCP · euclid · Wiki +35</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-002" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Der Lebende Raum</b>
+                <small class="art-row-meta"><i>SCP-002</i> ・ Euclid ・ +29</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer">Der Schüchterne Mann</a></h3>
-            <div class="discovery-tags"><span>doktor-dan</span><span>humanoid</span><span>lebendig</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-099-de" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Gasmänner</b>
+                <small class="art-row-meta"><i>SCP-099-DE</i> ・ SCP-DE ・ Euclid ・ +24</small>
+              </a>
+              <details class="explainer-links art-row-exp"><summary>Erklärung</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=6YnApEJM_GA" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></details>
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-002</p>
-              <p class="discovery-meta">SCP · euclid · Wiki +29</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-231" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Spezielle Personalanforderungen</b>
+                <small class="art-row-meta"><i>SCP-231</i> ・ Keter ・ +21</small>
+              </a>
+              <details class="explainer-links art-row-exp"><summary>Erklärung</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=OK1n75deiIU" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></details>
             </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-002" target="_blank" rel="noopener noreferrer">Der Lebende Raum</a></h3>
-            <div class="discovery-tags"><span>bauwerk</span><span>lebendig</span><span>vertont</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-002" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-004" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">12 rostige Schlüssel und die Tür</b>
+                <small class="art-row-meta"><i>SCP-004</i> ・ Euclid ・ +16</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-099-de</p>
-              <p class="discovery-meta">SCP-DE · euclid · Wiki +24</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-011-de" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Hallo!</b>
+                <small class="art-row-meta"><i>SCP-011-DE</i> ・ SCP-DE ・ Euclid ・ +153</small>
+              </a>
+              <details class="explainer-links art-row-exp"><summary>Erklärung</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=KDWR-5pjW2Y" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></details>
             </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-099-de" target="_blank" rel="noopener noreferrer">Gasmänner</a></h3>
-            <div class="discovery-tags"><span>deutsch</span><span>gas</span><span>humanoid</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-099-de" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-028-de" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Sonderkommando für Paranormales</b>
+                <small class="art-row-meta"><i>SCP-028-DE</i> ・ SCP-DE ・ Keter ・ +38</small>
+              </a>
+              
             </div>
-            <div class="explainer-links"><span class="explainer-links-label">Erklärung / Audio:</span><a href="https://www.youtube.com/watch?v=6YnApEJM_GA" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div>
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-231</p>
-              <p class="discovery-meta">SCP · keter · Wiki +21</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-408-de" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">FÜRCHTE MICH! … Bitte …</b>
+                <small class="art-row-meta"><i>SCP-408-DE</i> ・ SCP-DE ・ Euclid ・ +5</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-231" target="_blank" rel="noopener noreferrer">Spezielle Personalanforderungen</a></h3>
-            <div class="discovery-tags"><span>humanoid</span><span>intelligent</span><span>k-klasse-szenario</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-231" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-446-de" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Die Menschenseel vor Ihnen existiert nicht mehr. Vielleicht wurde sie verschoben.</b>
+                <small class="art-row-meta"><i>SCP-446-DE</i> ・ SCP-DE ・ Euclid ・ +6</small>
+              </a>
+              
             </div>
-            <div class="explainer-links"><span class="explainer-links-label">Erklärung / Audio:</span><a href="https://www.youtube.com/watch?v=OK1n75deiIU" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div>
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-004</p>
-              <p class="discovery-meta">SCP · euclid · Wiki +16</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-404-de" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Eintrag gefunden?</b>
+                <small class="art-row-meta"><i>SCP-404-DE</i> ・ SCP-DE ・ +9</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-004" target="_blank" rel="noopener noreferrer">12 rostige Schlüssel und die Tür</a></h3>
-            <div class="discovery-tags"><span>gebäude</span><span>geist-beeinflussend</span><span>portal</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-004" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-419-de" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Wer ist Dr. Klein?</b>
+                <small class="art-row-meta"><i>SCP-419-DE</i> ・ SCP-DE ・ Keter ・ +7</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-011-de</p>
-              <p class="discovery-meta">SCP-DE · euclid · Wiki +153</p>
-            </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-011-de" target="_blank" rel="noopener noreferrer">Hallo!</a></h3>
-            <div class="discovery-tags"><span>deutsch</span><span>o</span><span>vertont</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-011-de" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
-            </div>
-            <div class="explainer-links"><span class="explainer-links-label">Erklärung / Audio:</span><a href="https://www.youtube.com/watch?v=KDWR-5pjW2Y" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div>
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-028-de</p>
-              <p class="discovery-meta">SCP-DE · keter · Wiki +38</p>
-            </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-028-de" target="_blank" rel="noopener noreferrer">Sonderkommando für Paranormales</a></h3>
-            <div class="discovery-tags"><span>deutsch</span><span>extradimensional</span><span>feindlich</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-028-de" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-408-de</p>
-              <p class="discovery-meta">SCP-DE · euclid · Wiki +5</p>
-            </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-408-de" target="_blank" rel="noopener noreferrer">FÜRCHTE MICH! … Bitte …</a></h3>
-            <div class="discovery-tags"><span>deutsch</span><span>eigenständig</span><span>geistbeeinflussend</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-408-de" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-446-de</p>
-              <p class="discovery-meta">SCP-DE · euclid · Wiki +6</p>
-            </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-446-de" target="_blank" rel="noopener noreferrer">Die Menschenseel vor Ihnen existiert nicht mehr. Vielleicht wurde sie verschoben.</a></h3>
-            <div class="discovery-tags"><span>deutsch</span><span>gelb</span><span>mechanisch</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-446-de" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-404-de</p>
-              <p class="discovery-meta">SCP-DE · Wiki +9</p>
-            </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-404-de" target="_blank" rel="noopener noreferrer">Eintrag gefunden?</a></h3>
-            <div class="discovery-tags"><span>portalseite</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-404-de" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-419-de</p>
-              <p class="discovery-meta">SCP-DE · keter · Wiki +7</p>
-            </div>
-            <h3><a href="https://scp-wiki-de.wikidot.com/scp-419-de" target="_blank" rel="noopener noreferrer">Wer ist Dr. Klein?</a></h3>
-            <div class="discovery-tags"><span>antimemetisch</span><span>deutsch</span><span>o</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki-de.wikidot.com/scp-419-de" target="_blank" rel="noopener noreferrer">Im offiziellen Wiki lesen ↗</a>
-            </div>
-            
-          </article>
+          </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>
         <noscript><p class="card">Für die Katalogsuche ist JavaScript erforderlich.</p></noscript>
@@ -362,26 +324,7 @@
       </section>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Tägliche SCP-Empfehlungen auf X</h2>
-        <p class="sidebar-x-desc">Folge @SCPdocs für tägliche SCP-Spotlight-Karten von offiziellen Seiten weltweit und App-Updates.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>@SCPdocs auf X folgen</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>SCP Docs im App Store ansehen</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -393,21 +336,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Suche
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-de.html">Support</a>
+          <a href="changelog-de.html">Versionsverlauf 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-de.html">Datenschutz</a>
           <a href="terms-de.html">Bedingungen</a>
           <a href="rating-safety-de.html">Sicherheit</a>
-          <a href="changelog-de.html">Versionsverlauf</a>
+          <a href="mailto:scpdocs_admin@proton.me">Kontakt</a>
         </div>
-        </div>
-        <div>
-          Kontakt: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-de.html">Zurück zur Startseite</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

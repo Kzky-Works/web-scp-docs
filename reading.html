@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Search, picks and guides for SCP reports</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Get the app</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Language</summary>
+            <summary>English</summary>
             <div class="language-options" aria-label="Language switcher">
             <a href="reading.html" aria-current="true" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index.html">Home</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover.html">Search</a>
-            <a href="recommend.html">Pick by Taste</a>
-            <a href="reading.html" aria-current="page">Collections</a>
+            <a href="recommend.html">Taste</a>
+            <a href="reading.html" aria-current="page">Lists</a>
             <a href="links.html">Links</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index.html">Home</a>
             <a href="features.html">Features</a>
             <a href="support.html">Support</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog.html">Version History</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="en" data-reading-assets="en">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">SCP recommendations / English</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">Find your next SCP.</span></h1>
-        <p class="hero-lede">Browse 16 themed shelves by category — from accessible first reads and gentle anomalies to SCP-001 proposals, Keter & Thaumiel classics, horror, and sci-fi.</p>
-        <a class="home-text-link" href="discover.html">Search the full English catalog →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">Find your next SCP</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">Choose a collection</h2>
-            <p>Filter by category or pick any shelf to open its curated list.</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />LISTS</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Choose a collection">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>Choose another collection <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Choose a collection">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">All <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">Start &amp; Classics <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">Mood &amp; Tone <span class="reading-cat-count">5</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">Lore &amp; Groups <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">Motifs &amp; Formats <span class="reading-cat-count">3</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="Choose a collection">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="Choose a collection">
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="true"><strong>Start here</strong><span>12 articles</span></button>
           <button type="button" data-reading-theme="community" data-reading-category="entry" aria-pressed="false"><strong>Community picks</strong><span>12 articles</span></button>
           <button type="button" data-reading-theme="short" data-reading-category="entry" aria-pressed="false"><strong>Short reads</strong><span>12 articles</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="mind" data-reading-category="motif" aria-pressed="false"><strong>Mind &amp; information</strong><span>12 articles</span></button>
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>Science fiction</strong><span>12 articles</span></button>
           <button type="button" data-reading-theme="medical" data-reading-category="motif" aria-pressed="false"><strong>Biology &amp; medicine</strong><span>12 articles</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">Start here</p>
-              <h3>A strong first tour of the Foundation</h3>
+              <h2>A strong first tour of the Foundation</h2>
               <p>Accessible reports that show several ways an SCP article can work.</p>
             </div>
             <div class="reading-list-header-actions">
@@ -174,125 +163,124 @@
               <a class="reading-share-btn" href="reading/en/starter.html">Dedicated page →</a>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-173</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">The Sculpture - The Original</a></h4>
-                <p class="reading-list-meta">English SCP · euclid · ~1 min · 1,171 chars · Wiki +11213</p>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">The Sculpture - The Original</b>
+                  <small class="art-row-meta"><i>SCP-173</i> ・ Euclid ・ ~1 min ・ +11213</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-173.html">Explainer &amp; Guide Page →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">Explainer:</span><a href="https://redd.it/at3uoj" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/watch?v=wxPTvT18UZg" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>Explainers</summary><div class="art-row-exp-links"><a href="https://redd.it/at3uoj" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">・</span><a href="https://www.youtube.com/watch?v=wxPTvT18UZg" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-049</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-049" target="_blank" rel="noopener noreferrer">Plague Doctor</a></h4>
-                <p class="reading-list-meta">English SCP · euclid · ~17 min · 19,230 chars · Wiki +5812</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-049" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Plague Doctor</b>
+                  <small class="art-row-meta"><i>SCP-049</i> ・ Euclid ・ ~17 min ・ +5812</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-049.html">Explainer &amp; Guide Page →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">Explainer:</span><a href="https://www.youtube.com/watch?v=H8bk_VFFtSY" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/watch?v=rzHYGK9Ys3M" target="_blank" rel="noopener noreferrer">The Volgun (YouTube) ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>Explainers</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=H8bk_VFFtSY" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a><span class="explainer-links-sep" aria-hidden="true">・</span><a href="https://www.youtube.com/watch?v=rzHYGK9Ys3M" target="_blank" rel="noopener noreferrer">The Volgun (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-055</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-055" target="_blank" rel="noopener noreferrer">[unknown]</a></h4>
-                <p class="reading-list-meta">English SCP · keter · ~5 min · 5,017 chars · Wiki +4848</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-055" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">[unknown]</b>
+                  <small class="art-row-meta"><i>SCP-055</i> ・ Keter ・ ~5 min ・ +4848</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-055.html">Explainer &amp; Guide Page →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">Explainer:</span><a href="https://redd.it/eyxboq" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>Explainers</summary><div class="art-row-exp-links"><a href="https://redd.it/eyxboq" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-076</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-076" target="_blank" rel="noopener noreferrer">&quot;Able&quot;</a></h4>
-                <p class="reading-list-meta">English SCP · keter · ~7 min · 7,608 chars · Wiki +2058</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-076" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">&quot;Able&quot;</b>
+                  <small class="art-row-meta"><i>SCP-076</i> ・ Keter ・ ~7 min ・ +2058</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-076.html">Explainer &amp; Guide Page →</a></p>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-087</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-087" target="_blank" rel="noopener noreferrer">The Stairwell</a></h4>
-                <p class="reading-list-meta">English SCP · euclid · ~2 min · 2,497 chars · Wiki +3915</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-087" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">The Stairwell</b>
+                  <small class="art-row-meta"><i>SCP-087</i> ・ Euclid ・ ~2 min ・ +3915</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-087.html">Explainer &amp; Guide Page →</a></p>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-093</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-093" target="_blank" rel="noopener noreferrer">Red Sea Object</a></h4>
-                <p class="reading-list-meta">English SCP · euclid · ~6 min · 6,853 chars · Wiki +3498</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-093" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Red Sea Object</b>
+                  <small class="art-row-meta"><i>SCP-093</i> ・ Euclid ・ ~6 min ・ +3498</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-093.html">Explainer &amp; Guide Page →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">Explainer:</span><a href="https://redd.it/726cpc" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/watch?v=7JJDjlTJ3ZM" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/watch?v=wIVLwZJs52w" target="_blank" rel="noopener noreferrer">The Volgun (YouTube) ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>Explainers</summary><div class="art-row-exp-links"><a href="https://redd.it/726cpc" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">・</span><a href="https://www.youtube.com/watch?v=7JJDjlTJ3ZM" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a><span class="explainer-links-sep" aria-hidden="true">・</span><a href="https://www.youtube.com/watch?v=wIVLwZJs52w" target="_blank" rel="noopener noreferrer">The Volgun (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-096</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer">The &quot;Shy Guy&quot;</a></h4>
-                <p class="reading-list-meta">English SCP · euclid · ~5 min · 5,840 chars · Wiki +5043</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">The &quot;Shy Guy&quot;</b>
+                  <small class="art-row-meta"><i>SCP-096</i> ・ Euclid ・ ~5 min ・ +5043</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-096.html">Explainer &amp; Guide Page →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">Explainer:</span><a href="https://www.youtube.com/watch?v=Zh4cRIrREfU" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>Explainers</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=Zh4cRIrREfU" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-3008</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-3008" target="_blank" rel="noopener noreferrer">A Perfectly Normal, Regular Old IKEA</a></h4>
-                <p class="reading-list-meta">English SCP · euclid · ~17 min · 19,181 chars · Wiki +3854</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-3008" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">A Perfectly Normal, Regular Old IKEA</b>
+                  <small class="art-row-meta"><i>SCP-3008</i> ・ Euclid ・ ~17 min ・ +3854</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-3008.html">Explainer &amp; Guide Page →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">Explainer:</span><a href="https://redd.it/9flte6" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/watch?v=C6-IrXn4Lpc" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a><span class="explainer-links-sep" aria-hidden="true">·</span><a href="https://www.youtube.com/watch?v=-q1P768F-EA" target="_blank" rel="noopener noreferrer">The Volgun (YouTube) ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>Explainers</summary><div class="art-row-exp-links"><a href="https://redd.it/9flte6" target="_blank" rel="noopener noreferrer">r/SCPDeclassified ↗</a><span class="explainer-links-sep" aria-hidden="true">・</span><a href="https://www.youtube.com/watch?v=C6-IrXn4Lpc" target="_blank" rel="noopener noreferrer">The Exploring Series (YouTube) ↗</a><span class="explainer-links-sep" aria-hidden="true">・</span><a href="https://www.youtube.com/watch?v=-q1P768F-EA" target="_blank" rel="noopener noreferrer">The Volgun (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-348</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-348" target="_blank" rel="noopener noreferrer">A Gift from Dad</a></h4>
-                <p class="reading-list-meta">English SCP · safe · ~5 min · 5,425 chars · Wiki +1724</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-348" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">A Gift from Dad</b>
+                  <small class="art-row-meta"><i>SCP-348</i> ・ Safe ・ ~5 min ・ +1724</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-348.html">Explainer &amp; Guide Page →</a></p>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-682</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-682" target="_blank" rel="noopener noreferrer">Hard-to-Destroy Reptile</a></h4>
-                <p class="reading-list-meta">English SCP · keter · ~5 min · 5,233 chars · Wiki +4351</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-682" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Hard-to-Destroy Reptile</b>
+                  <small class="art-row-meta"><i>SCP-682</i> ・ Keter ・ ~5 min ・ +4351</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-682.html">Explainer &amp; Guide Page →</a></p>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-914</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-914" target="_blank" rel="noopener noreferrer">The Clockworks</a></h4>
-                <p class="reading-list-meta">English SCP · safe · ~4 min · 4,120 chars · Wiki +3364</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-914" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">The Clockworks</b>
+                  <small class="art-row-meta"><i>SCP-914</i> ・ Safe ・ ~4 min ・ +3364</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-914.html">Explainer &amp; Guide Page →</a></p>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-999</p>
-                <h4><a href="https://scp-wiki.wikidot.com/scp-999" target="_blank" rel="noopener noreferrer">The Tickle Monster</a></h4>
-                <p class="reading-list-meta">English SCP · safe · ~5 min · 5,623 chars · Wiki +3617</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-999" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">The Tickle Monster</b>
+                  <small class="art-row-meta"><i>SCP-999</i> ・ Safe ・ ~5 min ・ +3617</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/scp-999.html">Explainer &amp; Guide Page →</a></p>
               </div>
             </li>
           </ol>
         </div>
         <section class="reading-directory" aria-labelledby="reading-directory-title">
-          <p class="section-label">DIRECT COLLECTION PAGES</p>
           <h2 id="reading-directory-title" class="guide-strip-heading">Direct Collection Pages (All 16 Shelves)</h2>
           <div class="reading-directory-grid">
             <a class="reading-dir-link" href="reading/en/starter.html"><strong>Start here</strong><span>12 articles</span></a>
@@ -340,26 +328,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Daily SCP picks &amp; multi-branch discoveries on X</h2>
-        <p class="sidebar-x-desc">Follow @SCPdocs for daily visual SCP Spotlight cards, cross-branch gems from official SCP sites worldwide, and app release updates.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Follow @SCPdocs on X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Get SCP Docs on App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -371,21 +340,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Reading collections
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support.html">Support</a>
+          <a href="changelog.html">Version History 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
           <a href="rating-safety.html">Safety</a>
-          <a href="changelog.html">Version History</a>
+          <a href="mailto:scpdocs_admin@proton.me">Contact</a>
         </div>
-        </div>
-        <div>
-          Contact: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index.html">Back to home</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

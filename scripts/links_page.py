@@ -154,37 +154,29 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
     if lang == "ja":
         return f"""
     <main class="main-pad links-page">
-{release_notice}
-      <section class="hero search-catalog-hero" aria-labelledby="links-title">
-        <p class="section-label">SCP Portal / Directory</p>
-        <h1 id="links-title" class="hero-title">SCP<span class="accent">解説・リンク集。</span></h1>
-        <p class="hero-lede">公式Wiki・入門ガイドから、評判の高い外部解説サイト・定番動画まで1ページにまとめました。</p>
-        <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="ja" role="search">
-          <label for="explainer-lookup-query">SCP番号から解説ページ・解説動画へダイレクトに移動（確認済み2,300件超）</label>
-          <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="例：173、SCP-040-JP、SCP-3001" autocomplete="off" />
-            <button type="submit">解説ページを確認</button>
-          </div>
-          <div class="lookup-presets" aria-label="定番SCPの例">
-            <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
-            <button type="button" data-lookup-preset="SCP-040-JP">SCP-040-JP</button>
-            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
-            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
-            <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
-            <button type="button" data-lookup-preset="SCP-2000">SCP-2000</button>
-          </div>
-          <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
-        </form>
-      </section>
-
-{inline_app_card}
+      <h1 id="links-title" class="page-h1">SCP解説・リンク集</h1>
+      <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="ja" role="search">
+        <label class="visually-hidden" for="explainer-lookup-query">SCP番号から解説ページ・解説動画を確認</label>
+        <div class="q">
+          <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="番号を入力（例：173、040-JP、3001）" autocomplete="off" />
+          <button type="submit">解説を確認</button>
+        </div>
+        <div class="lookup-presets" aria-label="定番SCPの例">
+          <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
+          <button type="button" data-lookup-preset="SCP-040-JP">SCP-040-JP</button>
+          <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+          <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
+          <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
+          <button type="button" data-lookup-preset="SCP-2000">SCP-2000</button>
+        </div>
+        <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
+      </form>
 
 {_popular_scp_pages_section("ja")}
 {guide_promo_strip("ja")}
 
       <section class="links-section" aria-labelledby="links-explainers-ja">
-        <p class="section-label">Japanese Explainers &amp; Video Channels</p>
-        <h2 id="links-explainers-ja" class="section-title-lg">わかりやすい日本語のSCP解説サイト・定番動画</h2>
+        <h2 id="links-explainers-ja" class="section-title-lg">日本語のSCP解説サイト・動画</h2>
         <p class="lede">「本文が難解で意味がつかめない」「背景設定や元ネタを知りたい」というときに頼りになる、評判の高い解説サイトと定番YouTubeチャンネルです。</p>
         <div class="links-grid">
           <a class="link-card link-card-featured" href="https://w.atwiki.jp/aniwotawiki/pages/28674.html" target="_blank" rel="noopener noreferrer">
@@ -366,42 +358,35 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
 
       <p class="scope-note">※ 各外部解説サイトは第三者が運営する独立したウェブサイトです。記事本文・著者表示・CC BY-SA 3.0ライセンスの正本は各SCP公式Wikiをご参照ください。</p>
 
+{inline_app_card}
       {bottom_ad}
     </main>"""
 
     if lang == "en":
         return f"""
     <main class="main-pad links-page">
-{release_notice}
-      <section class="hero search-catalog-hero" aria-labelledby="links-title">
-        <p class="section-label">SCP Portal / Directory</p>
-        <h1 id="links-title" class="hero-title">SCP <span class="accent">Links &amp; Explainers.</span></h1>
-        <p class="hero-lede">Official SCP Wiki archives, newcomer guides, and trusted community explainers in one directory.</p>
-        <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="en" role="search">
-          <label for="explainer-lookup-query">Jump directly to verified SCPDeclassified &amp; YouTube breakdowns (2,300+ SCPs indexed)</label>
-          <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-3001" placeholder="e.g. 3001, SCP-5000, SCP-093" autocomplete="off" />
-            <button type="submit">Check direct links</button>
-          </div>
-          <div class="lookup-presets" aria-label="Verified SCP explainer examples">
-            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
-            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
-            <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
-            <button type="button" data-lookup-preset="SCP-2317">SCP-2317</button>
-            <button type="button" data-lookup-preset="SCP-3999">SCP-3999</button>
-            <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
-          </div>
-          <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
-        </form>
-      </section>
-
-{inline_app_card}
+      <h1 id="links-title" class="page-h1">SCP Links &amp; Explainers</h1>
+      <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="en" role="search">
+        <label class="visually-hidden" for="explainer-lookup-query">Look up verified SCP explainers by number</label>
+        <div class="q">
+          <input id="explainer-lookup-query" type="search" value="SCP-3001" placeholder="Enter SCP number (e.g. 3001, 5000, 093)" autocomplete="off" />
+          <button type="submit">Check links</button>
+        </div>
+        <div class="lookup-presets" aria-label="Verified SCP explainer examples">
+          <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
+          <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+          <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
+          <button type="button" data-lookup-preset="SCP-2317">SCP-2317</button>
+          <button type="button" data-lookup-preset="SCP-3999">SCP-3999</button>
+          <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
+        </div>
+        <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
+      </form>
 
 {_popular_scp_pages_section("en")}
 {guide_promo_strip("en")}
 
       <section class="links-section" aria-labelledby="links-explainers-en">
-        <p class="section-label">Community Explainers &amp; Deep Dives</p>
         <h2 id="links-explainers-en" class="section-title-lg">Trusted SCP explanation hubs</h2>
         <p class="lede">When an article hides its story behind redactions, formats, or deep canon lore, these community-trusted hubs break it down clearly.</p>
         <div class="links-grid">
@@ -545,6 +530,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <p class="scope-note">External explainer websites and channels are independently operated third-party resources. Official article text, author credits, and CC BY-SA 3.0 licensing remain authoritative on the official SCP Wikis.</p>
       </section>
 
+{inline_app_card}
       {bottom_ad}
     </main>"""
 
@@ -580,35 +566,27 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
     cards_html = "\n".join(regional_cards)
     return f"""
     <main class="main-pad links-page">
-{release_notice}
-      <section class="hero search-catalog-hero" aria-labelledby="links-title">
-        <p class="section-label">SCP Portal / Directory</p>
-        <h1 id="links-title" class="hero-title">{f(c['h1_a'])}<span class="accent nowrap">{f(c['h1_b'])}</span></h1>
-        <p class="hero-lede">{f(c['lede'])}</p>
-        <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="{f(slug)}" data-discover-href="discover-{f(slug)}.html" role="search">
-          <label for="explainer-lookup-query">{f(c['lookup_lbl'])}</label>
-          <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="{f(c['lookup_ph'])}" autocomplete="off" />
-            <button type="submit">{f(c['lookup_btn'])}</button>
-          </div>
-          <div class="lookup-presets" aria-label="SCP">
-            <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
-            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
-            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
-            <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
-            <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
-            <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
-          </div>
-          <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
-        </form>
-      </section>
-
-{inline_app_card}
+      <h1 id="links-title" class="page-h1">{f(c['page_title'])}</h1>
+      <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="{f(slug)}" data-discover-href="discover-{f(slug)}.html" role="search">
+        <label class="visually-hidden" for="explainer-lookup-query">{f(c['lookup_lbl'])}</label>
+        <div class="q">
+          <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="{f(c['lookup_ph'])}" autocomplete="off" />
+          <button type="submit">{f(c['lookup_btn'])}</button>
+        </div>
+        <div class="lookup-presets" aria-label="SCP">
+          <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
+          <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+          <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
+          <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
+          <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
+          <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
+        </div>
+        <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
+      </form>
 
 {_popular_scp_pages_section(lang)}
 
       <section class="links-section" aria-labelledby="links-explainers-{f(slug)}">
-        <p class="section-label">Community Explainers</p>
         <h2 id="links-explainers-{f(slug)}" class="section-title-lg">{f(c['sec_exp'])}</h2>
         <p class="lede">{f(c['sec_exp_lede'])}</p>
         <div class="links-grid">
@@ -679,5 +657,6 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <p class="scope-note">{f(c['note'])}</p>
       </section>
 
+{inline_app_card}
       {bottom_ad}
     </main>"""

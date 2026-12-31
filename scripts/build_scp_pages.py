@@ -329,95 +329,148 @@ def _render_scp_html(
         oc_guide_href = f"{depth}guide-classes.html#{oc}" if oc else ""
         ordered_exp = [e for e in EXPLAINER_LABELS if e[2] == "EN"] + [e for e in EXPLAINER_LABELS if e[2] != "EN"]
 
-    exp_cards: list[str] = []
+    primary_lang_tag = "JA" if locale == "ja" else ("KO" if locale == "ko" else "EN")
+    same_lang_exp: list[str] = []
+    other_lang_exp: list[str] = []
+    lang_display = {
+        "JA": "日本語", "EN": "English", "KO": "한국어", "ZH": "中文", "DE": "Deutsch",
+        "IT": "Italiano", "FR": "Français", "RU": "Русский", "PL": "Polski",
+        "CS": "Čeština", "TR": "Türkçe", "VI": "Tiếng Việt",
+    }
+
+    def _exp_row(label_txt: str, lang_tag: str, href: str) -> str:
+        l_txt = lang_display.get(lang_tag, lang_tag)
+        return (
+            f'          <div class="art-row"><div class="art-row-main">'
+            f'<a class="art-row-link" href="{f(href)}" target="_blank" rel="noopener noreferrer">'
+            f'<b class="art-row-title">{f(label_txt)} ↗</b>'
+            f'<small class="art-row-meta">{f(l_txt)}</small></a></div></div>'
+        )
+
     for key, label, lang_tag in ordered_exp:
         href = record.get(key)
-        if href:
-            exp_cards.append(
-                f'          <a class="scp-detail-card" href="{f(href)}" target="_blank" rel="noopener noreferrer">'
-                f'<span>{f(lang_tag)}</span><strong>{f(label)} ↗</strong></a>'
-            )
+        if not href:
+            continue
+        row_html = _exp_row(label, lang_tag, href)
+        if lang_tag == primary_lang_tag:
+            same_lang_exp.append(row_html)
+        else:
+            other_lang_exp.append(row_html)
     for item in record.get("curated") or []:
         if item.get("url") and item.get("label"):
-            exp_cards.append(
-                f'          <a class="scp-detail-card" href="{f(item["url"])}" target="_blank" rel="noopener noreferrer">'
-                f'<span>{f(str(item.get("lang", "")).upper())}</span><strong>{f(item["label"])} ↗</strong></a>'
-            )
+            ltag = str(item.get("lang", "")).upper()
+            row_html = _exp_row(item["label"], ltag, item["url"])
+            if ltag == primary_lang_tag:
+                same_lang_exp.append(row_html)
+            else:
+                other_lang_exp.append(row_html)
 
-    wiki_cards: list[str] = []
+    wiki_rows: list[str] = []
     for branch_dir, badge, branch_name, _ in BRANCH_META:
         b = branches.get(branch_dir)
         if not b:
             continue
-        wiki_cards.append(
-            f'          <a class="scp-detail-card" href="{f(b["url"])}" target="_blank" rel="noopener noreferrer">'
-            f'<span>{f(badge)} · {f(branch_name)}</span><strong>{f(b["title"])} ↗</strong></a>'
+        wiki_rows.append(
+            f'          <div class="art-row"><div class="art-row-main">'
+            f'<a class="art-row-link" href="{f(b["url"])}" target="_blank" rel="noopener noreferrer">'
+            f'<b class="art-row-title">{f(b["title"])} ↗</b>'
+            f'<small class="art-row-meta"><i>{f(badge)}</i> ・ {f(branch_name)}</small></a></div></div>'
         )
 
-    badges = [f'<span class="scp-detail-badge">{f(code)}</span>']
+    score_val = primary["score"] if primary else 0
+    meta_parts: list[str] = []
     if oc:
+        oc_disp = oc.capitalize()
         if oc_guide_href:
-            badges.append(f'<a class="scp-detail-badge scp-detail-badge-link" href="{f(oc_guide_href)}">{f(oc.upper())}</a>')
+            meta_parts.append(f'<a href="{f(oc_guide_href)}">{f(oc_disp)}</a>')
         else:
-            badges.append(f'<span class="scp-detail-badge">{f(oc.upper())}</span>')
+            meta_parts.append(f(oc_disp))
     if read_time:
-        badges.append(f'<span class="scp-detail-badge">{f(read_time)}</span>')
-    for t in tags[:6]:
-        badges.append(f'<span class="scp-detail-badge">#{f(t)}</span>')
+        meta_parts.append(f(read_time))
+    if score_val:
+        sc_prefix = "評価 " if locale == "ja" else ("평점 " if locale == "ko" else "Score ")
+        meta_parts.append(f'{sc_prefix}{"+" if score_val > 0 else ""}{score_val}')
+    for t in [t for t in tags if t.lower() not in GENERIC_TAGS][:4]:
+        meta_parts.append(f(t))
+    meta_line_html = " ・ ".join(meta_parts)
 
-    reason_block = ""
-    if curator_reason:
-        reason_block = f"""
-      <section class="scp-summary-callout" aria-label="{f(reason_kicker)}">
-        <p class="section-label">{f(reason_kicker)}</p>
-        <p class="scp-summary-text">{f(curator_reason)}</p>
-      </section>"""
+    reason_block = f'\n      <p class="scp-summary-callout art-sum">{f(curator_reason)}</p>' if curator_reason else ""
 
-    shelves_block = ""
-    if shelves and locale in {"ja", "en"}:
-        shelf_cards = "\n".join(
-            f'          <a class="scp-detail-card" href="{depth}reading/{locale}/{f(tid)}.html">'
-            f'<span>{"選書リスト" if locale == "ja" else "Collection"}</span><strong>{f(tlabel)} →</strong></a>'
-            for tid, tlabel in shelves[:6]
-        )
-        shelves_block = f"""
-      <section class="links-section" aria-labelledby="shelves-heading">
-        <h2 id="shelves-heading" class="section-title-lg">{f(sec_shelves)}</h2>
-        <div class="scp-detail-grid">
-{shelf_cards}
-        </div>
-      </section>"""
+    other_exp_lbl = (
+        f"ほかの言語の解説 {len(other_lang_exp)}件 →"
+        if locale == "ja" else
+        (f"다른 언어 해설 {len(other_lang_exp)}건 →" if locale == "ko" else f"Explainers in other languages ({len(other_lang_exp)}) →")
+    )
+    other_exp_block = (
+        f"""        <details class="art-more-details">
+          <summary>{f(other_exp_lbl)}</summary>
+          <div class="art-rows">
+{chr(10).join(other_lang_exp)}
+          </div>
+        </details>"""
+        if other_lang_exp else ""
+    )
+
+    exp_heading_short = "解説を読む" if locale == "ja" else ("해설 보기" if locale == "ko" else "Explainers")
+    rel_heading_short = "近い作品" if locale == "ja" else ("관련 SCP" if locale == "ko" else "Related SCPs")
+
+    exp_section = f"""        <section class="art-col-sec" aria-labelledby="exp-heading">
+          <h2 id="exp-heading">{f(exp_heading_short)}</h2>
+          {('<div class="art-rows">\n' + chr(10).join(same_lang_exp) + '\n          </div>') if same_lang_exp else ''}
+{other_exp_block}
+        </section>""" if (same_lang_exp or other_lang_exp) else ""
 
     related_block = ""
     if related:
-        rel_cards = "\n".join(
-            f'          <a class="scp-detail-card" href="{f(rid)}.html">'
-            f'<span>{f(rid.upper())}</span><strong>{f(rtitle)} →</strong></a>'
+        rel_rows = "\n".join(
+            f'          <div class="art-row"><div class="art-row-main">'
+            f'<a class="art-row-link" href="{f(rid)}.html">'
+            f'<b class="art-row-title">{f(rtitle)}</b>'
+            f'<small class="art-row-meta"><i>{f(rid.upper())}</i></small></a></div></div>'
             for rid, rtitle in related
         )
-        related_block = f"""
-      <section class="links-section" aria-labelledby="related-heading">
-        <h2 id="related-heading" class="section-title-lg">{f(sec_related)}</h2>
-        <div class="scp-detail-grid">
-{rel_cards}
+        related_block = f"""        <section class="art-col-sec" aria-labelledby="related-heading">
+          <h2 id="related-heading">{f(rel_heading_short)}</h2>
+          <div class="art-rows">
+{rel_rows}
+          </div>
+        </section>"""
+
+    cols_block = f"""
+      <div class="art-cols">
+{exp_section}
+{related_block}
+      </div>""" if (exp_section or related_block) else ""
+
+    shelves_block = ""
+    if shelves and locale in {"ja", "en"}:
+        shelf_rows = "\n".join(
+            f'          <div class="art-row"><div class="art-row-main">'
+            f'<a class="art-row-link" href="{depth}reading/{locale}/{f(tid)}.html">'
+            f'<b class="art-row-title">{f(tlabel)}</b>'
+            f'<small class="art-row-meta">{"選書リスト" if locale == "ja" else "Collection"}</small></a></div></div>'
+            for tid, tlabel in shelves[:6]
+        )
+        shelves_block = f"""
+      <section class="art-sec" aria-labelledby="shelves-heading">
+        <h2 id="shelves-heading">{f(sec_shelves)}</h2>
+        <div class="art-rows">
+{shelf_rows}
         </div>
       </section>"""
 
-    exp_section = f"""
-      <section class="links-section" aria-labelledby="exp-heading">
-        <h2 id="exp-heading" class="section-title-lg">{f(sec_exp)}</h2>
-        <div class="scp-detail-grid">
-{chr(10).join(exp_cards)}
-        </div>
-      </section>""" if exp_cards else ""
-
+    wiki_lbl = (
+        f"各言語の公式サイト {len(wiki_rows)}件 →"
+        if locale == "ja" else
+        (f"공식 위키 언어판 {len(wiki_rows)}건 →" if locale == "ko" else f"Official Wiki editions ({len(wiki_rows)}) →")
+    )
     wiki_section = f"""
-      <section class="links-section" aria-labelledby="wiki-heading">
-        <h2 id="wiki-heading" class="section-title-lg">{f(sec_off)}</h2>
-        <div class="scp-detail-grid">
-{chr(10).join(wiki_cards)}
+      <details class="art-more-details art-wiki-details">
+        <summary>{f(wiki_lbl)}</summary>
+        <div class="art-rows">
+{chr(10).join(wiki_rows)}
         </div>
-      </section>""" if wiki_cards else ""
+      </details>""" if wiki_rows else ""
 
     guides_html = guide_promo_strip(locale, depth=depth) if locale in {"ja", "en"} else ""
 
@@ -442,9 +495,11 @@ def _render_scp_html(
         },
     }
     ld_json = json.dumps(ld_obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    official_btn_lbl = "公式サイトで読む ↗" if locale == "ja" else ("공식 위키에서 읽기 ↗" if locale == "ko" else "Read on Official Wiki ↗")
+    app_btn_lbl = "アプリで読む" if locale == "ja" else ("앱에서 읽기" if locale == "ko" else "Read in App")
     primary_btn = (
-        f'<a class="btn-primary" href="{f(open_href)}"><span class="btn-main">{f(open_app_lbl)}</span></a>'
-        + (f'<a class="btn-ghost" href="{f(primary_url)}" target="_blank" rel="noopener noreferrer"><span class="btn-main">{f(read_off_lbl)}</span></a>' if primary_url else "")
+        (f'<a class="btn-solid" href="{f(primary_url)}" target="_blank" rel="noopener noreferrer">{f(official_btn_lbl)}</a>' if primary_url else "")
+        + f'<a class="btn-outline" href="{f(open_href)}">{f(app_btn_lbl)}</a>'
     )
     from generate_pages import footer as shared_footer, header as shared_header
 
@@ -461,7 +516,7 @@ def _render_scp_html(
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-itunes-app" content="app-id=6765882660" />
   <meta name="description" content="{f(meta_desc, quote=True)}" />
-  <meta name="theme-color" content="#f4f0e6" />
+  <meta name="theme-color" content="#f7f3ea" />
   <link rel="icon" href="{depth}assets/images/app-icon-6.0.0.png" />
   <title>{f(page_title)}</title>
   <link rel="canonical" href="{f(canonical)}" />
@@ -486,23 +541,15 @@ def _render_scp_html(
   <div class="layout-wide">
 {hdr_html}
 
-    <main class="main-pad">
-      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-        <a href="{home_href}">{f(home_lbl)}</a> / <a href="{links_href}">{f(links_lbl)}</a> / <span>{f(code)}</span>
-      </nav>
-      <section class="hero search-catalog-hero" aria-labelledby="scp-title">
-        <p class="section-label">SCP ARCHIVE / EXPLAINER GUIDE</p>
-        <h1 id="scp-title" class="hero-title">{f(display_heading)}</h1>
-        <div class="scp-detail-meta">{"".join(badges)}</div>
-        <div class="scp-detail-actions">
-          {primary_btn}
-          <a class="btn-ghost" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer"><span class="btn-main">App Store ↗</span></a>
-        </div>
-      </section>
-{reason_block}{exp_section}{wiki_section}{shelves_block}{related_block}
+    <main class="main-pad scp-article-page">
+      <h1 id="scp-title" class="page-h1">{f(display_heading.replace(" — ", "　") if locale == "ja" else display_heading)}</h1>
+      <p class="art-meta">{meta_line_html}</p>
+      <div class="art-acts">
+        {primary_btn}
+      </div>{reason_block}{cols_block}{shelves_block}{wiki_section}
 {guides_html}
       <p class="scope-note">{f(scope_note)}</p>
-      <p style="margin-top:16px;"><a href="{discover_href}?q={f(code)}">{f(search_lbl)}</a></p>
+      <p class="art-back-search"><a class="more" href="{discover_href}?q={f(code)}">{f(search_lbl)}</a></p>
     </main>
 
 {ftr_html}

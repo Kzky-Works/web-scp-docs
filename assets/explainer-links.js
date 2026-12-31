@@ -187,33 +187,51 @@ const SCPDocsExplainerLinks = (() => {
     return loadPromise;
   }
 
+  function toggleLabelForLocale(locale) {
+    const loc = String(locale || "").toLowerCase();
+    if (loc.startsWith("ja")) return "解説あり";
+    if (loc.startsWith("ko")) return "해설 있음";
+    if (loc === "zh-hant" || loc === "zh-tw") return "有解說";
+    if (loc.startsWith("zh")) return "有解说";
+    if (loc.startsWith("de")) return "Erklärung";
+    if (loc.startsWith("it")) return "Spiegazione";
+    if (loc.startsWith("fr")) return "Explication";
+    if (loc.startsWith("ru")) return "Есть разбор";
+    if (loc.startsWith("pl")) return "Omówienie";
+    if (loc.startsWith("cs")) return "Rozbor";
+    if (loc.startsWith("tr")) return "Açıklama";
+    if (loc.startsWith("vi")) return "Có giải thích";
+    return "Explainers";
+  }
+
   function buildRowElement(links, locale) {
     if (typeof document === "undefined" || !links || links.length === 0) return null;
-    const row = document.createElement("div");
-    row.className = "explainer-links";
+    const details = document.createElement("details");
+    details.className = "explainer-links art-row-exp";
 
-    const label = document.createElement("span");
-    label.className = "explainer-links-label";
-    label.textContent = labelForLocale(locale);
-    row.append(label);
+    const summary = document.createElement("summary");
+    summary.textContent = toggleLabelForLocale(locale);
+    details.append(summary);
 
+    const wrap = document.createElement("div");
+    wrap.className = "art-row-exp-links";
     links.forEach((item, index) => {
       if (index > 0) {
         const sep = document.createElement("span");
         sep.className = "explainer-links-sep";
         sep.setAttribute("aria-hidden", "true");
-        sep.textContent = "·";
-        row.append(sep);
+        sep.textContent = "・";
+        wrap.append(sep);
       }
       const a = document.createElement("a");
       a.href = item.url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.textContent = `${item.label} ↗`;
-      row.append(a);
+      wrap.append(a);
     });
-
-    return row;
+    details.append(wrap);
+    return details;
   }
 
   function createExplainerRow(article, locale, entriesMap = cachedEntries) {

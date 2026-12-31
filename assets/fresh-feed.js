@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  function wireTabGroup(tabs, panels, attrTab, attrPanel) {
+  function wireTabGroup(tabs, panels, attrTab, attrPanel, onSwitch) {
     if (tabs.length === 0 || panels.length === 0) return;
 
     function activate(targetKey, moveFocus = false) {
@@ -14,6 +14,7 @@
       for (const panel of panels) {
         panel.hidden = panel.dataset[attrPanel] !== targetKey;
       }
+      if (onSwitch) onSwitch(targetKey);
     }
 
     for (const tab of tabs) {
@@ -32,18 +33,27 @@
   }
 
   function initFreshFeed(section) {
+    const branchSelect = section.querySelector("#fresh-branch-select");
+    const branchPanels = [...section.querySelectorAll("[data-fresh-branch-panel]")];
+
     wireTabGroup(
       [...section.querySelectorAll('[role="tab"][data-fresh-tab]')],
       [...section.querySelectorAll('[role="tabpanel"][data-fresh-panel]')],
       "freshTab",
       "freshPanel",
+      activeKey => {
+        if (branchSelect) branchSelect.hidden = activeKey !== "new";
+      },
     );
-    wireTabGroup(
-      [...section.querySelectorAll('[role="tab"][data-fresh-branch]')],
-      [...section.querySelectorAll('[role="tabpanel"][data-fresh-branch-panel]')],
-      "freshBranch",
-      "freshBranchPanel",
-    );
+
+    if (branchSelect && branchPanels.length > 0) {
+      branchSelect.addEventListener("change", () => {
+        const key = branchSelect.value;
+        for (const panel of branchPanels) {
+          panel.hidden = panel.dataset.freshBranchPanel !== key;
+        }
+      });
+    }
   }
 
   function start() {

@@ -379,50 +379,50 @@ def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
         label = "Giải thích:"
     if not links:
         return ""
-    parts = '<span class="explainer-links-sep" aria-hidden="true">·</span>'.join(
+    parts = '<span class="explainer-links-sep" aria-hidden="true">・</span>'.join(
         f'<a href="{f(url)}" target="_blank" rel="noopener noreferrer">{f(name)} ↗</a>'
         for name, url in links
     )
-    return f'<div class="explainer-links"><span class="explainer-links-label">{label}</span>{parts}</div>'
+    toggle_map = {
+        "ja": "解説あり", "ko": "해설 있음", "zh-Hans": "有解说", "zh-Hant": "有解說",
+        "de": "Erklärung", "it": "Spiegazione", "fr": "Explication", "ru": "Есть разбор",
+        "pl": "Omówienie", "cs": "Rozbor", "tr": "Açıklama", "vi": "Có giải thích",
+    }
+    toggle_lbl = toggle_map.get(lang, "Explainers")
+    return f'<details class="explainer-links art-row-exp"><summary>{toggle_lbl}</summary><div class="art-row-exp-links">{parts}</div></details>'
 
 
 def _render_card(item: dict[str, Any], ui: dict[str, str], lang: str, *, is_daily: bool = False) -> str:
     f = escape
-    code = item["code"]
-    title = item["title"]
-    show_code = code.lower() not in title.lower()
-    display_heading = f"{code} — {title}" if show_code else title
+    raw_id = str(item.get("id") or "")
+    code = str(item.get("code") or raw_id).upper()
+    title = str(item.get("title") or code)
+    is_scp = bool(re.match(r"^scp-(?:[a-z]{2,3}-)?\d+(?:-[a-z0-9]+)*$", raw_id, re.I))
+    code_label = code if is_scp else str(item.get("kind") or "Tale")
 
-    badges = [f'<span class="fresh-kind">{f(item["kind"])}</span>']
+    meta_parts: list[str] = []
     if item.get("objectClass"):
-        badges.append(f'<span class="fresh-class">{f(item["objectClass"].capitalize())}</span>')
-
-    right_meta: list[str] = []
+        meta_parts.append(str(item["objectClass"]).capitalize())
     if item.get("score") is not None:
-        right_meta.append(f'<span class="fresh-score">+{int(item["score"])}</span>')
+        sc = int(item["score"])
+        meta_parts.append(f"{'+' if sc > 0 else ''}{sc}")
     if item.get("date") and not is_daily:
-        right_meta.append(f'<time datetime="{f(item["date"])}">{f(item["date"])}</time>')
-
-    tags_html = ""
-    if item.get("tags"):
-        chips = "".join(f"<span>{f(tag)}</span>" for tag in item["tags"][:3])
-        tags_html = f'<div class="fresh-tags">{chips}</div>'
+        meta_parts.append(str(item["date"]))
+    meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
 
     explainers_html = _explainer_links_html(item, lang)
+    app_short = "アプリ" if lang == "ja" else ("앱" if lang == "ko" else "App")
 
-    return f"""            <article class="fresh-card{' fresh-card-daily' if is_daily else ''}">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges">{"".join(badges)}</div>
-                <div class="fresh-stats">{"".join(right_meta)}</div>
+    return f"""            <div class="art-row fresh-row{' fresh-row-daily' if is_daily else ''}">
+              <div class="art-row-main">
+                <a class="art-row-link" href="{f(item['url'])}" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">{f(title)}</b>
+                  <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
+                </a>
+                {explainers_html}
               </div>
-              <h3 class="fresh-card-title"><a href="{f(item['url'])}" target="_blank" rel="noopener noreferrer">{f(display_heading)}</a></h3>
-              {tags_html}
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="{f(item['openUrl'])}">{f(ui['open_app'])}</a>
-                <a class="fresh-action-wiki" href="{f(item['url'])}" target="_blank" rel="noopener noreferrer">{f(ui['read_wiki'])} ↗</a>
-              </div>
-              {explainers_html}
-            </article>"""
+              <a class="art-row-app" href="{f(item['openUrl'])}">{app_short}</a>
+            </div>"""
 
 
 def render_fresh_feed_section(lang: str) -> str:
@@ -432,80 +432,52 @@ def render_fresh_feed_section(lang: str) -> str:
         return ""
     ui = UI_STRINGS.get(lang, UI_STRINGS["en"])
     f = escape
-    updated_date = locale_data.get("updatedDate") or feed_doc.get("updatedDate") or ""
-    date_badge = f" · {f(updated_date)}" if updated_date else ""
-
-    rss_link = ""
-    if ui.get("rss_href"):
-        rss_link = f'<a class="fresh-rss-link" href="{f(ui["rss_href"])}">RSS</a>'
-    if lang == "ja":
-        links_portal = '<a class="fresh-rss-link" href="links-ja.html">解説リンク集</a>'
-    elif lang == "en":
-        links_portal = '<a class="fresh-rss-link" href="links.html">Explainer Links</a>'
-    else:
-        from tools_locale_copy import NAV_TOOLS
-
-        links_label = NAV_TOOLS.get(lang, NAV_TOOLS["en"])["links"]
-        links_portal = f'<a class="fresh-rss-link" href="links-{lang.lower()}.html">{f(links_label)}</a>'
 
     by_branch = locale_data.get("newByBranch") or {}
-    local_cards = "\n".join(_render_card(item, ui, lang) for item in (by_branch.get("local") or locale_data.get("new", [])))
-    en_cards = "\n".join(_render_card(item, ui, lang) for item in by_branch.get("en_main", []))
-    other_cards = "\n".join(_render_card(item, ui, lang) for item in by_branch.get("other", []))
+    local_cards = "\n".join(_render_card(item, ui, lang) for item in (by_branch.get("local") or locale_data.get("new", []))[:5])
+    en_cards = "\n".join(_render_card(item, ui, lang) for item in (by_branch.get("en_main") or [])[:5])
+    other_cards = "\n".join(_render_card(item, ui, lang) for item in (by_branch.get("other") or [])[:5])
     b_local, b_en, b_other = BRANCH_LABELS.get(lang, BRANCH_LABELS["en"])
 
-    trend_cards = "\n".join(_render_card(item, ui, lang) for item in locale_data.get("trending", []))
-    daily_cards = "\n".join(_render_card(item, ui, lang, is_daily=True) for item in locale_data.get("daily", []))
+    trend_cards = "\n".join(_render_card(item, ui, lang) for item in (locale_data.get("trending") or [])[:5])
+    daily_cards = "\n".join(_render_card(item, ui, lang, is_daily=True) for item in (locale_data.get("daily") or [])[:3])
+
+    branch_aria = "支部" if lang == "ja" else "Branch"
 
     return f"""      <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">{f(ui['kicker'])}{date_badge}</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">{f(ui['title'])}</h2>
-            <p class="fresh-feed-lede">{f(ui['lede'])}</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">{f(ui['title'])}</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="{branch_aria}">
+            <option value="local">{f(b_local)}</option>
+            <option value="en_main">{f(b_en)}</option>
+            <option value="other">{f(b_other)}</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="{f(ui['title'])}">
+        <div class="seg" role="tablist" aria-label="{f(ui['title'])}">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">{f(ui['tab_new'])}</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">{f(ui['tab_trending'])}</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">{f(ui['tab_daily'])}</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">{f(b_local)}</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">{f(b_en)}</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">{f(b_other)}</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
 {local_cards}
-            </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
 {en_cards}
-            </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
 {other_cards}
-            </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
+          <div class="art-rows">
 {trend_cards}
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">{f(ui['daily_note'])} ({f(updated_date)})</p>
-          <div class="fresh-grid fresh-grid-daily">
+          <div class="art-rows">
 {daily_cards}
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          {links_portal}
-          {rss_link}
-          <a class="fresh-more-link" href="{f(ui['more_href'])}">{f(ui['more_link'])}</a>
-        </div>
+        <a class="more" href="{f(ui['more_href'])}">{f(ui['more_link'])}</a>
       </section>"""

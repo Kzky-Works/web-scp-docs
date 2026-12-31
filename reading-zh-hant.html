@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-zh-hant.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP 報告搜尋、推薦與解說指南</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>語言</summary>
+            <summary>繁體中文</summary>
             <div class="language-options" aria-label="語言選擇">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-zh-hant.html">搜尋</a>
+            <a href="recommend-zh-hant.html">推薦</a>
+            <a href="reading-zh-hant.html" aria-current="page">書單</a>
+            <a href="links-zh-hant.html">解說</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
             <a href="index-zh-hant.html">首頁</a>
-            <a href="discover-zh-hant.html">搜尋文章</a>
-            <a href="recommend-zh-hant.html">依喜好挑選</a>
-            <a href="reading-zh-hant.html" aria-current="page">主題選讀</a>
-            <a href="links-zh-hant.html">解說導覽</a>
             <a href="features-zh-hant.html">功能</a>
             <a href="support-zh-hant.html">支援</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-zh-hant.html">版本紀錄</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="zh-Hant" data-reading-assets="zh-hant">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">SCP recommendations / 繁體中文</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">挑選下一篇想讀的SCP。</span></h1>
-        <p class="hero-lede">16份分類選讀：繁中原創、民俗與在地日常、SCP-001提案、輕鬆療癒、幽默、恐怖、短篇與宇宙科幻。</p>
-        <a class="home-text-link" href="index-zh-hant.html">返回首頁 →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">挑選下一篇想讀的SCP</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">選擇一個主題</h2>
-            <p>依分類篩選或點選主題即可查看文章清單。</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />清單</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="選擇一個主題">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>選擇一個主題 <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="選擇一個主題">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">全部 <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">入門與經典 <span class="reading-cat-count">5</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">氛圍與風格 <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">世界觀與組織 <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">題材與形式 <span class="reading-cat-count">3</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="選擇一個主題">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="選擇一個主題">
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="true"><strong>繁中原創代表作</strong><span>12 篇</span></button>
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="false"><strong>從這裡開始</strong><span>12 篇</span></button>
           <button type="button" data-reading-theme="short" data-reading-category="entry" aria-pressed="false"><strong>短篇</strong><span>12 篇</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>宇宙與科幻</strong><span>12 篇</span></button>
           <button type="button" data-reading-theme="mind" data-reading-category="motif" aria-pressed="false"><strong>記憶與資訊</strong><span>12 篇</span></button>
           <button type="button" data-reading-theme="creatures" data-reading-category="motif" aria-pressed="false"><strong>生物與動物</strong><span>12 篇</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">繁中原創代表作</p>
-              <h3>繁中原創代表作</h3>
+              <h2>繁中原創代表作</h2>
               <p>繁中分部最具代表性的原創高分作品。</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,101 +162,101 @@
               <button type="button" class="reading-share-btn" data-reading-share="local">複製清單連結</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-zh-005</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-005" target="_blank" rel="noopener noreferrer">假如你沒有轉發這篇文檔給十個朋友，那麼…………</a></h4>
-                <p class="reading-list-meta">SCP-ZH · keter · 約 7分鐘 · 4,030 字 · Wiki +90</p>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-005" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">假如你沒有轉發這篇文檔給十個朋友，那麼…………</b>
+                  <small class="art-row-meta"><i>SCP-ZH-005</i> ・ Keter ・ 約 7分鐘 ・ +90</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-zh-105</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-105" target="_blank" rel="noopener noreferrer">不孝子</a></h4>
-                <p class="reading-list-meta">SCP-ZH · euclid · 約 14分鐘 · 7,505 字 · Wiki +84</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-105" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">不孝子</b>
+                  <small class="art-row-meta"><i>SCP-ZH-105</i> ・ Euclid ・ 約 14分鐘 ・ +84</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-zh-999</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-999" target="_blank" rel="noopener noreferrer">人們欠他個總統席位</a></h4>
-                <p class="reading-list-meta">SCP-ZH · thaumiel · 約 22分鐘 · 12,260 字 · Wiki +71</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-999" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">人們欠他個總統席位</b>
+                  <small class="art-row-meta"><i>SCP-ZH-999</i> ・ Thaumiel ・ 約 22分鐘 ・ +71</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-zh-618</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-618" target="_blank" rel="noopener noreferrer">太陽餅獅</a></h4>
-                <p class="reading-list-meta">SCP-ZH · safe · 約 10分鐘 · 5,309 字 · Wiki +60</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-618" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">太陽餅獅</b>
+                  <small class="art-row-meta"><i>SCP-ZH-618</i> ・ Safe ・ 約 10分鐘 ・ +60</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-zh-515</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-515" target="_blank" rel="noopener noreferrer">平安符</a></h4>
-                <p class="reading-list-meta">SCP-ZH · safe · 約 11分鐘 · 6,240 字 · Wiki +52</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-515" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">平安符</b>
+                  <small class="art-row-meta"><i>SCP-ZH-515</i> ・ Safe ・ 約 11分鐘 ・ +52</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-zh-002</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-002" target="_blank" rel="noopener noreferrer">台灣獨角獸</a></h4>
-                <p class="reading-list-meta">SCP-ZH · keter · 約 9分鐘 · 4,727 字 · Wiki +51</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-002" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">台灣獨角獸</b>
+                  <small class="art-row-meta"><i>SCP-ZH-002</i> ・ Keter ・ 約 9分鐘 ・ +51</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-zh-111</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-111" target="_blank" rel="noopener noreferrer">[本條目已刪除]自我中心</a></h4>
-                <p class="reading-list-meta">SCP-ZH · keter · 約 3分鐘 · 1,608 字 · Wiki +48</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-111" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">[本條目已刪除]自我中心</b>
+                  <small class="art-row-meta"><i>SCP-ZH-111</i> ・ Keter ・ 約 3分鐘 ・ +48</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-zh-120</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-120" target="_blank" rel="noopener noreferrer">虛構的我們</a></h4>
-                <p class="reading-list-meta">SCP-ZH · safe · 約 7分鐘 · 3,842 字 · Wiki +47</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-120" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">虛構的我們</b>
+                  <small class="art-row-meta"><i>SCP-ZH-120</i> ・ Safe ・ 約 7分鐘 ・ +47</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-zh-835</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-835" target="_blank" rel="noopener noreferrer">燦藍神化天穹</a></h4>
-                <p class="reading-list-meta">SCP-ZH · 約 27分鐘 · 14,784 字 · Wiki +46</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-835" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">燦藍神化天穹</b>
+                  <small class="art-row-meta"><i>SCP-ZH-835</i> ・ 約 27分鐘 ・ +46</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-zh-750</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-750" target="_blank" rel="noopener noreferrer">神說：「要有油。」就有了油。</a></h4>
-                <p class="reading-list-meta">SCP-ZH · euclid · 約 36分鐘 · 19,935 字 · Wiki +45</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-750" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">神說：「要有油。」就有了油。</b>
+                  <small class="art-row-meta"><i>SCP-ZH-750</i> ・ Euclid ・ 約 36分鐘 ・ +45</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-zh-024</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-024" target="_blank" rel="noopener noreferrer">收容室ZH-S12-E-024實驗紀錄</a></h4>
-                <p class="reading-list-meta">SCP-ZH · euclid · 約 4分鐘 · 2,072 字 · Wiki +44</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-024" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">收容室ZH-S12-E-024實驗紀錄</b>
+                  <small class="art-row-meta"><i>SCP-ZH-024</i> ・ Euclid ・ 約 4分鐘 ・ +44</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-zh-998</p>
-                <h4><a href="https://scp-zh-tr.wikidot.com/scp-zh-998" target="_blank" rel="noopener noreferrer">現象學</a></h4>
-                <p class="reading-list-meta">SCP-ZH · 約 5分鐘 · 2,779 字 · Wiki +42</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-998" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">現象學</b>
+                  <small class="art-row-meta"><i>SCP-ZH-998</i> ・ 約 5分鐘 ・ +42</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -291,26 +280,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">在 X 追蹤每日 SCP Spotlight</h2>
-        <p class="sidebar-x-desc">追蹤 @SCPdocs，每天接收來自全球官方網站的精選 SCP 卡片與更新資訊。</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>在 X 追蹤 @SCPdocs</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>在 App Store 查看 App</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -322,21 +292,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — 主題選讀
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-zh-hant.html">支援</a>
+          <a href="changelog-zh-hant.html">版本紀錄 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-zh-hant.html">隱私</a>
           <a href="terms-zh-hant.html">條款</a>
           <a href="rating-safety-zh-hant.html">安全</a>
-          <a href="changelog-zh-hant.html">版本紀錄</a>
+          <a href="mailto:scpdocs_admin@proton.me">聯絡</a>
         </div>
-        </div>
-        <div>
-          聯絡: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-zh-hant.html">返回首頁</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

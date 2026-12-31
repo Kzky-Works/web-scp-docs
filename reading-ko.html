@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-ko.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP 보고서 검색·추천·해설 가이드</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Language</summary>
+            <summary>한국어</summary>
             <div class="language-options" aria-label="언어 선택">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-ko.html">검색</a>
+            <a href="recommend-ko.html">추천</a>
+            <a href="reading-ko.html" aria-current="page">테마</a>
+            <a href="links-ko.html">해설</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
             <a href="index-ko.html">홈</a>
-            <a href="discover-ko.html">문서 검색</a>
-            <a href="recommend-ko.html">취향 추천</a>
-            <a href="reading-ko.html" aria-current="page">주제별 추천</a>
-            <a href="links-ko.html">해설 링크</a>
             <a href="features-ko.html">기능</a>
             <a href="support-ko.html">지원</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-ko.html">업데이트 내역</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="ko" data-reading-assets="ko">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">SCP recommendations / 한국어</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">다음에 읽을 SCP를 골라보세요.</span></h1>
-        <p class="hero-lede">한국어 창작, SCP-001 제안, 공포, 편안한 글, 케테르·타우미엘, 과학소설까지 16개 추천 목록을 카테고리별로 살펴보세요.</p>
-        <a class="home-text-link" href="index-ko.html">홈으로 돌아가기 →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">다음에 읽을 SCP를 골라보세요</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">주제 선택</h2>
-            <p>카테고리로 거르거나 주제를 누르면 글 목록이 바뀝니다.</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />목록</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="주제 선택">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>주제 선택 <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="주제 선택">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">전체 <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">입문·대표작 <span class="reading-cat-count">5</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">분위기·장르 <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">세계관·단체 <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">소재·형식 <span class="reading-cat-count">3</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="주제 선택">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="주제 선택">
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="true"><strong>한국어 창작 대표작</strong><span>12 편</span></button>
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="false"><strong>처음 읽기</strong><span>12 편</span></button>
           <button type="button" data-reading-theme="short" data-reading-category="entry" aria-pressed="false"><strong>짧게 읽기</strong><span>12 편</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="mind" data-reading-category="motif" aria-pressed="false"><strong>기억과 정보</strong><span>12 편</span></button>
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>과학소설</strong><span>12 편</span></button>
           <button type="button" data-reading-theme="creatures" data-reading-category="motif" aria-pressed="false"><strong>생물과 동물</strong><span>12 편</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">한국어 창작 대표작</p>
-              <h3>한국어 창작 대표작</h3>
+              <h2>한국어 창작 대표작</h2>
               <p>한국어 위키에서 탄생한 화제작과 대표 창작 SCP를 모았습니다.</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,111 +162,111 @@
               <button type="button" class="reading-share-btn" data-reading-share="local">목록 링크 복사</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-779-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-779-ko" target="_blank" rel="noopener noreferrer">이것은 결과론적 물체다</a></h4>
-                <p class="reading-list-meta">SCP-KO · 약 1 분 · 621 자 · Wiki +318</p>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-779-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">이것은 결과론적 물체다</b>
+                  <small class="art-row-meta"><i>SCP-779-KO</i> ・ 약 1 분 ・ +318</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-056-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-056-ko" target="_blank" rel="noopener noreferrer">［ 경고 : 이 페이지를 절대 열람하지 마시오! ］</a></h4>
-                <p class="reading-list-meta">SCP-KO · keter · 약 14 분 · 7,892 자 · Wiki +143</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-056-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">［ 경고 : 이 페이지를 절대 열람하지 마시오! ］</b>
+                  <small class="art-row-meta"><i>SCP-056-KO</i> ・ Keter ・ 약 14 분 ・ +143</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-1000-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-1000-ko" target="_blank" rel="noopener noreferrer">재단의 별</a></h4>
-                <p class="reading-list-meta">SCP-KO · thaumiel · 약 8 분 · 4,326 자 · Wiki +138</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-1000-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">재단의 별</b>
+                  <small class="art-row-meta"><i>SCP-1000-KO</i> ・ Thaumiel ・ 약 8 분 ・ +138</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/ko/scp-1000-ko.html">해설·상세 페이지 →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">해설:</span><a href="https://namu.wiki/w/SCP-1000-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>해설 있음</summary><div class="art-row-exp-links"><a href="https://namu.wiki/w/SCP-1000-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-600-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-600-ko" target="_blank" rel="noopener noreferrer">🌲</a></h4>
-                <p class="reading-list-meta">SCP-KO · euclid · 약 2 분 · 1,074 자 · Wiki +130</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-600-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">🌲</b>
+                  <small class="art-row-meta"><i>SCP-600-KO</i> ・ Euclid ・ 약 2 분 ・ +130</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-074-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-074-ko" target="_blank" rel="noopener noreferrer">너는 내가 아니야</a></h4>
-                <p class="reading-list-meta">SCP-KO · euclid · 약 3 분 · 1,642 자 · Wiki +128</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-074-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">너는 내가 아니야</b>
+                  <small class="art-row-meta"><i>SCP-074-KO</i> ・ Euclid ・ 약 3 분 ・ +128</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-050-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-050-ko" target="_blank" rel="noopener noreferrer">SCP-050-KO에 관한 건</a></h4>
-                <p class="reading-list-meta">SCP-KO · keter · 약 4 분 · 1,929 자 · Wiki +123</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-050-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">SCP-050-KO에 관한 건</b>
+                  <small class="art-row-meta"><i>SCP-050-KO</i> ・ Keter ・ 약 4 분 ・ +123</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/ko/scp-050-ko.html">해설·상세 페이지 →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">해설:</span><a href="https://namu.wiki/w/SCP-050-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>해설 있음</summary><div class="art-row-exp-links"><a href="https://namu.wiki/w/SCP-050-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-115-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-115-ko" target="_blank" rel="noopener noreferrer">&#x27;아무 것도 아닌&#x27; 정다면체</a></h4>
-                <p class="reading-list-meta">SCP-KO · keter · 약 17 분 · 9,521 자 · Wiki +108</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-115-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">&#x27;아무 것도 아닌&#x27; 정다면체</b>
+                  <small class="art-row-meta"><i>SCP-115-KO</i> ・ Keter ・ 약 17 분 ・ +108</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-097-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-097-ko" target="_blank" rel="noopener noreferrer">Callosamia structura</a></h4>
-                <p class="reading-list-meta">SCP-KO · safe · 약 36 분 · 19,546 자 · Wiki +106</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-097-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Callosamia structura</b>
+                  <small class="art-row-meta"><i>SCP-097-KO</i> ・ Safe ・ 약 36 분 ・ +106</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/ko/scp-097-ko.html">해설·상세 페이지 →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">해설:</span><a href="https://namu.wiki/w/SCP-097-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>해설 있음</summary><div class="art-row-exp-links"><a href="https://namu.wiki/w/SCP-097-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-222-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-222-ko" target="_blank" rel="noopener noreferrer">화염을 안고</a></h4>
-                <p class="reading-list-meta">SCP-KO · euclid · 약 6 분 · 3,064 자 · Wiki +97</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-222-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">화염을 안고</b>
+                  <small class="art-row-meta"><i>SCP-222-KO</i> ・ Euclid ・ 약 6 분 ・ +97</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/ko/scp-222-ko.html">해설·상세 페이지 →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">해설:</span><a href="https://namu.wiki/w/SCP-222-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>해설 있음</summary><div class="art-row-exp-links"><a href="https://namu.wiki/w/SCP-222-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-157-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-157-ko" target="_blank" rel="noopener noreferrer">화장실 갈 시간도 아깝다</a></h4>
-                <p class="reading-list-meta">SCP-KO · safe · 약 6 분 · 3,430 자 · Wiki +96</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-157-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">화장실 갈 시간도 아깝다</b>
+                  <small class="art-row-meta"><i>SCP-157-KO</i> ・ Safe ・ 약 6 분 ・ +96</small>
+                </a>
                 <p class="reading-list-detail-link"><a href="scp/ko/scp-157-ko.html">해설·상세 페이지 →</a></p>
-                <div class="explainer-links"><span class="explainer-links-label">해설:</span><a href="https://namu.wiki/w/SCP-157-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div>
+                <details class="explainer-links art-row-exp"><summary>해설 있음</summary><div class="art-row-exp-links"><a href="https://namu.wiki/w/SCP-157-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-062-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-062-ko" target="_blank" rel="noopener noreferrer">██████ 할머니표 이 세상 모든 조리법</a></h4>
-                <p class="reading-list-meta">SCP-KO · safe · 약 1 분 · 803 자 · Wiki +96</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-062-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">██████ 할머니표 이 세상 모든 조리법</b>
+                  <small class="art-row-meta"><i>SCP-062-KO</i> ・ Safe ・ 약 1 분 ・ +96</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-111-ko</p>
-                <h4><a href="https://scpko.wikidot.com/scp-111-ko" target="_blank" rel="noopener noreferrer">매우 미세한 오차</a></h4>
-                <p class="reading-list-meta">SCP-KO · euclid · 약 3 분 · 1,856 자 · Wiki +95</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-111-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">매우 미세한 오차</b>
+                  <small class="art-row-meta"><i>SCP-111-KO</i> ・ Euclid ・ 약 3 분 ・ +95</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -301,26 +290,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">매일 만나는 SCP Spotlight · X</h2>
-        <p class="sidebar-x-desc">@SCPdocs를 팔로우하고 전 세계 공식 사이트에서 고른 매일 SCP 소개 카드와 업데이트 소식을 받아보세요.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>X에서 @SCPdocs 팔로우</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>App Store에서 앱 보기</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -332,21 +302,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — 주제별 추천
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-ko.html">지원</a>
+          <a href="changelog-ko.html">업데이트 내역 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-ko.html">개인정보</a>
           <a href="terms-ko.html">이용약관</a>
           <a href="rating-safety-ko.html">안전</a>
-          <a href="changelog-ko.html">업데이트 내역</a>
+          <a href="mailto:scpdocs_admin@proton.me">문의</a>
         </div>
-        </div>
-        <div>
-          문의: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-ko.html">홈으로 돌아가기</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

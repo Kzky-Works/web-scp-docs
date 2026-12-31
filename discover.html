@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Search, picks and guides for SCP reports</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Get the app</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Language</summary>
+            <summary>English</summary>
             <div class="language-options" aria-label="Language switcher">
             <a href="discover.html" aria-current="true" lang="en">EN</a>
             <a href="discover-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="discover-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index.html">Home</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover.html" aria-current="page">Search</a>
-            <a href="recommend.html">Pick by Taste</a>
-            <a href="reading.html">Collections</a>
+            <a href="recommend.html">Taste</a>
+            <a href="reading.html">Lists</a>
             <a href="links.html">Links</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index.html">Home</a>
             <a href="features.html">Features</a>
             <a href="support.html">Support</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog.html">Version History</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -191,150 +189,114 @@
           <button id="search-reset" class="search-reset" type="button" disabled hidden>Clear filters</button>
         </div>
         <div id="search-results" class="search-results-grid">
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-4855-ex</p>
-              <p class="discovery-meta">SCP-EX · Wiki +52</p>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-4855-ex" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Cognitively Resistant</b>
+                <small class="art-row-meta"><i>SCP-4855-EX</i> ・ SCP-EX ・ +52</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki.wikidot.com/scp-4855-ex" target="_blank" rel="noopener noreferrer">Cognitively Resistant</a></h3>
-            <div class="discovery-tags"></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/scp-4855-ex" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-6973" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Perfect Therapist</b>
+                <small class="art-row-meta"><i>SCP-6973</i> ・ +40</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-6973</p>
-              <p class="discovery-meta">SCP · Wiki +40</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-6197" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Thanksgiving in the Promised Land</b>
+                <small class="art-row-meta"><i>SCP-6197</i> ・ +36</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki.wikidot.com/scp-6973" target="_blank" rel="noopener noreferrer">Perfect Therapist</a></h3>
-            <div class="discovery-tags"></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/scp-6973" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/anthropological-approach-red-arrow" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">An Anthropological Approach to Sarkicism - Case Study 07: The Red Arrow Society of Yunnan</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +33</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-6197</p>
-              <p class="discovery-meta">SCP · Wiki +36</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/fresh-meat" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Fresh Meat</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +25</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki.wikidot.com/scp-6197" target="_blank" rel="noopener noreferrer">Thanksgiving in the Promised Land</a></h3>
-            <div class="discovery-tags"></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/scp-6197" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9373" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">&quot;A World Away&quot;</b>
+                <small class="art-row-meta"><i>SCP-9373</i> ・ Safe ・ +23</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">anthropological-approach-red-arrow</p>
-              <p class="discovery-meta">Tale · Wiki +33</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-2095" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">The Siege of Gyaros</b>
+                <small class="art-row-meta"><i>SCP-2095</i> ・ Safe ・ +485</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki.wikidot.com/anthropological-approach-red-arrow" target="_blank" rel="noopener noreferrer">An Anthropological Approach to Sarkicism - Case Study 07: The Red Arrow Society of Yunnan</a></h3>
-            <div class="discovery-tags"><span>children-of-the-torch</span><span>fantasy</span><span>foundation-document</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/anthropological-approach-red-arrow" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9766" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Jesus Christ Without Arms.</b>
+                <small class="art-row-meta"><i>SCP-9766</i> ・ Esoteric-class ・ +30</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">fresh-meat</p>
-              <p class="discovery-meta">Tale · Wiki +25</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/dead-thing" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">There&#x27;s a dead thing at the end of the hall.</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +81</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki.wikidot.com/fresh-meat" target="_blank" rel="noopener noreferrer">Fresh Meat</a></h3>
-            <div class="discovery-tags"><span>daevite</span><span>lgbtq</span><span>poetry</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/fresh-meat" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                <small class="art-row-meta"><i>SCP-9496</i> ・ +18</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-9373</p>
-              <p class="discovery-meta">SCP · safe · Wiki +23</p>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Time Out</b>
+                <small class="art-row-meta"><i>SCP-9488</i> ・ +5</small>
+              </a>
+              
             </div>
-            <h3><a href="https://scp-wiki.wikidot.com/scp-9373" target="_blank" rel="noopener noreferrer">&quot;A World Away&quot;</a></h3>
-            <div class="discovery-tags"><span>chaos-on-the-monolith</span><span>heartwarming</span><span>inscription</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/scp-9373" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
+          </div>
+          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">When It Reaches</b>
+                <small class="art-row-meta"><i>SCP-9362</i> ・ +8</small>
+              </a>
+              
             </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-2095</p>
-              <p class="discovery-meta">SCP · safe · Wiki +485</p>
-            </div>
-            <h3><a href="https://scp-wiki.wikidot.com/scp-2095" target="_blank" rel="noopener noreferrer">The Siege of Gyaros</a></h3>
-            <div class="discovery-tags"><span>archaeological</span><span>biological</span><span>building</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/scp-2095" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-9766</p>
-              <p class="discovery-meta">SCP · esoteric-class · Wiki +30</p>
-            </div>
-            <h3><a href="https://scp-wiki.wikidot.com/scp-9766" target="_blank" rel="noopener noreferrer">Jesus Christ Without Arms.</a></h3>
-            <div class="discovery-tags"><span>artistic</span><span>autonomous</span><span>extraterrestrial</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/scp-9766" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">dead-thing</p>
-              <p class="discovery-meta">Tale · Wiki +81</p>
-            </div>
-            <h3><a href="https://scp-wiki.wikidot.com/dead-thing" target="_blank" rel="noopener noreferrer">There&#x27;s a dead thing at the end of the hall.</a></h3>
-            <div class="discovery-tags"><span>creepypasta</span><span>horror</span></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/dead-thing" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-9496</p>
-              <p class="discovery-meta">SCP · Wiki +18</p>
-            </div>
-            <h3><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">Up Helly Aa: You Know You Want It</a></h3>
-            <div class="discovery-tags"></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-9488</p>
-              <p class="discovery-meta">SCP · Wiki +5</p>
-            </div>
-            <h3><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">Time Out</a></h3>
-            <div class="discovery-tags"></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
-            </div>
-            
-          </article>
-          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">scp-9362</p>
-              <p class="discovery-meta">SCP · Wiki +8</p>
-            </div>
-            <h3><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">When It Reaches</a></h3>
-            <div class="discovery-tags"></div>
-            <div class="discovery-actions">
-              <a class="pill" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">Read on Official Wiki ↗</a>
-            </div>
-            
-          </article>
+          </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Search results pages"></nav>
         <noscript><p class="card">JavaScript is required to search the catalog.</p></noscript>
@@ -363,26 +325,7 @@
       </section>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Daily SCP picks &amp; multi-branch discoveries on X</h2>
-        <p class="sidebar-x-desc">Follow @SCPdocs for daily visual SCP Spotlight cards, cross-branch gems from official SCP sites worldwide, and app release updates.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Follow @SCPdocs on X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Get SCP Docs on App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -394,21 +337,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Search
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support.html">Support</a>
+          <a href="changelog.html">Version History 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
           <a href="rating-safety.html">Safety</a>
-          <a href="changelog.html">Version History</a>
+          <a href="mailto:scpdocs_admin@proton.me">Contact</a>
         </div>
-        </div>
-        <div>
-          Contact: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index.html">Back to home</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

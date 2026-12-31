@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-de.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Suche, Empfehlungen & Guides für SCP-Berichte</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Sprache</summary>
+            <summary>Deutsch</summary>
             <div class="language-options" aria-label="Sprachauswahl">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-de.html">Startseite</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-de.html">Suche</a>
-            <a href="recommend-de.html">Nach Stil</a>
-            <a href="reading-de.html" aria-current="page">Leseauswahl</a>
+            <a href="recommend-de.html">Stil</a>
+            <a href="reading-de.html" aria-current="page">Themen</a>
             <a href="links-de.html">Links</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-de.html">Startseite</a>
             <a href="features-de.html">Funktionen</a>
             <a href="support-de.html">Support</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-de.html">Versionsverlauf</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="de" data-reading-assets="de">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">SCP-Empfehlungen / Deutsch</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">Finde deinen nächsten Artikel.</span></h1>
-        <p class="hero-lede">16 Sammlungen nach Kategorien: deutsche Originale, SCP-001, Geschichte, Technik, Horror, Satire, Kreaturen und Erzählungen.</p>
-        <a class="home-text-link" href="index-de.html">Zurück zur Startseite →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">Finde deinen nächsten Artikel</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">Sammlung wählen</h2>
-            <p>Nach Kategorie filtern oder direkt eine Sammlung öffnen.</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />LISTEN</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Sammlung wählen">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>Sammlung wählen <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Sammlung wählen">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">Alle <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">Einstieg &amp; Klassiker <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">Stimmung <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">Lore &amp; Gruppen <span class="reading-cat-count">5</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">Motive &amp; Formate <span class="reading-cat-count">3</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="Sammlung wählen">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="Sammlung wählen">
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="true"><strong>Deutsche Favoriten</strong><span>12 Artikel</span></button>
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="false"><strong>Zum Einstieg</strong><span>12 Artikel</span></button>
           <button type="button" data-reading-theme="short" data-reading-category="entry" aria-pressed="false"><strong>Kurz gelesen</strong><span>12 Artikel</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="scifi" data-reading-category="motif" aria-pressed="false"><strong>Science-Fiction</strong><span>12 Artikel</span></button>
           <button type="button" data-reading-theme="medical" data-reading-category="motif" aria-pressed="false"><strong>Wissenschaft &amp; Medizin</strong><span>12 Artikel</span></button>
           <button type="button" data-reading-theme="creatures" data-reading-category="motif" aria-pressed="false"><strong>Kreaturen &amp; Tiere</strong><span>12 Artikel</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">Deutsche Favoriten</p>
-              <h3>Deutsche Favoriten</h3>
+              <h2>Deutsche Favoriten</h2>
               <p>Prägende Originalwerke der deutschsprachigen Branch.</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,104 +162,104 @@
               <button type="button" class="reading-share-btn" data-reading-share="local">Link kopieren</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-011-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-011-de" target="_blank" rel="noopener noreferrer">Hallo!</a></h4>
-                <p class="reading-list-meta">SCP-DE · euclid · ~1 Min. · 1,417 Zeichen · Wiki +153</p>
-                <div class="explainer-links"><span class="explainer-links-label">Erklärung / Audio:</span><a href="https://www.youtube.com/watch?v=KDWR-5pjW2Y" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-011-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Hallo!</b>
+                  <small class="art-row-meta"><i>SCP-011-DE</i> ・ Euclid ・ ~1 Min. ・ +153</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Erklärung</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=KDWR-5pjW2Y" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-023-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-023-de" target="_blank" rel="noopener noreferrer">Illusions-Kontaktlinsen</a></h4>
-                <p class="reading-list-meta">SCP-DE · safe · ~4 Min. · 4,477 Zeichen · Wiki +43</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-023-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Illusions-Kontaktlinsen</b>
+                  <small class="art-row-meta"><i>SCP-023-DE</i> ・ Safe ・ ~4 Min. ・ +43</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-066-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-066-de" target="_blank" rel="noopener noreferrer">Das kleine Zauberbuch</a></h4>
-                <p class="reading-list-meta">SCP-DE · euclid · ~4 Min. · 4,860 Zeichen · Wiki +41</p>
-                <div class="explainer-links"><span class="explainer-links-label">Erklärung / Audio:</span><a href="https://www.youtube.com/watch?v=DsRKNofU3M4" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-066-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Das kleine Zauberbuch</b>
+                  <small class="art-row-meta"><i>SCP-066-DE</i> ・ Euclid ・ ~4 Min. ・ +41</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Erklärung</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=DsRKNofU3M4" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-018-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-018-de" target="_blank" rel="noopener noreferrer">Die Genehmigung</a></h4>
-                <p class="reading-list-meta">SCP-DE · euclid · ~4 Min. · 4,270 Zeichen · Wiki +40</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-018-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Die Genehmigung</b>
+                  <small class="art-row-meta"><i>SCP-018-DE</i> ・ Euclid ・ ~4 Min. ・ +40</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-028-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-028-de" target="_blank" rel="noopener noreferrer">Sonderkommando für Paranormales</a></h4>
-                <p class="reading-list-meta">SCP-DE · keter · ~8 Min. · 8,259 Zeichen · Wiki +38</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-028-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Sonderkommando für Paranormales</b>
+                  <small class="art-row-meta"><i>SCP-028-DE</i> ・ Keter ・ ~8 Min. ・ +38</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-042-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-042-de" target="_blank" rel="noopener noreferrer">Avoid Containment</a></h4>
-                <p class="reading-list-meta">SCP-DE · euclid · ~8 Min. · 8,584 Zeichen · Wiki +35</p>
-                <div class="explainer-links"><span class="explainer-links-label">Erklärung / Audio:</span><a href="https://www.youtube.com/watch?v=3vwlSKlBU8U" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-042-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Avoid Containment</b>
+                  <small class="art-row-meta"><i>SCP-042-DE</i> ・ Euclid ・ ~8 Min. ・ +35</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>Erklärung</summary><div class="art-row-exp-links"><a href="https://www.youtube.com/watch?v=3vwlSKlBU8U" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></details>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-125-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-125-de" target="_blank" rel="noopener noreferrer">Der gefangene Regent</a></h4>
-                <p class="reading-list-meta">SCP-DE · keter · ~13 Min. · 14,293 Zeichen · Wiki +34</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-125-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Der gefangene Regent</b>
+                  <small class="art-row-meta"><i>SCP-125-DE</i> ・ Keter ・ ~13 Min. ・ +34</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-124-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-124-de" target="_blank" rel="noopener noreferrer">Beachte mich nicht</a></h4>
-                <p class="reading-list-meta">SCP-DE · safe · ~25 Min. · 27,067 Zeichen · Wiki +33</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-124-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Beachte mich nicht</b>
+                  <small class="art-row-meta"><i>SCP-124-DE</i> ・ Safe ・ ~25 Min. ・ +33</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-002-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-002-de" target="_blank" rel="noopener noreferrer">Ignis Purgatorius</a></h4>
-                <p class="reading-list-meta">SCP-DE · keter · ~13 Min. · 13,862 Zeichen · Wiki +33</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-002-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Ignis Purgatorius</b>
+                  <small class="art-row-meta"><i>SCP-002-DE</i> ・ Keter ・ ~13 Min. ・ +33</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-022-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-022-de" target="_blank" rel="noopener noreferrer">Hast du gerade durch Null geteilt?</a></h4>
-                <p class="reading-list-meta">SCP-DE · keter · ~8 Min. · 8,830 Zeichen · Wiki +31</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-022-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Hast du gerade durch Null geteilt?</b>
+                  <small class="art-row-meta"><i>SCP-022-DE</i> ・ Keter ・ ~8 Min. ・ +31</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-050-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-050-de" target="_blank" rel="noopener noreferrer">Für das größere Wohl</a></h4>
-                <p class="reading-list-meta">SCP-DE · thaumiel · ~13 Min. · 14,139 Zeichen · Wiki +30</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-050-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Für das größere Wohl</b>
+                  <small class="art-row-meta"><i>SCP-050-DE</i> ・ Thaumiel ・ ~13 Min. ・ +30</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-190-de</p>
-                <h4><a href="https://scp-wiki-de.wikidot.com/scp-190-de" target="_blank" rel="noopener noreferrer">Thor, Gott des Döners</a></h4>
-                <p class="reading-list-meta">SCP-DE · euclid · ~12 Min. · 13,467 Zeichen · Wiki +29</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-190-de" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Thor, Gott des Döners</b>
+                  <small class="art-row-meta"><i>SCP-190-DE</i> ・ Euclid ・ ~12 Min. ・ +29</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -294,26 +283,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Tägliche SCP-Empfehlungen auf X</h2>
-        <p class="sidebar-x-desc">Folge @SCPdocs für tägliche SCP-Spotlight-Karten von offiziellen Seiten weltweit und App-Updates.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>@SCPdocs auf X folgen</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>SCP Docs im App Store ansehen</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -325,21 +295,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Leseauswahl
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-de.html">Support</a>
+          <a href="changelog-de.html">Versionsverlauf 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-de.html">Datenschutz</a>
           <a href="terms-de.html">Bedingungen</a>
           <a href="rating-safety-de.html">Sicherheit</a>
-          <a href="changelog-de.html">Versionsverlauf</a>
+          <a href="mailto:scpdocs_admin@proton.me">Kontakt</a>
         </div>
-        </div>
-        <div>
-          Kontakt: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-de.html">Zurück zur Startseite</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

@@ -68,19 +68,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-cs.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Vyhledávání, výběry a průvodci SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Jazyk</summary>
+            <summary>Čeština</summary>
             <div class="language-options" aria-label="Výběr jazyka">
             <a href="links.html" lang="en">EN</a>
             <a href="links-ja.html" lang="ja">日本語</a>
@@ -101,17 +96,20 @@
             <a href="links-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-cs.html">Domů</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
             <a href="discover-cs.html">Hledat</a>
-            <a href="recommend-cs.html">Podle chuti</a>
-            <a href="reading-cs.html">Výběry</a>
+            <a href="recommend-cs.html">Výběr</a>
+            <a href="reading-cs.html">Témata</a>
             <a href="links-cs.html" aria-current="page">Odkazy</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-cs.html">Domů</a>
             <a href="features-cs.html">Funkce</a>
             <a href="support-cs.html">Podpora</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-cs.html">Historie verzí</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -119,43 +117,27 @@
     <div class="site-shell">
 
     <main class="main-pad links-page">
-      <a class="release-notice-bar" href="features-cs.html"><span class="release-notice-tag">NEW</span><span class="release-notice-text">Vyšla verze 6.3.2: sledování autorů, štítků a kánonů, hlasy AI a přehrávač předčítání</span><span class="release-notice-arrow" aria-hidden="true">→</span></a>
-      <section class="hero search-catalog-hero" aria-labelledby="links-title">
-        <p class="section-label">SCP Portal / Directory</p>
-        <h1 id="links-title" class="hero-title">Odkazy a <span class="accent nowrap">Rozbory SCP.</span></h1>
-        <p class="hero-lede">Oficiální archivy SCP, průvodci a osvědčené kanály s rozbory na jedné stránce.</p>
-        <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="cs" data-discover-href="discover-cs.html" role="search">
-          <label for="explainer-lookup-query">Přejděte přímo na ověřené rozbory podle čísla SCP (2 300+ SCP)</label>
-          <div class="hero-catalog-search-row">
-            <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="např. 173, SCP-3001, SCP-5000" autocomplete="off" />
-            <button type="submit">Zobrazit odkazy</button>
-          </div>
-          <div class="lookup-presets" aria-label="SCP">
-            <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
-            <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
-            <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
-            <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
-            <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
-            <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
-          </div>
-          <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
-        </form>
-      </section>
-
-      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOS app">
-        <div class="links-app-shots">
-          <img src="assets/images/home-cs.png" alt="SCP Docs Home" width="600" height="1304" loading="lazy" />
-          <img src="assets/images/reader-en.png" alt="SCP Docs Reader" width="600" height="1304" loading="lazy" />
+      <h1 id="links-title" class="page-h1">Odkazy a Rozbory</h1>
+      <form id="explainer-lookup-form" class="explainer-lookup" data-lookup-locale="cs" data-discover-href="discover-cs.html" role="search">
+        <label class="visually-hidden" for="explainer-lookup-query">Přejděte přímo na ověřené rozbory podle čísla SCP (2 300+ SCP)</label>
+        <div class="q">
+          <input id="explainer-lookup-query" type="search" value="SCP-173" placeholder="např. 173, SCP-3001, SCP-5000" autocomplete="off" />
+          <button type="submit">Zobrazit odkazy</button>
         </div>
-        <h3 class="links-app-title">Znáte shrnutí? Přečtěte si celý soubor v SCP Docs.</h3>
-        <p class="links-app-desc">Čisté čtení oficiálních archivů s přehlednými štítky a překladem v aplikaci.</p>
-        <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Zobrazit v App Store ↗</a>
-      </section>
+        <div class="lookup-presets" aria-label="SCP">
+          <button type="button" data-lookup-preset="SCP-173">SCP-173</button>
+          <button type="button" data-lookup-preset="SCP-3001">SCP-3001</button>
+          <button type="button" data-lookup-preset="SCP-5000">SCP-5000</button>
+          <button type="button" data-lookup-preset="SCP-096">SCP-096</button>
+          <button type="button" data-lookup-preset="SCP-1730">SCP-1730</button>
+          <button type="button" data-lookup-preset="SCP-093">SCP-093</button>
+        </div>
+        <div id="explainer-lookup-results" class="lookup-results" aria-live="polite"></div>
+      </form>
 
 
 
       <section class="links-section" aria-labelledby="links-explainers-cs">
-        <p class="section-label">Community Explainers</p>
         <h2 id="links-explainers-cs" class="section-title-lg">Ověřené zdroje rozborů SCP</h2>
         <p class="lede">Když článek skrývá příběh za cenzurou nebo složitým kánonem, tyto zdroje pomohou.</p>
         <div class="links-grid">
@@ -255,35 +237,7 @@
         <p class="scope-note">Externí weby fungují nezávisle. Oficiální wiki zůstávají hlavním zdrojem textů, autorství a licence CC BY-SA 3.0.</p>
       </section>
 
-      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Links Directory Bottom Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
-        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
-        <div class="ad-slot-frame">
-          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
-        </div>
-      </aside>
-    </main>
-
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">Denní výběry SCP na X</h2>
-        <p class="sidebar-x-desc">Sledujte @SCPdocs pro denní karty SCP Spotlight z oficiálních webů z celého světa a novinky o aktualizacích.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Sledovat @SCPdocs na X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Zobrazit SCP Docs v App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <section class="links-app-showcase links-app-showcase-sidebar" aria-label="SCP Docs iOS app">
+      <section class="links-app-showcase links-app-showcase-inline" aria-label="SCP Docs iOS app">
         <div class="links-app-shots">
           <img src="assets/images/home-cs.png" alt="SCP Docs Home" width="600" height="1304" loading="lazy" />
           <img src="assets/images/reader-en.png" alt="SCP Docs Reader" width="600" height="1304" loading="lazy" />
@@ -292,6 +246,15 @@
         <p class="links-app-desc">Čisté čtení oficiálních archivů s přehlednými štítky a překladem v aplikaci.</p>
         <a class="links-app-btn" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">Zobrazit v App Store ↗</a>
       </section>
+      <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Links Directory Bottom Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
+        <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
+        <div class="ad-slot-frame">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6247409434954317" data-ad-slot="8233692049" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+        </div>
+      </aside>
+    </main>
+
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -303,21 +266,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Odkazy a Rozbory
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-cs.html">Podpora</a>
+          <a href="changelog-cs.html">Historie verzí 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-cs.html">Soukromí</a>
           <a href="terms-cs.html">Podmínky</a>
           <a href="rating-safety-cs.html">Bezpečnost</a>
-          <a href="changelog-cs.html">Historie verzí</a>
+          <a href="mailto:scpdocs_admin@proton.me">Kontakt</a>
         </div>
-        </div>
-        <div>
-          Kontakt: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-cs.html">Zpět na domovskou stránku</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

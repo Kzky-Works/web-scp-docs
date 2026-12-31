@@ -69,19 +69,14 @@
   <div class="layout-wide has-sidebar">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-vi.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">Tìm kiếm, gợi ý và hướng dẫn hồ sơ SCP</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Ngôn ngữ</summary>
+            <summary>Tiếng Việt</summary>
             <div class="language-options" aria-label="Chọn ngôn ngữ">
             <a href="reading.html" lang="en">EN</a>
             <a href="reading-ja.html" lang="ja">日本語</a>
@@ -102,17 +97,20 @@
             <a href="reading-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-vi.html">Trang chủ</a>
-            <a href="discover-vi.html">Tìm bài</a>
-            <a href="recommend-vi.html">Theo gu đọc</a>
-            <a href="reading-vi.html" aria-current="page">Tuyển tập</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-vi.html">Tìm</a>
+            <a href="recommend-vi.html">Gu đọc</a>
+            <a href="reading-vi.html" aria-current="page">Chủ đề</a>
             <a href="links-vi.html">Liên kết</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-vi.html">Trang chủ</a>
             <a href="features-vi.html">Tính năng</a>
             <a href="support-vi.html">Hỗ trợ</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-vi.html">Lịch sử phiên bản</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
@@ -120,30 +118,20 @@
     <div class="site-shell">
 
     <main class="main-pad reading-page" data-reading-locale="vi" data-reading-assets="vi">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">Gợi ý SCP / Tiếng Việt</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">Chọn bài tiếp theo để đọc.</span></h1>
-        <p class="hero-lede">16 tuyển tập theo nhóm: tác phẩm Việt, dân gian, SCP-001, kinh dị, đọc nhẹ nhàng, khoa học viễn tưởng và truyện dài.</p>
-        <a class="home-text-link" href="index-vi.html">Về trang chủ →</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">Chọn bài tiếp theo để đọc</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">Chọn tuyển tập</h2>
-            <p>Lọc theo nhóm hoặc mở một chủ đề để xem danh sách bài.</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">16</strong><br />TUYỂN TẬP</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Chọn tuyển tập">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>Chọn tuyển tập <span id="reading-list-total" class="reading-picker-total">16</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="Chọn tuyển tập">
           <button type="button" class="reading-cat-btn" data-reading-category="all" aria-pressed="true">Tất cả <span class="reading-cat-count">16</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="entry" aria-pressed="false">Nhập môn &amp; tiêu biểu <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="mood" aria-pressed="false">Không khí <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="world" aria-pressed="false">Thế giới &amp; tổ chức <span class="reading-cat-count">4</span></button>
           <button type="button" class="reading-cat-btn" data-reading-category="motif" aria-pressed="false">Chủ đề &amp; hình thức <span class="reading-cat-count">4</span></button>
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="Chọn tuyển tập">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="Chọn tuyển tập">
           <button type="button" data-reading-theme="local" data-reading-category="entry" aria-pressed="true"><strong>Tác phẩm Việt nổi bật</strong><span>12 bài</span></button>
           <button type="button" data-reading-theme="starter" data-reading-category="entry" aria-pressed="false"><strong>Bắt đầu từ đây</strong><span>12 bài</span></button>
           <button type="button" data-reading-theme="short" data-reading-category="entry" aria-pressed="false"><strong>Đọc nhanh</strong><span>12 bài</span></button>
@@ -160,12 +148,13 @@
           <button type="button" data-reading-theme="mind" data-reading-category="motif" aria-pressed="false"><strong>Ký ức và thông tin</strong><span>12 bài</span></button>
           <button type="button" data-reading-theme="creatures" data-reading-category="motif" aria-pressed="false"><strong>Sinh vật và động vật</strong><span>12 bài</span></button>
           <button type="button" data-reading-theme="medical" data-reading-category="motif" aria-pressed="false"><strong>Khoa học &amp; Y học</strong><span>12 bài</span></button>
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
           <div class="reading-list-header">
             <div>
-              <p class="section-label">Tác phẩm Việt nổi bật</p>
-              <h3>Tác phẩm Việt nổi bật</h3>
+              <h2>Tác phẩm Việt nổi bật</h2>
               <p>Những bài viết nguyên tác tiêu biểu của nhánh Việt Nam.</p>
             </div>
             <div class="reading-list-header-actions">
@@ -173,101 +162,101 @@
               <button type="button" class="reading-share-btn" data-reading-share="local">Sao chép liên kết</button>
             </div>
           </div>
-          <ol class="reading-list-articles">
-            <li class="reading-list-article">
-              <span class="reading-list-number">01</span>
-              <div>
-                <p class="reading-list-file">scp-069-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-069-vn" target="_blank" rel="noopener noreferrer">Người Gác Đêm</a></h4>
-                <p class="reading-list-meta">SCP-VN · euclid · ~8 phút · 9,171 ký tự · Wiki +87</p>
+          <ol class="reading-list-articles art-rows">
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-069-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Người Gác Đêm</b>
+                  <small class="art-row-meta"><i>SCP-069-VN</i> ・ Euclid ・ ~8 phút ・ +87</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">02</span>
-              <div>
-                <p class="reading-list-file">scp-002-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-002-vn" target="_blank" rel="noopener noreferrer">Đám Tang</a></h4>
-                <p class="reading-list-meta">SCP-VN · safe · ~2 phút · 2,331 ký tự · Wiki +87</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-002-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Đám Tang</b>
+                  <small class="art-row-meta"><i>SCP-002-VN</i> ・ Safe ・ ~2 phút ・ +87</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">03</span>
-              <div>
-                <p class="reading-list-file">scp-014-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-014-vn" target="_blank" rel="noopener noreferrer">Bút Mơ Ước™</a></h4>
-                <p class="reading-list-meta">SCP-VN · safe · ~3 phút · 2,998 ký tự · Wiki +70</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-014-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bút Mơ Ước™</b>
+                  <small class="art-row-meta"><i>SCP-014-VN</i> ・ Safe ・ ~3 phút ・ +70</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">04</span>
-              <div>
-                <p class="reading-list-file">scp-018-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-018-vn" target="_blank" rel="noopener noreferrer">Nỗi Căm Thù Hai Bánh</a></h4>
-                <p class="reading-list-meta">SCP-VN · keter · ~4 phút · 4,752 ký tự · Wiki +61</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-018-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Nỗi Căm Thù Hai Bánh</b>
+                  <small class="art-row-meta"><i>SCP-018-VN</i> ・ Keter ・ ~4 phút ・ +61</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">05</span>
-              <div>
-                <p class="reading-list-file">scp-152-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-152-vn" target="_blank" rel="noopener noreferrer">Mộng đẹp chóng tàn</a></h4>
-                <p class="reading-list-meta">SCP-VN · euclid · ~8 phút · 9,349 ký tự · Wiki +59</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-152-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Mộng đẹp chóng tàn</b>
+                  <small class="art-row-meta"><i>SCP-152-VN</i> ・ Euclid ・ ~8 phút ・ +59</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">06</span>
-              <div>
-                <p class="reading-list-file">scp-098-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-098-vn" target="_blank" rel="noopener noreferrer">Hạt bụi nào hóa kiếp thân tôi?</a></h4>
-                <p class="reading-list-meta">SCP-VN · euclid · ~27 phút · 29,219 ký tự · Wiki +54</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-098-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Hạt bụi nào hóa kiếp thân tôi?</b>
+                  <small class="art-row-meta"><i>SCP-098-VN</i> ・ Euclid ・ ~27 phút ・ +54</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">07</span>
-              <div>
-                <p class="reading-list-file">scp-101-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-101-vn" target="_blank" rel="noopener noreferrer">Ngọn Lửa Của Quan Phán Sự</a></h4>
-                <p class="reading-list-meta">SCP-VN · keter · &lt; 1 phút · 707 ký tự · Wiki +49</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-101-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Ngọn Lửa Của Quan Phán Sự</b>
+                  <small class="art-row-meta"><i>SCP-101-VN</i> ・ Keter ・ &lt; 1 phút ・ +49</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">08</span>
-              <div>
-                <p class="reading-list-file">scp-006-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-006-vn" target="_blank" rel="noopener noreferrer">Những ánh sao đêm</a></h4>
-                <p class="reading-list-meta">SCP-VN · ~9 phút · 10,311 ký tự · Wiki +47</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-006-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Những ánh sao đêm</b>
+                  <small class="art-row-meta"><i>SCP-006-VN</i> ・ ~9 phút ・ +47</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">09</span>
-              <div>
-                <p class="reading-list-file">scp-173-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-173-vn" target="_blank" rel="noopener noreferrer">Thành Hoài Cổ</a></h4>
-                <p class="reading-list-meta">SCP-VN · ~22 phút · 24,304 ký tự · Wiki +46</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-173-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Thành Hoài Cổ</b>
+                  <small class="art-row-meta"><i>SCP-173-VN</i> ・ ~22 phút ・ +46</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">10</span>
-              <div>
-                <p class="reading-list-file">scp-072-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-072-vn" target="_blank" rel="noopener noreferrer">Giữa Hai Thế Giới</a></h4>
-                <p class="reading-list-meta">SCP-VN · apollyon · ~56 phút · 61,478 ký tự · Wiki +46</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-072-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Giữa Hai Thế Giới</b>
+                  <small class="art-row-meta"><i>SCP-072-VN</i> ・ Apollyon ・ ~56 phút ・ +46</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">11</span>
-              <div>
-                <p class="reading-list-file">scp-099-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-099-vn" target="_blank" rel="noopener noreferrer">Thiên Đường Waifu</a></h4>
-                <p class="reading-list-meta">SCP-VN · euclid · ~9 phút · 9,935 ký tự · Wiki +44</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-099-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Thiên Đường Waifu</b>
+                  <small class="art-row-meta"><i>SCP-099-VN</i> ・ Euclid ・ ~9 phút ・ +44</small>
+                </a>
               </div>
             </li>
-            <li class="reading-list-article">
-              <span class="reading-list-number">12</span>
-              <div>
-                <p class="reading-list-file">scp-012-vn</p>
-                <h4><a href="https://scp-vn.wikidot.com/scp-012-vn" target="_blank" rel="noopener noreferrer">Cầu Được Ước Thấy</a></h4>
-                <p class="reading-list-meta">SCP-VN · ~12 phút · 13,712 ký tự · Wiki +44</p>
+            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-012-vn" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Cầu Được Ước Thấy</b>
+                  <small class="art-row-meta"><i>SCP-012-VN</i> ・ ~12 phút ・ +44</small>
+                </a>
               </div>
             </li>
           </ol>
@@ -291,26 +280,7 @@
       </aside>
     </main>
 
-    <aside class="site-sidebar" aria-label="Official X &amp; Advertisement">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">SCP Spotlight hằng ngày trên X</h2>
-        <p class="sidebar-x-desc">Theo dõi @SCPdocs để xem thẻ SCP Spotlight mỗi ngày từ các trang chính thức trên khắp thế giới và cập nhật mới nhất.</p>
-        <a class="sidebar-x-cta" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">
-          <span>Theo dõi @SCPdocs trên X</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">
-          <span>Xem SCP Docs trên App Store</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+    <aside class="site-sidebar" aria-label="Advertisement">
       <aside class="ad-slot ad-slot-sidebar" aria-label="Advertisement" data-ad-name="Sticky Sidebar Ad" data-ad-size="300×250" data-ad-slot-id="8208148022">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
         <div class="ad-slot-frame">
@@ -322,21 +292,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — Tuyển tập đọc
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-vi.html">Hỗ trợ</a>
+          <a href="changelog-vi.html">Lịch sử phiên bản 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-vi.html">Quyền riêng tư</a>
           <a href="terms-vi.html">Điều khoản</a>
           <a href="rating-safety-vi.html">An toàn</a>
-          <a href="changelog-vi.html">Lịch sử phiên bản</a>
+          <a href="mailto:scpdocs_admin@proton.me">Liên hệ</a>
         </div>
-        </div>
-        <div>
-          Liên hệ: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-vi.html">Về trang chủ</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

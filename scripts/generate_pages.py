@@ -328,66 +328,73 @@ def og_locale_alternates(page: str, active_lang: str) -> str:
 
 
 def nav(page: str, active_lang: str, depth: str = "") -> str:
-    lang = LANGS[active_lang]
-    tools = NAV_TOOLS[active_lang]
-    index_current = ' aria-current="page"' if page == "index" else ""
+    from tools_locale_copy import NAV_SHORT
+
+    d_lbl, r_lbl, t_lbl, l_lbl = NAV_SHORT.get(active_lang, NAV_SHORT["en"])
     discover_current = ' aria-current="page"' if page == "discover" else ""
     recommend_current = ' aria-current="page"' if page == "recommend" else ""
-    reading_current = ' aria-current="page"' if page == "reading" else ""
-    links_current = ' aria-current="page"' if page == "links" else ""
-    features_current = ' aria-current="page"' if page == "features" else ""
-    support_current = ' aria-current="page"' if page == "support" else ""
-    discover_href = f"{depth}{page_file('discover', active_lang)}"
-    features_label = "アプリ" if active_lang == "ja" else lang.nav["features"]
+    reading_current = ' aria-current="page"' if page in {"reading", "reading-shelf"} else ""
+    links_current = ' aria-current="page"' if page in {"links", "scp"} else ""
     rows = [
-        f'            <a href="{depth}{page_file("index", active_lang)}"{index_current}>{lang.nav["index"]}</a>',
-        f'            <a href="{discover_href}"{discover_current}>{tools["discover"]}</a>',
-        f'            <a href="{depth}{page_file("recommend", active_lang)}"{recommend_current}>{tools["recommend"]}</a>',
-        f'            <a href="{depth}{page_file("reading", active_lang)}"{reading_current}>{READING_LOCALES[active_lang]["nav_reading"]}</a>',
-        f'            <a href="{depth}{page_file("links", active_lang)}"{links_current}>{tools["links"]}</a>',
-        f'            <a href="{depth}{page_file("features", active_lang)}"{features_current}>{features_label}</a>',
-        f'            <a href="{depth}{page_file("support", active_lang)}"{support_current}>{lang.nav["support"]}</a>',
-        f'            <a class="nav-store" href="{APP_STORE_URL}" target="_blank"\n'
-        '              rel="noopener noreferrer">App Store</a>',
+        f'            <a href="{depth}{page_file("discover", active_lang)}"{discover_current}>{d_lbl}</a>',
+        f'            <a href="{depth}{page_file("recommend", active_lang)}"{recommend_current}>{r_lbl}</a>',
+        f'            <a href="{depth}{page_file("reading", active_lang)}"{reading_current}>{t_lbl}</a>',
+        f'            <a href="{depth}{page_file("links", active_lang)}"{links_current}>{l_lbl}</a>',
     ]
     return "\n".join(rows)
 
 
 def header(page: str, active_lang: str, brand_line: str, title: str, depth: str = "") -> str:
-    from home_v3 import header_tagline
+    from changelog_page import CHANGELOG_TEXT
 
     lang = LANGS[active_lang]
     home = f"{depth}{page_file('index', active_lang)}"
-    mobile_cta_label = "アプリ" if active_lang == "ja" else ("Get the app" if active_lang == "en" else "App Store")
+    features_href = f"{depth}{page_file('features', active_lang)}"
+    support_href = f"{depth}{page_file('support', active_lang)}"
+    changelog_href = f"{depth}{page_file('changelog', active_lang)}"
+    features_label = "アプリ" if active_lang == "ja" else lang.nav["features"]
+    changelog_label = CHANGELOG_TEXT[active_lang][0]
+    menu_aria = "メニュー" if active_lang == "ja" else "Menu"
     hidden_h1 = (
         f'\n          <h1 class="visually-hidden">{title}</h1>'
         if page not in {"index", "features", "support", "discover", "reading", "recommend", "links", "guide-classes", "guide-glossary", "guide-goi", "scp", "reading-shelf"}
         else ""
     )
-    brand = f"""        <div class="site-brand-block">
-          <a class="site-brand" href="{home}" aria-label="SCP Docs">
-            <img src="{depth}assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">{header_tagline(active_lang)}</span>
-            </span>
-          </a>
-          <a class="mobile-store-cta" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">{mobile_cta_label}</a>{hidden_h1}
-        </div>"""
-    language_control = f"""          <details class="language-menu">
-            <summary>{lang.switch_label}</summary>
-            <div class="language-options" aria-label="{lang.switch_aria}">
-{linked_versions(page, active_lang, depth=depth)}
-            </div>
-          </details>"""
+    drawer_links = (
+        f'            <a href="{home}">{escape(lang.nav["index"])}</a>\n'
+        f'            <a href="{features_href}">{escape(features_label)}</a>\n'
+        f'            <a href="{support_href}">{escape(lang.nav["support"])}</a>\n'
+        f'            <a href="{changelog_href}">{escape(changelog_label)}</a>\n'
+        f'            <a class="nav-store" href="{APP_STORE_URL}" target="_blank" rel="noopener noreferrer">App Store ↗</a>'
+    )
+    lang_native = {
+        "en": "English", "ja": "日本語", "fr": "Français", "ru": "Русский",
+        "ko": "한국어", "es": "Español", "pl": "Polski", "cs": "Čeština",
+        "de": "Deutsch", "it": "Italiano", "pt-BR": "Português", "th": "ไทย",
+        "vi": "Tiếng Việt", "zh-Hans": "简体中文", "zh-Hant": "繁體中文",
+        "tr": "Türkçe", "id": "Indonesia",
+    }.get(active_lang, lang.label)
     return f"""    <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-{brand}
-        <div class="terminal-header-actions">
-{language_control}
-          <nav class="nav" aria-label="Primary navigation">
+        <div class="hdr-bar">
+          <a class="site-brand" href="{home}" aria-label="SCP Docs">
+            <img src="{depth}assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
+          </a>{hidden_h1}
+          <span class="hdr-spacer"></span>
+          <details class="language-menu">
+            <summary>{escape(lang_native)}</summary>
+            <div class="language-options" aria-label="{escape(lang.switch_aria)}">
+{linked_versions(page, active_lang, depth=depth)}
+            </div>
+          </details>
+          <button type="button" class="hdr-menu-btn" aria-label="{menu_aria}" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
 {nav(page, active_lang, depth=depth)}
-          </nav>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+{drawer_links}
         </div>
       </div>
     </header>"""
@@ -395,26 +402,26 @@ def header(page: str, active_lang: str, brand_line: str, title: str, depth: str 
 
 def footer(active_lang: str, page_title: str, depth: str = "") -> str:
     lang = LANGS[active_lang]
-    from changelog_page import CHANGELOG_TEXT
+    from changelog_page import CHANGELOG_TEXT, published_versions
 
-    legal_links = f"""
-          <div class="footer-site-links">
+    latest_ver = published_versions()[0]["version"] if published_versions() else "6.3.2"
+    cc_note = (
+        "作品は CC BY-SA 3.0。本文・著者・ライセンスは各提供元サイト（公式サイト）が正本です。"
+        if active_lang == "ja" else
+        "Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page."
+    )
+    return f"""    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="footer-site-links">
+          <a href="{depth}{page_file("support", active_lang)}">{lang.nav["support"]}</a>
+          <a href="{depth}{page_file("changelog", active_lang)}">{CHANGELOG_TEXT[active_lang][0]} {escape(latest_ver)}</a>
+          <a href="{X_URL}" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="{depth}{page_file("privacy", active_lang)}">{lang.nav["privacy"]}</a>
           <a href="{depth}{page_file("terms", active_lang)}">{lang.nav["terms"]}</a>
           <a href="{depth}{page_file("rating-safety", active_lang)}">{lang.nav["rating-safety"]}</a>
-          <a href="{depth}{page_file("changelog", active_lang)}">{CHANGELOG_TEXT[active_lang][0]}</a>
-        </div>"""
-    return f"""    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — {page_title}{legal_links}
+          <a href="mailto:{CONTACT_EMAIL}">{lang.footer_contact}</a>
         </div>
-        <div>
-          {lang.footer_contact}: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><br />
-          X: <a href="{X_URL}" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="{depth}{page_file("index", active_lang)}">{lang.footer_back}</a></span><br />
-          <span class="ft-muted">&copy; {COPYRIGHT_YEAR} {COPYRIGHT_HOLDER}</span>
-        </div>
+        <p class="footer-cc-note">{cc_note} &copy; {COPYRIGHT_YEAR} {COPYRIGHT_HOLDER}</p>
       </div>
     </footer>"""
 
@@ -439,25 +446,17 @@ def ad_slot_html(
 
 
 def right_sidebar(lang_code: str, *, page: str = "") -> str:
-    from released_product_copy import RELEASE_620
-
-    h = RELEASE_620.get(lang_code, RELEASE_620["en"])
     f = escape
-    app_cta = SIDEBAR_APP_CTA.get(lang_code, SIDEBAR_APP_CTA["en"])
     if lang_code == "ja":
-        aside_label = "X公式アカウントと広告"
+        aside_label = "広告"
         ad_name = "追従サイドバー広告"
         ad_size = "300×250"
         ad_aria = "広告"
     else:
-        aside_label = "Official X & Advertisement"
+        aside_label = "Advertisement"
         ad_name = "Sticky Sidebar Ad"
         ad_size = "300×250"
         ad_aria = "Advertisement"
-    sidebar_app_block = ""
-    if page == "links":
-        from links_page import build_links_app_showcase
-        sidebar_app_block = "\n" + build_links_app_showcase(lang_code, placement="sidebar")
     sidebar_ad = ad_slot_html(
         "sidebar",
         variant="sidebar",
@@ -466,25 +465,6 @@ def right_sidebar(lang_code: str, *, page: str = "") -> str:
         aria_label=ad_aria,
     )
     return f"""    <aside class="site-sidebar" aria-label="{f(aside_label)}">
-      <div class="sidebar-x-card">
-        <div class="sidebar-x-head">
-          <span class="sidebar-x-icon">{X_LOGO_SVG}</span>
-          <div class="sidebar-x-meta">
-            <span class="sidebar-x-kicker">DAILY SCP SPOTLIGHT</span>
-            <span class="sidebar-x-handle">@SCPdocs</span>
-          </div>
-        </div>
-        <h2 class="sidebar-x-title">{f(h['x_title'])}</h2>
-        <p class="sidebar-x-desc">{f(h['x_copy'])}</p>
-        <a class="sidebar-x-cta" href="{f(X_URL)}" target="_blank" rel="noopener noreferrer">
-          <span>{f(h['x_cta'])}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="sidebar-x-cta-sub" href="{f(APP_STORE_URL)}" target="_blank" rel="noopener noreferrer">
-          <span>{f(app_cta)}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>{sidebar_app_block}
       {sidebar_ad}
     </aside>"""
 
@@ -3583,30 +3563,23 @@ def build_reading_page(lang: str) -> str:
         if lang in SIDEBAR_LOCALES
         else x_spotlight_card(lang, X_URL)
     )
+    picker_summary = "ほかのテーマを選ぶ" if lang == "ja" else ("Choose another collection" if lang == "en" else copy["choose"])
     body = f"""
     <main class="main-pad reading-page" data-reading-locale="{lang}" data-reading-assets="{asset_locale}">
-      <section class="discovery-hero search-catalog-hero" aria-labelledby="reading-page-title">
-        <p class="section-label">{copy['eyebrow']}</p>
-        <h1 id="reading-page-title" class="hero-title"><span class="accent">{copy['hero']}</span></h1>
-        <p class="hero-lede">{copy['lede']}</p>
-        <a class="home-text-link" href="{back_href}">{back_label}</a>
-      </section>
+      <h1 id="reading-page-title" class="page-h1">{copy['hero'].rstrip('。.')}</h1>
 
-      <section class="reading-lists" aria-labelledby="reading-lists-title">
-        <div class="reading-lists-intro">
-          <div>
-            <p class="section-label">Theme collections</p>
-            <h2 id="reading-lists-title" class="section-title-lg">{copy['choose']}</h2>
-            <p>{copy['choose_copy']}</p>
-          </div>
-          <span class="archive-stamp" aria-hidden="true"><strong id="reading-list-total">{ssr['total']}</strong><br />{copy['lists']}</span>
-        </div>
-        <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="{escape(copy['choose'], quote=True)}">
+      <section class="reading-lists" aria-labelledby="reading-page-title">
+        <details id="reading-picker-drawer" class="reading-picker-drawer" open>
+          <summary>{escape(picker_summary)} <span id="reading-list-total" class="reading-picker-total">{ssr['total']}</span></summary>
+          <div class="reading-picker-body">
+            <div id="reading-category-bar" class="reading-category-bar" role="group" aria-label="{escape(copy['choose'], quote=True)}">
 {ssr['categories_html']}
-        </div>
-        <div id="reading-theme-list" class="reading-theme-list" aria-label="{escape(copy['choose'], quote=True)}">
+            </div>
+            <div id="reading-theme-list" class="reading-theme-list" aria-label="{escape(copy['choose'], quote=True)}">
 {ssr['buttons_html']}
-        </div>
+            </div>
+          </div>
+        </details>
         <div id="reading-list-panel" class="reading-list-panel" aria-live="polite">
 {ssr['panel_html']}
         </div>
@@ -3630,29 +3603,16 @@ def build_reading_page(lang: str) -> str:
 
 
 def build_recommend_page(lang: str) -> str:
-    from released_product_copy import x_spotlight_card
     from taste_locale_copy import TASTE_LOCALE_COPY
 
-    x_card = x_spotlight_card(lang, X_URL)
     if lang == "ja":
-        body = f"""
+        body = """
     <main class="main-pad tool-page" data-recommend-locale="ja" data-taste-catalog="assets/taste-ja.json">
-      <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
-        <p class="section-label">TASTE-BASED SCP PICKER</p>
-        <h1 id="recommend-title" class="hero-title">好きな作品・記事の中身から<span class="accent">SCPを選ぶ。</span></h1>
-        <p class="hero-lede">好きなSCPや、怖さ・読後感・雰囲気・テーマなどの要素を選ぶだけ。世界中の公式サイトの24,000本以上のSCP報告書の分析データをもとに、好みに近い5本を提案します。</p>
-      </section>
-
+      <h1 id="recommend-title" class="page-h1">好みからSCPを選ぶ</h1>
       <section class="recommend-quiz-section" aria-label="好みからSCPを選ぶ">
         <div id="recommend-app"></div>
-        <noscript><p class="card">好みからSCPを選ぶ機能にはJavaScriptが必要です。</p></noscript>
-        <div class="hero-secondary-links" style="margin-top:20px;">
-          <a href="discover-ja.html">条件を指定して詳しく探す →</a>
-          <a href="reading-ja.html">24のテーマ選書リストを見る →</a>
-          <a href="links-ja.html">SCP解説・リンク集を見る →</a>
-        </div>
+        <noscript><p>好みからSCPを選ぶ機能にはJavaScriptが必要です。</p></noscript>
       </section>
-{x_card}
     </main>"""
         return layout(
             "recommend",
@@ -3669,24 +3629,13 @@ def build_recommend_page(lang: str) -> str:
         )
 
     if lang == "en":
-        body = f"""
+        body = """
     <main class="main-pad tool-page" data-recommend-locale="en" data-taste-catalog="assets/taste-en.json">
-      <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
-        <p class="section-label">TASTE-BASED SCP PICKER</p>
-        <h1 id="recommend-title" class="hero-title">Pick SCPs by <span class="accent">what you actually like.</span></h1>
-        <p class="hero-lede">Start from 1–2 SCPs you enjoyed or combine scare level, aftertaste, mood, themes, and format. Powered by analysis of 24,000+ SCP reports from official sites worldwide.</p>
-      </section>
-
+      <h1 id="recommend-title" class="page-h1">Pick SCPs by Taste</h1>
       <section class="recommend-quiz-section" aria-label="Pick SCPs by taste">
         <div id="recommend-app"></div>
-        <noscript><p class="card">JavaScript is required to use the taste-based SCP picker.</p></noscript>
-        <div class="hero-secondary-links" style="margin-top:20px;">
-          <a href="discover.html">Search the full catalog →</a>
-          <a href="reading.html">Browse themed collections →</a>
-          <a href="links.html">Browse SCP Links &amp; Explainers →</a>
-        </div>
+        <noscript><p>JavaScript is required to use the taste-based SCP picker.</p></noscript>
       </section>
-{x_card}
     </main>"""
         return layout(
             "recommend",
@@ -3711,30 +3660,15 @@ def build_recommend_page(lang: str) -> str:
     if "groups" in tc:
         i18n_payload["groups"] = tc["groups"]
     i18n_json = json.dumps(i18n_payload, ensure_ascii=False).replace("</", "<\\/")
-    h1_raw = str(tc["h1"])
-    if "，" in h1_raw:
-        p1, p2 = h1_raw.split("，", 1)
-        h1_html = f'{f(p1)}，<span class="nowrap">{f(p2)}</span>'
-    else:
-        h1_html = f(h1_raw)
+    h1_raw = str(tc["h1"]).rstrip("。.")
     body = f"""
     <main class="main-pad tool-page" data-recommend-locale="{f(slug)}" data-taste-catalog="assets/taste-{f(slug)}.json">
-      <section class="discovery-hero search-catalog-hero recommend-hero-compact" aria-labelledby="recommend-title">
-        <p class="section-label">TASTE-BASED SCP PICKER</p>
-        <h1 id="recommend-title" class="hero-title"><span class="accent">{h1_html}</span></h1>
-        <p class="hero-lede">{f(str(tc['lede']))}</p>
-      </section>
-
+      <h1 id="recommend-title" class="page-h1">{f(h1_raw)}</h1>
       <section class="recommend-quiz-section" aria-label="{f(str(tc['page_title']))}">
         <div id="recommend-app"></div>
         <script id="recommend-i18n" type="application/json">{i18n_json}</script>
-        <noscript><p class="card">{f(str(tc['noscript']))}</p></noscript>
-        <div class="hero-secondary-links" style="margin-top:20px;">
-          <a href="{page_file('discover', lang)}">{f(str(tc['link_discover']))}</a>
-          <a href="{page_file('links', lang)}">{f(str(tc['link_links']))}</a>
-        </div>
+        <noscript><p>{f(str(tc['noscript']))}</p></noscript>
       </section>
-{x_card}
     </main>"""
     return layout(
         "recommend",

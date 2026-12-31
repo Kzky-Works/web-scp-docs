@@ -68,19 +68,14 @@
   <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-zh-hans.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP 报告检索、推荐与解说指南</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>语言</summary>
+            <summary>简体中文</summary>
             <div class="language-options" aria-label="语言选择">
             <a href="index.html" lang="en">EN</a>
             <a href="index-ja.html" lang="ja">日本語</a>
@@ -101,446 +96,310 @@
             <a href="index-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-zh-hans.html" aria-current="page">首页</a>
-            <a href="discover-zh-hans.html">搜索条目</a>
-            <a href="recommend-zh-hans.html">按喜好挑选</a>
-            <a href="reading-zh-hans.html">主题书单</a>
-            <a href="links-zh-hans.html">解说导航</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-zh-hans.html">搜索</a>
+            <a href="recommend-zh-hans.html">推荐</a>
+            <a href="reading-zh-hans.html">书单</a>
+            <a href="links-zh-hans.html">解说</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-zh-hans.html">首页</a>
             <a href="features-zh-hans.html">功能</a>
             <a href="support-zh-hans.html">支持</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-zh-hans.html">版本历史</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
 
 
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">检索 · 24,000+ 篇 SCP 报告</p>
-        <h1 id="hero-title" class="v3-title">按编号、标签与氛围<br />检索全球 SCP 报告</h1>
-        <p class="v3-lede">一站式浏览来自全球官方站点的 24,000+ 篇 SCP 报告。找到心仪条目后，可前往官方源站或在 SCP docs iOS 应用中舒适阅读。</p>
-        <form class="v3-search" action="discover-zh-hans.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">搜索 SCP 条目</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="编号、标题或标签（如：173、模因）" autocomplete="off" />
-          <button type="submit">搜索</button>
-        </form>
-        <div class="v3-chips" aria-label="搜索 SCP 条目">
-          <a href="discover-zh-hans.html?mode=popular">#高分</a><a href="discover-zh-hans.html?mode=short">#短篇</a><a href="discover-zh-hans.html?kind=Tale">#故事</a><a href="discover-zh-hans.html?kind=Canon">#设定</a><a href="discover-zh-hans.html?kind=GoI">#GoI</a>
-        </div>
-        <p class="v3-apphint">同时提供 iOS 客户端。 <a href="#app">了解应用 ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">按编号、标签与氛围 检索全球 SCP 报告</h1>
+      <form class="q" action="discover-zh-hans.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">搜索 SCP 条目</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="编号、标题或标签（如：173、模因）" autocomplete="off" />
+        <button type="submit">搜索</button>
+      </form>
+      <p class="eg">例<a href="discover-zh-hans.html?q=173">173</a><a href="discover-zh-hans.html?mode=popular">高分</a><a href="discover-zh-hans.html?mode=short">短篇</a><a href="discover-zh-hans.html?kind=Tale">故事</a><a href="discover-zh-hans.html?kind=Canon">设定</a><a href="discover-zh-hans.html?kind=GoI">GoI</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">站内探索功能</p>
-        <h2 id="tools-title" class="v3-h2">4 种方式找到下一篇 SCP</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-zh-hans.html"><b>条件筛选搜索</b><span>按标签、项目等级、字数与维基评分组合筛选</span><i>进入搜索 →</i></a>
-          <a class="v3-tool" href="recommend-zh-hans.html"><b>按喜好挑选</b><span>从喜欢的 SCP 或恐怖程度、余味与主题组合筛选</span><i>去挑选 →</i></a>
-          <a class="v3-tool" href="reading-zh-hans.html"><b>按主题书单阅读</b><span>恐怖、短篇、科幻与经典入门精选书单</span><i>浏览主题 →</i></a>
-          <a class="v3-tool" href="links-zh-hans.html"><b>解说与导航</b><span>直达萌娘百科等 2,300+ 篇精选解说与视频</span><i>查找解说 →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">按氛围挑选</h2>
+        <div class="mood">
+          <a href="reading-zh-hans.html?theme=horror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/></svg><span>恐怖</span></a>
+          <a href="reading-zh-hans.html?theme=emotional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>余韵</span></a>
+          <a href="reading-zh-hans.html?theme=scifi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg><span>宇宙与科幻</span></a>
+          <a href="reading-zh-hans.html?theme=safe_gentle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6 0 10-3 10-9M14 11c-5 0-7-3-7-7 5 0 7 3 7 7zM14 13c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>不恐怖 · 治愈</span></a>
+          <a href="reading-zh-hans.html?theme=long"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>长篇</span></a>
+          <a href="reading-zh-hans.html?theme=underread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>被低估的作品</span></a>
+          <a href="reading-zh-hans.html?theme=starter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>从这里开始</span></a>
+          <a href="reading-zh-hans.html?theme=tales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>故事</span></a>
         </div>
+        <a class="more" href="recommend-zh-hans.html">拿不定主意？按喜好与内容挑选 →</a>
       </section>
 
       <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">每日档案动态 · 2026-12-07</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">最新与热门 SCP</h2>
-            <p class="fresh-feed-lede">每日从公开目录自动更新：最新发布的条目、近期高分佳作与每日精选推荐。</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">最新与热门 SCP</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="Branch">
+            <option value="local">中文分部 (CN)</option>
+            <option value="en_main">英文主站 (EN)</option>
+            <option value="other">其他海外分部</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="最新与热门 SCP">
+        <div class="seg" role="tablist" aria-label="最新与热门 SCP">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">最新发布</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">近期热门</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">今日精选</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">中文分部 (CN)</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">英文主站 (EN)</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">其他海外分部</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">dado的超糕效吐真剂</b>
+                  <small class="art-row-meta"><i>SCP-CN-4324</i> ・ Safe ・ +4 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
+              <a class="art-row-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">回归文字本义</b>
+                  <small class="art-row-meta"><i>SCP-CN-4318</i> ・ Safe ・ +2 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4972" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Alex Thorley和温度控制面板</b>
+                  <small class="art-row-meta"><i>SCP-CN-4972</i> ・ +17 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
+              <a class="art-row-app" href="open/?id=837e43d68d4ac3160c3988df&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDk3Mg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-3572" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">灰巨人，又名本·麦克杜伊山区间的浓雾</b>
+                  <small class="art-row-meta"><i>SCP-CN-3572</i> ・ +24 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+17</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=6ff1b0d7c7386a6810e59187&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tMzU3Mg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4228" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">温床</b>
+                  <small class="art-row-meta"><i>SCP-CN-4228</i> ・ +11 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4972" target="_blank" rel="noopener noreferrer">SCP-CN-4972 — Alex Thorley和温度控制面板</a></h3>
-              <div class="fresh-tags"><span>alex-thorley</span><span>site-cn-34</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=837e43d68d4ac3160c3988df&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDk3Mg">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4972" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+24</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-3572" target="_blank" rel="noopener noreferrer">SCP-CN-3572 — 灰巨人，又名本·麦克杜伊山区间的浓雾</a></h3>
-              <div class="fresh-tags"><span>2026部门毁灭竞赛</span><span>人形生物</span><span>动物</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=6ff1b0d7c7386a6810e59187&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tMzU3Mg">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-3572" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+11</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4228" target="_blank" rel="noopener noreferrer">SCP-CN-4228 — 温床</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>原创</span><span>性</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=92ef808c30ab1401960e5d9e&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDIyOA">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4228" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Thaumiel</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+38</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4352" target="_blank" rel="noopener noreferrer">SCP-CN-4352 — 绝无宽恕</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>人造物品</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=aac3fbaeb695cefd31ffbf78&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDM1Mg">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4352" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=92ef808c30ab1401960e5d9e&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDIyOA">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                  <small class="art-row-meta"><i>SCP-9496</i> ・ +18 ・ 2026-12-02</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">SCP-9496 — Up Helly Aa: You Know You Want It</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
+              <a class="art-row-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Time Out</b>
+                  <small class="art-row-meta"><i>SCP-9488</i> ・ +5 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-12-01">2026-12-01</time></div>
+              <a class="art-row-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">When It Reaches</b>
+                  <small class="art-row-meta"><i>SCP-9362</i> ・ +8 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">SCP-9488 — Time Out</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
+              <a class="art-row-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">That Was Not the Wind</b>
+                  <small class="art-row-meta"><i>SCP-9420</i> ・ +14 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bistro Bundle</b>
+                  <small class="art-row-meta"><i>SCP-EN</i> ・ +7 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">SCP-9362 — When It Reaches</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">SCP-9420 — That Was Not the Wind</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">bistro-bundle — Bistro Bundle</a></h3>
-              <div class="fresh-tags"><span>doctor-kondraki</span><span>draven-kondraki</span><span>researcher-talloran</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+12</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">holy-fire — Holy Fire</a></h3>
-              <div class="fresh-tags"><span>doctor-everwood</span><span>researcher-rex</span><span>samara-maclear</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">App</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+6</span><time datetime="2026-11-29">2026-11-29</time></div>
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/decore-xmastree2026-hub" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">装饰起来！圣诞夜的圣诞树！</b>
+                  <small class="art-row-meta"><i>SCP-INT</i> ・ +6 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/decore-xmastree2026-hub" target="_blank" rel="noopener noreferrer">decore-xmastree2026-hub — 装饰起来！圣诞夜的圣诞树！</a></h3>
-              <div class="fresh-tags"><span>2026圣诞节</span><span>中心</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ee4b2a1827c5fd77e9e8c57c&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9kZWNvcmUteG1hc3RyZWUyMDI2LWh1Yg">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/decore-xmastree2026-hub" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
+              <a class="art-row-app" href="open/?id=ee4b2a1827c5fd77e9e8c57c&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9kZWNvcmUteG1hc3RyZWUyMDI2LWh1Yg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-series-jp-3" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">SCP-JP系列3（2000-2999）</b>
+                  <small class="art-row-meta"><i>SCP-INT</i> ・ +5 ・ 2026-11-28</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-11-28">2026-11-28</time></div>
+              <a class="art-row-app" href="open/?id=edfa756158b2e848ef81a47c&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3Atc2VyaWVzLWpwLTM">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/poor-foundation-hub" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">贫困基金会 中心页</b>
+                  <small class="art-row-meta"><i>SCP-INT</i> ・ +30 ・ 2026-11-28</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-series-jp-3" target="_blank" rel="noopener noreferrer">SCP-SERIES-JP-3 — SCP-JP系列3（2000-2999）</a></h3>
-              <div class="fresh-tags"><span>中心</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=edfa756158b2e848ef81a47c&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3Atc2VyaWVzLWpwLTM">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-series-jp-3" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
+              <a class="art-row-app" href="open/?id=223ff6b630791b8844de3b75&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9wb29yLWZvdW5kYXRpb24taHVi">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">O Que Teria Acontecido à Isabela Hoffmann?</b>
+                  <small class="art-row-meta"><i>SCP-006-PT</i> ・ Safe ・ +4 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+30</span><time datetime="2026-11-28">2026-11-28</time></div>
+              <a class="art-row-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">VPN Mental</b>
+                  <small class="art-row-meta"><i>SCP-146-PT</i> ・ Safe ・ +3 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/poor-foundation-hub" target="_blank" rel="noopener noreferrer">poor-foundation-hub — 贫困基金会 中心页</a></h3>
-              <div class="fresh-tags"><span>中心</span><span>贫困基金会</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=223ff6b630791b8844de3b75&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9wb29yLWZvdW5kYXRpb24taHVi">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/poor-foundation-hub" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
-              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+3</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">SCP-146-PT — VPN Mental</a></h3>
-              <div class="fresh-tags"><span>afeta-mente</span><span>artefato</span><span>conhecimento</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=2594f8ae8d375555846d7044&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTE0Ni1wdA">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-JP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+29</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">SCP-3630-JP — 四十九手</a></h3>
-              <div class="fresh-tags"><span>中毒</span><span>性的</span><span>生殖</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e845cd484f97421973c0f3d9&amp;source=aHR0cHM6Ly9zY3AtanAud2lraWRvdC5jb20vc2NwLTM2MzAtanA">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=2594f8ae8d375555846d7044&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTE0Ni1wdA">App</a>
             </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+156</span><time datetime="2026-11-29">2026-11-29</time></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-2006" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">太吓人啦</b>
+                  <small class="art-row-meta"><i>SCP-2006</i> ・ Keter ・ +156 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-2006" target="_blank" rel="noopener noreferrer">SCP-2006 — 太吓人啦</a></h3>
-              <div class="fresh-tags"><span>不可摧毁</span><span>喜剧</span><span>太吓人啦</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=f2c821cd8e28eb8a08a517b7&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtMjAwNg">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-2006" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
+              <a class="art-row-app" href="open/?id=f2c821cd8e28eb8a08a517b7&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtMjAwNg">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/d-class-orientation" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">D级人员指南</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +55 ・ 2023-11-18</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+55</span><time datetime="2023-11-18">2023-11-18</time></div>
+              <a class="art-row-app" href="open/?id=02a5c6873301005abbfe733c&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9kLWNsYXNzLW9yaWVudGF0aW9u">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/psychic-lecture-of-goc" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">全球超自然联盟-灵能者主题讲座</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +23 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/d-class-orientation" target="_blank" rel="noopener noreferrer">d-class-orientation — D级人员指南</a></h3>
-              <div class="fresh-tags"><span>指南</span><span>故事</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=02a5c6873301005abbfe733c&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9kLWNsYXNzLW9yaWVudGF0aW9u">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/d-class-orientation" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
+              <a class="art-row-app" href="open/?id=0cd2eb46ceddfb942178e4e1&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9wc3ljaGljLWxlY3R1cmUtb2YtZ29j">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/yuejiang" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">万千越江</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +18 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+23</span><time datetime="2026-11-29">2026-11-29</time></div>
+              <a class="art-row-app" href="open/?id=1c8f5756136f1387ebd8fc5f&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS95dWVqaWFuZw">App</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/baxixinjing" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">巴西百日目睹之怪现状</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +16 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/psychic-lecture-of-goc" target="_blank" rel="noopener noreferrer">psychic-lecture-of-goc — 全球超自然联盟-灵能者主题讲座</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>全球超自然联盟</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=0cd2eb46ceddfb942178e4e1&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9wc3ljaGljLWxlY3R1cmUtb2YtZ29j">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/psychic-lecture-of-goc" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/yuejiang" target="_blank" rel="noopener noreferrer">yuejiang — 万千越江</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>原创</span><span>故事</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1c8f5756136f1387ebd8fc5f&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS95dWVqaWFuZw">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/yuejiang" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+16</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/baxixinjing" target="_blank" rel="noopener noreferrer">baxixinjing — 巴西百日目睹之怪现状</a></h3>
-              <div class="fresh-tags"><span>全球超自然联盟</span><span>原创</span><span>故事</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ee3b3b77f7c8bd23ecf9fec1&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9iYXhpeGluamluZw">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/baxixinjing" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2024-09-01">2024-09-01</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-2063" target="_blank" rel="noopener noreferrer">SCP-2063 — 回顾未来</a></h3>
-              <div class="fresh-tags"><span>2000</span><span>听觉影响</span><span>天空</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ce64285147f576d0da4e8708&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtMjA2Mw">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-2063" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=ee3b3b77f7c8bd23ecf9fec1&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9iYXhpeGluamluZw">App</a>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">每日自动轮换高分推荐 (2026-12-07)</p>
-          <div class="fresh-grid fresh-grid-daily">
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+94</span></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-6002" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">芸芸众生</b>
+                  <small class="art-row-meta"><i>SCP-6002</i> ・ Keter ・ +94</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-6002" target="_blank" rel="noopener noreferrer">SCP-6002 — 芸芸众生</a></h3>
-              <div class="fresh-tags"><span>6000</span><span>k级情景</span><span>全球超自然联盟</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ce27532eff2df405adc4c805&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtNjAwMg">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-6002" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
+              <a class="art-row-app" href="open/?id=ce27532eff2df405adc4c805&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtNjAwMg">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/song-of-homeland" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">思乡曲</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +33</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+33</span></div>
+              <a class="art-row-app" href="open/?id=3ba2cf13c86911237d6fc68a&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zb25nLW9mLWhvbWVsYW5k">App</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/birds-0039" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">BIRDS-039</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +35</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/song-of-homeland" target="_blank" rel="noopener noreferrer">song-of-homeland — 思乡曲</a></h3>
-              <div class="fresh-tags"><span>原创</span><span>故事</span><span>荏苒荒凉</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=3ba2cf13c86911237d6fc68a&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zb25nLW9mLWhvbWVsYW5k">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/song-of-homeland" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+35</span></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/birds-0039" target="_blank" rel="noopener noreferrer">birds-0039 — BIRDS-039</a></h3>
-              <div class="fresh-tags"><span>goi格式</span><span>spi</span><span>全球超自然联盟</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=a461de7546d184f781ca8f0e&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9iaXJkcy0wMDM5">在 SCP Docs 中打开</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/birds-0039" target="_blank" rel="noopener noreferrer">官方维基 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=a461de7546d184f781ca8f0e&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9iaXJkcy0wMDM5">App</a>
+            </div>
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          <a class="fresh-rss-link" href="links-zh-hans.html">解说导航</a>
-          
-          <a class="fresh-more-link" href="discover-zh-hans.html?sort=newest">浏览主题选集 →</a>
-        </div>
+        <a class="more" href="discover-zh-hans.html?sort=newest">浏览主题选集 →</a>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
@@ -549,53 +408,23 @@
         </div>
       </aside>
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">初次接触？</p><h2 id="about-title" class="v3-h2">什么是 SCP 基金会？</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">什么是 SCP 基金会？</h2>
         <div>
           <p>SCP 基金会是一个围绕“控制、收容、保护”异常物体与现象的虚构组织展开的共同创作档案库，由全球创作者以研究与收容报告的形式撰写。</p>
-          <p>如果是第一次阅读，推荐先试试“按喜好挑选”或从 #高分 开始。</p>
-
-          <p class="v3-note">作品依据 CC BY-SA 3.0 许可发布。文章正文、作者署名与许可条款以各官方源站为正本。</p>
+          <div class="about-links"><a href="reading-zh-hans.html">按氛围挑选 →</a></div>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">SCP DOCS 应用 · iPhone / iPad · 免费</p>
-          <h2 id="app-title" class="v3-h2">欢迎体验 SCP docs iOS 应用</h2>
+          <h2 id="app-title">欢迎体验 SCP docs iOS 应用</h2>
           <p>在 iPhone 与 iPad 上以统一清爽的排版阅读来自全球官方站点的 SCP 报告。</p>
-          <ul>
-            <li>清爽阅读器与 5 种皮肤（含 Sigma-9 与机密档案）</li>
-            <li>继续阅读、收藏、稍后阅读与自定义主页</li>
-            <li>支持在应用内翻译阅读全球其他官方站点文档</li>
-            <li>无需注册账号，iCloud 自动同步阅读记录</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">前往 App Store 免费下载</a>
-            <a class="v3-more" href="features-zh-hans.html">查看全部应用功能 →</a>
-          </div>
+          <a class="btn-solid" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">前往 App Store 免费下载</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-zh-hans.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="近期更新">
-        <div>
-          <p class="v3-kicker">更新日志</p>
-          <h2 class="v3-h3">近期更新</h2>
-          <div class="v3-log">
-<div class="v3-log-row"><div><strong>6.3.2</strong><time datetime="2026-12-27">2026-12-27</time></div><ul><li>关注作者、标签和正典，即可收到新文章通知（免费可关注 1 项）</li><li>新增作者页面（作品列表与自我介绍）</li><li>日语文章朗读新增 AI 语音（冥鳴ひまり、青山龍星）– Premium</li><li>新增朗读播放器：进度条、上一篇/下一篇文章、随机、重复和睡眠定时，锁定屏幕上也可操作 – Premium</li><li>可在设置中发送意见和问题反馈</li><li>修复了错误和显示问题</li></ul></div>
-<div class="v3-log-row"><div><strong>6.3.1</strong><time datetime="2026-12-21">2026-12-21</time></div><ul><li>修复了 iPhone 上文章内部分框体显示过窄的问题</li><li>其他改进与问题修复</li></ul></div>
-          </div>
-          <p><a href="changelog-zh-hans.html">查看全部版本记录 →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">每日 SCP Spotlight</h2>
-          <div class="v3-xcard"><p>每日精选来自全球官方站点的 SCP 推荐卡片与更新资讯。</p>
-            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">关注 @SCPdocs ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-zh-hans.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-en.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
@@ -608,21 +437,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — 首页
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-zh-hans.html">支持</a>
+          <a href="changelog-zh-hans.html">版本历史 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-zh-hans.html">隐私</a>
           <a href="terms-zh-hans.html">条款</a>
           <a href="rating-safety-zh-hans.html">安全</a>
-          <a href="changelog-zh-hans.html">版本历史</a>
+          <a href="mailto:scpdocs_admin@proton.me">联系</a>
         </div>
-        </div>
-        <div>
-          联系: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-zh-hans.html">返回首页</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>

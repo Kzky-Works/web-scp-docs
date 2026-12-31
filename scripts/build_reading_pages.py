@@ -240,36 +240,24 @@ def _render_shelf_html(
 {hdr_html}
 
     <main class="main-pad reading-page">
-      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-        <a href="{home_href}">{f(home_lbl)}</a> / <a href="{reading_href}">{f(reading_lbl)}</a> / <span>{f(str(theme['label']))}</span>
-      </nav>
+      <h1 id="shelf-title" class="page-h1">{f(str(theme['label']))}：{f(str(theme['title']))}</h1>
+      <p class="art-meta">{f(str(theme['description']))}</p>
+      <div class="art-acts">
+        <a class="btn-outline" href="{reading_href}">{f(open_all_lbl)}</a>
+        <a class="btn-outline" href="{rec_href}">{f(quiz_lbl)}</a>
+      </div>
 
-      <section class="hero search-catalog-hero" aria-labelledby="shelf-title">
-        <p class="section-label">SCP CURATED COLLECTION / {f(cat_label)}</p>
-        <h1 id="shelf-title" class="hero-title">{f(str(theme['label']))}：<span class="accent">{f(str(theme['title']))}</span></h1>
-        <p class="hero-lede">{f(str(theme['description']))}</p>
-        <div class="scp-detail-actions">
-          <a class="btn-ghost" href="{reading_href}"><span class="btn-main">{f(open_all_lbl)}</span></a>
-          <a class="btn-ghost" href="{rec_href}"><span class="btn-main">{f(quiz_lbl)}</span></a>
-        </div>
-      </section>
-
-      <section class="reading-list-panel" aria-labelledby="shelf-list-heading" style="margin-top:24px;">
+      <section class="reading-list-panel" aria-labelledby="shelf-list-heading" style="margin-top:20px;">
         <div class="reading-list-header">
-          <div>
-            <p class="section-label">{f(str(theme['label']))}</p>
-            <h2 id="shelf-list-heading" style="margin:0 0 8px;color:var(--navy);font-family:var(--font-serif);font-size:clamp(22px,3vw,30px);">{f(str(theme['title']))}</h2>
-            <p>{f(str(theme['description']))}</p>
-          </div>
+          <h2 id="shelf-list-heading">{f(str(theme['title']))}</h2>
           <p class="reading-list-count">{len(resolved):,} {f(ui['article_word'])}</p>
         </div>
-        <ol class="reading-list-articles">
+        <ol class="reading-list-articles art-rows">
 {chr(10).join(rows)}
         </ol>
       </section>
 
       <section class="guide-strip" aria-labelledby="sibling-shelves-title">
-        <p class="section-label">RELATED COLLECTIONS</p>
         <h2 id="sibling-shelves-title" class="guide-strip-heading">{f(sibling_heading)}</h2>
         <div class="guide-strip-grid">
 {_shelf_chips(same_cat)}
@@ -277,7 +265,6 @@ def _render_shelf_html(
       </section>
 
       <section class="guide-strip" aria-labelledby="other-shelves-title">
-        <p class="section-label">MORE COLLECTIONS</p>
         <h2 id="other-shelves-title" class="guide-strip-heading">{f(other_heading)}</h2>
         <div class="guide-strip-grid">
 {_shelf_chips(other_cat)}

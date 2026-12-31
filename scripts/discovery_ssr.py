@@ -75,8 +75,9 @@ def render_discover_ssr_cards(lang: str, *, limit: int = 12) -> str:
     if not picks:
         return ""
 
+    import re
+    scp_re = re.compile(r"^scp-(?:[a-z]{2,3}-)?\d+(?:-[a-z0-9]+)*$", re.I)
     f = escape
-    read_label = OFFICIAL_LABELS.get(lang, OFFICIAL_LABELS["en"])
     cards: list[str] = []
     for item in picks:
         art_id = str(item.get("id") or "")
@@ -85,25 +86,25 @@ def render_discover_ssr_cards(lang: str, *, limit: int = 12) -> str:
         kind = str(item.get("kind") or "SCP")
         obj_class = str(item.get("objectClass") or "")
         score = int(item.get("score") or 0)
-        meta_parts = [kind]
+        is_scp = bool(scp_re.match(art_id))
+        code_label = art_id.upper() if is_scp else kind
+        meta_parts: list[str] = []
+        if is_scp and kind and kind != "SCP":
+            meta_parts.append(kind)
         if obj_class:
-            meta_parts.append(obj_class)
-        meta_parts.append(f"Wiki {'+' if score > 0 else ''}{score}")
-        tags = [str(t) for t in (item.get("tags") or [])[:5]]
-        tags_html = "".join(f"<span>{f(t)}</span>" for t in tags)
+            meta_parts.append(obj_class.capitalize())
+        meta_parts.append(f"{'+' if score > 0 else ''}{score}")
+        meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
         explainer_html = _explainer_links_html(item, lang)
         cards.append(
-            f"""          <article class="search-result-card">
-            <div class="search-result-heading">
-              <p class="discovery-file">{f(art_id)}</p>
-              <p class="discovery-meta">{f(" · ".join(meta_parts))}</p>
+            f"""          <div class="art-row">
+            <div class="art-row-main">
+              <a class="art-row-link" href="{f(url)}" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">{f(title)}</b>
+                <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
+              </a>
+              {explainer_html}
             </div>
-            <h3><a href="{f(url)}" target="_blank" rel="noopener noreferrer">{f(title)}</a></h3>
-            <div class="discovery-tags">{tags_html}</div>
-            <div class="discovery-actions">
-              <a class="pill" href="{f(url)}" target="_blank" rel="noopener noreferrer">{f(read_label)}</a>
-            </div>
-            {explainer_html}
-          </article>"""
+          </div>"""
         )
     return "\n".join(cards)

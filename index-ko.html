@@ -68,19 +68,14 @@
   <div class="layout-wide">
     <header class="terminal-header header-v3">
       <div class="terminal-header-inner">
-        <div class="site-brand-block">
+        <div class="hdr-bar">
           <a class="site-brand" href="index-ko.html" aria-label="SCP Docs">
-            <img src="assets/images/app-icon-6.0.0.png" alt="" width="64" height="64" />
-            <span class="site-brand-copy">
-              <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
-              <span class="site-brand-tagline">SCP 보고서 검색·추천·해설 가이드</span>
-            </span>
+            <img src="assets/images/app-icon-6.0.0.png" alt="" width="52" height="52" />
+            <span class="site-wordmark"><strong>SCP</strong><span>docs</span></span>
           </a>
-          <a class="mobile-store-cta" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store</a>
-        </div>
-        <div class="terminal-header-actions">
+          <span class="hdr-spacer"></span>
           <details class="language-menu">
-            <summary>Language</summary>
+            <summary>한국어</summary>
             <div class="language-options" aria-label="언어 선택">
             <a href="index.html" lang="en">EN</a>
             <a href="index-ja.html" lang="ja">日本語</a>
@@ -101,446 +96,310 @@
             <a href="index-id.html" lang="id">Bahasa Indonesia</a>
             </div>
           </details>
-          <nav class="nav" aria-label="Primary navigation">
-            <a href="index-ko.html" aria-current="page">홈</a>
-            <a href="discover-ko.html">문서 검색</a>
-            <a href="recommend-ko.html">취향 추천</a>
-            <a href="reading-ko.html">주제별 추천</a>
-            <a href="links-ko.html">해설 링크</a>
+          <button type="button" class="hdr-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-drawer">☰</button>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="discover-ko.html">검색</a>
+            <a href="recommend-ko.html">추천</a>
+            <a href="reading-ko.html">테마</a>
+            <a href="links-ko.html">해설</a>
+        </nav>
+        <div class="hdr-drawer-source" hidden>
+            <a href="index-ko.html">홈</a>
             <a href="features-ko.html">기능</a>
             <a href="support-ko.html">지원</a>
-            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank"
-              rel="noopener noreferrer">App Store</a>
-          </nav>
+            <a href="changelog-ko.html">업데이트 내역</a>
+            <a class="nav-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store ↗</a>
         </div>
       </div>
     </header>
 
 
     <main class="main-pad home-v3">
-      <section class="v3-hero" aria-labelledby="hero-title">
-        <p class="v3-kicker">검색 · 24,000+ SCP 보고서</p>
-        <h1 id="hero-title" class="v3-title">전 세계 SCP 보고서를<br />번호·태그·분위기로 찾기</h1>
-        <p class="v3-lede">전 세계 공식 사이트의 24,000편 이상 SCP 보고서를 한눈에 탐색하세요. 찾은 문서는 공식 위키 또는 SCP docs iOS 앱에서 바로 읽을 수 있습니다.</p>
-        <form class="v3-search" action="discover-ko.html" method="get" role="search">
-          <label class="visually-hidden" for="home-catalog-query">SCP 문서 검색</label>
-          <input id="home-catalog-query" name="q" type="search" placeholder="번호, 제목 또는 태그 (예: 173, 인식재해)" autocomplete="off" />
-          <button type="submit">검색</button>
-        </form>
-        <div class="v3-chips" aria-label="SCP 문서 검색">
-          <a href="discover-ko.html?mode=popular">#고평점</a><a href="discover-ko.html?mode=short">#짧은글</a><a href="discover-ko.html?kind=Tale">#이야기</a><a href="discover-ko.html?kind=Canon">#카논</a><a href="discover-ko.html?kind=GoI">#요주의단체</a>
-        </div>
-        <p class="v3-apphint">iOS 앱도 준비되어 있습니다. <a href="#app">앱 보기 ↓</a></p>
-      </section>
+      <h1 id="hero-title" class="page-h1">전 세계 SCP 보고서를 번호·태그·분위기로 찾기</h1>
+      <form class="q" action="discover-ko.html" method="get" role="search">
+        <label class="visually-hidden" for="home-catalog-query">SCP 문서 검색</label>
+        <input id="home-catalog-query" name="q" type="search" placeholder="번호, 제목 또는 태그 (예: 173, 인식재해)" autocomplete="off" />
+        <button type="submit">검색</button>
+      </form>
+      <p class="eg">예<a href="discover-ko.html?q=173">173</a><a href="discover-ko.html?mode=popular">고평점</a><a href="discover-ko.html?mode=short">짧은글</a><a href="discover-ko.html?kind=Tale">이야기</a><a href="discover-ko.html?kind=Canon">카논</a><a href="discover-ko.html?kind=GoI">요주의단체</a></p>
 
-      <section class="v3-section" aria-labelledby="tools-title">
-        <p class="v3-kicker">이 사이트에서 할 수 있는 일</p>
-        <h2 id="tools-title" class="v3-h2">SCP를 찾는 4가지 방법</h2>
-        <div class="v3-tools">
-          <a class="v3-tool" href="discover-ko.html"><b>조건으로 검색</b><span>태그, 등급, 길이, 평점으로 정밀 필터링</span><i>문서 검색 →</i></a>
-          <a class="v3-tool" href="recommend-ko.html"><b>취향으로 고르기</b><span>좋아하는 SCP나 공포·여운·분위기 요소로 5편 추천</span><i>고르기 →</i></a>
-          <a class="v3-tool" href="reading-ko.html"><b>테마별 읽기</b><span>공포, 단편, SF 등 기분에 맞는 추천 목록</span><i>테마 보기 →</i></a>
-          <a class="v3-tool" href="links-ko.html"><b>해설·링크 모음</b><span>나무위키 및 검증된 해설 2,300편 이상 연결</span><i>해설 찾기 →</i></a>
+      <section class="home-sec" aria-labelledby="mood-title">
+        <h2 id="mood-title">기분으로 고르기</h2>
+        <div class="mood">
+          <a href="reading-ko.html?theme=horror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><path d="M9.5 11v1M14.5 11v1"/></svg><span>공포</span></a>
+          <a href="reading-ko.html?theme=short"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>짧게 읽기</span></a>
+          <a href="reading-ko.html?theme=emotional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>마음에 남는 글</span></a>
+          <a href="reading-ko.html?theme=scifi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg><span>과학소설</span></a>
+          <a href="reading-ko.html?theme=safe_gentle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c6 0 10-3 10-9M14 11c-5 0-7-3-7-7 5 0 7 3 7 7zM14 13c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg><span>무섭지 않은 SCP</span></a>
+          <a href="reading-ko.html?theme=long"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>긴 호흡</span></a>
+          <a href="reading-ko.html?theme=starter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>처음 읽기</span></a>
+          <a href="reading-ko.html?theme=tales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>이야기</span></a>
         </div>
+        <a class="more" href="recommend-ko.html">고르기 어렵다면 취향으로 추천받기 →</a>
       </section>
 
       <section class="fresh-feed-section" aria-labelledby="fresh-feed-title">
-        <div class="fresh-feed-head">
-          <div>
-            <p class="section-label">DAILY ARCHIVE FEED · 매일 자동 업데이트 · 2026-12-07</p>
-            <h2 id="fresh-feed-title" class="section-title-lg">신작 · 화제의 SCP</h2>
-            <p class="fresh-feed-lede">공개 SCP 카탈로그에서 매일 자동 업데이트됩니다. 새로 올라온 문서, 최근 주목받는 작품, 오늘의 추천을 바로 확인하세요.</p>
-          </div>
+        <div class="hh">
+          <h2 id="fresh-feed-title">신작 · 화제의 SCP</h2>
+          <select id="fresh-branch-select" class="fresh-branch-select" aria-label="Branch">
+            <option value="local">한국 지부 (KO)</option>
+            <option value="en_main">영어 본부 (EN)</option>
+            <option value="other">기타 해외</option>
+          </select>
         </div>
-        <div class="fresh-tabs" role="tablist" aria-label="신작 · 화제의 SCP">
+        <div class="seg" role="tablist" aria-label="신작 · 화제의 SCP">
           <button type="button" role="tab" id="fresh-tab-new" aria-selected="true" aria-controls="fresh-panel-new" data-fresh-tab="new">신작 SCP</button>
           <button type="button" role="tab" id="fresh-tab-trending" aria-selected="false" aria-controls="fresh-panel-trending" data-fresh-tab="trending" tabindex="-1">최근 화제</button>
           <button type="button" role="tab" id="fresh-tab-daily" aria-selected="false" aria-controls="fresh-panel-daily" data-fresh-tab="daily" tabindex="-1">오늘의 픽</button>
         </div>
         <div id="fresh-panel-new" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-new" data-fresh-panel="new">
-          <div class="fresh-branch-tabs" role="tablist" aria-label="Branch filter">
-            <button type="button" role="tab" id="fresh-branch-local" aria-selected="true" aria-controls="fresh-branch-panel-local" data-fresh-branch="local">한국 지부 (KO)</button>
-            <button type="button" role="tab" id="fresh-branch-en" aria-selected="false" aria-controls="fresh-branch-panel-en" data-fresh-branch="en_main" tabindex="-1">영어 본부 (EN)</button>
-            <button type="button" role="tab" id="fresh-branch-other" aria-selected="false" aria-controls="fresh-branch-panel-other" data-fresh-branch="other" tabindex="-1">기타 해외</button>
-          </div>
-          <div id="fresh-branch-panel-local" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-local" data-fresh-branch-panel="local">
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-27">2026-11-27</time></div>
+          <div id="fresh-branch-panel-local" class="art-rows fresh-branch-panel" data-fresh-branch-panel="local">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-1835-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">공명침강윤허의 마법소녀 아리엘 디</b>
+                  <small class="art-row-meta"><i>SCP-1835-KO</i> ・ Keter ・ +7 ・ 2026-11-27</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1835-ko" target="_blank" rel="noopener noreferrer">SCP-1835-KO — 공명침강윤허의 마법소녀 아리엘 디</a></h3>
-              <div class="fresh-tags"><span>2026-별칭경연</span><span>매체</span><span>배일호-박사</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=d3e16fc396dfd09d9321323a&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTgzNS1rbw">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1835-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
+              <a class="art-row-app" href="open/?id=d3e16fc396dfd09d9321323a&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTgzNS1rbw">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-1933-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">第十三의兒孩가評議會를召集한다그리오.</b>
+                  <small class="art-row-meta"><i>SCP-1933-KO</i> ・ Thaumiel ・ +17 ・ 2026-11-23</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Thaumiel</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+17</span><time datetime="2026-11-23">2026-11-23</time></div>
+              <a class="art-row-app" href="open/?id=6909d66a53de6598e691ec4a&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTkzMy1rbw">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-1212-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">난 다 알면서도 ██어요.</b>
+                  <small class="art-row-meta"><i>SCP-1212-KO</i> ・ Euclid ・ +6 ・ 2026-11-22</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1933-ko" target="_blank" rel="noopener noreferrer">SCP-1933-KO — 第十三의兒孩가評議會를召集한다그리오.</a></h3>
-              <div class="fresh-tags"><span>2026-별칭경연</span><span>gru-p-부서</span><span>기억조작</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=6909d66a53de6598e691ec4a&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTkzMy1rbw">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1933-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
+              <a class="art-row-app" href="open/?id=9c334f3a1a89e2cf35465939&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTIxMi1rbw">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-1540-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">[무삭제판] 안성탕면 양식 과정</b>
+                  <small class="art-row-meta"><i>SCP-1540-KO</i> ・ Keter ・ +5 ・ 2026-11-18</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+6</span><time datetime="2026-11-22">2026-11-22</time></div>
+              <a class="art-row-app" href="open/?id=0e275bb9f56063394494eae7&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTU0MC1rbw">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-1768-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">펭귄들의 도시, 탈린</b>
+                  <small class="art-row-meta"><i>SCP-1768-KO</i> ・ +11 ・ 2026-11-18</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1212-ko" target="_blank" rel="noopener noreferrer">SCP-1212-KO — 난 다 알면서도 ██어요.</a></h3>
-              <div class="fresh-tags"><span>위치</span><span>유클리드</span><span>포식성</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=9c334f3a1a89e2cf35465939&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTIxMi1rbw">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1212-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-11-18">2026-11-18</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1540-ko" target="_blank" rel="noopener noreferrer">SCP-1540-KO — [무삭제판] 안성탕면 양식 과정</a></h3>
-              <div class="fresh-tags"><span>2026-별칭경연</span><span>무기</span><span>밈적</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=0e275bb9f56063394494eae7&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTU0MC1rbw">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1540-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+11</span><time datetime="2026-11-18">2026-11-18</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1768-ko" target="_blank" rel="noopener noreferrer">SCP-1768-KO — 펭귄들의 도시, 탈린</a></h3>
-              <div class="fresh-tags"><span>2026-별칭경연</span><span>난해한-등급</span><span>동물</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=81ccaf3ce2ed158e875af9d5&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTc2OC1rbw">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1768-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+10</span><time datetime="2026-11-18">2026-11-18</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1794-ko" target="_blank" rel="noopener noreferrer">SCP-1794-KO — 삼각김밥과 오니기리 간 김밥 에너지 준위 갈라짐</a></h3>
-              <div class="fresh-tags"><span>2026-별칭경연</span><span>명천구</span><span>박예지-요원</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=6ee5b3b6acaba858fe9f071a&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTc5NC1rbw">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1794-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=81ccaf3ce2ed158e875af9d5&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTc2OC1rbw">앱</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-en" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-en" data-fresh-branch-panel="en_main" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+18</span><time datetime="2026-12-02">2026-12-02</time></div>
+          <div id="fresh-branch-panel-en" class="art-rows fresh-branch-panel" data-fresh-branch-panel="en_main" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
+                  <small class="art-row-meta"><i>SCP-9496</i> ・ +18 ・ 2026-12-02</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">SCP-9496 — Up Helly Aa: You Know You Want It</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
+              <a class="art-row-app" href="open/?id=cddd405eaeec0bbb62453bdd&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ5Ng">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Time Out</b>
+                  <small class="art-row-meta"><i>SCP-9488</i> ・ +5 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+5</span><time datetime="2026-12-01">2026-12-01</time></div>
+              <a class="art-row-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">When It Reaches</b>
+                  <small class="art-row-meta"><i>SCP-9362</i> ・ +8 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">SCP-9488 — Time Out</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=252cd74d6ce9b209481a3045&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQ4OA">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
+              <a class="art-row-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">That Was Not the Wind</b>
+                  <small class="art-row-meta"><i>SCP-9420</i> ・ +14 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-30">2026-11-30</time></div>
+              <a class="art-row-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">Bistro Bundle</b>
+                  <small class="art-row-meta"><i>SCP-EN</i> ・ +7 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">SCP-9362 — When It Reaches</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=7de5ee71d4d827e7b2e32d27&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTM2Mg">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+14</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">SCP-9420 — That Was Not the Wind</a></h3>
-              
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4e33bff68f29da744a3d936e&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9zY3AtOTQyMA">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/scp-9420" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-29">2026-11-29</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">bistro-bundle — Bistro Bundle</a></h3>
-              <div class="fresh-tags"><span>doctor-kondraki</span><span>draven-kondraki</span><span>researcher-talloran</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/bistro-bundle" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-EN</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+12</span><time datetime="2026-11-28">2026-11-28</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">holy-fire — Holy Fire</a></h3>
-              <div class="fresh-tags"><span>doctor-everwood</span><span>researcher-rex</span><span>samara-maclear</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4ccf897570c5640352673d56&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9ob2x5LWZpcmU">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki.wikidot.com/holy-fire" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=5f1561814d2fe55149d509b1&amp;source=aHR0cHM6Ly9zY3Atd2lraS53aWtpZG90LmNvbS9iaXN0cm8tYnVuZGxl">앱</a>
             </div>
           </div>
-          <div id="fresh-branch-panel-other" class="fresh-branch-panel" role="tabpanel" aria-labelledby="fresh-branch-other" data-fresh-branch-panel="other" hidden>
-            <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-29">2026-11-29</time></div>
+          <div id="fresh-branch-panel-other" class="art-rows fresh-branch-panel" data-fresh-branch-panel="other" hidden>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-zh-965" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">정사첨: 떠난 이들의 전당</b>
+                  <small class="art-row-meta"><i>SCP-ZH-965</i> ・ +8 ・ 2026-11-29</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-zh-965" target="_blank" rel="noopener noreferrer">SCP-ZH-965 — 정사첨: 떠난 이들의 전당</a></h3>
-              <div class="fresh-tags"><span>2026-중원공포-zh</span><span>동물</span><span>빛</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e9544762ad6f7f0f9c66ef41&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtemgtOTY1">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-zh-965" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
+              <a class="art-row-app" href="open/?id=e9544762ad6f7f0f9c66ef41&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtemgtOTY1">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-1356-jp" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">다도의 게자리 구타 파워</b>
+                  <small class="art-row-meta"><i>SCP-1356-JP</i> ・ Keter ・ +8 ・ 2026-11-28</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+8</span><time datetime="2026-11-28">2026-11-28</time></div>
+              <a class="art-row-app" href="open/?id=0df95bec4da3f192cfab0c5a&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTM1Ni1qcA">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-cn-2200" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">작전명 오버메타를 뛰어넘어</b>
+                  <small class="art-row-meta"><i>SCP-CN-2200</i> ・ +7 ・ 2026-11-25</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1356-jp" target="_blank" rel="noopener noreferrer">SCP-1356-JP — 다도의 게자리 구타 파워</a></h3>
-              <div class="fresh-tags"><span>다도</span><span>비격리</span><span>외계</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=0df95bec4da3f192cfab0c5a&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTM1Ni1qcA">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1356-jp" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
+              <a class="art-row-app" href="open/?id=b4faae8352c35c10da1e1702&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtY24tMjIwMA">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">dado的超糕效吐真剂</b>
+                  <small class="art-row-meta"><i>SCP-CN-4324</i> ・ Safe ・ +4 ・ 2026-12-01</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-INT</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+7</span><time datetime="2026-11-25">2026-11-25</time></div>
+              <a class="art-row-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">回归文字本义</b>
+                  <small class="art-row-meta"><i>SCP-CN-4318</i> ・ Safe ・ +2 ・ 2026-11-30</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-cn-2200" target="_blank" rel="noopener noreferrer">SCP-CN-2200 — 작전명 오버메타를 뛰어넘어</a></h3>
-              <div class="fresh-tags"><span>난해한-등급</span><span>서술</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=b4faae8352c35c10da1e1702&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtY24tMjIwMA">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-cn-2200" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-12-01">2026-12-01</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">SCP-CN-4324 — dado的超糕效吐真剂</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>dado</span><span>人造物品</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1ff069c39105649e5f143190&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMyNA">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4324" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-CN</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+2</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">SCP-CN-4318 — 回归文字本义</a></h3>
-              <div class="fresh-tags"><span>2026新人竞赛</span><span>历史</span><span>原创</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scp-wiki-cn.wikidot.com/scp-cn-4318" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-PT</span><span class="fresh-class">Safe</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+4</span><time datetime="2026-11-30">2026-11-30</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">SCP-006-PT — O Que Teria Acontecido à Isabela Hoffmann?</a></h3>
-              <div class="fresh-tags"><span>artefato</span><span>compulsão</span><span>memético</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1073999f20b533721f028d82&amp;source=aHR0cHM6Ly9zY3AtcHQtYnIud2lraWRvdC5jb20vc2NwLTAwNi1wdA">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=628a3c4a2b4c9e6e8c1281e9&amp;source=aHR0cHM6Ly9zY3Atd2lraS1jbi53aWtpZG90LmNvbS9zY3AtY24tNDMxOA">앱</a>
             </div>
           </div>
         </div>
         <div id="fresh-panel-trending" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-trending" data-fresh-panel="trending" hidden>
-          <div class="fresh-grid">
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+27</span><time datetime="2026-03-10">2026-03-10</time></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/npes-2004he00r07" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">보고서 열람: 2004HE00R07</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +27 ・ 2026-03-10</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/npes-2004he00r07" target="_blank" rel="noopener noreferrer">npes-2004he00r07 — 보고서 열람: 2004HE00R07</a></h3>
-              <div class="fresh-tags"><span>국가초상방재원</span><span>요주의단체-서식</span><span>특집</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ffeaaff317ecc3a0e4b15c0e&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9ucGVzLTIwMDRoZTAwcjA3">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/npes-2004he00r07" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
+              <a class="art-row-app" href="open/?id=ffeaaff317ecc3a0e4b15c0e&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9ucGVzLTIwMDRoZTAwcjA3">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/spc-1545-and-a-half-j" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">SPC-1545½</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +26 ・ 2026-05-17</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+26</span><time datetime="2026-05-17">2026-05-17</time></div>
+              <a class="art-row-app" href="open/?id=1e97d1d7202aff2964748296&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zcGMtMTU0NS1hbmQtYS1oYWxmLWo">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/garak-critic" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">가락 평론: &quot;살아남기&quot;와 &quot;CUDVIG!&quot;</b>
+                  <small class="art-row-meta"><i>GoI</i> ・ +26 ・ 2026-02-11</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/spc-1545-and-a-half-j" target="_blank" rel="noopener noreferrer">spc-1545-and-a-half-j — SPC-1545½</a></h3>
-              <div class="fresh-tags"><span>2026-스포츠경연-en</span><span>공역</span><span>공저</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=1e97d1d7202aff2964748296&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zcGMtMTU0NS1hbmQtYS1oYWxmLWo">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/spc-1545-and-a-half-j" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
+              <a class="art-row-app" href="open/?id=4fa574f85d9518882ab1d231&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9nYXJhay1jcml0aWM">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/fp-104" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">자유항 기록서류: 제104자유항</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +24 ・ 2026-08-24</small>
+                </a>
+                
               </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">GoI</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+26</span><time datetime="2026-02-11">2026-02-11</time></div>
+              <a class="art-row-app" href="open/?id=56b0506a2689729e5d5bcc30&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9mcC0xMDQ">앱</a>
+            </div>
+            <div class="art-row fresh-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-1761-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">고환(feat. 아킬레우스)</b>
+                  <small class="art-row-meta"><i>SCP-1761-KO</i> ・ Euclid ・ +22 ・ 2026-10-26</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/garak-critic" target="_blank" rel="noopener noreferrer">garak-critic — 가락 평론: &quot;살아남기&quot;와 &quot;CUDVIG!&quot;</a></h3>
-              <div class="fresh-tags"><span>가락겨루기</span><span>요주의단체-서식</span><span>특집</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=4fa574f85d9518882ab1d231&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9nYXJhay1jcml0aWM">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/garak-critic" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+24</span><time datetime="2026-08-24">2026-08-24</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/fp-104" target="_blank" rel="noopener noreferrer">fp-104 — 자유항 기록서류: 제104자유항</a></h3>
-              <div class="fresh-tags"><span>국가초상방재원</span><span>두레원</span><span>삼천리-서울</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=56b0506a2689729e5d5bcc30&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9mcC0xMDQ">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/fp-104" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+22</span><time datetime="2026-10-26">2026-10-26</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1761-ko" target="_blank" rel="noopener noreferrer">SCP-1761-KO — 고환(feat. 아킬레우스)</a></h3>
-              <div class="fresh-tags"><span>2026-별칭경연</span><span>성적</span><span>액체</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=e8eef4b041d7975ac14d27a5&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTc2MS1rbw">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1761-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
-            <article class="fresh-card">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Keter</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+21</span><time datetime="2026-11-20">2026-11-20</time></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1606-ko" target="_blank" rel="noopener noreferrer">SCP-1606-KO — 내 여자친구를 빼앗지 말아줘, 러브버그 군!</a></h3>
-              <div class="fresh-tags"><span>2026-별칭경연</span><span>k급-시나리오</span><span>곤충</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=f90166ee5a05069be2af2c9d&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTYwNi1rbw">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1606-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=e8eef4b041d7975ac14d27a5&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTc2MS1rbw">앱</a>
+            </div>
           </div>
         </div>
         <div id="fresh-panel-daily" class="fresh-panel" role="tabpanel" aria-labelledby="fresh-tab-daily" data-fresh-panel="daily" hidden>
-          <p class="fresh-daily-note">매일 자동으로 새로운 추천이 바뀝니다 (2026-12-07)</p>
-          <div class="fresh-grid fresh-grid-daily">
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+88</span></div>
+          <div class="art-rows">
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-380-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">모의고사를 실시합니다.</b>
+                  <small class="art-row-meta"><i>SCP-380-KO</i> ・ Euclid ・ +88</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>해설 있음</summary><div class="art-row-exp-links"><a href="https://namu.wiki/w/SCP-380-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div></details>
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-380-ko" target="_blank" rel="noopener noreferrer">SCP-380-KO — 모의고사를 실시합니다.</a></h3>
-              <div class="fresh-tags"><span>메타</span><span>밈적</span><span>변형</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=13c4272f11200a2ee9ce3222&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMzgwLWtv">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-380-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
+              <a class="art-row-app" href="open/?id=13c4272f11200a2ee9ce3222&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMzgwLWtv">앱</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/scp-1164-ko" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">SCP 재단 한국어 위키 공식 대화방 해킹 사건</b>
+                  <small class="art-row-meta"><i>SCP-1164-KO</i> ・ Euclid ・ +84</small>
+                </a>
+                <details class="explainer-links art-row-exp"><summary>해설 있음</summary><div class="art-row-exp-links"><a href="https://namu.wiki/w/SCP-1164-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div></details>
               </div>
-              <div class="explainer-links"><span class="explainer-links-label">해설:</span><a href="https://namu.wiki/w/SCP-380-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div>
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">SCP-KO</span><span class="fresh-class">Euclid</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+84</span></div>
+              <a class="art-row-app" href="open/?id=ece6c4a049e851f3278a6951&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTE2NC1rbw">앱</a>
+            </div>
+            <div class="art-row fresh-row fresh-row-daily">
+              <div class="art-row-main">
+                <a class="art-row-link" href="https://scpko.wikidot.com/man-sitting-on-a-chair" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">의자에 앉은 남자</b>
+                  <small class="art-row-meta"><i>Tale</i> ・ +32</small>
+                </a>
+                
               </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/scp-1164-ko" target="_blank" rel="noopener noreferrer">SCP-1164-KO — SCP 재단 한국어 위키 공식 대화방 해킹 사건</a></h3>
-              <div class="fresh-tags"><span>2024-별칭경연</span><span>메타</span><span>서술</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=ece6c4a049e851f3278a6951&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9zY3AtMTE2NC1rbw">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/scp-1164-ko" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              <div class="explainer-links"><span class="explainer-links-label">해설:</span><a href="https://namu.wiki/w/SCP-1164-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div>
-            </article>
-            <article class="fresh-card fresh-card-daily">
-              <div class="fresh-card-meta">
-                <div class="fresh-badges"><span class="fresh-kind">Tale</span></div>
-                <div class="fresh-stats"><span class="fresh-score">+32</span></div>
-              </div>
-              <h3 class="fresh-card-title"><a href="https://scpko.wikidot.com/man-sitting-on-a-chair" target="_blank" rel="noopener noreferrer">man-sitting-on-a-chair — 의자에 앉은 남자</a></h3>
-              <div class="fresh-tags"><span>이야기</span><span>특집</span></div>
-              <div class="fresh-card-actions">
-                <a class="fresh-action-app" href="open/?id=70d13cec42bb44d49383049c&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9tYW4tc2l0dGluZy1vbi1hLWNoYWly">SCP Docs에서 열기</a>
-                <a class="fresh-action-wiki" href="https://scpko.wikidot.com/man-sitting-on-a-chair" target="_blank" rel="noopener noreferrer">공식 위키 ↗</a>
-              </div>
-              
-            </article>
+              <a class="art-row-app" href="open/?id=70d13cec42bb44d49383049c&amp;source=aHR0cHM6Ly9zY3Brby53aWtpZG90LmNvbS9tYW4tc2l0dGluZy1vbi1hLWNoYWly">앱</a>
+            </div>
           </div>
         </div>
-        <div class="fresh-feed-links fresh-feed-footer">
-          <a class="fresh-rss-link" href="links-ko.html">해설 링크</a>
-          
-          <a class="fresh-more-link" href="discover-ko.html?sort=newest">테마별 추천 보기 →</a>
-        </div>
+        <a class="more" href="discover-ko.html?sort=newest">테마별 추천 보기 →</a>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="In-Content Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="6344402014">
         <div class="ad-slot-label"><span>ADVERTISEMENT</span></div>
@@ -549,53 +408,23 @@
         </div>
       </aside>
 
-      <section class="v3-section v3-about" aria-labelledby="about-title">
-        <div><p class="v3-kicker">처음이신가요?</p><h2 id="about-title" class="v3-h2">SCP 재단이란?</h2></div>
+      <section class="home-sec about" aria-labelledby="about-title">
+        <h2 id="about-title">SCP 재단이란?</h2>
         <div>
           <p>SCP 재단은 변칙적인 개체와 현상을 ‘확보·격리·보호’하는 가상의 조직을 무대로 한 공동 창작 아카이브입니다. 전 세계 창작자들이 격리 보고서 형식으로 작품을 발표합니다.</p>
-          <p>처음이라면 ‘취향으로 고르기’나 ‘#고평점’부터 읽어 보세요.</p>
-
-          <p class="v3-note">작품은 CC BY-SA 3.0으로 공개됩니다. 본문·저작자·라이선스는 각 공식 사이트가 정본입니다.</p>
+          <div class="about-links"><a href="reading-ko.html">기분으로 고르기 →</a></div>
         </div>
       </section>
 
-      <section id="app" class="v3-app" aria-labelledby="app-title">
+      <section id="app" class="home-sec appb" aria-labelledby="app-title">
         <div>
-          <p class="v3-kicker">SCP DOCS 앱 · iPhone / iPad · 무료</p>
-          <h2 id="app-title" class="v3-h2">SCP docs iOS 앱도 사용해 보세요</h2>
+          <h2 id="app-title">SCP docs iOS 앱도 사용해 보세요</h2>
           <p>iPhone·iPad에서 전 세계 공식 사이트의 SCP 보고서를 깔끔하고 일관된 레이아웃으로 읽을 수 있습니다.</p>
-          <ul>
-            <li>Sigma-9·Dossier 포함 5가지 스킨과 읽기 편한 리더</li>
-            <li>이어 읽기, 즐겨찾기, 나중에 읽기, 홈 화면 커스터마이즈</li>
-            <li>해외 공식 사이트 문서도 앱 내 번역으로 바로 읽기</li>
-            <li>계정 가입 불필요, iCloud 자동 동기화</li>
-          </ul>
-          <div class="v3-app-cta">
-            <a class="v3-store" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store에서 무료 다운로드</a>
-            <a class="v3-more" href="features-ko.html">앱 기능 자세히 보기 →</a>
-          </div>
+          <a class="btn-solid" href="https://apps.apple.com/app/scp-docs/id6765882660" target="_blank" rel="noopener noreferrer">App Store에서 무료 다운로드</a>
         </div>
-        <div class="v3-phones" aria-hidden="true">
-          <img class="p1" src="assets/images/home-ko.png" alt="" width="600" height="1304" loading="lazy" />
-          <img class="p2" src="assets/images/reader-ko.png" alt="" width="600" height="1304" loading="lazy" />
-        </div>
-      </section>
-
-      <section class="v3-section v3-side" aria-label="최근 업데이트">
-        <div>
-          <p class="v3-kicker">업데이트 기록</p>
-          <h2 class="v3-h3">최근 업데이트</h2>
-          <div class="v3-log">
-<div class="v3-log-row"><div><strong>6.3.2</strong><time datetime="2026-12-27">2026-12-27</time></div><ul><li>작가·태그·캐논을 팔로우하면 새 글을 알림으로 알려 드립니다(무료는 1개까지)</li><li>작가 페이지 추가(작품 목록과 자기소개)</li><li>일본어 글 읽어 주기에 AI 음성 추가(메이메이 히마리·아오야마 류세이) – Premium</li><li>읽어 주기 플레이어 추가: 재생 막대, 이전/다음 글, 셔플, 반복, 수면 타이머, 잠금 화면에서도 조작 가능 – Premium</li><li>설정에서 의견과 버그 신고를 보낼 수 있습니다</li><li>버그 및 표시 문제 수정</li></ul></div>
-<div class="v3-log-row"><div><strong>6.3.1</strong><time datetime="2026-12-21">2026-12-21</time></div><ul><li>iPhone에서 일부 글 속 상자가 너무 좁게 보이던 문제를 수정했습니다</li><li>기타 개선 및 버그 수정</li></ul></div>
-          </div>
-          <p><a href="changelog-ko.html">전체 업데이트 기록 →</a></p>
-        </div>
-        <div>
-          <p class="v3-kicker">X</p>
-          <h2 class="v3-h3">매일 SCP Spotlight</h2>
-          <div class="v3-xcard"><p>전 세계 공식 사이트에서 고른 SCP를 매일 소개합니다.</p>
-            <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs 팔로우 ↗</a></div>
+        <div class="appb-shots" aria-hidden="true">
+          <img src="assets/images/home-ko.png" alt="" width="600" height="1304" loading="lazy" />
+          <img src="assets/images/reader-ko.png" alt="" width="600" height="1304" loading="lazy" />
         </div>
       </section>
       <aside class="ad-slot ad-slot-banner" aria-label="Advertisement" data-ad-name="Footer Ad" data-ad-size="Responsive Horizontal" data-ad-slot-id="8233692049">
@@ -608,21 +437,16 @@
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
-          <strong>SCP Docs</strong> — 홈
-          <div class="footer-site-links">
+        <div class="footer-site-links">
+          <a href="support-ko.html">지원</a>
+          <a href="changelog-ko.html">업데이트 내역 6.3.2</a>
+          <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X @SCPdocs</a>
           <a href="privacy-ko.html">개인정보</a>
           <a href="terms-ko.html">이용약관</a>
           <a href="rating-safety-ko.html">안전</a>
-          <a href="changelog-ko.html">업데이트 내역</a>
+          <a href="mailto:scpdocs_admin@proton.me">문의</a>
         </div>
-        </div>
-        <div>
-          문의: <a href="mailto:scpdocs_admin@proton.me">scpdocs_admin@proton.me</a><br />
-          X: <a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">@SCPdocs</a><br />
-          <span class="ft-muted"><a href="index-ko.html">홈으로 돌아가기</a></span><br />
-          <span class="ft-muted">&copy; 2026 NutsWorks</span>
-        </div>
+        <p class="footer-cc-note">Works are licensed under CC BY-SA 3.0. Full text, authorship, and licenses remain authoritative on each official source page. &copy; 2026 NutsWorks</p>
       </div>
     </footer>
   </div>
