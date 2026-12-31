@@ -125,6 +125,16 @@
             <input id="catalog-query" name="q" type="search" placeholder="Number, title, or tag (e.g. 173, antimemetic)" aria-label="Number, title, or tag" autocomplete="off" disabled />
             <button type="submit" disabled>Search</button>
           </div>
+          <div class="catalog-browse-bar">
+            <select id="filter-branch" aria-label="Branch" disabled>
+              <option value="">All branches</option>
+            </select>
+            <div class="catalog-sort-tabs" role="group" aria-label="Sort">
+              <button type="button" data-quick-sort="number" aria-pressed="false" disabled>Number</button>
+              <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Score</button>
+              <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Newest</button>
+            </div>
+          </div>
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="Type" disabled>
               <option value="">Type</option>
@@ -150,7 +160,7 @@
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>Tag</button>
             <select id="filter-sort" aria-label="Sort" disabled>
-              <option value="relevance">Relevance</option><option value="score">Score</option>
+              <option value="relevance">Relevance</option><option value="number">Number</option><option value="score">Score</option>
               <option value="newest">Newest</option><option value="shortest">Shortest</option><option value="longest">Longest</option>
             </select>
           </div>
@@ -190,98 +200,116 @@
         </div>
         <div id="search-results" class="search-results-grid">
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-4855-ex" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Cognitively Resistant</b>
-                <small class="art-row-meta"><i>SCP-4855-EX</i> ・ +52</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-l134" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Arbor Day: Dendroanthropology</b>
+                <small class="art-row-meta"><i>SCP</i> ・ Safe ・ +96</small>
+                <p class="art-row-desc">Isolated communities that have a proven tradition of instantiating SCP-L134 for religious purposes have been granted pe…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-wiki.wikidot.com/scp-l134" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-l134/location%20where%20humans%20engaged%20in%20their%20characteristic%20practice.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-l436" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">ASH WEDNESDAY: THE HAPPIEST NECROPHILE</b>
+                <small class="art-row-meta"><i>SCP</i> ・ Safe ・ +85</small>
+                <p class="art-row-desc">The anomaly is to be kept under digital and satellite observation. Recovered objects relevant to SCP-L436 are to be sub…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-wiki.wikidot.com/scp-l436" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-sandbox-3.wikidot.com/local--files/anorrack-iii/retort.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-l862" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Cinco de Mayo: Mente, Heart, Anima, Astre, Miqui.</b>
+                <small class="art-row-meta"><i>SCP</i> ・ +56</small>
+                <p class="art-row-desc">SCP-L862 is a Mexican-themed condiment product, labeled “Sazonador de Tacos CINCO-CINCO” . Taco Seasoning FIVE-FIVE fea…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-wiki.wikidot.com/scp-l862" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-sandbox-3.wdfiles.com/local--files/55555haru/Sauce2.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-l240" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Christmas: Tradition</b>
+                <small class="art-row-meta"><i>SCP</i> ・ +52</small>
+                <p class="art-row-desc">All affected individuals and their close contacts are to be monitored for any notable mentions of the event, reactions…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-wiki.wikidot.com/scp-l240" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpwiki.com/local--files/scp-l240/joy.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-l219" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Of Course, the Personality Is Gone</b>
+                <small class="art-row-meta"><i>SCP</i> ・ Safe ・ +31</small>
+                <p class="art-row-desc">If SCP-L219 manifests on any computer used by the Foundation, personnel are to disregard it and continue their duties a…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-wiki.wikidot.com/scp-l219" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-l219/computer" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-l249" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Eligible for Rewrite</b>
+                <small class="art-row-meta"><i>SCP</i> ・ +23</small>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-6973" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Perfect Therapist</b>
-                <small class="art-row-meta"><i>SCP-6973</i> ・ +40</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/spc-1057-j" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Absence Of Punchable Shark</b>
+                <small class="art-row-meta"><i>Joke SCP</i> ・ Esoteric-class ・ +243</small>
+                <p class="art-row-desc">SPC-1057 refers to an animate empty space in the shape of a tiger shark. It has no solid physical components, but is ca…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-6197" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Thanksgiving in the Promised Land</b>
-                <small class="art-row-meta"><i>SCP-6197</i> ・ +36</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-7469" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Memories Frozen in Time</b>
+                <small class="art-row-meta"><i>SCP-7469</i> ・ Esoteric-class ・ +31</small>
+                <p class="art-row-desc">SCP-7469 is to be housed in a standard anomalous containment locker at Site-192. Accessing SCP-7469 outside of testing…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/anthropological-approach-red-arrow" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">An Anthropological Approach to Sarkicism - Case Study 07: The Red Arrow Society of Yunnan</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +33</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/40-waiting-to-happen" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Waiting to Happen</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +70</small>
+                <p class="art-row-desc">Site-43: Lambton County, Ontario, Canada It could have been worse. They&#x27;d done well to start the debriefings as soon as…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-wiki.wikidot.com/40-waiting-to-happen" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/the-b-b-decommission/Asterisk43.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-l220" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">…And Justice for All.</b>
+                <small class="art-row-meta"><i>SCP</i> ・ +24</small>
+                <p class="art-row-desc">Item is to remain locked at all times at an undisclosed site. No experimentation is allowed, and if handling is ever ne…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-wiki.wikidot.com/scp-l220" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-l220/Smith-Wesson-Model-1.5-1st.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-l617" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">The Witch&#x27;s Invitation</b>
+                <small class="art-row-meta"><i>SCP</i> ・ Esoteric-class ・ +18</small>
+                <p class="art-row-desc">The Central American Habitation Site 2 is to perform routine assessments of site personnel and refugee&#x27;s mental wellbei…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/fresh-meat" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Fresh Meat</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +25</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9373" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">&quot;A World Away&quot;</b>
-                <small class="art-row-meta"><i>SCP-9373</i> ・ Safe ・ +23</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-2095" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">The Siege of Gyaros</b>
-                <small class="art-row-meta"><i>SCP-2095</i> ・ Safe ・ +485</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9766" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Jesus Christ Without Arms.</b>
-                <small class="art-row-meta"><i>SCP-9766</i> ・ Esoteric-class ・ +30</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/dead-thing" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">There&#x27;s a dead thing at the end of the hall.</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +81</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9496" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Up Helly Aa: You Know You Want It</b>
-                <small class="art-row-meta"><i>SCP-9496</i> ・ +18</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9488" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Time Out</b>
-                <small class="art-row-meta"><i>SCP-9488</i> ・ +5</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-wiki.wikidot.com/scp-9362" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">When It Reaches</b>
-                <small class="art-row-meta"><i>SCP-9362</i> ・ +8</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-wiki.wikidot.com/you-don-t-want-to-be-a-peregrine-falcon" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">You Don&#x27;t Want to be a Peregrine Falcon</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +6</small>
+                <p class="art-row-desc">Trell-5? Is it dinner alrea-? I don’t suppose you’re here because you were looking for the bathroom? No? Of course not.…</p>
               </a>
             </div>
           </div>

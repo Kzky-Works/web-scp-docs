@@ -125,6 +125,16 @@
             <input id="catalog-query" name="q" type="search" placeholder="напр. 173, меметический, хоррор" aria-label="Номер, название или ключевое слово" autocomplete="off" disabled />
             <button type="submit" disabled>Найти</button>
           </div>
+          <div class="catalog-browse-bar">
+            <select id="filter-branch" aria-label="Филиал" disabled>
+              <option value="">Все филиалы</option>
+            </select>
+            <div class="catalog-sort-tabs" role="group" aria-label="Sort">
+              <button type="button" data-quick-sort="number" aria-pressed="false" disabled>Номер</button>
+              <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Рейтинг</button>
+              <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Новые</button>
+            </div>
+          </div>
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="Тип" disabled>
               <option value="">Тип</option>
@@ -149,7 +159,7 @@
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>Тег</button>
             <select id="filter-sort" aria-label="Сортировка" disabled>
-              <option value="relevance">По релевантности</option><option value="score">По рейтингу</option>
+              <option value="relevance">По релевантности</option><option value="number">По номеру</option><option value="score">По рейтингу</option>
               <option value="newest">Сначала новые</option><option value="shortest">Сначала короткие</option><option value="longest">Сначала длинные</option>
             </select>
           </div>
@@ -189,98 +199,112 @@
         </div>
         <div id="search-results" class="search-results-grid">
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpfoundation.net/grant-request-for-genetically-engineering-low-cost-organic-a" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">ЗАЯВКА НА ГРАНТ ДЛЯ ГЕННОГО ИНЖИНИРИНГА ДЕШЁВЫХ ОРГАНИЧЕСКИХ АВТОМАТОВ-РАБОТНИКОВ СО СЛОЖНЫМ ИСКУССТВЕННЫМ ИНТЕЛЛЕКТОМ</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +5</small>
+                <p class="art-row-desc">ЗАЯВКА НА ГРАНТ ДЛЯ ГЕННОГО ИНЖИНИРИНГА ДЕШЁВЫХ ОРГАНИЧЕСКИХ АВТОМАТОВ-РАБОТНИКОВ СО СЛОЖНЫМ ИСКУССТВЕННЫМ ИНТЕЛЛЕКТОМ…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpfoundation.net/grant-request-for-the-manufacture-of-devices-to-regulate" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">ЗАЯВКА НА ГРАНТ ДЛЯ ИЗГОТОВЛЕНИЯ УСТРОЙСТВ ДЛЯ РЕГУЛИРОВКИ КОЭФФИЦИЕНТА ЮМОВ В ЛОКАЛИЗОВАННОМ УЧАСТКЕ РЕАЛЬНОСТИ</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +5</small>
+                <p class="art-row-desc">ЗАЯВКА НА ГРАНТ ДЛЯ ИЗГОТОВЛЕНИЯ УСТРОЙСТВ ДЛЯ РЕГУЛИРОВКИ КОЭФФИЦИЕНТА ЮМОВ В ЛОКАЛИЗОВАННОМ УЧАСТКЕ РЕАЛЬНОСТИ ПРОБЛЕ…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpfoundation.net/0-texts-found" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">По запросу найдено (0) результатов</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +5</small>
+                <p class="art-row-desc">Проверка прав доступа &quot;Инициативы Горизонт&quot;... Получение доступа к кафолическим текстам... Запрос &quot;Св. Манос&quot;... По зап…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scpfoundation.net/0-texts-found" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://files.scpfoundation.net/local--files/0-texts-found/the_horizon_initiative_by_sunnyparallax-d8i98ob.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpfoundation.net/4r-hub" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Четвертый Рейх</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +5</small>
+                <p class="art-row-desc">[!-- Дата создания: 19.10.2016--] [!-- Последняя правка: 13.03.2021 --] [!-- Актуальная версия: 47 --] f&lt;image 4R-smbl3…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scpfoundation.net/4r-hub" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpfoundation.net/local--files/4r-hub/4r-smbl.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpfoundation.net/progress-institute-hub" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Досье НИИ &quot;Прогресс&quot;</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +5</small>
+                <p class="art-row-desc">{{ ДОСЬЕ: НИИ «ПРОГРЕСС» }} ᅠ ᅠᅠ ᅠ СТРОГО СЕКРЕТНО Снятие копий запрещается Организация, созданная еще в 20х годах XX в…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scpfoundation.net/progress-institute-hub" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpfoundation.net/local--files/progress-institute-hub/%D1%88%D0%B0%D0%BF%D0%BA%D0%B0%202.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpfoundation.net/arcadia-hub" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Руководство по Аркадии</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +5</small>
+                <p class="art-row-desc">= ----- ##purple|Aркадия## — это прежде всего &quot;Arcadia Electronic Software&quot;. Многообещающая стартап-организация, о кото…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scpfoundation.net/arcadia-hub" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpfoundation.net/local--files/arcadia-hub/ManualNew.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpfoundation.net/board-meeting-transcript" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Интерлюдия: Выдержка</b>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpfoundation.net/immemorial" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Незапамятник</b>
                 <small class="art-row-meta"><i>Tale</i> ・ +5</small>
+                <p class="art-row-desc">- Мисс Уилер! Мисс Уилер! Мэрион Уилер только что закончила плановый осмотр SCP-8473 и собирается выйти покурить. За дв…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpfoundation.net/i-autarch" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Я, Аутарх</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +5</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpfoundation.net/scp-275-v" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Железнокожая (вариант Кроу)</b>
+                <small class="art-row-meta"><i>SCP-275-V</i> ・ Euclid ・ +5</small>
+                <p class="art-row-desc">SCP-275 - смуглокожая женщина неизвестной расы, хотя по грубым прикидкам её предки могли происходить из Африки, Восточн…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpfoundation.net/down-the-silver-river" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Вниз по серебряной реке</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +5</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpfoundation.net/scp-067-ua-arc" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Комната исчезновения</b>
+                <small class="art-row-meta"><i>SCP-067-UA-ARC</i> ・ Safe ・ +5</small>
+                <p class="art-row-desc">SCP-067-UA - это складское подвальное помещение, которое находится по адресу [ДАННЫЕ УДАЛЕНЫ] в месте, [УДАЛЕНО], Казах…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpfoundation.net/scp-1439-ru" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">полный графин карфентанила🩸</b>
-                <small class="art-row-meta"><i>SCP-1439-RU</i> ・ Keter ・ +3</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpfoundation.net/scp-1311-ru" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">В синем море, в белой пене</b>
+                <small class="art-row-meta"><i>SCP-1311-RU</i> ・ Safe ・ +4</small>
+                <p class="art-row-desc">Объект представляет собой аномальную зону с центром в двух километрах от берега [УДАЛЕНО]. Она имеет куполообразную фор…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpfoundation.net/stories-ru" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Рассказы русскоязычного филиала</b>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpfoundation.net/log-of-anomalous-items-ru" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Список аномальных предметов Российского филиала</b>
                 <small class="art-row-meta"><i>SCP</i> ・ 0</small>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpfoundation.net/scp-1170-ru" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Анима Сола</b>
-                <small class="art-row-meta"><i>SCP-1170-RU</i> ・ Safe ・ +3</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpfoundation.net/scp-1555-ru" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Великая Всеобщая Цель</b>
+                <small class="art-row-meta"><i>SCP-1555-RU</i> ・ Euclid ・ +3</small>
               </a>
             </div>
           </div>

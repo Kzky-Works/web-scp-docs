@@ -125,6 +125,16 @@
             <input id="catalog-query" name="q" type="search" placeholder="예: 173, 인식재해, 항밈" aria-label="번호, 제목 또는 키워드" autocomplete="off" disabled />
             <button type="submit" disabled>검색</button>
           </div>
+          <div class="catalog-browse-bar">
+            <select id="filter-branch" aria-label="지부" disabled>
+              <option value="">전체 지부</option>
+            </select>
+            <div class="catalog-sort-tabs" role="group" aria-label="Sort">
+              <button type="button" data-quick-sort="number" aria-pressed="false" disabled>번호순</button>
+              <button type="button" data-quick-sort="score" aria-pressed="false" disabled>평점순</button>
+              <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>최신순</button>
+            </div>
+          </div>
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="문서 종류" disabled>
               <option value="">문서 종류</option>
@@ -149,7 +159,7 @@
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>태그</button>
             <select id="filter-sort" aria-label="정렬" disabled>
-              <option value="relevance">관련도순</option><option value="score">평점 높은순</option>
+              <option value="relevance">관련도순</option><option value="number">번호순</option><option value="score">평점 높은순</option>
               <option value="newest">최신순</option><option value="shortest">짧은순</option><option value="longest">긴순</option>
             </select>
           </div>
@@ -189,103 +199,118 @@
         </div>
         <div id="search-results" class="search-results-grid">
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpko.wikidot.com/npes-2004he00r07" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">보고서 열람: 2004HE00R07</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +27</small>
+                <p class="art-row-desc">문건 일련번호: 2004HE00R07 문건 표제: 국가유산 R07호 사건 수집 주체: 국가초상방재원 문건 수량: 총 11건 慶北日報 1949. 11. 8. 社會面</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpko.wikidot.com/spc-1545-and-a-half-j" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">SPC-1545½</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +26</small>
+                <p class="art-row-desc">프로젝트 번호: SPC-1545½ 연골어 타격 능력: SPC-1545½은 대연골어 전투에 부적합할뿐더러, 비연골어 독립체에게 타격을 입히는 것이 목적이다. SPC-1545½은 대원들의 놀라운 죽빵 능력을 비연골어…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scpko.wikidot.com/spc-1545-and-a-half-j" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpko.wdfiles.com/local--files/spc-1545-and-a-half-j/shark.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpko.wikidot.com/garak-critic" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">가락 평론: &quot;살아남기&quot;와 &quot;CUDVIG!&quot;</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +26</small>
+                <p class="art-row-desc">SCP 데이터베이스 SCP 자료 라이선스 안내 【가락을 느끼다】 편 가락에 대하여 망절사준 기자 1년하고도 6개월 전, 붉은 세상이 처음 기타를 들고 제1집을 발매했다. 로파이Lo-Fi스러운 소리 아래 아름다운 기…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scpko.wikidot.com/garak-critic" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpko.wdfiles.com/local--files/main/logo_white.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpko.wikidot.com/fp-104" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">자유항 기록서류: 제104자유항</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +24</small>
+                <b class="art-row-title">외부차원</b>
+                <small class="art-row-meta"><i>GoI</i> ・ +25</small>
+                <p class="art-row-desc">인구: 최소 10만 명 구성: 연방국가의 형태이며, 연방을 구성하는 다섯 효자동이 있다. 다섯 효자동은 다음과 같다: 관문동 - 국가초상방재원 관리 하에 있으며, 서울 효자동의 거울상 차원이다.</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scpko.wikidot.com/fp-104" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpko.wdfiles.com/local--files/thd-glasses-art-works-page/hyoja-flag.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpko.wikidot.com/genesis-insurgency-hub" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">혼원대</b>
+                <small class="art-row-meta"><i>GoI</i> ・ +21</small>
+                <p class="art-row-desc">뱀이 여자에게 이르되 너희가 결코 죽지 아니하리라 너희가 그것을 먹는 날에는 너희 눈이 밝아 하나님과 같이 되어 선악을 알 줄을 하나님이 아심이니라</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scpko.wikidot.com/genesis-insurgency-hub" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpko.wdfiles.com/local--files/scp-1752-ko/Lieutenant_General_K%C5%8Dichi_%C5%8Cno.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1257-ko" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">금쪽같은 내새끼: 매일 울어제끼는 검은 달 편</b>
+                <small class="art-row-meta"><i>SCP-1257-KO</i> ・ Neutralized ・ +20</small>
+                <p class="art-row-desc">SCP-1257-KO가 완전히 종료된 관계로, 현행 격리 절차는 확보된 SCP-1257-KO-A들을 깊은 우물 서버에 보관하는 것이 전부이다. 만약 SCP-1257-KO가 재활성화될 경우, 재단 역정보부와 WoI…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1761-ko" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">고환(feat. 아킬레우스)</b>
-                <small class="art-row-meta"><i>SCP-1761-KO</i> ・ Euclid ・ +22</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpko.wikidot.com/the-true-end-lol" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">진정한 멸망</b>
+                <small class="art-row-meta"><i>Joke SCP</i> ・ +88</small>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1606-ko" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">내 여자친구를 빼앗지 말아줘, 러브버그 군!</b>
-                <small class="art-row-meta"><i>SCP-1606-KO</i> ・ Keter ・ +21</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpko.wikidot.com/scp-661-ko" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">허수깨비</b>
+                <small class="art-row-meta"><i>SCP-661-KO</i> ・ Euclid ・ +33</small>
+                <p class="art-row-desc">2020년 2월 3일부로 합법적인 민간 도박장에 존재하는 모든 SCP-661-KO-2는 회수되었다. 현재 단 한 곳에만 SCP-661-KO-2가 설치되어 있으며, 해당 기기는 연구를 위해 재단의 상시 감시 체제 하…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scpko.wikidot.com/scp-661-ko" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpko.wdfiles.com/local--files/scp-661-ko/ringadingding.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpko.wikidot.com/the-way-to-seocheon" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">서천 가는 길</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +35</small>
+                <p class="art-row-desc">서천 가는 길 작가: thd-glasses</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpko.wikidot.com/scp-380-ko" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">모의고사를 실시합니다.</b>
-                <small class="art-row-meta"><i>SCP-380-KO</i> ・ Euclid ・ +88</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1092-ko" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">퍼스트 펭귄 효과</b>
+                <small class="art-row-meta"><i>SCP-1092-KO</i> ・ Keter ・ +6</small>
+                <p class="art-row-desc">SCP-1092-KO는 제12K기지 내 생물형 격리실에 격리한다. 개체의 건강 상태와 행동은 격리 담당 인원이 정기적으로 확인한다. SCP-1092-KO와 관련된 인터넷 게시물 및 대중매체의 확산 양상을 지속적으로…</p>
               </a>
-            </div>
-            <div class="art-row-acts"><button type="button" class="art-row-exp-btn" aria-expanded="false">해설 있음</button></div>
-            <div class="explainer-links art-row-exp-links" hidden><a href="https://namu.wiki/w/SCP-380-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1164-ko" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">SCP 재단 한국어 위키 공식 대화방 해킹 사건</b>
-                <small class="art-row-meta"><i>SCP-1164-KO</i> ・ Euclid ・ +84</small>
-              </a>
-            </div>
-            <div class="art-row-acts"><button type="button" class="art-row-exp-btn" aria-expanded="false">해설 있음</button></div>
-            <div class="explainer-links art-row-exp-links" hidden><a href="https://namu.wiki/w/SCP-1164-KO" target="_blank" rel="noopener noreferrer">나무위키 ↗</a></div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpko.wikidot.com/man-sitting-on-a-chair" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">의자에 앉은 남자</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +32</small>
-              </a>
+              <a class="art-row-thumb-link" href="https://scpko.wikidot.com/scp-1092-ko" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpkosb3.wikidot.com/local--files/pengdori/Wikimania_2018%2C_Cape_Town_%28_1050603%29.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1835-ko" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">공명침강윤허의 마법소녀 아리엘 디</b>
-                <small class="art-row-meta"><i>SCP-1835-KO</i> ・ Keter ・ +7</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1826-ko" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">달이 뜨는 밤</b>
+                <small class="art-row-meta"><i>SCP-1826-KO</i> ・ Keter ・ +7</small>
+                <p class="art-row-desc">SCP-1826-KO의 발생 빈도가 높은 지역을 매수해 민간 사유지로 위장하고 접근을 제한한다. 임시 관측소를 설치해 기후와 달의 위상 주기를 정기적으로 확인해야 하며, 재단 인원이 상시 대기해 SCP-1826-K…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scpko.wikidot.com/scp-1826-ko" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpko.wdfiles.com/local--files/clockedhead/Majnun" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1933-ko" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">第十三의兒孩가評議會를召集한다그리오.</b>
-                <small class="art-row-meta"><i>SCP-1933-KO</i> ・ Thaumiel ・ +17</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1406-ko" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">삵(칡 아님)</b>
+                <small class="art-row-meta"><i>SCP-1406-KO</i> ・ Safe ・ +6</small>
+                <p class="art-row-desc">SCP-1406-KO는 야생에서 발견될 때마다 인터넷에 올라온 촬영본을 삭제하고 높은 인지저항수치를 가진 인원들이 개체를 생포한 뒤, 마취하여 혈액을 제거하고 부동액을 넣은 채 냉동보존하여 제01K기지 지하 생체냉…</p>
               </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpko.wikidot.com/scp-1212-ko" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">난 다 알면서도 ██어요.</b>
-                <small class="art-row-meta"><i>SCP-1212-KO</i> ・ Euclid ・ +6</small>
-              </a>
+              <a class="art-row-thumb-link" href="https://scpko.wikidot.com/scp-1406-ko" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpko.wdfiles.com/local--resized-images/scp-1406-ko/leopard_cat/medium.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
         </div>

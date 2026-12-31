@@ -125,6 +125,16 @@
             <input id="catalog-query" name="q" type="search" placeholder="番号・タイトル・タグ" aria-label="番号・タイトル・タグ" autocomplete="off" disabled />
             <button type="submit" disabled>検索</button>
           </div>
+          <div class="catalog-browse-bar">
+            <select id="filter-branch" aria-label="支部" disabled>
+              <option value="">全支部</option>
+            </select>
+            <div class="catalog-sort-tabs" role="group" aria-label="並べ替え">
+              <button type="button" data-quick-sort="number" aria-pressed="false" disabled>番号順</button>
+              <button type="button" data-quick-sort="score" aria-pressed="false" disabled>評価順</button>
+              <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>新着順</button>
+            </div>
+          </div>
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="種別" disabled>
               <option value="">種別</option>
@@ -150,7 +160,7 @@
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>タグ</button>
             <select id="filter-sort" aria-label="並べ替え" disabled>
-              <option value="relevance">関連度順</option><option value="score">評価順</option>
+              <option value="relevance">関連度順</option><option value="number">番号順</option><option value="score">評価順</option>
               <option value="newest">新しい順</option><option value="shortest">短い順</option><option value="longest">長い順</option>
             </select>
           </div>
@@ -190,102 +200,116 @@
         </div>
         <div id="search-results" class="search-results-grid">
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-2850-jp" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">無期脱走</b>
-                <small class="art-row-meta"><i>SCP-2850-JP</i> ・ Esoteric-class ・ +96</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4168-jp" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">怪奇！ゾンビ鳥！！</b>
-                <small class="art-row-meta"><i>SCP-4168-JP</i> ・ Euclid ・ +53</small>
+                <small class="art-row-meta"><i>SCP-4168-JP</i> ・ Euclid ・ +65</small>
+                <p class="art-row-desc">SCP-4168-JPは、暫定的に標準渡り鳥収容プロトコルに則って収容されます。より適切な収容方法の確立のため、SCP-4168-JPの挙動の記録や実験が優先的に実施されています。</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-jp.wikidot.com/scp-4168-jp" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-jp-storage.wdfiles.com/local--files/file%3A3438721-114-z4ps/usaidan.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4172-jp" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">僕たちだけの海</b>
+                <small class="art-row-meta"><i>SCP-4172-JP</i> ・ Safe ・ +40</small>
+                <p class="art-row-desc">SCP-4172-JPを内包する住宅は財団フロント企業が所有し、常時施錠されます。SCP-4172-JPを用いた実験は担当職員の許可が必要です。</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-jp.wikidot.com/scp-4172-jp" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-jp-storage.wikidot.com/local--files/file:10252559-3-5mn7/1785033111201.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4789-jp" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">部屋の中の白象 (White Elephant in The Room)</b>
+                <small class="art-row-meta"><i>SCP-4789-JP</i> ・ Euclid ・ +38</small>
+                <p class="art-row-desc">密栓部門と未詳資料/目録編纂部門は協働して、SCP財団及びその傘下組織を定期的にスクリーニングし、SCP-4789-JPの存在が確認されていないかを監視します。SCP-4789-JPの存在が財団内外で確認された場合、戦術法務部門による解体…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4460-jp" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">あなたの耳の中にいるキモい虫 〜クモの巻〜</b>
-                <small class="art-row-meta"><i>SCP-4460-JP</i> ・ Euclid ・ +45</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-777-ex" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">非ユークリッド階段</b>
+                <small class="art-row-meta"><i>SCP-777-EX</i> ・ Safe ・ +37</small>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4707-jp" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">ナノアダムとナノイブ</b>
-                <small class="art-row-meta"><i>SCP-4707-JP</i> ・ Safe ・ +40</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-cn-4987" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">“私”</b>
+                <small class="art-row-meta"><i>SCP-CN-4987</i> ・ Keter ・ +33</small>
+                <p class="art-row-desc">SCP-CN-4987の有害な拡散を遮断することは不可能です。SCP-CN-4987は従来の物理的・空間的な手段によって完全に収容することはできません。財団は現在の収容状態を長期にわたる試験的な収容措置に分類しています。 現在の心智学に基…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-2252-jp" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">♡夢魔兎ヴィーナ·カルバノグ♡</b>
-                <small class="art-row-meta"><i>SCP-2252-JP</i> ・ Keter ・ +40</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-2176-jp" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">あまいしるII</b>
+                <small class="art-row-meta"><i>SCP-2176-JP</i> ・ Safe ・ +32</small>
+                <p class="art-row-desc">SCP-2176-JPの収容区域には、常時13名の職員を配置してください。 また、職員は以下の事項を遵守してください。 SCP-2176-JP内部にいる児童の人数を数えないでください。 児童に名前を尋ねないでください。 児童が自身の名前を…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-jp.wikidot.com/scp-2176-jp" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-jp-storage.wdfiles.com/local--files/file%3A3438721-114-z4ps/usaidan.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/a-n-0064" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">あ-N-0064 &quot;予言獣 クダン&quot;販売カタログ</b>
+                <small class="art-row-meta"><i>GoI</i> ・ +105</small>
+                <p class="art-row-desc">この著者の他の作品 現在、当製品は販売を一時停止しています。 ご迷惑をお掛けしますがご了承ください。 この世界の明日を知る力が、あなたのものに。</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4401-jp" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">自分勝手な等身大</b>
-                <small class="art-row-meta"><i>SCP-4401-JP</i> ・ Euclid ・ +36</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-1961-jp" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">古戦場</b>
+                <small class="art-row-meta"><i>SCP-1961-JP</i> ・ Safe ・ +151</small>
+                <p class="art-row-desc">SCP-1961-JP-2からSCP-1961-JP-8は、それぞれのSCP-1961-JP-Aを取り除いた上で同一の低危険物収容ロッカー内に保管されます。SCP-1961-JP-1は宮田博士のオフィスに大型のガラスケースに入った状態で展…</p>
               </a>
+            </div>
+            <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">解説</span><a href="https://w.atwiki.jp/aniwotawiki/pages/36730.html" target="_blank" rel="noopener noreferrer">アニヲタWiki ↗</a></div></div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-5024" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">放浪の図書館</b>
+                <small class="art-row-meta"><i>SCP-5024</i> ・ Neutralized ・ +61</small>
+                <p class="art-row-desc">SCP-5024は異次元空間に存在し、アクセスポイントが一時的にしか接続されないため、物理的収容は不可能です。全ての取り組みは、SCP-5024への一貫した入場手段を発見し、被害者となり得る人々がSCP-5024の一時的入場口にアクセスす…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-jp.wikidot.com/scp-5024" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-jp.wdfiles.com/local--files/scp-5024/stairsscp.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-3041" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">赤いナイフ</b>
-                <small class="art-row-meta"><i>SCP-3041</i> ・ Safe ・ +127</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4342-jp" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">常銀メダルの森</b>
+                <small class="art-row-meta"><i>SCP-4342-JP</i> ・ Keter ・ +18</small>
+                <p class="art-row-desc">SCP-4342-JPは空想科学部門によるプロジェクトコード2434の計画下に置かれています。本計画が実行され次第新たな収容手順が制定されます。 削除直前のSCP-4342-JP</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-jp.wikidot.com/scp-4342-jp" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-jp-storage.wdfiles.com/local--files/file%3A2419995-171-0wtf/500px-PermaLiv_Stysjin_i_rimfrost_30-11-20.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-3179" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">子孫</b>
-                <small class="art-row-meta"><i>SCP-3179</i> ・ Keter ・ +45</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-3877-jp" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">肉体は死んでも肉体は死なない</b>
+                <small class="art-row-meta"><i>SCP-3877-JP</i> ・ Euclid ・ +26</small>
+                <p class="art-row-desc">SCP-3877-JPの周囲100mはカバーストーリー「私有地」により一般人の立ち入りが制限されます。周囲は監視カメラにより監視され、また定期的な巡回を行ってください。 新たなSCP-3877-JP-1とみられる人物は速やかに確保され、隔…</p>
               </a>
-            </div>
-            <div class="art-row-acts"><button type="button" class="art-row-exp-btn" aria-expanded="false">解説あり</button></div>
-            <div class="explainer-links art-row-exp-links" hidden><a href="https://www.youtube.com/watch?v=mUm-7_VMiHU" target="_blank" rel="noopener noreferrer">404studio (YouTube) ↗</a></div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-5001" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">神聖にして侵すべからず</b>
-                <small class="art-row-meta"><i>SCP-5001</i> ・ Thaumiel ・ +43</small>
-              </a>
-            </div>
-            <div class="art-row-acts"><button type="button" class="art-row-exp-btn" aria-expanded="false">解説あり</button></div>
-            <div class="explainer-links art-row-exp-links" hidden><a href="https://dic.pixiv.net/a/SCP-5001" target="_blank" rel="noopener noreferrer">ピクシブ百科事典 ↗</a></div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-3630-jp" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">四十九手</b>
-                <small class="art-row-meta"><i>SCP-3630-JP</i> ・ Euclid ・ +29</small>
-              </a>
+              <a class="art-row-thumb-link" href="https://scp-jp.wikidot.com/scp-3877-jp" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-jp-storage.wdfiles.com/local--files/file%3A9419371-10-b6pe/man-structure-young-training-room-weight-755452-pxhere.com.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4158-jp" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">カエデの仔</b>
-                <small class="art-row-meta"><i>SCP-4158-JP</i> ・ Euclid ・ +25</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4526-jp" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">月見の爬虫類</b>
-                <small class="art-row-meta"><i>SCP-4526-JP</i> ・ Euclid ・ +15</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-jp.wikidot.com/scp-4117-jp" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">予後良好</b>
+                <small class="art-row-meta"><i>SCP-4117-JP</i> ・ Keter ・ +16</small>
+                <p class="art-row-desc">SCP-4117-JPの物理的収容には至っていません。影響範囲はサイト-81██内の特定居住区画に限られていると推測されるため、現在は対象職員の管理による間接的な収容を行っています。 SCP-4117-JPの認識を報告したDクラス職員は指…</p>
               </a>
             </div>
           </div>

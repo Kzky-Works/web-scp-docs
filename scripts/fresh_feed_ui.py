@@ -294,13 +294,13 @@ def _append_curated(links: list[tuple[str, str]], record: dict[str, Any], allowe
             links.append((label, url))
 
 
-def _explainer_parts_html(item: dict[str, Any], lang: str) -> tuple[str, str]:
+def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
     if lang not in {"ja", "en", "ko", "zh-Hans", "zh-Hant", "de", "it", "fr", "ru", "pl", "cs", "tr", "vi"}:
-        return "", ""
+        return ""
     raw_id = str(item.get("id", "")).strip().lower()
     record = _load_explainer_entries().get(raw_id)
     if not record:
-        return "", ""
+        return ""
     f = escape
     links: list[tuple[str, str]] = []
     if lang == "ja":
@@ -378,27 +378,23 @@ def _explainer_parts_html(item: dict[str, Any], lang: str) -> tuple[str, str]:
         _append_curated(links, record, {"vi"})
         label = "Giải thích:"
     if not links:
-        return "", ""
-    parts = '<span class="explainer-links-sep" aria-hidden="true">・</span>'.join(
+        return ""
+    link_tags = "".join(
         f'<a href="{f(url)}" target="_blank" rel="noopener noreferrer">{f(name)} ↗</a>'
         for name, url in links
     )
-    toggle_map = {
-        "ja": "解説あり", "ko": "해설 있음", "zh-Hans": "有解说", "zh-Hant": "有解說",
-        "de": "Erklärung", "it": "Spiegazione", "fr": "Explication", "ru": "Есть разбор",
-        "pl": "Omówienie", "cs": "Rozbor", "tr": "Açıklama", "vi": "Có giải thích",
+    short_map = {
+        "ja": "解説", "ko": "해설", "zh-Hans": "解说", "zh-Hant": "解說",
+        "de": "Erklärung", "it": "Spiegazione", "fr": "Explication", "ru": "Разбор",
+        "pl": "Omówienie", "cs": "Rozbor", "tr": "Açıklama", "vi": "Giải thích",
     }
-    toggle_lbl = toggle_map.get(lang, "Explainers")
-    btn_html = f'<button type="button" class="art-row-exp-btn" aria-expanded="false">{toggle_lbl}</button>'
-    links_html = f'<div class="explainer-links art-row-exp-links" hidden>{parts}</div>'
-    return btn_html, links_html
+    short_lbl = short_map.get(lang, "Explainers")
+    return f'<div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">{short_lbl}</span>{link_tags}</div>'
 
 
-def _explainer_links_html(item: dict[str, Any], lang: str) -> str:
-    btn_html, links_html = _explainer_parts_html(item, lang)
-    if not btn_html:
-        return ""
-    return btn_html + links_html
+def _explainer_parts_html(item: dict[str, Any], lang: str) -> tuple[str, str]:
+    bar = _explainer_links_html(item, lang)
+    return "", bar
 
 
 def _format_short_date(raw_date: str, lang: str, *, current_year: int) -> str:
@@ -434,18 +430,26 @@ def _render_card(item: dict[str, Any], ui: dict[str, str], lang: str, *, is_dail
         meta_parts.append(_format_short_date(str(item["date"]), lang, current_year=current_year))
     meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
 
-    exp_btn, exp_links = _explainer_parts_html(item, lang)
+    desc_html = (
+        f'\n                  <p class="art-row-desc">{f(str(item["desc"]))}</p>'
+        if item.get("desc") else ""
+    )
+    thumb_html = (
+        f'\n                <a class="art-row-thumb-link" href="{f(item["url"])}" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">'
+        f'<img class="art-row-thumb" src="{f(str(item["img"]))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>'
+        if item.get("img") else ""
+    )
+    exp_bar = _explainer_links_html(item, lang)
     app_short = "アプリ" if lang == "ja" else ("앱" if lang == "ko" else "App")
-    exp_links_line = f"\n              {exp_links}" if exp_links else ""
 
     return f"""            <div class="art-row fresh-row{' fresh-row-daily' if is_daily else ''}">
-              <div class="art-row-main">
+              <div class="art-row-head">
                 <a class="art-row-link" href="{f(item['url'])}" target="_blank" rel="noopener noreferrer">
                   <b class="art-row-title">{f(title)}</b>
-                  <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
-                </a>
+                  <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>{desc_html}
+                </a>{thumb_html}
               </div>
-              <div class="art-row-acts">{exp_btn}<a class="art-row-app" href="{f(item['openUrl'])}">{app_short}</a></div>{exp_links_line}
+              <div class="art-row-foot">{exp_bar}<a class="art-row-app" href="{f(item['openUrl'])}">{app_short}</a></div>
             </div>"""
 
 

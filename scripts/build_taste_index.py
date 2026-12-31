@@ -15,8 +15,10 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import html
 import json
 import math
+import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -219,6 +221,14 @@ def _load_branch_readable_reports(locale: str) -> list[dict[str, Any]]:
             if is_excluded(aid, tags):
                 continue
             orig_branch = str(meta.get("r") or branch).strip().lower()
+            raw_img = str(meta.get("img") or "").strip()
+            if raw_img.startswith("http://"):
+                raw_img = "https://" + raw_img.removeprefix("http://")
+            if not raw_img.startswith("https://") or raw_img.split("?", 1)[0].lower().endswith("/local--files/nav:side/blank.png"):
+                raw_img = ""
+            raw_desc = re.sub(r"\s+", " ", html.unescape(str(meta.get("desc") or ""))).strip()
+            if len(raw_desc) > 120:
+                raw_desc = raw_desc[:119].rstrip() + "…"
             seen_ids.add(aid)
             rows.append({
                 "id": aid,
@@ -232,6 +242,8 @@ def _load_branch_readable_reports(locale: str) -> list[dict[str, Any]]:
                 "characters": int(meta.get("cc") or 0),
                 "score": int(meta.get("os") or 0),
                 "tags": [t for t in tags if not t.startswith("_") and len(t) <= 24][:4],
+                "img": raw_img or None,
+                "desc": raw_desc or None,
             })
     return rows
 
@@ -404,6 +416,10 @@ def _build_locale_taste(
         }
         if r["objectClass"]:
             rec["objectClass"] = r["objectClass"]
+        if r.get("img"):
+            rec["img"] = r["img"]
+        if r.get("desc"):
+            rec["desc"] = r["desc"]
         if locale == "ja" and r["id"] in ja_reasons:
             rec["reason"] = ja_reasons[r["id"]]
         articles_out[aid] = rec

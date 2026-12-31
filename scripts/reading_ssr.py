@@ -14,7 +14,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from fresh_feed_ui import _explainer_parts_html
+from fresh_feed_ui import _explainer_links_html
 from guides_pages import guide_promo_strip
 from scp_link_index import scp_page_href
 
@@ -188,17 +188,21 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
             f'\n                <p class="reading-list-detail-link"><a href="{f(scp_href)}">{f(detail_lbl)}</a></p>'
             if scp_href else ""
         )
-        exp_btn, exp_links = _explainer_parts_html(article, lang)
-        acts_html = f'\n              <div class="art-row-acts">{exp_btn}</div>' if exp_btn else ""
-        links_html = f"\n              {exp_links}" if exp_links else ""
+        thumb_html = (
+            f'\n                <a class="art-row-thumb-link" href="{f(str(article["url"]))}" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">'
+            f'<img class="art-row-thumb" src="{f(str(article["img"]))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>'
+            if article.get("img") else ""
+        )
+        exp_bar = _explainer_links_html(article, lang)
+        foot_html = f'\n              <div class="art-row-foot">{exp_bar}</div>' if exp_bar else ""
         rows.append(
             f"""            <li class="reading-list-article art-row">
-              <div class="art-row-main">
+              <div class="art-row-head">
                 <a class="art-row-link" href="{f(str(article['url']))}" target="_blank" rel="noopener noreferrer">
                   <b class="art-row-title">{f(str(article['title']))}</b>
                   <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
-                </a>{note_html}{scp_link_html}
-              </div>{acts_html}{links_html}
+                </a>{thumb_html}
+              </div>{note_html}{scp_link_html}{foot_html}
             </li>"""
         )
 

@@ -125,6 +125,16 @@
             <input id="catalog-query" name="q" type="search" placeholder="örn. 173, insansı, bilişsel-tehlike" aria-label="Numara, başlık veya anahtar kelime" autocomplete="off" disabled />
             <button type="submit" disabled>Ara</button>
           </div>
+          <div class="catalog-browse-bar">
+            <select id="filter-branch" aria-label="Şube" disabled>
+              <option value="">Tüm şubeler</option>
+            </select>
+            <div class="catalog-sort-tabs" role="group" aria-label="Sort">
+              <button type="button" data-quick-sort="number" aria-pressed="false" disabled>Numara</button>
+              <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Puan</button>
+              <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Yeni</button>
+            </div>
+          </div>
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="Belge türü" disabled>
               <option value="">Belge türü</option>
@@ -149,7 +159,7 @@
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>Etiket</button>
             <select id="filter-sort" aria-label="Sırala" disabled>
-              <option value="relevance">İlgi düzeyi</option><option value="score">Wiki puanı</option>
+              <option value="relevance">İlgi düzeyi</option><option value="number">Numara</option><option value="score">Wiki puanı</option>
               <option value="newest">En yeni</option><option value="shortest">En kısa</option><option value="longest">En uzun</option>
             </select>
           </div>
@@ -189,7 +199,7 @@
         </div>
         <div id="search-results" class="search-results-grid">
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-001" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Şiir</b>
                 <small class="art-row-meta"><i>SCP-TR-001</i> ・ +116</small>
@@ -197,23 +207,34 @@
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-049" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Koşan Kurt</b>
                 <small class="art-row-meta"><i>SCP-TR-049</i> ・ Euclid ・ +57</small>
               </a>
+              <a class="art-row-thumb-link" href="https://scpvakfi.wikidot.com/scp-tr-049" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvakfi.wdfiles.com/local--files/scp-tr-049/scp-tr-049.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-002" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Zaman Suçlusu</b>
                 <small class="art-row-meta"><i>SCP-TR-002</i> ・ Neutralized ・ +29</small>
               </a>
+              <a class="art-row-thumb-link" href="https://scpvakfi.wikidot.com/scp-tr-002" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvakfi.wdfiles.com/local--files/scp-231/scp-blank.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-014" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Ayna Adam</b>
+                <small class="art-row-meta"><i>SCP-TR-014</i> ・ Keter ・ +27</small>
+              </a>
+              <a class="art-row-thumb-link" href="https://scpvakfi.wikidot.com/scp-tr-014" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvakfi.wdfiles.com/local--files/scp-tr-014/SCP-TR-014" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-090" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Derinde Yatan</b>
                 <small class="art-row-meta"><i>SCP-TR-090</i> ・ Keter ・ +23</small>
@@ -221,49 +242,43 @@
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-005" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">&quot;It&#x27;s Not Even Over&quot;</b>
                 <small class="art-row-meta"><i>SCP-TR-005</i> ・ Safe ・ +22</small>
               </a>
+              <a class="art-row-thumb-link" href="https://scpvakfi.wikidot.com/scp-tr-005" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvakfi.wdfiles.com/local--files/scp-tr-005/mauser.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-044" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">ᓁᕰᓿᘟѺᗥϠϞᐝЉᙰᔒѪՁ</b>
-                <small class="art-row-meta"><i>SCP-TR-044</i> ・ Keter ・ +18</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Heykel - Orijinal</b>
+                <small class="art-row-meta"><i>SCP-173</i> ・ Euclid ・ +251</small>
               </a>
             </div>
+            <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">Açıklama</span><a href="https://www.youtube.com/watch?v=xQQzmQOpC4w" target="_blank" rel="noopener noreferrer">SCP Türkiye (YouTube) ↗</a></div></div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-2521" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">●●|●●●●●|●●|●</b>
-                <small class="art-row-meta"><i>SCP-2521</i> ・ +91</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-035" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Ele Geçiren Maske</b>
+                <small class="art-row-meta"><i>SCP-035</i> ・ Keter ・ +30</small>
               </a>
-            </div>
-            <div class="art-row-acts"><button type="button" class="art-row-exp-btn" aria-expanded="false">Açıklama</button></div>
-            <div class="explainer-links art-row-exp-links" hidden><a href="https://www.youtube.com/watch?v=1FQHMEihE9c" target="_blank" rel="noopener noreferrer">SCP Türkiye (YouTube) ↗</a></div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-343" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">&quot;Tanrı&quot;</b>
-                <small class="art-row-meta"><i>SCP-343</i> ・ Safe ・ +30</small>
-              </a>
+              <a class="art-row-thumb-link" href="https://scpvakfi.wikidot.com/scp-035" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvakfi.wdfiles.com/local--files/scp-035/scp--035--002-new.gif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpvakfi.wikidot.com/olagandisi-olaylar" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Olağandışı Olaylar</b>
                 <small class="art-row-meta"><i>Tale</i> ・ +35</small>
+                <p class="art-row-desc">Önsöz: Bu sayfa, Vakfın dikkatini çekmiş fakat kontrol ve muhafaza altına alınamayacak kadar kısa süreli gerçekleşmiş a…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-013" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">17 Tarikatı</b>
                 <small class="art-row-meta"><i>SCP-TR-013</i> ・ Apollyon ・ +11</small>
@@ -271,7 +286,7 @@
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-088" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Ütopya</b>
                 <small class="art-row-meta"><i>SCP-TR-088</i> ・ Safe ・ +9</small>
@@ -279,11 +294,12 @@
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scpvakfi.wikidot.com/scp-tr-008" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Zamansal Geçit</b>
-                <small class="art-row-meta"><i>SCP-TR-008</i> ・ Euclid ・ +7</small>
+                <small class="art-row-meta"><i>SCP-TR-008</i> ・ Euclid ・ +8</small>
               </a>
+              <a class="art-row-thumb-link" href="https://scpvakfi.wikidot.com/scp-tr-008" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvakfi.wdfiles.com/local--files/scp-tr-008/1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
         </div>

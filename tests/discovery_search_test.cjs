@@ -33,6 +33,7 @@ const articles = [
 function state(overrides = {}) {
   return {
     query: "",
+    branch: "",
     tag: "",
     kind: "",
     objectClass: "",
@@ -153,4 +154,26 @@ test("number queries rank exact SCP-number first, then branch versions, then oth
   assert.equal(byScore[0], "scp-173");
   assert.equal(byScore[1], "scp-173-jp");
   assert.equal(byScore[2], "173");
+});
+
+test("filters by branch and sorts numerically by SCP number", () => {
+  const branchArticles = [
+    { id: "scp-0-jp-j", title: "Joke 0", branch: "jp", kind: "Joke SCP", score: 76, characters: 1000, tags: [] },
+    { id: "scp-001-jp-j", title: "Joke 001", branch: "jp", kind: "Joke SCP", score: 50, characters: 1000, tags: [] },
+    { id: "scp-100-jp", title: "100", branch: "jp", kind: "SCP-JP", score: 50, characters: 1000, tags: [] },
+    { id: "scp-002-jp", title: "002", branch: "jp", kind: "SCP-JP", score: 20, characters: 1000, tags: [] },
+    { id: "scp-010-jp", title: "010", branch: "jp", kind: "SCP-JP", score: 80, characters: 1000, tags: [] },
+    { id: "tale-jp", title: "Tale JP", branch: "jp", kind: "Tale", score: 200, characters: 1000, tags: [] },
+    { id: "scp-173", title: "173", branch: "en", kind: "翻訳SCP", score: 1160, characters: 2400, tags: [] },
+  ];
+
+  const jpByNum = search.filterArticles(branchArticles, state({ branch: "jp", sort: "number" })).map(a => a.id);
+  assert.deepEqual(jpByNum, ["scp-002-jp", "scp-010-jp", "scp-100-jp", "scp-0-jp-j", "scp-001-jp-j", "tale-jp"]);
+
+  const enOnly = search.filterArticles(branchArticles, state({ branch: "en", sort: "number" })).map(a => a.id);
+  assert.deepEqual(enOnly, ["scp-173"]);
+
+  const roundTrip = search.parseState(search.stateParameters(state({ branch: "jp", sort: "number" })));
+  assert.equal(roundTrip.branch, "jp");
+  assert.equal(roundTrip.sort, "number");
 });

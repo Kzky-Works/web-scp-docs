@@ -125,6 +125,16 @@
             <input id="catalog-query" name="q" type="search" placeholder="ex. 173, humanoide, memético" aria-label="Número, título ou palavra-chave" autocomplete="off" disabled />
             <button type="submit" disabled>Buscar</button>
           </div>
+          <div class="catalog-browse-bar">
+            <select id="filter-branch" aria-label="Filial" disabled>
+              <option value="">Todas as filiais</option>
+            </select>
+            <div class="catalog-sort-tabs" role="group" aria-label="Sort">
+              <button type="button" data-quick-sort="number" aria-pressed="false" disabled>Número</button>
+              <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Nota</button>
+              <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Recentes</button>
+            </div>
+          </div>
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="Tipo" disabled>
               <option value="">Tipo</option>
@@ -149,7 +159,7 @@
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>Tag</button>
             <select id="filter-sort" aria-label="Ordenar por" disabled>
-              <option value="relevance">Relevância</option><option value="score">Nota Wiki</option>
+              <option value="relevance">Relevância</option><option value="number">Número</option><option value="score">Nota Wiki</option>
               <option value="newest">Mais recentes</option><option value="shortest">Mais curtos</option><option value="longest">Mais longos</option>
             </select>
           </div>
@@ -189,99 +199,118 @@
         </div>
         <div id="search-results" class="search-results-grid">
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-088-pt" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">ESSA MÁQUINA MATA COMUNISTAS</b>
                 <small class="art-row-meta"><i>SCP-088-PT</i> ・ Euclid ・ +76</small>
+                <p class="art-row-desc">A Força-Tarefa Estacionária PT22-Γ — &quot;Passeio de Helicóptero&quot; está permanentemente alocada na contenção de SCP-088-PT.…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-pt-br.wikidot.com/scp-088-pt" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-pt-br.wdfiles.com/local--files/scp-088-pt/SCP-088-PT.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">O &quot;Cara Tímido&quot;</b>
-                <small class="art-row-meta"><i>SCP-096</i> ・ Euclid ・ +49</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pt-br.wikidot.com/nao-de-o-peixe-ensine-a-pescar" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Não Dê o Peixe, Ensine a Pescar</b>
                 <small class="art-row-meta"><i>GoI</i> ・ +31</small>
+                <p class="art-row-desc">&quot;— Não, isso não é ilegal, ignore as placas. Isso é só uma atividade que eu pensei que seria interessante para aproxima…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-3000" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Ananteshesha</b>
                 <small class="art-row-meta"><i>SCP-3000</i> ・ Thaumiel ・ +30</small>
+                <p class="art-row-desc">A área contendo SCP-3000, atualmente uma região no Golfo de Bengala com cerca de 300 km de diâmetro, deve ser patrulhad…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-pt-br.wikidot.com/scp-3000" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-3000/gaslight.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-000" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">SCP-000</b>
                 <small class="art-row-meta"><i>SCP-000</i> ・ +26</small>
+                <p class="art-row-desc">Ittëm nX: ŚČР-000 Clas§eX_XdØ_OBj3to: #NULO PrØ§edim3ntØ§ e§ЛţДĬЛΜ$%#ll PROCEDIMENTOS para função indefinida(): Erro: o…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-048" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">O Número SCP Amaldiçoado</b>
                 <small class="art-row-meta"><i>SCP-048</i> ・ +25</small>
+                <p class="art-row-desc">A designação SCP-048 deve ser retirada do catálogo. Nenhum futuro SCP deve ser designado com esse número.</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-002-pt" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Revista Feminina</b>
-                <small class="art-row-meta"><i>SCP-002-PT</i> ・ Safe ・ +168</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-093-pt" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">As Filhas de Asariel</b>
+                <small class="art-row-meta"><i>SCP-093-PT</i> ・ Keter ・ +22</small>
+                <p class="art-row-desc">Todas as operações envolvendo ativos e passivos relevantes ou subjacentes ao objeto estarão sujeitas aos protocolos e d…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-pt-br.wikidot.com/scp-093-pt" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://i.imgur.com/aqp9byE.jpeg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">A Escultura - O Original</b>
+                <small class="art-row-meta"><i>SCP-173</i> ・ Euclid ・ +109</small>
+                <p class="art-row-desc">O item SCP-173 deve ser mantido em uma câmara trancada em todos os momentos. Quando funcionários precisarem entrar na c…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-003-pt" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Gotas em Silêncio</b>
-                <small class="art-row-meta"><i>SCP-003-PT</i> ・ Euclid ・ +44</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-049" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Médico da Peste</b>
+                <small class="art-row-meta"><i>SCP-049</i> ・ Euclid ・ +97</small>
+                <p class="art-row-desc">SCP-049 é contido em uma Cela de Contenção de Segurança Padrão no Setor de Pesquisa-02 do Sítio-19. SCP-049 deve ser se…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-pt-br.wikidot.com/scp-049" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-049/049_1_ntsc.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-197-pt" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">A Fé Move Montanhas</b>
-                <small class="art-row-meta"><i>SCP-197-PT</i> ・ Archon ・ +40</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-131-pt" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Dedo do Filho do Brasil</b>
+                <small class="art-row-meta"><i>SCP-131-PT</i> ・ Keter ・ +36</small>
+                <p class="art-row-desc">Apesar da impossibilidade de SCP-131-PT ser contido, todos os funcionários Classe-D do Sítio PT10 devem ter seus dedos…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-pt-br.wikidot.com/scp-131-pt" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://i.imgur.com/fPtyskL.jpeg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">O Que Teria Acontecido à Isabela Hoffmann?</b>
                 <small class="art-row-meta"><i>SCP-006-PT</i> ・ Safe ・ +4</small>
+                <p class="art-row-desc">SCP-006-PT está atualmente contido no Pavilhão de Armazenagem de Itens Extraordinários (B9) do Sítio PT28, coberto por…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-pt-br.wikidot.com/scp-006-pt" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://live.staticflickr.com/65535/51688739483_c236a32dba_b.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-146-pt" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">VPN Mental</b>
-                <small class="art-row-meta"><i>SCP-146-PT</i> ・ Safe ・ +3</small>
+                <small class="art-row-meta"><i>SCP-146-PT</i> ・ Safe ・ +4</small>
+                <p class="art-row-desc">Todas as cópias de SCP-146-PT-1 e -2 estão contidas em um cofre padrão para objetos Seguros localizado no Sítio PT5. O…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pt-br.wikidot.com/scp-126-pt" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Deus Abençoe a Iniciativa Privada!</b>
                 <small class="art-row-meta"><i>SCP-126-PT</i> ・ Euclid ・ +11</small>
+                <p class="art-row-desc">Uma zona de exclusão foi estabelecida no perímetro urbano de Brotas, tanto em trânsito terrestre quanto aéreo. As estra…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-pt-br.wikidot.com/scp-126-pt" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/8/89/Communications_tower_reaching_for_the_clouds.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
         </div>

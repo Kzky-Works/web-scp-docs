@@ -555,8 +555,9 @@ if (typeof document !== "undefined") {
         const article = pick.article;
         const card = document.createElement("div");
         card.className = "art-row";
-        const mainWrap = document.createElement("div");
-        mainWrap.className = "art-row-main";
+
+        const head = document.createElement("div");
+        head.className = "art-row-head";
 
         const link = document.createElement("a");
         link.className = "art-row-link";
@@ -586,7 +587,35 @@ if (typeof document !== "undefined") {
         if (metaParts.length > 0) metaEl.append(` ・ ${metaParts.join(" ・ ")}`);
 
         link.append(titleEl, metaEl);
-        mainWrap.append(link);
+        const descText = article.reason || article.desc || "";
+        if (descText) {
+          const descP = document.createElement("p");
+          descP.className = "art-row-desc";
+          descP.textContent = descText;
+          link.append(descP);
+        }
+        head.append(link);
+
+        if (article.img) {
+          const thumbLink = document.createElement("a");
+          thumbLink.className = "art-row-thumb-link";
+          thumbLink.href = article.url;
+          thumbLink.target = "_blank";
+          thumbLink.rel = "noopener noreferrer";
+          thumbLink.setAttribute("aria-hidden", "true");
+          thumbLink.tabIndex = -1;
+          const img = document.createElement("img");
+          img.className = "art-row-thumb";
+          img.src = article.img;
+          img.alt = "";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.referrerPolicy = "no-referrer";
+          img.addEventListener("error", () => thumbLink.remove(), { once: true });
+          thumbLink.append(img);
+          head.append(thumbLink);
+        }
+        card.append(head);
 
         // Match reason badges
         const badges = document.createElement("div");
@@ -605,26 +634,17 @@ if (typeof document !== "undefined") {
           b.textContent = lbl;
           badges.append(b);
         }
-        if (badges.childElementCount > 0) mainWrap.append(badges);
-
-        if (article.reason) {
-          const reasonP = document.createElement("p");
-          reasonP.className = "reading-list-reason";
-          reasonP.textContent = article.reason;
-          mainWrap.append(reasonP);
-        }
-
-        card.append(mainWrap);
+        if (badges.childElementCount > 0) card.append(badges);
 
         if (isAppleMobile()) {
+          const foot = document.createElement("div");
+          foot.className = "art-row-foot";
           const appBtn = document.createElement("a");
           appBtn.className = "art-row-app";
           appBtn.href = SCPDocsRecommendCore.articleAppURL(article, window.location.href);
           appBtn.textContent = locale === "ja" ? "アプリ" : (locale === "ko" ? "앱" : "App");
-          const acts = document.createElement("div");
-          acts.className = "art-row-acts";
-          acts.append(appBtn);
-          card.append(acts);
+          foot.append(appBtn);
+          card.append(foot);
         }
         if (typeof SCPDocsExplainerLinks !== "undefined") {
           SCPDocsExplainerLinks.attachExplainers(card, article, locale);

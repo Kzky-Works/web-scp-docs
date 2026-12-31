@@ -154,6 +154,39 @@ class DiscoveryCatalogTests(unittest.TestCase):
 
         self.assertEqual(catalog["articles"][0]["title"], '廃村:37 - 捜記"美しきを見よ" & \'記録\'')
 
+    def test_catalog_includes_branch_clean_img_and_desc_map_and_drops_blank_thumb(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            branch_dir = Path(directory)
+            (branch_dir / "manifest_scp-jp.json").write_text(
+                json.dumps({
+                    "generatedAt": "2026-12-31T00:00:00Z",
+                    "entries": [
+                        {"i": "scp-040-jp", "t": "ねこですよろしくおねがいします", "u": "https://scp-jp.wikidot.com/scp-040-jp"},
+                        {"i": "scp-002-jp", "t": "ブランク画像テスト", "u": "https://scp-jp.wikidot.com/scp-002-jp"},
+                    ],
+                    "metadata": {
+                        "scp-040-jp": {
+                            "r": "jp", "os": 500, "cc": 2000, "g": ["safe", "jp"],
+                            "img": "http://scp-jp.wdfiles.com/local--files/scp-040-jp/CE46.jpg",
+                            "desc": "SCP-040-JPは&quot;ねこ&quot;です。   収容棟に収容されています。",
+                        },
+                        "scp-002-jp": {
+                            "r": "jp", "os": 100, "cc": 1500, "g": ["euclid", "jp"],
+                            "img": "https://scp-jp.wdfiles.com/local--files/nav:side/blank.png",
+                        },
+                    },
+                }),
+                encoding="utf-8",
+            )
+            catalog = subject.build_catalog(branch_dir, locale="ja", include_desc_map=True)
+
+        by_id = {a["id"]: a for a in catalog["articles"]}
+        self.assertEqual(by_id["scp-040-jp"]["branch"], "jp")
+        self.assertEqual(by_id["scp-040-jp"]["img"], "https://scp-jp.wdfiles.com/local--files/scp-040-jp/CE46.jpg")
+        self.assertNotIn("img", by_id["scp-002-jp"])
+        self.assertEqual(catalog["branchCounts"]["jp"], 2)
+        self.assertEqual(catalog["_descMap"]["scp-040-jp"], 'SCP-040-JPは"ねこ"です。 収容棟に収容されています。')
+
 
 if __name__ == "__main__":
     unittest.main()

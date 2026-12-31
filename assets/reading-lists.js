@@ -146,8 +146,8 @@ if (typeof document !== "undefined") {
       const item = document.createElement("li");
       item.className = "reading-list-article art-row";
 
-      const mainWrap = document.createElement("div");
-      mainWrap.className = "art-row-main";
+      const head = document.createElement("div");
+      head.className = "art-row-head";
 
       const link = document.createElement("a");
       link.className = "art-row-link";
@@ -181,14 +181,36 @@ if (typeof document !== "undefined") {
       if (metaParts.length > 0) metaEl.append(` ・ ${metaParts.join(" ・ ")}`);
 
       link.append(titleEl, metaEl);
-      mainWrap.append(link);
+      head.append(link);
 
-      const reasonText = notes?.reason || fallbackReason || "";
+      if (article.img) {
+        const thumbLink = document.createElement("a");
+        thumbLink.className = "art-row-thumb-link";
+        thumbLink.href = article.url;
+        thumbLink.target = "_blank";
+        thumbLink.rel = "noopener noreferrer";
+        thumbLink.setAttribute("aria-hidden", "true");
+        thumbLink.tabIndex = -1;
+        const img = document.createElement("img");
+        img.className = "art-row-thumb";
+        img.src = article.img;
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => thumbLink.remove(), { once: true });
+        thumbLink.append(img);
+        head.append(thumbLink);
+      }
+
+      item.append(head);
+
+      const reasonText = notes?.reason || fallbackReason || article.desc || "";
       if (reasonText) {
         const reason = document.createElement("p");
         reason.className = "reading-list-reason";
         reason.textContent = reasonText;
-        mainWrap.append(reason);
+        item.append(reason);
       }
       if (notes?.originalUrl && notes?.author) {
         const credit = document.createElement("p");
@@ -202,10 +224,11 @@ if (typeof document !== "undefined") {
         license.href = notes.licenseUrl || "";
         license.textContent = notes.license || "";
         credit.append(original, " · ", license);
-        mainWrap.append(credit);
+        item.append(credit);
       }
-      item.append(mainWrap);
       if (isAppleMobile()) {
+        const foot = document.createElement("div");
+        foot.className = "art-row-foot";
         const app = document.createElement("a");
         app.className = "art-row-app";
         app.href = SCPDocsReadingLists.articleAppURL(article, window.location.href);
@@ -214,10 +237,8 @@ if (typeof document !== "undefined") {
           event.preventDefault();
           SCPDocsReadingLists.openArticleInApp(article, window.location);
         });
-        const acts = document.createElement("div");
-        acts.className = "art-row-acts";
-        acts.append(app);
-        item.append(acts);
+        foot.append(app);
+        item.append(foot);
       }
       if (typeof SCPDocsExplainerLinks !== "undefined") {
         SCPDocsExplainerLinks.attachExplainers(item, article, locale);

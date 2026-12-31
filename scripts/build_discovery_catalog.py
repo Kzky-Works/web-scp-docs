@@ -6,6 +6,7 @@ import base64
 import hashlib
 import html
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -287,6 +288,36 @@ EXCLUDED_CATALOG_TAGS = {
     "削除通知", "deletion-notice", "in-deletion",
 }
 
+BLANK_THUMB_SUFFIX = "/local--files/nav:side/blank.png"
+
+
+def _clean_img_url(raw: Any) -> str | None:
+    if not isinstance(raw, str):
+        return None
+    url = raw.strip()
+    if not url:
+        return None
+    if url.startswith("http://"):
+        url = "https://" + url.removeprefix("http://")
+    if not url.startswith("https://"):
+        return None
+    path_part = url.split("?", 1)[0].split("#", 1)[0].lower()
+    if path_part.endswith(BLANK_THUMB_SUFFIX):
+        return None
+    return url
+
+
+def _clean_desc(raw: Any, max_len: int = 120) -> str | None:
+    if not isinstance(raw, str):
+        return None
+    text = re.sub(r"\s+", " ", html.unescape(raw)).strip()
+    if not text:
+        return None
+    if len(text) > max_len:
+        return text[: max_len - 1].rstrip() + "…"
+    return text
+
+
 def _route_url(url: str) -> str:
     route_id = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
     source = base64.urlsafe_b64encode(url.encode("utf-8")).decode("ascii").rstrip("=")
@@ -392,6 +423,15 @@ def load_candidates(branch_dir: Path, *, locale: str = "ja") -> tuple[list[dict[
                 "tags": _display_tags(raw_tags, cfg["structural_tags"]),
                 "modes": modes,
             }
+            branch_code = str(meta.get("r") or "").strip().lower()
+            if branch_code:
+                candidate["branch"] = branch_code
+            img_url = _clean_img_url(meta.get("img"))
+            if img_url:
+                candidate["img"] = img_url
+            desc_text = _clean_desc(meta.get("desc"))
+            if desc_text:
+                candidate["_desc"] = desc_text
             object_class = _object_class(tag_set)
             if object_class:
                 candidate["objectClass"] = object_class
@@ -404,10 +444,15 @@ def load_candidates(branch_dir: Path, *, locale: str = "ja") -> tuple[list[dict[
     return list(articles.values()), generated_at
 
 
-def build_catalog(branch_dir: Path, *, locale: str = "ja") -> dict[str, Any]:
+def build_catalog(branch_dir: Path, *, locale: str = "ja", include_desc_map: bool = False) -> dict[str, Any]:
     cfg = LOCALE_CONFIGS[locale]
     candidates, generated_at = load_candidates(branch_dir, locale=locale)
     articles = sorted(candidates, key=lambda article: (article["kind"], article["id"]))
+    desc_map: dict[str, str] = {}
+    for article in articles:
+        d = article.pop("_desc", None)
+        if d and article["id"] not in desc_map:
+            desc_map[article["id"]] = d
     mode_counts = {
         mode: sum(mode in article["modes"] for article in articles)
         for mode in MODE_ORDER
@@ -420,16 +465,26 @@ def build_catalog(branch_dir: Path, *, locale: str = "ja") -> dict[str, Any]:
         object_class: sum(article.get("objectClass") == object_class for article in articles)
         for object_class in OBJECT_CLASS_TAGS
     }
-    return {
+    branch_counts_raw: dict[str, int] = {}
+    for article in articles:
+        b = article.get("branch")
+        if b:
+            branch_counts_raw[b] = branch_counts_raw.get(b, 0) + 1
+    branch_counts = dict(sorted(branch_counts_raw.items(), key=lambda kv: (-kv[1], kv[0])))
+    result: dict[str, Any] = {
         "schemaVersion": 2,
         "catalogGeneratedAt": max(generated_at) if generated_at else None,
         "source": cfg["source"],
         "articleCount": len(articles),
         "kindCounts": kind_counts,
+        "branchCounts": branch_counts,
         "objectClassCounts": object_class_counts,
         "modeCounts": mode_counts,
         "articles": articles,
     }
+    if include_desc_map:
+        result["_descMap"] = desc_map
+    return result
 
 
 def main() -> None:
@@ -458,13 +513,19 @@ def main() -> None:
             output = args.output_dir / f"discovery-{locale}.json"
         else:
             output = cfg["output"]
-        catalog = build_catalog(branch_dir, locale=locale)
+        catalog = build_catalog(branch_dir, locale=locale, include_desc_map=True)
+        desc_map = catalog.pop("_descMap", {})
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(
             json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n",
             encoding="utf-8",
         )
-        print(f"wrote {len(catalog['articles'])} articles ({locale}) to {output}")
+        desc_output = output.parent / f"discovery-desc-{locale}.json"
+        desc_output.write_text(
+            json.dumps(desc_map, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+        print(f"wrote {len(catalog['articles'])} articles ({locale}) + {len(desc_map)} descs to {output}")
 
 
 if __name__ == "__main__":

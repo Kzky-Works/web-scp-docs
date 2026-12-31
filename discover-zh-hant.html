@@ -125,6 +125,16 @@
             <input id="catalog-query" name="q" type="search" placeholder="例如：173、模因、現實扭曲" aria-label="編號、標題或關鍵字" autocomplete="off" disabled />
             <button type="submit" disabled>搜尋</button>
           </div>
+          <div class="catalog-browse-bar">
+            <select id="filter-branch" aria-label="分部" disabled>
+              <option value="">全部分部</option>
+            </select>
+            <div class="catalog-sort-tabs" role="group" aria-label="Sort">
+              <button type="button" data-quick-sort="number" aria-pressed="false" disabled>依編號</button>
+              <button type="button" data-quick-sort="score" aria-pressed="false" disabled>依評分</button>
+              <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>最新</button>
+            </div>
+          </div>
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="文件類型" disabled>
               <option value="">文件類型</option>
@@ -149,7 +159,7 @@
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>標籤</button>
             <select id="filter-sort" aria-label="排序方式" disabled>
-              <option value="relevance">相關度</option><option value="score">評分最高</option>
+              <option value="relevance">相關度</option><option value="number">依編號</option><option value="score">評分最高</option>
               <option value="newest">最新發布</option><option value="shortest">篇幅最短</option><option value="longest">篇幅最長</option>
             </select>
           </div>
@@ -189,98 +199,115 @@
         </div>
         <div id="search-results" class="search-results-grid">
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/unknown-mother-goose" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">不為人知的鵝媽媽童謠</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +10</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-7179" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">E是「永恆」（Eternity）</b>
+                <small class="art-row-meta"><i>SCP-7179</i> ・ Safe ・ +15</small>
+                <p class="art-row-desc">因為無法使用非異常手段接觸或目擊SCP-7179,故無須收容。</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-zh-tr.wikidot.com/scp-7179" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-7179/hell.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-005" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">假如你沒有轉發這篇文檔給十個朋友，那麼…………</b>
                 <small class="art-row-meta"><i>SCP-ZH-005</i> ・ Keter ・ +90</small>
+                <p class="art-row-desc">基於SCP-ZH-005難以控制之特性,MTF 秦-4&quot;孤星&quot;負責監控網路消息並封鎖所有出現SCP-ZH-005之文章。此異常因控制難度與危險性極高,且已導致多位基金會人員與其親屬傷亡,需要盡快被無效化。 由MTF 市樓-5&quot;線路門將&quot;負…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-zh-tr.wikidot.com/scp-zh-005" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://o5command-int.wdfiles.com/local--files/tech-team:graphic-templates/scp-logo-zh.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-999" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">人們欠他個總統席位</b>
                 <small class="art-row-meta"><i>SCP-ZH-999</i> ・ Thaumiel ・ +71</small>
+                <p class="art-row-desc">依照「花車行動」協議,SCP-ZH-999存在於SCP-ZH-999-A內時則無需收容,紀錄及訊息安全管理部門(RAISA)需時刻對其進行監控,並須針對SCP-ZH-999建立一系列之輿論控制部、效應影響部、戰略分析部、選舉研究部、對其異…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-zh-tr.wikidot.com/scp-zh-999" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://i.imgur.com/Gz7d0c0.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-3999" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">我為一切及我之事所包圍</b>
                 <small class="art-row-meta"><i>SCP-3999</i> ・ Apollyon ・ +50</small>
+                <p class="art-row-desc">SCP-3999現時無法被收容且當下造成一ZK級現實終末情景產生。最適當的措施是:由塔羅蘭研究員執行,使確信作為SCP-3999匯聚點的塔羅蘭他自身斷絕與基金會站點、人員之間的聯繫,以此避免基金會財產受到更進一步的附帶損害。理論上,若塔羅…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-zh-tr.wikidot.com/scp-3999" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-3999/seurat.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-024" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">收容室ZH-S12-E-024實驗紀錄</b>
                 <small class="art-row-meta"><i>SCP-ZH-024</i> ・ Euclid ・ +44</small>
               </a>
+              <a class="art-row-thumb-link" href="https://scp-zh-tr.wikidot.com/scp-zh-024" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://o5command-int.wdfiles.com/local--files/tech-team:graphic-templates/scp-logo-zh.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-5000" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">為什麼？</b>
                 <small class="art-row-meta"><i>SCP-5000</i> ・ Safe ・ +42</small>
+                <p class="art-row-desc">SCP-5000需以關閉的狀態保存在Site-22的標準收容單位內。所有從SCP-5000獲得的檔案和資料應被儲存於一安全的伺服器內,在檔案部門的要求下應有即時可用的備份。</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-zh-tr.wikidot.com/scp-5000" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-5000/dawoods.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-923" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">《只有你能看見的老鼠》</b>
+                <small class="art-row-meta"><i>SCP-ZH-923</i> ・ Keter ・ +30</small>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-zh-tr.wikidot.com/scp-zh-923" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://o5command-int.wdfiles.com/local--files/tech-team:graphic-templates/scp-logo-zh.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/snowcatflyhighhigh" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">兒童走失處理紀錄</b>
+                <small class="art-row-meta"><i>Tale</i> ・ +32</small>
+                <p class="art-row-desc">輕快而活潑的小調在12站走廊盡頭響起。 嬌小的身軀使她沒有發出多大的腳步聲，散落於肩頸後的滑順棕髮隨著步伐在空中輕微晃動，有些過大的白袍在她身上不顯違和，而小調的來源正是來自那女孩掩蓋起面孔的雪白面具之下。</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://scp-zh-tr.wikidot.com/snowcatflyhighhigh" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://o5command-int.wdfiles.com/local--files/tech-team:graphic-templates/scp-logo-zh.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-513" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">《第II版誤傳部新進人員測驗》</b>
+                <small class="art-row-meta"><i>SCP-ZH-513</i> ・ +8</small>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-105" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">不孝子</b>
-                <small class="art-row-meta"><i>SCP-ZH-105</i> ・ Euclid ・ +84</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-370" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">家興</b>
+                <small class="art-row-meta"><i>SCP-ZH-370</i> ・ +5</small>
+                <p class="art-row-desc">該異常所產出的SCP-ZH-370-1須立即送至置有大量鏡子的明亮房間,並且在其死亡後儘速回收其靈魂以及消亡所產生的Eve能量。 2026年7月5日後,SCP-ZH-370活性消失, 目前正在研議如何處理該異常的遺留 該殘餘已進行銷毀。異…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/anomalous-item-hk-police-helmet" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">異常項目紀錄：「防暴警察頭盔」</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +33</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/the-bottle-in-restroom" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">廁所裡的致命模因</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +38</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-970" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">錢少的很可憐的藝術家</b>
-                <small class="art-row-meta"><i>SCP-ZH-970</i> ・ Euclid ・ +16</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-059" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">無形的奴隸與反抗</b>
-                <small class="art-row-meta"><i>SCP-ZH-059</i> ・ Safe ・ +21</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-348" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">[禁止訪問]</b>
                 <small class="art-row-meta"><i>SCP-ZH-348</i> ・ Euclid ・ +5</small>
+                <p class="art-row-desc">本收容措施修訂主要方針為維持項目的活性,研究證實SCP-ZH-348的情緒狀態會影響自身性質,為了維持該項目正向的情緒性,參與了項目地下街活用企劃,SCP-ZH-348目前收容於ZH地下街的A-1單元中。 此單元被佈置成半店面半廚房的形式…</p>
+              </a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://scp-zh-tr.wikidot.com/scp-zh-963" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">[禁止訪問]</b>
+                <small class="art-row-meta"><i>SCP-ZH-963</i> ・ Euclid ・ +5</small>
+                <p class="art-row-desc">SCP-ZH-963樣本當前位於發現時所存放的氣密玻璃瓶中,收送於Site-ZH-██的82號樣本儲藏櫃中。 對於SCP-ZH-963的活體實驗,基於倫理及收容失效風險考量已無限期停止,直至另行通知。</p>
               </a>
             </div>
           </div>

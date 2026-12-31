@@ -3193,7 +3193,59 @@ def build_discover_page(lang: str) -> str:
         "pl": "Tag", "cs": "Štítek", "de": "Tag", "it": "Tag", "pt-BR": "Tag", "th": "แท็ก",
         "vi": "Thẻ", "zh-Hans": "标签", "zh-Hant": "標籤", "tr": "Etiket", "id": "Tag",
     }
+    branch_all_labels = {
+        "ja": "全支部", "en": "All branches", "fr": "Toutes branches", "ru": "Все филиалы",
+        "ko": "전체 지부", "es": "Todas las ramas", "pl": "Wszystkie filie", "cs": "Všechny větve",
+        "de": "Alle Zweige", "it": "Tutte le branche", "pt-BR": "Todas as filiais",
+        "th": "ทุกสาขา", "vi": "Mọi nhánh", "zh-Hans": "全部分部", "zh-Hant": "全部分部",
+        "tr": "Tüm şubeler", "id": "Semua cabang",
+    }
+    branch_aria_labels = {
+        "ja": "支部", "en": "Branch", "fr": "Branche", "ru": "Филиал", "ko": "지부",
+        "es": "Rama", "pl": "Filia", "cs": "Větev", "de": "Zweig", "it": "Branca",
+        "pt-BR": "Filial", "th": "สาขา", "vi": "Nhánh", "zh-Hans": "分部", "zh-Hant": "分部",
+        "tr": "Şube", "id": "Cabang",
+    }
+    sort_num_labels = {
+        "ja": "番号順", "en": "Number", "fr": "Numéro", "ru": "По номеру", "ko": "번호순",
+        "es": "Número", "pl": "Numer", "cs": "Číslo", "de": "Nummer", "it": "Numero",
+        "pt-BR": "Número", "th": "ตามรหัส", "vi": "Theo số", "zh-Hans": "按编号", "zh-Hant": "依編號",
+        "tr": "Numara", "id": "Nomor",
+    }
+    sort_quick_labels = {
+        "ja": ("番号順", "評価順", "新着順"),
+        "en": ("Number", "Score", "Newest"),
+        "fr": ("Numéro", "Note", "Récents"),
+        "ru": ("Номер", "Рейтинг", "Новые"),
+        "ko": ("번호순", "평점순", "최신순"),
+        "es": ("Número", "Nota", "Recientes"),
+        "pl": ("Numer", "Ocena", "Nowe"),
+        "cs": ("Číslo", "Hodn.", "Nové"),
+        "de": ("Nummer", "Wert.", "Neu"),
+        "it": ("Numero", "Voto", "Recenti"),
+        "pt-BR": ("Número", "Nota", "Recentes"),
+        "th": ("ตามรหัส", "คะแนน", "ใหม่สุด"),
+        "vi": ("Theo số", "Điểm", "Mới nhất"),
+        "zh-Hans": ("按编号", "按评分", "最新"),
+        "zh-Hant": ("依編號", "依評分", "最新"),
+        "tr": ("Numara", "Puan", "Yeni"),
+        "id": ("Nomor", "Skor", "Terbaru"),
+    }
     tag_btn = tag_short_labels.get(lang, "Tag")
+    branch_all = branch_all_labels.get(lang, "All branches")
+    branch_aria = branch_aria_labels.get(lang, "Branch")
+    num_sort_lbl = sort_num_labels.get(lang, "Number")
+    q_num, q_score, q_new = sort_quick_labels.get(lang, ("Number", "Score", "Newest"))
+    browse_bar_html = f"""          <div class="catalog-browse-bar">
+            <select id="filter-branch" aria-label="{escape(branch_aria, quote=True)}" disabled>
+              <option value="">{escape(branch_all)}</option>
+            </select>
+            <div class="catalog-sort-tabs" role="group" aria-label="{escape('並べ替え' if lang == 'ja' else 'Sort', quote=True)}">
+              <button type="button" data-quick-sort="number" aria-pressed="false" disabled>{escape(q_num)}</button>
+              <button type="button" data-quick-sort="score" aria-pressed="false" disabled>{escape(q_score)}</button>
+              <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>{escape(q_new)}</button>
+            </div>
+          </div>"""
     if lang == "ja":
         body = f"""
     <main class="main-pad discovery-page" data-discovery-locale="ja" data-discovery-catalog="assets/discovery-ja.json">
@@ -3204,6 +3256,7 @@ def build_discover_page(lang: str) -> str:
             <input id="catalog-query" name="q" type="search" placeholder="番号・タイトル・タグ" aria-label="番号・タイトル・タグ" autocomplete="off" disabled />
             <button type="submit" disabled>検索</button>
           </div>
+{browse_bar_html}
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="種別" disabled>
               <option value="">種別</option>
@@ -3229,7 +3282,7 @@ def build_discover_page(lang: str) -> str:
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>{tag_btn}</button>
             <select id="filter-sort" aria-label="並べ替え" disabled>
-              <option value="relevance">関連度順</option><option value="score">評価順</option>
+              <option value="relevance">関連度順</option><option value="number">番号順</option><option value="score">評価順</option>
               <option value="newest">新しい順</option><option value="shortest">短い順</option><option value="longest">長い順</option>
             </select>
           </div>
@@ -3315,6 +3368,7 @@ def build_discover_page(lang: str) -> str:
             <input id="catalog-query" name="q" type="search" placeholder="Number, title, or tag (e.g. 173, antimemetic)" aria-label="Number, title, or tag" autocomplete="off" disabled />
             <button type="submit" disabled>Search</button>
           </div>
+{browse_bar_html}
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="Type" disabled>
               <option value="">Type</option>
@@ -3340,7 +3394,7 @@ def build_discover_page(lang: str) -> str:
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>{tag_btn}</button>
             <select id="filter-sort" aria-label="Sort" disabled>
-              <option value="relevance">Relevance</option><option value="score">Score</option>
+              <option value="relevance">Relevance</option><option value="number">Number</option><option value="score">Score</option>
               <option value="newest">Newest</option><option value="shortest">Shortest</option><option value="longest">Longest</option>
             </select>
           </div>
@@ -3434,6 +3488,7 @@ def build_discover_page(lang: str) -> str:
             <input id="catalog-query" name="q" type="search" placeholder="{f(c['query_ph'])}" aria-label="{f(c['query_lbl'])}" autocomplete="off" disabled />
             <button type="submit" disabled>{f(c['search_btn'])}</button>
           </div>
+{browse_bar_html}
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="{f(c['kind_lbl'])}" disabled>
               <option value="">{f(c['kind_lbl'])}</option>
@@ -3458,7 +3513,7 @@ def build_discover_page(lang: str) -> str:
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>{f(tag_btn)}</button>
             <select id="filter-sort" aria-label="{f(c['sort_lbl'])}" disabled>
-              <option value="relevance">{f(c['s_rel'])}</option><option value="score">{f(c['s_score'])}</option>
+              <option value="relevance">{f(c['s_rel'])}</option><option value="number">{f(num_sort_lbl)}</option><option value="score">{f(c['s_score'])}</option>
               <option value="newest">{f(c['s_new'])}</option><option value="shortest">{f(c['s_short'])}</option><option value="longest">{f(c['s_long'])}</option>
             </select>
           </div>

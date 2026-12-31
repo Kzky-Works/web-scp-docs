@@ -204,38 +204,46 @@ const SCPDocsExplainerLinks = (() => {
     return "Explainers";
   }
 
-  function buildRowParts(links, locale) {
-    if (typeof document === "undefined" || !links || links.length === 0) return null;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "art-row-exp-btn";
-    btn.setAttribute("aria-expanded", "false");
-    btn.textContent = toggleLabelForLocale(locale);
+  function shortLabelForLocale(locale) {
+    const loc = String(locale || "").toLowerCase();
+    if (loc.startsWith("ja")) return "解説";
+    if (loc.startsWith("ko")) return "해설";
+    if (loc === "zh-hant" || loc === "zh-tw") return "解說";
+    if (loc.startsWith("zh")) return "解说";
+    if (loc.startsWith("de")) return "Erklärung";
+    if (loc.startsWith("it")) return "Spiegazione";
+    if (loc.startsWith("fr")) return "Explication";
+    if (loc.startsWith("ru")) return "Разбор";
+    if (loc.startsWith("pl")) return "Omówienie";
+    if (loc.startsWith("cs")) return "Rozbor";
+    if (loc.startsWith("tr")) return "Açıklama";
+    if (loc.startsWith("vi")) return "Giải thích";
+    return "Explainers";
+  }
 
-    const wrap = document.createElement("div");
-    wrap.className = "explainer-links art-row-exp-links";
-    wrap.hidden = true;
-    links.forEach((item, index) => {
-      if (index > 0) {
-        const sep = document.createElement("span");
-        sep.className = "explainer-links-sep";
-        sep.setAttribute("aria-hidden", "true");
-        sep.textContent = "・";
-        wrap.append(sep);
-      }
+  function buildExplainerBar(links, locale) {
+    if (typeof document === "undefined" || !links || links.length === 0) return null;
+    const bar = document.createElement("div");
+    bar.className = "explainer-links art-row-exp-bar";
+
+    const lbl = document.createElement("span");
+    lbl.className = "art-row-exp-label";
+    lbl.textContent = shortLabelForLocale(locale);
+    bar.append(lbl);
+
+    for (const item of links) {
       const a = document.createElement("a");
       a.href = item.url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.textContent = `${item.label} ↗`;
-      wrap.append(a);
-    });
-    return { btn, wrap };
+      bar.append(a);
+    }
+    return bar;
   }
 
   function createExplainerRow(article, locale, entriesMap = cachedEntries) {
-    const parts = buildRowParts(linksForArticle(article, locale, entriesMap), locale);
-    return parts ? parts.wrap : null;
+    return buildExplainerBar(linksForArticle(article, locale, entriesMap), locale);
   }
 
   function attachExplainers(container, article, locale) {
@@ -244,19 +252,16 @@ const SCPDocsExplainerLinks = (() => {
       const row = container.classList?.contains("art-row")
         ? container
         : (container.closest?.(".art-row") || container);
-      if (row.querySelector(":scope > .art-row-exp-links")) return;
-      const parts = buildRowParts(linksForArticle(article, locale, entriesMap), locale);
-      if (!parts) return;
-      let acts = row.querySelector(":scope > .art-row-acts");
-      if (!acts) {
-        acts = document.createElement("div");
-        acts.className = "art-row-acts";
-        const app = row.querySelector(":scope > .art-row-app");
-        if (app) acts.append(app);
-        row.append(acts);
+      if (row.querySelector(".art-row-exp-bar")) return;
+      const bar = buildExplainerBar(linksForArticle(article, locale, entriesMap), locale);
+      if (!bar) return;
+      let foot = row.querySelector(":scope > .art-row-foot");
+      if (!foot) {
+        foot = document.createElement("div");
+        foot.className = "art-row-foot";
+        row.append(foot);
       }
-      acts.prepend(parts.btn);
-      row.append(parts.wrap);
+      foot.prepend(bar);
     };
     if (cachedEntries) {
       apply(cachedEntries);

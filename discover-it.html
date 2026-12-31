@@ -125,6 +125,16 @@
             <input id="catalog-query" name="q" type="search" placeholder="es. 173, umanoide, memetico" aria-label="Numero, titolo o parola chiave" autocomplete="off" disabled />
             <button type="submit" disabled>Cerca</button>
           </div>
+          <div class="catalog-browse-bar">
+            <select id="filter-branch" aria-label="Branca" disabled>
+              <option value="">Tutte le branche</option>
+            </select>
+            <div class="catalog-sort-tabs" role="group" aria-label="Sort">
+              <button type="button" data-quick-sort="number" aria-pressed="false" disabled>Numero</button>
+              <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Voto</button>
+              <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Recenti</button>
+            </div>
+          </div>
           <div class="catalog-filter-grid">
             <select id="filter-kind" aria-label="Tipo" disabled>
               <option value="">Tipo</option>
@@ -149,7 +159,7 @@
             </select>
             <button id="tag-toggle-btn" class="filter-tag-btn" type="button" aria-expanded="false" aria-controls="tag-directory-panel" disabled>Tag</button>
             <select id="filter-sort" aria-label="Ordina per" disabled>
-              <option value="relevance">Rilevanza</option><option value="score">Voto Wiki</option>
+              <option value="relevance">Rilevanza</option><option value="number">Numero</option><option value="score">Voto Wiki</option>
               <option value="newest">Più recenti</option><option value="shortest">Più brevi</option><option value="longest">Più lunghi</option>
             </select>
           </div>
@@ -189,100 +199,119 @@
         </div>
         <div id="search-results" class="search-results-grid">
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-002-it" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">La Voce del Piave</b>
                 <small class="art-row-meta"><i>SCP-002-IT</i> ・ Safe ・ +107</small>
+                <p class="art-row-desc">SCP-002-IT è contenuto nell&#x27;Area-002-IT, distante 5 km dalla località di Nervesa della Battaglia; essa misura 115 m 2 e…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://fondazionescp.wikidot.com/scp-002-it" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/a/a7/WIKI_Epaminondas_Andreani_Castellini_01.JPG" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-015-it" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">L&#x27;Uomo Nero</b>
                 <small class="art-row-meta"><i>SCP-015-IT</i> ・ Euclid ・ +91</small>
+                <p class="art-row-desc">SCP-015-IT è contenuto in una cella standard per umanoidi del Sito Vittoria e sorvegliato mediante un sistema di videoc…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://fondazionescp.wikidot.com/scp-015-it" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondazionescp.wikidot.com/local--files/scp-015-it/uomo_nero_cam.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-016-it" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Videogioco Mutevole</b>
                 <small class="art-row-meta"><i>SCP-016-IT</i> ・ Safe ・ +62</small>
+                <p class="art-row-desc">Quando non è oggetto di test, SCP-016-IT deve essere conservato in una teca di vetro all&#x27;interno dell&#x27;Unità di Stoccagg…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://fondazionescp.wikidot.com/scp-016-it" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondazionescp.wdfiles.com/local--files/scp-016-it/scp-16-it.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
-            <div class="art-row-acts"><button type="button" class="art-row-exp-btn" aria-expanded="false">Spiegazione</button></div>
-            <div class="explainer-links art-row-exp-links" hidden><a href="https://www.youtube.com/watch?v=viC_CWvRkrE" target="_blank" rel="noopener noreferrer">Dr. D. Ferdinand (YouTube) ↗</a></div>
+            <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">Spiegazione</span><a href="https://www.youtube.com/watch?v=viC_CWvRkrE" target="_blank" rel="noopener noreferrer">Dr. D. Ferdinand (YouTube) ↗</a></div></div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-032-it" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">Haruspex</b>
                 <small class="art-row-meta"><i>SCP-032-IT</i> ・ Euclid ・ +59</small>
+                <p class="art-row-desc">SCP-032-IT è contenuto nella cella standard per umanoidi H32 del Sito Plutone . Come soluzione temporanea può anche ess…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://fondazionescp.wikidot.com/scp-032-it" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondazionescp.wdfiles.com/local--files/scp-032-it/Haruspex_pw.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-001-it-abad" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">I Valori della Patria</b>
                 <small class="art-row-meta"><i>SCP-001-IT-ABAD</i> ・ +58</small>
+                <p class="art-row-desc">Data la natura evanescente di SCP-001-IT/ABAD, unita alla sua inamovibilità, SCP-001-IT/ABAD è contenuto in loco : la l…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://fondazionescp.wikidot.com/scp-001-it-abad" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondazionescp.wdfiles.com/local--files/scp-001-it-abad/vittoriano_long.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-006-it" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">L&#x27;Imperatore Decaduto</b>
                 <small class="art-row-meta"><i>SCP-006-IT</i> ・ Euclid ・ +57</small>
+                <p class="art-row-desc">SCP-006-IT è ospitato in una camera di contenimento standard per umanoidi, completa di arredamento minimo, nel Sito Iri…</p>
+              </a>
+              <a class="art-row-thumb-link" href="https://fondazionescp.wikidot.com/scp-006-it" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondazionescp.wdfiles.com/local--files/scp-006-it/006.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+            </div>
+          </div>
+          <div class="art-row">
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-080-it" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Civiltà Frantumata</b>
+                <small class="art-row-meta"><i>SCP-080-IT</i> ・ Neutralized ・ +36</small>
+                <p class="art-row-desc">L&#x27;entrata della grotta tramite la quale è possibile accedere a SCP-080-IT-1 deve essere recintata e monitorata con un i…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-090-it" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Cartonato di una Mucca</b>
-                <small class="art-row-meta"><i>SCP-090-IT</i> ・ Keter ・ +38</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-093-it" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Il Vecchio Krampus</b>
+                <small class="art-row-meta"><i>SCP-093-IT</i> ・ +38</small>
+                <p class="art-row-desc">SCP-093-IT è contenuto in una cella standard del Sito Iride. L&#x27;anomalia non è ostile; nonostante questo, il personale n…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-045-it" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Gli Ipogei della Daunia</b>
-                <small class="art-row-meta"><i>SCP-045-IT</i> ・ Neutralized ・ +36</small>
+            <div class="art-row-head">
+              <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-237-it" target="_blank" rel="noopener noreferrer">
+                <b class="art-row-title">Eterna Velocità Onnipresente</b>
+                <small class="art-row-meta"><i>SCP-237-IT</i> ・ Neutralized ・ +3</small>
+                <p class="art-row-desc">Poiché non è capace di (e intenzionato a) rimanere immobile per periodi di tempo superiori a poche ore, SCP-237-IT deve…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://fondazionescp.wikidot.com/scp-237-it" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/en/0/0a/Logo_of_the_SCP_Foundation.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-273-it" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">&quot;Cave Idus Martias&quot;</b>
                 <small class="art-row-meta"><i>SCP-273-IT</i> ・ Safe ・ +4</small>
+                <p class="art-row-desc">SCP-273-IT è contenuto all&#x27;interno di una cassetta di sicurezza rinforzata presso la Divisione Storico-Archeologica del…</p>
               </a>
+              <a class="art-row-thumb-link" href="https://fondazionescp.wikidot.com/scp-273-it" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondazionescp.wikidot.com/local--files/scp-273-it/SCP-273-IT" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-208-it" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">L&#x27;Angelo Ctonio</b>
                 <small class="art-row-meta"><i>SCP-208-IT</i> ・ Euclid ・ +4</small>
+                <p class="art-row-desc">SCP-208-IT è mantenuto in stato di completa immobilità all&#x27;interno del Complesso di Contenimento Crio-Geologico 208, si…</p>
               </a>
             </div>
           </div>
           <div class="art-row">
-            <div class="art-row-main">
+            <div class="art-row-head">
               <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-206-it" target="_blank" rel="noopener noreferrer">
                 <b class="art-row-title">S-Elfland</b>
                 <small class="art-row-meta"><i>SCP-206-IT</i> ・ Safe ・ +2</small>
-              </a>
-            </div>
-          </div>
-          <div class="art-row">
-            <div class="art-row-main">
-              <a class="art-row-link" href="https://fondazionescp.wikidot.com/scp-235-it" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">Alla Luce delle Meduse</b>
-                <small class="art-row-meta"><i>SCP-235-IT</i> ・ Safe ・ +4</small>
+                <p class="art-row-desc">SCP-206-IT è inserito nella lista di anomalie sotto osservazione mensile da parte della SSM-II &quot;Legio Atlantidis&quot; e qua…</p>
               </a>
             </div>
           </div>

@@ -29,6 +29,7 @@ const SCPDocsSearch = (() => {
     };
     return {
       query: String(params.get("q") || ""),
+      branch: String(params.get("branch") || "").toLowerCase(),
       tag: String(params.get("tag") || ""),
       kind: String(params.get("kind") || ""),
       objectClass: String(params.get("class") || ""),
@@ -43,6 +44,7 @@ const SCPDocsSearch = (() => {
   function stateParameters(state) {
     const params = new URLSearchParams();
     if (state.query.trim()) params.set("q", state.query.trim());
+    if (state.branch) params.set("branch", state.branch);
     if (state.tag) params.set("tag", state.tag);
     if (state.kind) params.set("kind", state.kind);
     if (state.objectClass) params.set("class", state.objectClass);
@@ -120,6 +122,23 @@ const SCPDocsSearch = (() => {
     return score;
   }
 
+  function numberSortKey(article) {
+    const id = normalize(article.id);
+    const kind = String(article.kind || "");
+    const m = id.match(/^scp-(?:[a-z]{2,3}-)?0*(\d+)(.*)$/);
+    if (!m) return { group: 2, num: 0, extra: 1, id };
+    const num = Number.parseInt(m[1], 10);
+    const rest = m[2] || "";
+    const isPlainOrBranch = rest === "" || (rest.startsWith("-") && BRANCH_CODES.has(rest.slice(1)));
+    const isMainSeries = isPlainOrBranch && num >= 1 && kind !== "Joke SCP" && kind !== "SCP-EX";
+    return {
+      group: isMainSeries ? 0 : 1,
+      num: Number.isFinite(num) ? num : 999999,
+      extra: isPlainOrBranch ? 0 : 1,
+      id,
+    };
+  }
+
   function filterArticles(articles, state) {
     const needle = normalize(state.query);
     const numQuery = parseNumberQuery(needle);
@@ -133,6 +152,7 @@ const SCPDocsSearch = (() => {
         || haystack.includes(numQuery.canonical)
       ));
       if (!numMatch && tokens.some(token => !haystack.includes(token))) return false;
+      if (state.branch && String(article.branch || "").toLowerCase() !== state.branch) return false;
       if (state.tag && !(article.tags || []).some(tag => normalize(tag) === normalize(state.tag))) return false;
       if (state.kind && article.kind !== state.kind) return false;
       if (state.objectClass && article.objectClass !== state.objectClass) return false;
@@ -144,6 +164,11 @@ const SCPDocsSearch = (() => {
 
     const compareID = (left, right) => String(left.id).localeCompare(String(right.id), "ja", { numeric: true });
     filtered.sort((left, right) => {
+      if (state.sort === "number") {
+        const ka = numberSortKey(left);
+        const kb = numberSortKey(right);
+        return (ka.group - kb.group) || (ka.num - kb.num) || (ka.extra - kb.extra) || compareID(left, right);
+      }
       if (state.sort === "score") return Number(right.score || 0) - Number(left.score || 0) || compareID(left, right);
       if (state.sort === "shortest") return Number(left.characters || 0) - Number(right.characters || 0) || compareID(left, right);
       if (state.sort === "longest") return Number(right.characters || 0) - Number(left.characters || 0) || compareID(left, right);
@@ -377,6 +402,8 @@ if (typeof document !== "undefined") {
     const query = document.querySelector("#catalog-query");
     const kind = document.querySelector("#filter-kind");
     const objectClass = document.querySelector("#filter-object-class");
+    const branchSelect = document.querySelector("#filter-branch");
+    const quickSortButtons = [...document.querySelectorAll("[data-quick-sort]")];
     const length = document.querySelector("#filter-length");
     const minimumScore = document.querySelector("#filter-score");
     const sort = document.querySelector("#filter-sort");
@@ -396,10 +423,48 @@ if (typeof document !== "undefined") {
     const clearTag = document.querySelector("#clear-tag");
     const presetButtons = [...document.querySelectorAll("[data-search-preset]")];
     let catalog = [];
+    let descMap = {};
     let tags = [];
     let tagLimit = 48;
     let showAllTags = false;
     let state = SCPDocsSearch.parseState(new URLSearchParams(window.location.search));
+
+    const BRANCH_NAMES_JA = {
+      jp: "日本 (JP)", en: "英語本家 (EN)", cn: "中国 (CN)", ko: "韓国 (KO)",
+      fr: "フランス (FR)", ru: "ロシア (RU)", de: "ドイツ (DE)", pl: "ポーランド (PL)",
+      es: "スペイン (ES)", it: "イタリア (IT)", pt: "ポルトガル (PT)", th: "タイ (TH)",
+      vn: "ベトナム (VN)", cs: "チェコ (CS)", tr: "トルコ (TR)", id: "インドネシア (ID)",
+      "zh-tr": "繁体中文 (ZH-TR)", ua: "ウクライナ (UA)", int: "国際 (INT)",
+    };
+    const BRANCH_NAMES_EN = {
+      en: "EN (Main)", jp: "JP (Japan)", cn: "CN (China)", ko: "KO (Korea)",
+      fr: "FR (France)", ru: "RU (Russia)", de: "DE (Germany)", pl: "PL (Poland)",
+      es: "ES (Spain)", it: "IT (Italy)", pt: "PT (Portugal)", th: "TH (Thailand)",
+      vn: "VN (Vietnam)", cs: "CS (Czech)", tr: "TR (Turkey)", id: "ID (Indonesia)",
+      "zh-tr": "ZH-TR (Trad. Chinese)", ua: "UA (Ukraine)", int: "INT (International)",
+    };
+    function branchLabel(code) {
+      const c = String(code || "").toLowerCase();
+      if (locale === "ja") return BRANCH_NAMES_JA[c] || c.toUpperCase();
+      return BRANCH_NAMES_EN[c] || c.toUpperCase();
+    }
+
+    function populateBranches(branchCounts) {
+      if (!branchSelect || !branchCounts) return;
+      const firstOpt = branchSelect.options[0];
+      branchSelect.replaceChildren();
+      if (firstOpt) branchSelect.append(firstOpt);
+      const entries = Object.entries(branchCounts)
+        .filter(([code, cnt]) => code && code !== "other" && Number(cnt) > 0)
+        .sort((a, b) => Number(b[1]) - Number(a[1]));
+      for (const [code, cnt] of entries) {
+        const opt = document.createElement("option");
+        opt.value = code.toLowerCase();
+        opt.textContent = `${branchLabel(code)} (${Number(cnt).toLocaleString(numberLocale)})`;
+        branchSelect.append(opt);
+      }
+      if (state.branch) branchSelect.value = state.branch;
+    }
 
     function isAppleMobile() {
       return /iPad|iPhone|iPod/.test(navigator.userAgent)
@@ -521,8 +586,8 @@ if (typeof document !== "undefined") {
       row.className = "art-row";
       row.dataset.articleId = article.id;
 
-      const mainWrap = document.createElement("div");
-      mainWrap.className = "art-row-main";
+      const head = document.createElement("div");
+      head.className = "art-row-head";
 
       const link = document.createElement("a");
       link.className = "art-row-link";
@@ -554,19 +619,49 @@ if (typeof document !== "undefined") {
       }
 
       link.append(titleEl, metaEl);
-      mainWrap.append(link);
-      row.append(mainWrap);
+
+      const descText = article.desc || descMap[article.id] || "";
+      if (descText) {
+        const descEl = document.createElement("p");
+        descEl.className = "art-row-desc";
+        descEl.textContent = descText;
+        link.append(descEl);
+      }
+
+      head.append(link);
+
+      if (article.img) {
+        const thumbLink = document.createElement("a");
+        thumbLink.className = "art-row-thumb-link";
+        thumbLink.href = article.url;
+        thumbLink.target = "_blank";
+        thumbLink.rel = "noopener noreferrer";
+        thumbLink.setAttribute("aria-hidden", "true");
+        thumbLink.tabIndex = -1;
+        const img = document.createElement("img");
+        img.className = "art-row-thumb";
+        img.src = article.img;
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => thumbLink.remove(), { once: true });
+        thumbLink.append(img);
+        head.append(thumbLink);
+      }
+
+      row.append(head);
 
       if (isAppleMobile()) {
+        const foot = document.createElement("div");
+        foot.className = "art-row-foot";
         const app = document.createElement("a");
         app.className = "art-row-app";
         app.href = appURL(article);
         app.textContent = appBtnLabel();
         app.addEventListener("click", event => openInstalledApp(event, article));
-        const acts = document.createElement("div");
-        acts.className = "art-row-acts";
-        acts.append(app);
-        row.append(acts);
+        foot.append(app);
+        row.append(foot);
       }
 
       if (typeof SCPDocsExplainerLinks !== "undefined") {
@@ -574,6 +669,21 @@ if (typeof document !== "undefined") {
       }
 
       return row;
+    }
+
+    function hydrateVisibleDescs() {
+      if (!results) return;
+      for (const row of results.querySelectorAll(".art-row[data-article-id]")) {
+        const aid = row.dataset.articleId;
+        const text = aid && descMap[aid];
+        if (!text) continue;
+        const link = row.querySelector(".art-row-link");
+        if (!link || link.querySelector(".art-row-desc")) continue;
+        const descEl = document.createElement("p");
+        descEl.className = "art-row-desc";
+        descEl.textContent = text;
+        link.append(descEl);
+      }
     }
 
     function pageButton(label, page, disabled = false, current = false) {
@@ -608,6 +718,7 @@ if (typeof document !== "undefined") {
     function hasActiveConditions() {
       return Boolean(
         state.query.trim()
+        || state.branch
         || state.tag
         || state.kind
         || state.objectClass
@@ -619,11 +730,15 @@ if (typeof document !== "undefined") {
 
     function syncControls() {
       query.value = state.query;
+      if (branchSelect) branchSelect.value = state.branch;
       kind.value = state.kind;
       objectClass.value = state.objectClass;
       length.value = state.length;
       minimumScore.value = String(state.minimumScore || "");
       sort.value = state.sort;
+      for (const btn of quickSortButtons) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.quickSort === state.sort));
+      }
       const active = hasActiveConditions();
       if (reset) reset.hidden = !(active || state.sort !== "relevance");
       if (modesBar) modesBar.hidden = active;
@@ -665,6 +780,7 @@ if (typeof document !== "undefined") {
     function readControls() {
       state = {
         query: query.value,
+        branch: branchSelect ? branchSelect.value : state.branch,
         tag: state.tag,
         kind: kind.value,
         objectClass: objectClass.value,
@@ -676,8 +792,25 @@ if (typeof document !== "undefined") {
       };
     }
 
+    async function loadDescs() {
+      const descPath = catalogPath.replace(/discovery-([^/]+)\.json$/, "discovery-desc-$1.json");
+      if (descPath === catalogPath) return;
+      try {
+        const res = await fetch(descPath, { cache: "default" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          descMap = data;
+          hydrateVisibleDescs();
+        }
+      } catch (_) {
+        // optional enhancement
+      }
+    }
+
     async function start() {
       try {
+        const descPromise = loadDescs();
         const response = await fetch(catalogPath, { cache: "no-cache" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const payload = await response.json();
@@ -686,11 +819,13 @@ if (typeof document !== "undefined") {
           searchableText: SCPDocsSearch.searchableText(article),
         }));
         if (catalog.length === 0) throw new Error("empty catalog");
+        populateBranches(payload.branchCounts);
         tags = SCPDocsSearch.tagDirectory(catalog);
         form.querySelectorAll("input, select, button").forEach(control => { control.disabled = false; });
         document.querySelectorAll(".tag-directory input, .tag-directory button").forEach(control => { control.disabled = false; });
         presetButtons.forEach(button => { button.disabled = false; });
         render();
+        await descPromise;
       } catch (_) {
         status.textContent = UI.loadError;
         tagStatus.textContent = UI.tagLoadError;
@@ -702,6 +837,23 @@ if (typeof document !== "undefined") {
       readControls();
       render(true);
     });
+    if (branchSelect) {
+      branchSelect.addEventListener("change", () => {
+        readControls();
+        if (state.branch && !state.query.trim() && state.sort === "relevance") {
+          state.sort = "number";
+        }
+        render(true);
+      });
+    }
+    for (const btn of quickSortButtons) {
+      btn.addEventListener("click", () => {
+        const nextSort = btn.dataset.quickSort || "relevance";
+        state.sort = state.sort === nextSort ? "relevance" : nextSort;
+        state.page = 1;
+        render(true);
+      });
+    }
     for (const control of [kind, objectClass, length, minimumScore, sort]) {
       control.addEventListener("change", () => {
         readControls();
