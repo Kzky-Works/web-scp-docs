@@ -551,7 +551,7 @@ def layout(
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-itunes-app" content="app-id=6765882660" />
   <meta name="description" content="{escape(description, quote=True)}" />
-  <meta name="theme-color" content="#f4f0e6" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="{favicon}" />
   <title>{escape(title)}</title>
   <link rel="canonical" href="{page_url(page, lang_code)}" />{rss_link_tag}

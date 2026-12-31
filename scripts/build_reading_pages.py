@@ -229,7 +229,7 @@ def _render_shelf_html(
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-itunes-app" content="app-id=6765882660" />
   <meta name="description" content="{f(meta_desc, quote=True)}" />
-  <meta name="theme-color" content="#f4f0e6" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="{depth}assets/images/app-icon-6.0.0.png" />
   <title>{f(page_title)}</title>
   <link rel="canonical" href="{f(canonical)}" />

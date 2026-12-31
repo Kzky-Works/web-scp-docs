@@ -10,6 +10,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from article_photo import clean_img_url
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = ROOT.parent / "data-scp-docs" / "list"
@@ -288,25 +290,6 @@ EXCLUDED_CATALOG_TAGS = {
     "削除通知", "deletion-notice", "in-deletion",
 }
 
-BLANK_THUMB_SUFFIX = "/local--files/nav:side/blank.png"
-
-
-def _clean_img_url(raw: Any) -> str | None:
-    if not isinstance(raw, str):
-        return None
-    url = raw.strip()
-    if not url:
-        return None
-    if url.startswith("http://"):
-        url = "https://" + url.removeprefix("http://")
-    if not url.startswith("https://"):
-        return None
-    path_part = url.split("?", 1)[0].split("#", 1)[0].lower()
-    if path_part.endswith(BLANK_THUMB_SUFFIX):
-        return None
-    return url
-
-
 def _clean_desc(raw: Any, max_len: int = 120) -> str | None:
     if not isinstance(raw, str):
         return None
@@ -426,7 +409,7 @@ def load_candidates(branch_dir: Path, *, locale: str = "ja") -> tuple[list[dict[
             branch_code = str(meta.get("r") or "").strip().lower()
             if branch_code:
                 candidate["branch"] = branch_code
-            img_url = _clean_img_url(meta.get("img"))
+            img_url = clean_img_url(meta.get("img"))
             if img_url:
                 candidate["img"] = img_url
             desc_text = _clean_desc(meta.get("desc"))

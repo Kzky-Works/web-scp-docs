@@ -142,7 +142,6 @@ if (typeof document !== "undefined") {
 
     const SCP_ID_RE = /^scp-(?:[a-z]{2,3}-)?\d+(?:-(?:jp|ko|fr|ru|cn|es|pl|cs|de|it|pt|pt-br|th|vn|zh|zh-tr|tr|id|ua|int|j|ex|arc|d|cu|v)){0,2}$/i;
 
-    const NO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>';
 
     function readingLenBadge(chars) {
       const n = Number(chars || 0);
@@ -229,7 +228,7 @@ if (typeof document !== "undefined") {
       thumbWrap.tabIndex = -1;
       const showEmpty = () => {
         thumbWrap.classList.add("is-empty");
-        thumbWrap.innerHTML = NO_IMG_SVG;
+        thumbWrap.replaceChildren();
       };
       if (article.img) {
         const img = document.createElement("img");

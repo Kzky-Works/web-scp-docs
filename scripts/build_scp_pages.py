@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
+from article_photo import clean_img_url
 from build_reading_pages import build_reading_pages
 from guides_pages import guide_promo_strip
 from scp_link_index import (
@@ -91,6 +92,15 @@ def _open_url(official_url: str, depth: str) -> str:
     return f"{depth}open/?id={route_id}&source={source}"
 
 
+def _small_photo(url: str | None) -> str:
+    if not url:
+        return '<span class="art-row-thumb-wrap is-empty"></span>'
+    return (
+        f'<span class="art-row-thumb-wrap"><img class="art-row-thumb" src="{escape(url)}" alt="" '
+        'loading="lazy" decoding="async" referrerpolicy="no-referrer" /></span>'
+    )
+
+
 def _reading_time_badge(cc: int, locale: str) -> str:
     if cc <= 0:
         return ""
@@ -106,7 +116,7 @@ def _reading_time_badge(cc: int, locale: str) -> str:
 
 
 def load_branch_index(data_root: Path, target_ids: set[str]) -> dict[str, dict[str, dict[str, Any]]]:
-    """Return mapping: scp_id -> {branch_dir -> {title, url, score, cc, tags, oc}}."""
+    """Return mapping: scp_id -> {branch_dir -> {title, url, score, cc, tags, oc, img}}."""
     found: dict[str, dict[str, dict[str, Any]]] = {}
     for branch_dir, _, _, manifests in BRANCH_META:
         bpath = data_root / branch_dir
@@ -140,6 +150,7 @@ def load_branch_index(data_root: Path, target_ids: set[str]) -> dict[str, dict[s
                     "cc": int(meta.get("cc") or 0),
                     "tags": clean_tags,
                     "oc": oc,
+                    "img": clean_img_url(meta.get("img")),
                 }
                 slot = found.setdefault(art_id, {})
                 if branch_dir not in slot or rec["score"] > slot[branch_dir]["score"]:
@@ -188,8 +199,8 @@ def _build_related_index(
     locale_ids: set[str],
     branch_index: dict[str, dict[str, dict[str, Any]]],
     shelves_for_locale: dict[str, list[tuple[str, str]]],
-) -> dict[str, list[tuple[str, str]]]:
-    """Compute up to 6 semantically related SCPs (id, display_title) within the same locale."""
+) -> dict[str, list[tuple[str, str, str | None]]]:
+    """Compute up to 6 semantically related SCPs (id, display_title, photo_url) within the same locale."""
     by_shelf: dict[str, list[str]] = defaultdict(list)
     by_tag: dict[str, list[str]] = defaultdict(list)
     by_oc: dict[str, list[str]] = defaultdict(list)
@@ -215,7 +226,7 @@ def _build_related_index(
             by_oc[oc].append(sid)
 
     fallback_top = sorted_ids[:16]
-    related: dict[str, list[tuple[str, str]]] = {}
+    related: dict[str, list[tuple[str, str, str | None]]] = {}
 
     for sid in locale_ids:
         _, _, oc, tags = meta_cache[sid]
@@ -241,7 +252,10 @@ def _build_related_index(
                     picks.append(cand)
                 if len(picks) >= 6:
                     break
-        related[sid] = [(cand, meta_cache[cand][1]) for cand in picks]
+        related[sid] = [
+            (cand, meta_cache[cand][1], (_primary_branch(locale, branch_index.get(cand, {})) or {}).get("img"))
+            for cand in picks
+        ]
 
     return related
 
@@ -255,7 +269,7 @@ def _render_scp_html(
     alternates: list[tuple[str, str]],
     curator_reason: str = "",
     shelves: list[tuple[str, str]] = (),
-    related: list[tuple[str, str]] = (),
+    related: list[tuple[str, str, str | None]] = (),
 ) -> str:
     f = escape
     code = scp_id.upper()
@@ -379,22 +393,26 @@ def _render_scp_html(
 
     score_val = primary["score"] if primary else 0
     meta_parts: list[str] = []
+
+    def _chip(text: str) -> str:
+        return f'<span class="art-chip">{f(text)}</span>'
+
     if oc:
         oc_disp = oc.capitalize()
         if oc_guide_href:
-            meta_parts.append(f'<a href="{f(oc_guide_href)}">{f(oc_disp)}</a>')
+            meta_parts.append(f'<a class="art-oc-badge oc-{f(oc)}" href="{f(oc_guide_href)}">{f(oc_disp)}</a>')
         else:
-            meta_parts.append(f(oc_disp))
+            meta_parts.append(f'<span class="art-oc-badge oc-{f(oc)}">{f(oc_disp)}</span>')
     if read_time:
-        meta_parts.append(f(read_time))
+        meta_parts.append(_chip(read_time))
     if score_val:
         sc_prefix = "評価 " if locale == "ja" else ("평점 " if locale == "ko" else "Score ")
-        meta_parts.append(f'{sc_prefix}{"+" if score_val > 0 else ""}{score_val}')
+        meta_parts.append(_chip(f'{sc_prefix}{"+" if score_val > 0 else ""}{score_val}'))
     for t in [t for t in tags if t.lower() not in GENERIC_TAGS and t.lower() != scp_id][:4]:
-        meta_parts.append(f(t))
-    meta_line_html = " ・ ".join(meta_parts)
+        meta_parts.append(_chip(t))
+    meta_line_html = "".join(meta_parts)
 
-    reason_block = f'\n      <p class="scp-summary-callout art-sum">{f(curator_reason)}</p>' if curator_reason else ""
+    reason_block = f'\n            <p class="scp-summary-callout art-sum">{f(curator_reason)}</p>' if curator_reason else ""
 
     other_exp_lbl = (
         f"ほかの言語の解説 {len(other_lang_exp)}件 →"
@@ -423,11 +441,11 @@ def _render_scp_html(
     related_block = ""
     if related:
         rel_rows = "\n".join(
-            f'          <div class="art-row"><div class="art-row-main">'
-            f'<a class="art-row-link" href="{f(rid)}.html">'
+            f'          <div class="art-row has-pic"><div class="art-row-main">'
+            f'<a class="art-row-link" href="{f(rid)}.html">{_small_photo(rimg)}'
             f'<b class="art-row-title">{f(rtitle)}</b>'
             f'<small class="art-row-meta"><i>{f(rid.upper())}</i></small></a></div></div>'
-            for rid, rtitle in related
+            for rid, rtitle, rimg in related
         )
         related_block = f"""        <section class="art-col-sec" aria-labelledby="related-heading">
           <h2 id="related-heading">{f(rel_heading_short)}</h2>
@@ -500,6 +518,21 @@ def _render_scp_html(
         (f'<a class="btn-solid" href="{f(primary_url)}" target="_blank" rel="noopener noreferrer">{f(official_btn_lbl)}</a>' if primary_url else "")
         + f'<a class="btn-outline" href="{f(open_href)}">{f(app_btn_lbl)}</a>'
     )
+    if display_heading.startswith(f"{code} — "):
+        heading_html = f'<span class="art-hero-code">{f(code)}</span> {f(art_title)}'
+    else:
+        heading_html = f(display_heading)
+    app_why = (
+        "アプリなら、続きから読めて、保存もできます。"
+        if locale == "ja" else
+        ("앱에서는 이어서 읽고 저장할 수 있습니다." if locale == "ko" else "In the app you can pick up where you left off and save articles.")
+    )
+    photo = primary["img"] if primary else None
+    photo_html = (
+        f'''
+          <figure class="art-hero-photo"><img src="{f(photo)}" alt="" decoding="async" referrerpolicy="no-referrer" /></figure>'''
+        if photo else ""
+    )
     from generate_pages import footer as shared_footer, header as shared_header
 
     img_lang = locale if locale in {"en", "ja", "ko"} else "en"
@@ -515,7 +548,7 @@ def _render_scp_html(
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-itunes-app" content="app-id=6765882660" />
   <meta name="description" content="{f(meta_desc, quote=True)}" />
-  <meta name="theme-color" content="#f7f3ea" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="{depth}assets/images/app-icon-6.0.0.png" />
   <title>{f(page_title)}</title>
   <link rel="canonical" href="{f(canonical)}" />
@@ -541,11 +574,18 @@ def _render_scp_html(
 {hdr_html}
 
     <main class="main-pad scp-article-page">
-      <h1 id="scp-title" class="page-h1">{f(display_heading.replace(" — ", "　") if locale == "ja" else display_heading)}</h1>
-      <p class="art-meta">{meta_line_html}</p>
-      <div class="art-acts">
-        {primary_btn}
-      </div>{reason_block}{cols_block}{shelves_block}{wiki_section}
+      <section class="hero-band art-hero{"" if photo else " no-photo"}" aria-labelledby="scp-title">
+        <div class="art-hero-in">
+          <div>
+            <h1 id="scp-title" class="page-h1">{heading_html}</h1>
+            <p class="art-meta">{meta_line_html}</p>{reason_block}
+            <div class="art-acts">
+              {primary_btn}
+            </div>
+            <p class="art-hero-app">{f(app_why)}</p>
+          </div>{photo_html}
+        </div>
+      </section>{cols_block}{shelves_block}{wiki_section}
 {guides_html}
       <p class="scope-note">{f(scope_note)}</p>
       <p class="art-back-search"><a class="more" href="{discover_href}?q={f(code)}">{f(search_lbl)}</a></p>

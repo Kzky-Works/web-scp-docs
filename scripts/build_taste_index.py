@@ -33,6 +33,8 @@ PIPELINE_ROOT = PROJECT_ROOT / "app-scp-docs" / "DataPipeline"
 ASSET_ROOT = ROOT / "assets"
 
 from build_reading_catalogs import (  # noqa: E402
+
+from article_photo import clean_img_url
     EXCLUDED_CATALOG_TAGS,
     EXCLUDED_ID_PREFIXES,
     detect_object_class,
@@ -221,11 +223,6 @@ def _load_branch_readable_reports(locale: str) -> list[dict[str, Any]]:
             if is_excluded(aid, tags):
                 continue
             orig_branch = str(meta.get("r") or branch).strip().lower()
-            raw_img = str(meta.get("img") or "").strip()
-            if raw_img.startswith("http://"):
-                raw_img = "https://" + raw_img.removeprefix("http://")
-            if not raw_img.startswith("https://") or raw_img.split("?", 1)[0].lower().endswith("/local--files/nav:side/blank.png"):
-                raw_img = ""
             raw_desc = re.sub(r"\s+", " ", html.unescape(str(meta.get("desc") or ""))).strip()
             if len(raw_desc) > 120:
                 raw_desc = raw_desc[:119].rstrip() + "…"
@@ -242,7 +239,7 @@ def _load_branch_readable_reports(locale: str) -> list[dict[str, Any]]:
                 "characters": int(meta.get("cc") or 0),
                 "score": int(meta.get("os") or 0),
                 "tags": [t for t in tags if not t.startswith("_") and len(t) <= 24][:4],
-                "img": raw_img or None,
+                "img": clean_img_url(meta.get("img")),
                 "desc": raw_desc or None,
             })
     return rows

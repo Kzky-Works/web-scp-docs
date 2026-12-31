@@ -597,7 +597,6 @@ if (typeof document !== "undefined") {
       return "App";
     }
 
-    const NO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>';
 
     function buildThumbEl(article) {
       const wrap = document.createElement("a");
@@ -609,7 +608,7 @@ if (typeof document !== "undefined") {
       wrap.tabIndex = -1;
       const showEmpty = () => {
         wrap.classList.add("is-empty");
-        wrap.innerHTML = NO_IMG_SVG;
+        wrap.replaceChildren();
       };
       if (article.img) {
         const img = document.createElement("img");

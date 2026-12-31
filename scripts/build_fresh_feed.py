@@ -21,6 +21,8 @@ from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
+from article_photo import clean_img_url
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_ROOT = ROOT.parent / "data-scp-docs" / "list"
 DEFAULT_OUTPUT = ROOT / "assets" / "fresh-feed.json"
@@ -84,24 +86,6 @@ BAD_ID_PREFIXES = (
 
 BAD_TITLE_RE = re.compile(r"^(?:削除|deleted|untitled|test\b|\d+\s*$)", re.IGNORECASE)
 SCP_CODE_RE = re.compile(r"^scp-[a-z0-9-]+$", re.IGNORECASE)
-
-
-BLANK_THUMB_SUFFIX = "/local--files/nav:side/blank.png"
-
-
-def _clean_img_url(raw: Any) -> str | None:
-    if not isinstance(raw, str):
-        return None
-    url = raw.strip()
-    if not url:
-        return None
-    if url.startswith("http://"):
-        url = "https://" + url.removeprefix("http://")
-    if not url.startswith("https://"):
-        return None
-    if url.split("?", 1)[0].split("#", 1)[0].lower().endswith(BLANK_THUMB_SUFFIX):
-        return None
-    return url
 
 
 def _clean_desc(raw: Any, max_len: int = 120) -> str | None:
@@ -282,7 +266,7 @@ def _load_branch_pool(branch_dir: Path, locale: str, branch: str) -> tuple[dict[
                 "createdAt": created_at,
                 "lastUpdated": last_updated,
                 "isOriginal": is_branch_original,
-                "img": _clean_img_url(meta.get("img")),
+                "img": clean_img_url(meta.get("img")),
                 "desc": _clean_desc(meta.get("desc")),
             }
             existing = pool.get(article_id)

@@ -509,13 +509,15 @@ def build_ja_body(g) -> str:
     mood_tiles = _mood_grid_html("ja", "reading-ja.html")
     return f"""
     <main class="main-pad home-v3">
-      <h1 id="hero-title" class="page-h1">世界中のSCP報告書を探す</h1>
-      <form class="q" action="discover-ja.html" method="get" role="search">
-        <label class="visually-hidden" for="home-catalog-query">SCP記事を検索</label>
-        <input id="home-catalog-query" name="q" type="search" placeholder="番号・タイトル・タグ" autocomplete="off" />
-        <button type="submit">検索</button>
-      </form>
-      <p class="eg">例<a href="discover-ja.html?q=173">173</a><a href="discover-ja.html?q=%E3%83%9F%E3%83%BC%E3%83%A0">ミーム</a><a href="discover-ja.html?mode=popular">高評価</a><a href="discover-ja.html?kind=Tale">Tale</a><a href="discover-ja.html?kind=GoI">要注意団体</a></p>
+      <section class="hero-band" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="page-h1">世界中のSCP報告書を探す</h1>
+        <form class="q" action="discover-ja.html" method="get" role="search">
+          <label class="visually-hidden" for="home-catalog-query">SCP記事を検索</label>
+          <input id="home-catalog-query" name="q" type="search" placeholder="番号・タイトル・タグ" autocomplete="off" />
+          <button type="submit">検索</button>
+        </form>
+        <p class="eg">例<a href="discover-ja.html?q=173">173</a><a href="discover-ja.html?q=%E3%83%9F%E3%83%BC%E3%83%A0">ミーム</a><a href="discover-ja.html?mode=popular">高評価</a><a href="discover-ja.html?kind=Tale">Tale</a><a href="discover-ja.html?kind=GoI">要注意団体</a></p>
+      </section>
 
       <section class="home-sec" aria-labelledby="mood-title">
         <h2 id="mood-title">気分で選ぶ</h2>
@@ -592,13 +594,15 @@ def build_locale_body(lang: str, g) -> str:
     )
     return f"""
     <main class="main-pad home-v3">
-      <h1 id="hero-title" class="page-h1">{f(h1_plain)}</h1>
-      <form class="q" action="{discover_href}" method="get" role="search">
-        <label class="visually-hidden" for="home-catalog-query">{f(c['search_lbl'])}</label>
-        <input id="home-catalog-query" name="q" type="search" placeholder="{f(c['search_ph'])}" autocomplete="off" />
-        <button type="submit">{f(c['search_btn'])}</button>
-      </form>
-      <p class="eg">{f(eg_prefix)}<a href="{discover_href}?q=173">173</a>{chips_html}</p>
+      <section class="hero-band" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="page-h1">{f(h1_plain)}</h1>
+        <form class="q" action="{discover_href}" method="get" role="search">
+          <label class="visually-hidden" for="home-catalog-query">{f(c['search_lbl'])}</label>
+          <input id="home-catalog-query" name="q" type="search" placeholder="{f(c['search_ph'])}" autocomplete="off" />
+          <button type="submit">{f(c['search_btn'])}</button>
+        </form>
+        <p class="eg">{f(eg_prefix)}<a href="{discover_href}?q=173">173</a>{chips_html}</p>
+      </section>
 
       <section class="home-sec" aria-labelledby="mood-title">
         <h2 id="mood-title">{f(mood_heading)}</h2>

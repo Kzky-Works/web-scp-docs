@@ -144,14 +144,24 @@
     update();
   }
 
-  const NO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>';
+  function dropHeroPhoto(img) {
+    img.closest(".art-hero").classList.add("no-photo");
+    img.closest(".art-hero-photo").remove();
+  }
+
+  // この defer スクリプトより先に読み込みに失敗した写真も片付ける
+  const heroPhoto = document.querySelector(".art-hero-photo img");
+  if (heroPhoto && heroPhoto.complete && heroPhoto.naturalWidth === 0) dropHeroPhoto(heroPhoto);
+
   document.addEventListener("error", event => {
     const img = event.target;
-    if (!img || img.tagName !== "IMG" || !img.classList.contains("art-row-thumb")) return;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.closest(".art-hero-photo")) dropHeroPhoto(img);
+    if (!img.classList.contains("art-row-thumb")) return;
     const wrap = img.closest(".art-row-thumb-wrap");
     if (!wrap || wrap.classList.contains("is-empty")) return;
     wrap.classList.add("is-empty");
-    wrap.innerHTML = NO_IMG_SVG;
+    wrap.replaceChildren();
   }, true);
 
   if (document.readyState === "loading") {

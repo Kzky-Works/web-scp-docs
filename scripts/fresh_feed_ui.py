@@ -412,14 +412,6 @@ def _format_short_date(raw_date: str, lang: str, *, current_year: int) -> str:
     return f"{day}/{month}" if same_year else f"{day}/{month}/{year}"
 
 
-NO_IMG_SVG = (
-    '<svg viewBox="0 0 24 24" aria-hidden="true">'
-    '<rect x="3" y="5" width="18" height="14" rx="2"/>'
-    '<circle cx="8.5" cy="10" r="1.5"/>'
-    '<path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>'
-)
-
-
 def _length_chip_label(chars: int, lang: str) -> str:
     if chars <= 0:
         return ""
@@ -443,8 +435,7 @@ def _thumb_html(url: str, img_url: str | None) -> str:
             f'<img class="art-row-thumb" src="{f(img_url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>'
         )
     return (
-        f'<a class="art-row-thumb-wrap is-empty" href="{f(url)}" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">'
-        f'{NO_IMG_SVG}</a>'
+        f'<a class="art-row-thumb-wrap is-empty" href="{f(url)}" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"></a>'
     )
 
 

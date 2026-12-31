@@ -551,7 +551,6 @@ if (typeof document !== "undefined") {
 
       const grid = document.createElement("div");
       grid.className = "art-rows";
-      const NO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>';
 
       for (const pick of picks) {
         const article = pick.article;
@@ -627,7 +626,7 @@ if (typeof document !== "undefined") {
         thumbWrap.tabIndex = -1;
         const showEmpty = () => {
           thumbWrap.classList.add("is-empty");
-          thumbWrap.innerHTML = NO_IMG_SVG;
+          thumbWrap.replaceChildren();
         };
         if (article.img) {
           const img = document.createElement("img");
@@ -713,7 +712,7 @@ if (typeof document !== "undefined") {
       upsell.className = "taste-app-upsell";
       upsell.innerHTML = `
         <div>
-          <h4 style="margin:0 0 6px;color:var(--ink);font-family:var(--font-serif);font-size:18px;">${UI.appUpsellTitle}</h4>
+          <h4 style="margin:0 0 6px;color:var(--ink);font-family:var(--font-sans);font-size:18px;">${UI.appUpsellTitle}</h4>
           <p style="margin:0;color:var(--ink-soft);font-size:14px;line-height:1.6;">${UI.appUpsellDesc}</p>
         </div>
         <a class="btn-solid" href="${APP_STORE_URL}" target="_blank" rel="noopener noreferrer">${UI.appUpsellBtn}</a>
