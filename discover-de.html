@@ -134,8 +134,9 @@
               <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Wert.</button>
               <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Neu</button>
             </div>
+            <button id="filter-drawer-btn" class="filter-drawer-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-panel" disabled>Filter<span id="filter-active-badge" class="filter-active-badge" hidden></span></button>
           </div>
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="Dokumenttyp" disabled>
               <option value="">Dokumenttyp</option>
               <option>SCP-DE</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
@@ -201,122 +202,138 @@
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-173</span><span class="art-chip">1m</span><span class="art-chip art-chip-score">+96</span></div>
                 <b class="art-row-title">Die Skulptur – Das Original</b>
-                <small class="art-row-meta"><i>SCP-173</i> ・ Euclid ・ +96</small>
-                <p class="art-row-desc">Gegenstand SCP-173 ist jederzeit in einem verschlossenen Container aufzubewahren. Wenn Personal SCP-173s Container betr…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">beobachtung</span><span class="art-chip art-chip-tag">die-skulptur</span><span class="art-chip art-chip-tag">ectoentropisch</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-wiki-de.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Gegenstand SCP-173 ist jederzeit in einem verschlossenen Container aufzubewahren. Wenn Personal SCP-173s Container betr…</p>
             <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">Erklärung</span><a href="https://www.youtube.com/watch?v=qx3qCHGijrI" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></div>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-096</span><span class="art-chip">6m</span><span class="art-chip art-chip-score">+35</span></div>
                 <b class="art-row-title">Der Schüchterne Mann</b>
-                <small class="art-row-meta"><i>SCP-096</i> ・ Euclid ・ +35</small>
-                <p class="art-row-desc">SCP-096 muss zu jeder Zeit in einem 5 m x 5 m x 5 m luftdichten Stahlwürfel gesichert werden. Wöchentliche Überprüfunge…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">doktor-dan</span><span class="art-chip art-chip-tag">humanoid</span><span class="art-chip art-chip-tag">lebendig</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-wiki-de.wikidot.com/scp-096" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">SCP-096 muss zu jeder Zeit in einem 5 m x 5 m x 5 m luftdichten Stahlwürfel gesichert werden. Wöchentliche Überprüfunge…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-002" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-002</span><span class="art-chip">5m</span><span class="art-chip art-chip-score">+29</span></div>
                 <b class="art-row-title">Der Lebende Raum</b>
-                <small class="art-row-meta"><i>SCP-002</i> ・ Euclid ・ +29</small>
-                <p class="art-row-desc">SCP-002 muss kontinuierlich mit einer passenden Stromversorgung verbunden sein, um es in einem scheinbaren Auflademodus…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">bauwerk</span><span class="art-chip art-chip-tag">lebendig</span><span class="art-chip art-chip-tag">vertont</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-wiki-de.wikidot.com/scp-002" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-002/800px-SCP002-new.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-wiki-de.wikidot.com/scp-002" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-002/800px-SCP002-new.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-002 muss kontinuierlich mit einer passenden Stromversorgung verbunden sein, um es in einem scheinbaren Auflademodus…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-099-de" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-099-DE</span><span class="art-chip">8m</span><span class="art-chip art-chip-score">+24</span></div>
                 <b class="art-row-title">Gasmänner</b>
-                <small class="art-row-meta"><i>SCP-099-DE</i> ・ Euclid ・ +24</small>
-                <p class="art-row-desc">SCP-099-DE umfasst den gesamten Sektor 8 auf Ebene 2 von Standort-DE4. Alle Zugänge bis auf eine Luftschleuse sind gasd…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">deutsch</span><span class="art-chip art-chip-tag">gas</span><span class="art-chip art-chip-tag">humanoid</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-wiki-de.wikidot.com/scp-099-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">SCP-099-DE umfasst den gesamten Sektor 8 auf Ebene 2 von Standort-DE4. Alle Zugänge bis auf eine Luftschleuse sind gasd…</p>
             <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">Erklärung</span><a href="https://www.youtube.com/watch?v=6YnApEJM_GA" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></div>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-231" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-231</span><span class="art-chip">13m</span><span class="art-chip art-chip-score">+21</span></div>
                 <b class="art-row-title">Spezielle Personalanforderungen</b>
-                <small class="art-row-meta"><i>SCP-231</i> ・ Keter ・ +21</small>
-                <p class="art-row-desc">Infolge mehrerer Flucht- und Selbstmordversuche und aufgrund des Fehlschlags der Eindämmung von SCP-231-1 bis -6, wurde…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">humanoid</span><span class="art-chip art-chip-tag">intelligent</span><span class="art-chip art-chip-tag">k-klasse-szenario</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-wiki-de.wikidot.com/scp-231" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-231/scp-blank.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-wiki-de.wikidot.com/scp-231" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-231/scp-blank.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Infolge mehrerer Flucht- und Selbstmordversuche und aufgrund des Fehlschlags der Eindämmung von SCP-231-1 bis -6, wurde…</p>
             <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">Erklärung</span><a href="https://www.youtube.com/watch?v=OK1n75deiIU" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></div>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-008" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-008</span><span class="art-chip">3m</span><span class="art-chip art-chip-score">+21</span></div>
                 <b class="art-row-title">Zombieseuche</b>
-                <small class="art-row-meta"><i>SCP-008</i> ・ Euclid ・ +21</small>
-                <p class="art-row-desc">Proben von SCP-008 sind biologisch höchst gefährlich und sämtliche zugeschriebenen Protokolle sind derzeit aktiv. Wenn…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">ansteckend</span><span class="art-chip art-chip-tag">biologische-gefahr</span><span class="art-chip art-chip-tag">lebendig</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-wiki-de.wikidot.com/scp-008" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-008/scp-008.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-wiki-de.wikidot.com/scp-008" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-008/scp-008.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Proben von SCP-008 sind biologisch höchst gefährlich und sämtliche zugeschriebenen Protokolle sind derzeit aktiv. Wenn…</p>
             <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">Erklärung</span><a href="https://www.youtube.com/watch?v=pgsx5hPrEDg" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></div>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-002-de" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-002-DE</span><span class="art-chip">13m</span><span class="art-chip art-chip-score">+33</span></div>
                 <b class="art-row-title">Ignis Purgatorius</b>
-                <small class="art-row-meta"><i>SCP-002-DE</i> ・ Keter ・ +33</small>
-                <p class="art-row-desc">Um SCP-002-DE wurde Standort-DE-N1 errichtet, welcher zur Sicherstellung des Objekts dient. Standort-DE-N1 hat eine kre…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">bauwerk</span><span class="art-chip art-chip-tag">deutsch</span><span class="art-chip art-chip-tag">eigenständig</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-wiki-de.wikidot.com/scp-002-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Um SCP-002-DE wurde Standort-DE-N1 errichtet, welcher zur Sicherstellung des Objekts dient. Standort-DE-N1 hat eine kre…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-066-de" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-066-DE</span><span class="art-chip">4m</span><span class="art-chip art-chip-score">+41</span></div>
                 <b class="art-row-title">Das kleine Zauberbuch</b>
-                <small class="art-row-meta"><i>SCP-066-DE</i> ・ Euclid ・ +41</small>
-                <p class="art-row-desc">SCP-066-DE wird in einem Schließfach Klasse S3 in Sektor 11 von Standort-DE4 aufbewahrt. Die beiden zum Öffnen benötigt…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">deutsch</span><span class="art-chip art-chip-tag">dokument</span><span class="art-chip art-chip-tag">ectoentropisch</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-wiki-de.wikidot.com/scp-066-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki-de.wdfiles.com/local--files/scp-066-de/ZauberbuchEinband.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-wiki-de.wikidot.com/scp-066-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki-de.wdfiles.com/local--files/scp-066-de/ZauberbuchEinband.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-066-DE wird in einem Schließfach Klasse S3 in Sektor 11 von Standort-DE4 aufbewahrt. Die beiden zum Öffnen benötigt…</p>
             <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">Erklärung</span><a href="https://www.youtube.com/watch?v=DsRKNofU3M4" target="_blank" rel="noopener noreferrer">SCP Foundation DE (YouTube) ↗</a></div></div>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-408-de" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-408-DE</span><span class="art-chip">31m</span><span class="art-chip art-chip-score">+5</span></div>
                 <b class="art-row-title">FÜRCHTE MICH! … Bitte …</b>
-                <small class="art-row-meta"><i>SCP-408-DE</i> ・ Euclid ・ +5</small>
-                <p class="art-row-desc">Das Höhlensystem, in welchem die Anomalie sich befindet ist für die Öffentlichkeit zu sperren. Als Tarngeschichte ist d…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">deutsch</span><span class="art-chip art-chip-tag">eigenständig</span><span class="art-chip art-chip-tag">geistbeeinflussend</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-wiki-de.wikidot.com/scp-408-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki-de.wdfiles.com/local--files/scp-408-de/H%C3%B6hleneingang.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-wiki-de.wikidot.com/scp-408-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki-de.wdfiles.com/local--files/scp-408-de/H%C3%B6hleneingang.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Das Höhlensystem, in welchem die Anomalie sich befindet ist für die Öffentlichkeit zu sperren. Als Tarngeschichte ist d…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-446-de" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-446-DE</span><span class="art-chip">28m</span><span class="art-chip art-chip-score">+6</span></div>
                 <b class="art-row-title">Die Menschenseel vor Ihnen existiert nicht mehr. Vielleicht wurde sie verschoben.</b>
-                <small class="art-row-meta"><i>SCP-446-DE</i> ・ Euclid ・ +6</small>
-                <p class="art-row-desc">Alle bekannten Exemplare von SCP-446-DE werden separat in gesicherten 2,0 m x 2,0 m x 2,0 m Isolierzellen in Technologi…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">deutsch</span><span class="art-chip art-chip-tag">gelb</span><span class="art-chip art-chip-tag">mechanisch</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-wiki-de.wikidot.com/scp-446-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki-de.wdfiles.com/local--files/fragment:mtf-liste-de/AEDF.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-wiki-de.wikidot.com/scp-446-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki-de.wdfiles.com/local--files/fragment:mtf-liste-de/AEDF.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Alle bekannten Exemplare von SCP-446-DE werden separat in gesicherten 2,0 m x 2,0 m x 2,0 m Isolierzellen in Technologi…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-404-de" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-404-DE</span><span class="art-chip">23m</span><span class="art-chip art-chip-score">+9</span></div>
                 <b class="art-row-title">Eintrag gefunden?</b>
-                <small class="art-row-meta"><i>SCP-404-DE</i> ・ +9</small>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">portalseite</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-wiki-de.wikidot.com/scp-404-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://i.ibb.co/Fknfgk9R/uu-BSg-WB.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-wiki-de.wikidot.com/scp-404-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://i.ibb.co/Fknfgk9R/uu-BSg-WB.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-wiki-de.wikidot.com/scp-419-de" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-419-DE</span><span class="art-chip">9m</span><span class="art-chip art-chip-score">+7</span></div>
                 <b class="art-row-title">Wer ist Dr. Klein?</b>
-                <small class="art-row-meta"><i>SCP-419-DE</i> ・ Keter ・ +7</small>
-                <p class="art-row-desc">Steckbriefe mit dem Gesicht von SCP-419-DE sowie den hier aufgeführten Sicherheitsmaßnahmen sind im gesamten Standort-D…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">antimemetisch</span><span class="art-chip art-chip-tag">deutsch</span><span class="art-chip art-chip-tag">o</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-wiki-de.wikidot.com/scp-419-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki-de.wdfiles.com/local--files/scp-419-de/404.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-wiki-de.wikidot.com/scp-419-de" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki-de.wdfiles.com/local--files/scp-419-de/404.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Steckbriefe mit dem Gesicht von SCP-419-DE sowie den hier aufgeführten Sicherheitsmaßnahmen sind im gesamten Standort-D…</p>
           </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>

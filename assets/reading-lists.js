@@ -142,6 +142,19 @@ if (typeof document !== "undefined") {
 
     const SCP_ID_RE = /^scp-(?:[a-z]{2,3}-)?\d+(?:-(?:jp|ko|fr|ru|cn|es|pl|cs|de|it|pt|pt-br|th|vn|zh|zh-tr|tr|id|ua|int|j|ex|arc|d|cu|v)){0,2}$/i;
 
+    const NO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>';
+
+    function readingLenBadge(chars) {
+      const n = Number(chars || 0);
+      if (!Number.isFinite(n) || n <= 0) return "";
+      if (locale === "ja") {
+        if (n < 5000) return "短編";
+        if (n < 15000) return "中編";
+        return "長編";
+      }
+      return SCPDocsReadingLists.estimateReadingTime(n, locale, ui);
+    }
+
     function articleRow(article, index, notes, fallbackReason) {
       const item = document.createElement("li");
       item.className = "reading-list-article art-row";
@@ -155,42 +168,70 @@ if (typeof document !== "undefined") {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
 
+      const isScp = SCP_ID_RE.test(String(article.id || ""));
+      const codeLabel = isScp ? String(article.id).toUpperCase() : (ui.kind_labels[article.kindKey] || article.kind || "Tale");
+
+      const topRow = document.createElement("div");
+      topRow.className = "art-row-top";
+      const codeEl = document.createElement("span");
+      codeEl.className = "art-row-code";
+      codeEl.textContent = codeLabel;
+      topRow.append(codeEl);
+
+      const lenLbl = readingLenBadge(article.characters);
+      if (lenLbl) {
+        const c = document.createElement("span");
+        c.className = "art-chip";
+        c.textContent = lenLbl;
+        topRow.append(c);
+      }
+      const score = Number(article.score || 0);
+      if (score !== 0 || article.kind !== "Canon") {
+        const s = document.createElement("span");
+        s.className = "art-chip art-chip-score";
+        s.textContent = `${score > 0 ? "+" : ""}${score}`;
+        topRow.append(s);
+      }
+
       const titleEl = document.createElement("b");
       titleEl.className = "art-row-title";
       titleEl.textContent = article.title;
+      link.append(topRow, titleEl);
 
-      const isScp = SCP_ID_RE.test(String(article.id || ""));
-      const codeLabel = isScp ? String(article.id).toUpperCase() : (ui.kind_labels[article.kindKey] || article.kind || "Tale");
-      const metaParts = [];
-      if (article.objectClass) {
-        const oc = String(article.objectClass);
-        metaParts.push(oc.charAt(0).toUpperCase() + oc.slice(1));
+      const ocRaw = String(article.objectClass || "").toLowerCase();
+      const visibleTags = (article.tags || [])
+        .filter(t => t && t.toLowerCase() !== ocRaw && t.toLowerCase() !== String(article.id || "").toLowerCase())
+        .slice(0, 3);
+      if (ocRaw || visibleTags.length > 0) {
+        const tagRow = document.createElement("div");
+        tagRow.className = "art-row-tags";
+        if (ocRaw) {
+          const oc = document.createElement("span");
+          oc.className = `art-oc-badge oc-${ocRaw.replace(/[^a-z-]/g, "")}`;
+          oc.textContent = ocRaw === "esoteric-class" ? "Esoteric" : ocRaw.charAt(0).toUpperCase() + ocRaw.slice(1);
+          tagRow.append(oc);
+        }
+        for (const t of visibleTags) {
+          const chip = document.createElement("span");
+          chip.className = "art-chip art-chip-tag";
+          chip.textContent = t;
+          tagRow.append(chip);
+        }
+        link.append(tagRow);
       }
-      const est = SCPDocsReadingLists.estimateReadingTime(article.characters, locale, ui);
-      if (est) metaParts.push(est);
-      const score = Number(article.score || 0);
-      if (score !== 0 || article.kind !== "Canon") {
-        metaParts.push(`${score > 0 ? "+" : ""}${score}`);
-      }
 
-      const metaEl = document.createElement("small");
-      metaEl.className = "art-row-meta";
-      const codeEl = document.createElement("i");
-      codeEl.textContent = codeLabel;
-      metaEl.append(codeEl);
-      if (metaParts.length > 0) metaEl.append(` ・ ${metaParts.join(" ・ ")}`);
-
-      link.append(titleEl, metaEl);
-      head.append(link);
-
+      const thumbWrap = document.createElement("a");
+      thumbWrap.className = "art-row-thumb-wrap";
+      thumbWrap.href = article.url;
+      thumbWrap.target = "_blank";
+      thumbWrap.rel = "noopener noreferrer";
+      thumbWrap.setAttribute("aria-hidden", "true");
+      thumbWrap.tabIndex = -1;
+      const showEmpty = () => {
+        thumbWrap.classList.add("is-empty");
+        thumbWrap.innerHTML = NO_IMG_SVG;
+      };
       if (article.img) {
-        const thumbLink = document.createElement("a");
-        thumbLink.className = "art-row-thumb-link";
-        thumbLink.href = article.url;
-        thumbLink.target = "_blank";
-        thumbLink.rel = "noopener noreferrer";
-        thumbLink.setAttribute("aria-hidden", "true");
-        thumbLink.tabIndex = -1;
         const img = document.createElement("img");
         img.className = "art-row-thumb";
         img.src = article.img;
@@ -198,17 +239,19 @@ if (typeof document !== "undefined") {
         img.loading = "lazy";
         img.decoding = "async";
         img.referrerPolicy = "no-referrer";
-        img.addEventListener("error", () => thumbLink.remove(), { once: true });
-        thumbLink.append(img);
-        head.append(thumbLink);
+        img.addEventListener("error", showEmpty, { once: true });
+        thumbWrap.append(img);
+      } else {
+        showEmpty();
       }
 
+      head.append(link, thumbWrap);
       item.append(head);
 
       const reasonText = notes?.reason || fallbackReason || article.desc || "";
       if (reasonText) {
         const reason = document.createElement("p");
-        reason.className = "reading-list-reason";
+        reason.className = "reading-list-reason art-row-desc";
         reason.textContent = reasonText;
         item.append(reason);
       }
@@ -232,7 +275,7 @@ if (typeof document !== "undefined") {
         const app = document.createElement("a");
         app.className = "art-row-app";
         app.href = SCPDocsReadingLists.articleAppURL(article, window.location.href);
-        app.textContent = locale === "ja" ? "アプリ" : (locale === "ko" ? "앱" : "App");
+        app.textContent = locale === "ja" ? "アプリで開く" : (locale === "ko" ? "앱에서 열기" : "App");
         app.addEventListener("click", event => {
           event.preventDefault();
           SCPDocsReadingLists.openArticleInApp(article, window.location);

@@ -412,6 +412,60 @@ def _format_short_date(raw_date: str, lang: str, *, current_year: int) -> str:
     return f"{day}/{month}" if same_year else f"{day}/{month}/{year}"
 
 
+NO_IMG_SVG = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    '<rect x="3" y="5" width="18" height="14" rx="2"/>'
+    '<circle cx="8.5" cy="10" r="1.5"/>'
+    '<path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>'
+)
+
+
+def _length_chip_label(chars: int, lang: str) -> str:
+    if chars <= 0:
+        return ""
+    if lang == "ja":
+        if chars < 5000:
+            return "短編"
+        if chars < 15000:
+            return "中編"
+        return "長編"
+    cpm = 550 if lang.lower() in {"ja", "ko", "zh-hans", "zh-hant"} else 1100
+    if chars < cpm:
+        return "< 1m"
+    return f"{max(1, round(chars / cpm))}m"
+
+
+def _thumb_html(url: str, img_url: str | None) -> str:
+    f = escape
+    if img_url:
+        return (
+            f'<a class="art-row-thumb-wrap" href="{f(url)}" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">'
+            f'<img class="art-row-thumb" src="{f(img_url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>'
+        )
+    return (
+        f'<a class="art-row-thumb-wrap is-empty" href="{f(url)}" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">'
+        f'{NO_IMG_SVG}</a>'
+    )
+
+
+def _tags_row_html(item: dict[str, Any]) -> str:
+    f = escape
+    oc_raw = str(item.get("objectClass") or "").strip().lower()
+    aid_low = str(item.get("id") or "").strip().lower()
+    raw_tags = [str(t).strip() for t in (item.get("tags") or []) if isinstance(t, str) and str(t).strip()]
+    visible_tags = [t for t in raw_tags if t.lower() != oc_raw and t.lower() != aid_low][:3]
+    if not oc_raw and not visible_tags:
+        return ""
+    chips: list[str] = []
+    if oc_raw:
+        oc_cls = re.sub(r"[^a-z-]", "", oc_raw)
+        oc_disp = "Esoteric" if oc_raw == "esoteric-class" else oc_raw.capitalize()
+        chips.append(f'<span class="art-oc-badge oc-{oc_cls}">{f(oc_disp)}</span>')
+    for t in visible_tags:
+        chips.append(f'<span class="art-chip art-chip-tag">{f(t)}</span>')
+    return f'\n                  <div class="art-row-tags">{"".join(chips)}</div>'
+
+
 def _render_card(item: dict[str, Any], ui: dict[str, str], lang: str, *, is_daily: bool = False, current_year: int = 2026) -> str:
     f = escape
     raw_id = str(item.get("id") or "")
@@ -420,35 +474,34 @@ def _render_card(item: dict[str, Any], ui: dict[str, str], lang: str, *, is_dail
     is_scp = bool(re.match(r"^scp-(?:[a-z]{2,3}-)?\d+(?:-[a-z0-9]+)*$", raw_id, re.I))
     code_label = code if is_scp else str(item.get("kind") or "Tale")
 
-    meta_parts: list[str] = []
-    if item.get("objectClass"):
-        meta_parts.append(str(item["objectClass"]).capitalize())
+    top_chips = [f'<span class="art-row-code">{f(code_label)}</span>']
+    len_lbl = _length_chip_label(int(item.get("characters") or 0), lang)
+    if len_lbl:
+        top_chips.append(f'<span class="art-chip">{f(len_lbl)}</span>')
     if item.get("score") is not None:
         sc = int(item["score"])
-        meta_parts.append(f"{'+' if sc > 0 else ''}{sc}")
+        top_chips.append(f'<span class="art-chip art-chip-score">{"+" if sc > 0 else ""}{sc}</span>')
     if item.get("date") and not is_daily:
-        meta_parts.append(_format_short_date(str(item["date"]), lang, current_year=current_year))
-    meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
+        d_str = _format_short_date(str(item["date"]), lang, current_year=current_year)
+        top_chips.append(f'<span class="art-chip">{f(d_str)}</span>')
 
+    tags_html = _tags_row_html(item)
+    thumb = _thumb_html(str(item["url"]), item.get("img"))
     desc_html = (
-        f'\n                  <p class="art-row-desc">{f(str(item["desc"]))}</p>'
+        f'\n              <p class="art-row-desc">{f(str(item["desc"]))}</p>'
         if item.get("desc") else ""
     )
-    thumb_html = (
-        f'\n                <a class="art-row-thumb-link" href="{f(item["url"])}" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">'
-        f'<img class="art-row-thumb" src="{f(str(item["img"]))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>'
-        if item.get("img") else ""
-    )
     exp_bar = _explainer_links_html(item, lang)
-    app_short = "アプリ" if lang == "ja" else ("앱" if lang == "ko" else "App")
+    app_short = "アプリで開く" if lang == "ja" else ("앱에서 열기" if lang == "ko" else "App")
 
     return f"""            <div class="art-row fresh-row{' fresh-row-daily' if is_daily else ''}">
               <div class="art-row-head">
                 <a class="art-row-link" href="{f(item['url'])}" target="_blank" rel="noopener noreferrer">
-                  <b class="art-row-title">{f(title)}</b>
-                  <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>{desc_html}
-                </a>{thumb_html}
-              </div>
+                  <div class="art-row-top">{"".join(top_chips)}</div>
+                  <b class="art-row-title">{f(title)}</b>{tags_html}
+                </a>
+                {thumb}
+              </div>{desc_html}
               <div class="art-row-foot">{exp_bar}<a class="art-row-app" href="{f(item['openUrl'])}">{app_short}</a></div>
             </div>"""
 

@@ -134,8 +134,9 @@
               <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Note</button>
               <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Récents</button>
             </div>
+            <button id="filter-drawer-btn" class="filter-drawer-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-panel" disabled>Filtres<span id="filter-active-badge" class="filter-active-badge" hidden></span></button>
           </div>
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="Type" disabled>
               <option value="">Type</option>
               <option>SCP-FR</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
@@ -201,118 +202,135 @@
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/operation-o" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">10m</span><span class="art-chip art-chip-score">+25</span></div>
                 <b class="art-row-title">Opération ◙|○</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +25</small>
-                <p class="art-row-desc">Opération LAILAP (10/2026) - Compte-rendu d&#x27;observation automatisé Récupération des données du test… Jour 1 - Point d’e…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">conte</span><span class="art-chip art-chip-tag">fanart</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://fondationscp.wikidot.com/operation-o" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/operation-o/01.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://fondationscp.wikidot.com/operation-o" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/operation-o/01.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Opération LAILAP (10/2026) - Compte-rendu d&#x27;observation automatisé Récupération des données du test… Jour 1 - Point d’e…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/personne-n-ira-au-paradis" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">GoI</span><span class="art-chip">60m</span><span class="art-chip art-chip-score">+23</span></div>
                 <b class="art-row-title">Personne n&#x27;ira au Paradis</b>
-                <small class="art-row-meta"><i>GoI</i> ・ +23</small>
-                <p class="art-row-desc">« Oh oui, oui vas-y, oui, oui comme ça là, plus fort, oui… » Le porno était encore en train de tourner sur l&#x27;un des écr…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">cfrko2026</span><span class="art-chip art-chip-tag">club-de-minuit</span><span class="art-chip art-chip-tag">conte</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://fondationscp.wikidot.com/personne-n-ira-au-paradis" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">« Oh oui, oui vas-y, oui, oui comme ça là, plus fort, oui… » Le porno était encore en train de tourner sur l&#x27;un des écr…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/fauchera-bien-qui-fauchera-le-dernier" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">17m</span><span class="art-chip art-chip-score">+14</span></div>
                 <b class="art-row-title">Fauchera bien qui fauchera le dernier</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +14</small>
-                <p class="art-row-desc">Une large arche de pierre dans un mur au crépis noirci par la pollution, encadrant une lourde porte de bois sombre. Sur…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">cfrko2026</span><span class="art-chip art-chip-tag">conte</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://fondationscp.wikidot.com/fauchera-bien-qui-fauchera-le-dernier" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Une large arche de pierre dans un mur au crépis noirci par la pollution, encadrant une lourde porte de bois sombre. Sur…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/nullification-par-le-crane" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">GoI</span><span class="art-chip">24m</span><span class="art-chip art-chip-score">+14</span></div>
                 <b class="art-row-title">Maggie &quot;Duwukins&quot; Devillette</b>
-                <small class="art-row-meta"><i>GoI</i> ・ +14</small>
-                <p class="art-row-desc">Il me semble que nous avons un désaccord de fait. Oui, notons-le. Okay alors moi je veux vous parler de MDD et de la &#x27;c…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">cfrko2026</span><span class="art-chip art-chip-tag">format-gdi</span><span class="art-chip art-chip-tag">reine-noire</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://fondationscp.wikidot.com/nullification-par-le-crane" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Il me semble que nous avons un désaccord de fait. Oui, notons-le. Okay alors moi je veux vous parler de MDD et de la &#x27;c…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-842-fr" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-842-FR</span><span class="art-chip">26m</span><span class="art-chip art-chip-score">+13</span></div>
                 <b class="art-row-title">Et impossible de voir leurs visages</b>
-                <small class="art-row-meta"><i>SCP-842-FR</i> ・ +13</small>
-                <p class="art-row-desc">De par le manque d&#x27;informations concernant SCP-842-FR, les Procédures de Confinement Spéciales actuelles ne peuvent êtr…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">blanc</span><span class="art-chip art-chip-tag">cfrko2026</span><span class="art-chip art-chip-tag">classe-ésotérique</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://fondationscp.wikidot.com/scp-842-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-842-fr/Trajectoires.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://fondationscp.wikidot.com/scp-842-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-842-fr/Trajectoires.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">De par le manque d&#x27;informations concernant SCP-842-FR, les Procédures de Confinement Spéciales actuelles ne peuvent êtr…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-768-ko" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-768-KO</span><span class="art-chip">31m</span><span class="art-chip art-chip-score">+12</span></div>
                 <b class="art-row-title">Ce n&#x27;est la faute de personne, la tienne aussi</b>
-                <small class="art-row-meta"><i>SCP-768-KO</i> ・ Keter ・ +12</small>
-                <p class="art-row-desc">Les apparitions et les activités de SCP-768-KO doivent être surveillées dans le cadre d&#x27;une coopération à cinq parties…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">cfrko2026</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://fondationscp.wikidot.com/scp-768-ko" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Les apparitions et les activités de SCP-768-KO doivent être surveillées dans le cadre d&#x27;une coopération à cinq parties…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-101-fr" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-101-FR</span><span class="art-chip">9m</span><span class="art-chip art-chip-score">+234</span></div>
                 <b class="art-row-title">V@us ête$ içi</b>
-                <small class="art-row-meta"><i>SCP-101-FR</i> ・ Keter ・ +234</small>
-                <p class="art-row-desc">SCP-101-FR représente une brèche majeure dans la couverture de la Fondation. Étant donné qu&#x27;il est présent sur l&#x27;Intern…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">adaptatif</span><span class="art-chip art-chip-tag">connaissance</span><span class="art-chip art-chip-tag">conscient</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://fondationscp.wikidot.com/scp-101-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-101-fr/bigre-2.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://fondationscp.wikidot.com/scp-101-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-101-fr/bigre-2.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-101-FR représente une brèche majeure dans la couverture de la Fondation. Étant donné qu&#x27;il est présent sur l&#x27;Intern…</p>
             <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">Explication</span><a href="https://www.youtube.com/watch?v=QpOwAN2gwQQ" target="_blank" rel="noopener noreferrer">Archives Fondation SCP (YouTube) ↗</a></div></div>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-1678" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-1678</span><span class="art-chip">13m</span><span class="art-chip art-chip-score">+41</span></div>
                 <b class="art-row-title">Non-Londres</b>
-                <small class="art-row-meta"><i>SCP-1678</i> ・ Euclid ・ +41</small>
-                <p class="art-row-desc">SCP-1678 est une reconstitution à l’échelle de la ville de Londres, localisée exactement à un (1) kilomètre en dessous…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">classe-k</span><span class="art-chip art-chip-tag">euclide</span><span class="art-chip art-chip-tag">historique</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://fondationscp.wikidot.com/scp-1678" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-1678/volgunpolice.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://fondationscp.wikidot.com/scp-1678" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-1678/volgunpolice.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-1678 est une reconstitution à l’échelle de la ville de Londres, localisée exactement à un (1) kilomètre en dessous…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-200-fr" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-200-FR</span><span class="art-chip">10m</span><span class="art-chip art-chip-score">+34</span></div>
                 <b class="art-row-title">Au nom de l&#x27;humanité</b>
-                <small class="art-row-meta"><i>SCP-200-FR</i> ・ +34</small>
-                <p class="art-row-desc">SCP-200-FR est une cathédrale dont la construction serait datée du XII ème siècle, et appartenant aux styles architectu…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">bâtiment</span><span class="art-chip art-chip-tag">classe-ésotérique</span><span class="art-chip art-chip-tag">conscient</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://fondationscp.wikidot.com/scp-200-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-200-fr/SCP-200-FR.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://fondationscp.wikidot.com/scp-200-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-200-fr/SCP-200-FR.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-200-FR est une cathédrale dont la construction serait datée du XII ème siècle, et appartenant aux styles architectu…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-825-fr" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-825-FR</span><span class="art-chip">2m</span><span class="art-chip art-chip-score">+8</span></div>
                 <b class="art-row-title">SCP-825-FR</b>
-                <small class="art-row-meta"><i>SCP-825-FR</i> ・ Euclid ・ +8</small>
-                <p class="art-row-desc">Il est strictement interdit d&#x27;évoquer oralement SCP-825-FR. Dans toutes les descriptions écrites (informatiquement ou m…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">bleu</span><span class="art-chip art-chip-tag">euclide</span><span class="art-chip art-chip-tag">humanoïde</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://fondationscp.wikidot.com/scp-825-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Il est strictement interdit d&#x27;évoquer oralement SCP-825-FR. Dans toutes les descriptions écrites (informatiquement ou m…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-792-fr" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-792-FR</span><span class="art-chip">17m</span><span class="art-chip art-chip-score">+6</span></div>
                 <b class="art-row-title">Poisson fantôme des abysses</b>
-                <small class="art-row-meta"><i>SCP-792-FR</i> ・ Thaumiel ・ +6</small>
-                <p class="art-row-desc">Procédures de capture : Les membres de la Force d&#x27;Intervention Mobile Gamma-6 (&quot;Amuse-gueule des Profondeurs&quot;) doivent…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-thaumiel">Thaumiel</span><span class="art-chip art-chip-tag">animal</span><span class="art-chip art-chip-tag">aquatique</span><span class="art-chip art-chip-tag">bleu</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://fondationscp.wikidot.com/scp-792-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-792-fr/Pseudoliparis%20swirei.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://fondationscp.wikidot.com/scp-792-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://fondationscp.wdfiles.com/local--files/scp-792-fr/Pseudoliparis%20swirei.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Procédures de capture : Les membres de la Force d&#x27;Intervention Mobile Gamma-6 (&quot;Amuse-gueule des Profondeurs&quot;) doivent…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://fondationscp.wikidot.com/scp-880-fr" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-880-FR</span><span class="art-chip">28m</span><span class="art-chip art-chip-score">+5</span></div>
                 <b class="art-row-title">Un endroit pour fumer</b>
-                <small class="art-row-meta"><i>SCP-880-FR</i> ・ +5</small>
-                <p class="art-row-desc">SCP-880-FR étant un phénomène à l&#x27;origine encore incomprise, son étude par la cellule de recherche 880-KO-FR (dirigée p…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">cfrko2026</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://fondationscp.wikidot.com/scp-880-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://i.imgur.com/2nRqzuJ.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://fondationscp.wikidot.com/scp-880-fr" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://i.imgur.com/2nRqzuJ.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-880-FR étant un phénomène à l&#x27;origine encore incomprise, son étude par la cellule de recherche 880-KO-FR (dirigée p…</p>
           </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>

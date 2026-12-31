@@ -48,7 +48,7 @@ def _load_feed() -> dict[str, Any]:
 
 
 def render_discover_ssr_cards(lang: str, *, limit: int = 12) -> str:
-    from fresh_feed_ui import _explainer_links_html
+    from fresh_feed_ui import _explainer_links_html, _length_chip_label, _tags_row_html, _thumb_html
 
     feed = _load_feed()
     locale_data = feed.get("locales", {}).get(lang) or {}
@@ -84,31 +84,28 @@ def render_discover_ssr_cards(lang: str, *, limit: int = 12) -> str:
         title = str(item.get("title") or art_id)
         url = str(item.get("url") or "")
         kind = str(item.get("kind") or "SCP")
-        obj_class = str(item.get("objectClass") or "")
         score = int(item.get("score") or 0)
         is_scp = bool(scp_re.match(art_id))
         code_label = art_id.upper() if is_scp else kind
-        meta_parts: list[str] = []
-        if obj_class:
-            meta_parts.append(obj_class.capitalize())
-        meta_parts.append(f"{'+' if score > 0 else ''}{score}")
-        meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
-        desc_html = f'\n                <p class="art-row-desc">{f(str(item["desc"]))}</p>' if item.get("desc") else ""
-        thumb_html = (
-            f'\n              <a class="art-row-thumb-link" href="{f(url)}" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">'
-            f'<img class="art-row-thumb" src="{f(str(item["img"]))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>'
-            if item.get("img") else ""
-        )
+        top_chips = [f'<span class="art-row-code">{f(code_label)}</span>']
+        len_lbl = _length_chip_label(int(item.get("characters") or 0), lang)
+        if len_lbl:
+            top_chips.append(f'<span class="art-chip">{f(len_lbl)}</span>')
+        top_chips.append(f'<span class="art-chip art-chip-score">{"+" if score > 0 else ""}{score}</span>')
+        tags_html = _tags_row_html(item)
+        thumb = _thumb_html(url, item.get("img"))
+        desc_html = f'\n            <p class="art-row-desc">{f(str(item["desc"]))}</p>' if item.get("desc") else ""
         exp_bar = _explainer_links_html(item, lang)
         foot_html = f'\n            <div class="art-row-foot">{exp_bar}</div>' if exp_bar else ""
         cards.append(
             f"""          <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="{f(url)}" target="_blank" rel="noopener noreferrer">
-                <b class="art-row-title">{f(title)}</b>
-                <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>{desc_html}
-              </a>{thumb_html}
-            </div>{foot_html}
+                <div class="art-row-top">{"".join(top_chips)}</div>
+                <b class="art-row-title">{f(title)}</b>{tags_html}
+              </a>
+              {thumb}
+            </div>{desc_html}{foot_html}
           </div>"""
         )
     return "\n".join(cards)

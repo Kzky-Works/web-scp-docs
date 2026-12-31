@@ -134,8 +134,9 @@
               <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Nota</button>
               <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Recientes</button>
             </div>
+            <button id="filter-drawer-btn" class="filter-drawer-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-panel" disabled>Filtros<span id="filter-active-badge" class="filter-active-badge" hidden></span></button>
           </div>
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="Tipo" disabled>
               <option value="">Tipo</option>
               <option>SCP-ES</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
@@ -201,117 +202,134 @@
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/wenig" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">28m</span><span class="art-chip art-chip-score">+18</span></div>
                 <b class="art-row-title">Wenig</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +18</small>
-                <p class="art-row-desc">El arte es una burda copia del mundo que vemos, el cual a su vez es una copia de la Forma verdadera o del Mundo de las…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">d.i.m.v.</span><span class="art-chip art-chip-tag">fobiacon-2026</span><span class="art-chip art-chip-tag">relato</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://lafundacionscp.wikidot.com/wenig" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://biolienzo.wdfiles.com/local--files/wenig/chiikawesco.1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://lafundacionscp.wikidot.com/wenig" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://biolienzo.wdfiles.com/local--files/wenig/chiikawesco.1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">El arte es una burda copia del mundo que vemos, el cual a su vez es una copia de la Forma verdadera o del Mundo de las…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/sin-salida" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">13m</span><span class="art-chip art-chip-score">+16</span></div>
                 <b class="art-row-title">Sin salida</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +16</small>
-                <p class="art-row-desc">Hola, me pueden llamar tech, es la primera vez que me animo a escribir o compartir una historia por aquí, mas por que n…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">creepypasta</span><span class="art-chip art-chip-tag">fobiacon-2026</span><span class="art-chip art-chip-tag">parawatch</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://lafundacionscp.wikidot.com/sin-salida" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-yerko-6.wdfiles.com/local--files/sinrimas/ay%20ay%20ay.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://lafundacionscp.wikidot.com/sin-salida" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-yerko-6.wdfiles.com/local--files/sinrimas/ay%20ay%20ay.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Hola, me pueden llamar tech, es la primera vez que me animo a escribir o compartir una historia por aquí, mas por que n…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/ya-no-queda-nada-en-el-fondo-de-la-fosa" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">27m</span><span class="art-chip art-chip-score">+15</span></div>
                 <b class="art-row-title">Ya no queda nada en el fondo de la fosa</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +15</small>
-                <p class="art-row-desc">DECRETO DEL COMITÉ DE ÉTICA E5-ES-87345 Es del conocimiento de este comité el hecho de que su departamento mantiene baj…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">comité-de-ética</span><span class="art-chip art-chip-tag">fobiacon-2026</span><span class="art-chip art-chip-tag">mano-de-la-serpiente</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://lafundacionscp.wikidot.com/ya-no-queda-nada-en-el-fondo-de-la-fosa" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">DECRETO DEL COMITÉ DE ÉTICA E5-ES-87345 Es del conocimiento de este comité el hecho de que su departamento mantiene baj…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/conoces-al-homo-mekhanicus" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">7m</span><span class="art-chip art-chip-score">+13</span></div>
                 <b class="art-row-title">¿Conoces Al Homo Mekhanicus?</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +13</small>
-                <p class="art-row-desc">Durante muchos años, me he preguntado cuál ha sido la razón por la que el hombre ha temido a sus réplicas, por qué el h…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">dios-roto</span><span class="art-chip art-chip-tag">fobiacon-2026</span><span class="art-chip art-chip-tag">parawatch</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://lafundacionscp.wikidot.com/conoces-al-homo-mekhanicus" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Durante muchos años, me he preguntado cuál ha sido la razón por la que el hombre ha temido a sus réplicas, por qué el h…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/lte-2020-goodrick" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">GoI</span><span class="art-chip">11m</span><span class="art-chip art-chip-score">+23</span></div>
                 <b class="art-row-title">LTE-2020-Goodrick</b>
-                <small class="art-row-meta"><i>GoI</i> ・ +23</small>
-                <p class="art-row-desc">Un organismo artificial presumiblemente del subtipo Moro 1 con características de gigafauna, alcanzando una longitud ap…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">coalición-oculta-global</span><span class="art-chip art-chip-tag">formato-gdi</span><span class="art-chip art-chip-tag">halloween-con-2020</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://lafundacionscp.wikidot.com/lte-2020-goodrick" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://lafundacionscp.wdfiles.com/local--files/lte-2020-goodrick/Bonn.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://lafundacionscp.wikidot.com/lte-2020-goodrick" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://lafundacionscp.wdfiles.com/local--files/lte-2020-goodrick/Bonn.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Un organismo artificial presumiblemente del subtipo Moro 1 con características de gigafauna, alcanzando una longitud ap…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/eon-de-zaion" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">GoI</span><span class="art-chip">12m</span><span class="art-chip art-chip-score">+14</span></div>
                 <b class="art-row-title">El Eón de Zaion, La Leyenda del Primer Explorador</b>
-                <small class="art-row-meta"><i>GoI</i> ・ +14</small>
-                <p class="art-row-desc">El Eón de Zaion Explorador Zaion. El primero de muchos. Primer explorador de la moderna Casa. El libertador de los much…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">casa-terrestral</span><span class="art-chip art-chip-tag">cronocon-2025</span><span class="art-chip art-chip-tag">formato-gdi</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://lafundacionscp.wikidot.com/eon-de-zaion" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://lafundacionscp.wdfiles.com/local--files/eon-de-zaion/young_man.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://lafundacionscp.wikidot.com/eon-de-zaion" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://lafundacionscp.wdfiles.com/local--files/eon-de-zaion/young_man.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">El Eón de Zaion Explorador Zaion. El primero de muchos. Primer explorador de la moderna Casa. El libertador de los much…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/scp-es-004" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-ES-004</span><span class="art-chip">9m</span><span class="art-chip art-chip-score">+82</span></div>
                 <b class="art-row-title">El Rey del Árbol</b>
-                <small class="art-row-meta"><i>SCP-ES-004</i> ・ Euclid ・ +82</small>
-                <p class="art-row-desc">El conjunto de entradas al Área 04-A están protegidas por una verja y una alambrada bajo la coartada de tratarse de un…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">animal</span><span class="art-chip art-chip-tag">consciente</span><span class="art-chip art-chip-tag">extradimensional</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://lafundacionscp.wikidot.com/scp-es-004" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://lafundacionscp.wdfiles.com/local--files/scp-es-004/encina_mod.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://lafundacionscp.wikidot.com/scp-es-004" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://lafundacionscp.wdfiles.com/local--files/scp-es-004/encina_mod.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">El conjunto de entradas al Área 04-A están protegidas por una verja y una alambrada bajo la coartada de tratarse de un…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/scp-3001" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-3001</span><span class="art-chip">31m</span><span class="art-chip art-chip-score">+55</span></div>
                 <b class="art-row-title">Realidad Roja</b>
-                <small class="art-row-meta"><i>SCP-3001</i> ・ Euclid ・ +55</small>
-                <p class="art-row-desc">Para prevenir futuras entradas accidentales a SCP-3001, toda la tecnología alteradora de realidad de la Fundación será…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">3000</span><span class="art-chip art-chip-tag">espacio-tiempo</span><span class="art-chip art-chip-tag">extradimensional</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://lafundacionscp.wikidot.com/scp-3001" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Para prevenir futuras entradas accidentales a SCP-3001, toda la tecnología alteradora de realidad de la Fundación será…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/pastel-de-choclo" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">GoI</span><span class="art-chip">5m</span><span class="art-chip art-chip-score">+35</span></div>
                 <b class="art-row-title">Nadie prueba el Pastel de Choclo y de paso ve a un Tren caer del Cielo</b>
-                <small class="art-row-meta"><i>GoI</i> ・ +35</small>
-                <p class="art-row-desc">Parece que ya he llegado a este lugar, hay muchas cosas que tengo que averiguar. Según el reloj ahora mismo son las 10…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">formato-gdi</span><span class="art-chip art-chip-tag">gdicon2020</span><span class="art-chip art-chip-tag">i-57</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://lafundacionscp.wikidot.com/pastel-de-choclo" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Parece que ya he llegado a este lugar, hay muchas cosas que tengo que averiguar. Según el reloj ahora mismo son las 10…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/scp-es-381" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-ES-381</span><span class="art-chip">35m</span><span class="art-chip art-chip-score">+8</span></div>
                 <b class="art-row-title">Los Gatos Embrujados</b>
-                <small class="art-row-meta"><i>SCP-ES-381</i> ・ Euclid ・ +8</small>
-                <p class="art-row-desc">La labor de capturar y retener ejemplares SCP-ES-381 está dividida entre el Sitio-163 y el Área-08. Cada caso de aparic…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">animal</span><span class="art-chip art-chip-tag">comida</span><span class="art-chip art-chip-tag">comisaría</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://lafundacionscp.wikidot.com/scp-es-381" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://sigyeklette.wdfiles.com/local--files/archive%3Aarticle-images-scp/381" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://lafundacionscp.wikidot.com/scp-es-381" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://sigyeklette.wdfiles.com/local--files/archive%3Aarticle-images-scp/381" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">La labor de capturar y retener ejemplares SCP-ES-381 está dividida entre el Sitio-163 y el Área-08. Cada caso de aparic…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/scp-es-341" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-ES-341</span><span class="art-chip">12m</span><span class="art-chip art-chip-score">+13</span></div>
                 <b class="art-row-title">Te Lastimo Porque Te Amo</b>
-                <small class="art-row-meta"><i>SCP-ES-341</i> ・ Keter ・ +13</small>
-                <p class="art-row-desc">Se interceptarán llamadas de emergencia relacionadas a incendios en Baltimore, Inglaterra; agentes de la Fundación inte…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">antimemético</span><span class="art-chip art-chip-tag">fobiacon-2026</span><span class="art-chip art-chip-tag">fuego</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://lafundacionscp.wikidot.com/scp-es-341" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/b/bd/House_destroyed_by_gas_explosion_at_Wrentham_-_geograph.org.uk_-_2207636.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://lafundacionscp.wikidot.com/scp-es-341" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/b/bd/House_destroyed_by_gas_explosion_at_Wrentham_-_geograph.org.uk_-_2207636.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Se interceptarán llamadas de emergencia relacionadas a incendios en Baltimore, Inglaterra; agentes de la Fundación inte…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://lafundacionscp.wikidot.com/scp-es-360" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-ES-360</span><span class="art-chip">14m</span><span class="art-chip art-chip-score">+9</span></div>
                 <b class="art-row-title">En el Alma Antiquiral</b>
-                <small class="art-row-meta"><i>SCP-ES-360</i> ・ Keter ・ +9</small>
-                <p class="art-row-desc">Pendiente evacuación de la ciudad de Nuvinescu, se están planteando métodos para decomisionar la Estación Oracular FLAU…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">autónomo</span><span class="art-chip art-chip-tag">consciente</span><span class="art-chip art-chip-tag">estructura</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://lafundacionscp.wikidot.com/scp-es-360" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Pendiente evacuación de la ciudad de Nuvinescu, se están planteando métodos para decomisionar la Estación Oracular FLAU…</p>
           </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>

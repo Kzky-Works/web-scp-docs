@@ -551,6 +551,8 @@ if (typeof document !== "undefined") {
 
       const grid = document.createElement("div");
       grid.className = "art-rows";
+      const NO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>';
+
       for (const pick of picks) {
         const article = pick.article;
         const card = document.createElement("div");
@@ -565,45 +567,69 @@ if (typeof document !== "undefined") {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
+        const topRow = document.createElement("div");
+        topRow.className = "art-row-top";
+        const codeEl = document.createElement("span");
+        codeEl.className = "art-row-code";
+        codeEl.textContent = article.id.toUpperCase();
+        topRow.append(codeEl);
+
+        const chars = Number(article.characters || 0);
+        const lenLbl = locale === "ja" && chars > 0
+          ? (chars < 5000 ? "短編" : (chars < 15000 ? "中編" : "長編"))
+          : SCPDocsRecommendCore.estimateReadingTime(chars, locale);
+        if (lenLbl) {
+          const c = document.createElement("span");
+          c.className = "art-chip";
+          c.textContent = lenLbl;
+          topRow.append(c);
+        }
+        const sc = Number(article.score || 0);
+        const sChip = document.createElement("span");
+        sChip.className = "art-chip art-chip-score";
+        sChip.textContent = `${sc > 0 ? "+" : ""}${sc.toLocaleString(numLocale)}`;
+        topRow.append(sChip);
+
         const titleEl = document.createElement("b");
         titleEl.className = "art-row-title";
         titleEl.textContent = article.title;
+        link.append(topRow, titleEl);
 
-        const metaParts = [];
-        if (article.objectClass) {
-          const oc = String(article.objectClass);
-          metaParts.push(oc.charAt(0).toUpperCase() + oc.slice(1));
+        const ocRaw = String(article.objectClass || "").toLowerCase();
+        const SKIP_TAGS = new Set(["scp", "jp", "en", "cn", "ko", "fr", "ru", "de", "pl", "es", "it", "pt", "th", "vn", "cs", "tr", "id", "zh", "int", "tale", "canon", "goi-format", "featured", "注目記事", "注目の翻訳記事"]);
+        const visibleTags = (article.tags || [])
+          .filter(t => t && !SKIP_TAGS.has(t.toLowerCase()) && t.toLowerCase() !== ocRaw && t.toLowerCase() !== String(article.id || "").toLowerCase())
+          .slice(0, 3);
+        if (ocRaw || visibleTags.length > 0) {
+          const tagRow = document.createElement("div");
+          tagRow.className = "art-row-tags";
+          if (ocRaw) {
+            const oc = document.createElement("span");
+            oc.className = `art-oc-badge oc-${ocRaw.replace(/[^a-z-]/g, "")}`;
+            oc.textContent = ocRaw === "esoteric-class" ? "Esoteric" : ocRaw.charAt(0).toUpperCase() + ocRaw.slice(1);
+            tagRow.append(oc);
+          }
+          for (const t of visibleTags) {
+            const chip = document.createElement("span");
+            chip.className = "art-chip art-chip-tag";
+            chip.textContent = t;
+            tagRow.append(chip);
+          }
+          link.append(tagRow);
         }
-        const est = SCPDocsRecommendCore.estimateReadingTime(article.characters, locale);
-        if (est) metaParts.push(est);
-        const sc = Number(article.score || 0);
-        metaParts.push(`${sc > 0 ? "+" : ""}${sc.toLocaleString(numLocale)}`);
 
-        const metaEl = document.createElement("small");
-        metaEl.className = "art-row-meta";
-        const codeEl = document.createElement("i");
-        codeEl.textContent = article.id.toUpperCase();
-        metaEl.append(codeEl);
-        if (metaParts.length > 0) metaEl.append(` ・ ${metaParts.join(" ・ ")}`);
-
-        link.append(titleEl, metaEl);
-        const descText = article.reason || article.desc || "";
-        if (descText) {
-          const descP = document.createElement("p");
-          descP.className = "art-row-desc";
-          descP.textContent = descText;
-          link.append(descP);
-        }
-        head.append(link);
-
+        const thumbWrap = document.createElement("a");
+        thumbWrap.className = "art-row-thumb-wrap";
+        thumbWrap.href = article.url;
+        thumbWrap.target = "_blank";
+        thumbWrap.rel = "noopener noreferrer";
+        thumbWrap.setAttribute("aria-hidden", "true");
+        thumbWrap.tabIndex = -1;
+        const showEmpty = () => {
+          thumbWrap.classList.add("is-empty");
+          thumbWrap.innerHTML = NO_IMG_SVG;
+        };
         if (article.img) {
-          const thumbLink = document.createElement("a");
-          thumbLink.className = "art-row-thumb-link";
-          thumbLink.href = article.url;
-          thumbLink.target = "_blank";
-          thumbLink.rel = "noopener noreferrer";
-          thumbLink.setAttribute("aria-hidden", "true");
-          thumbLink.tabIndex = -1;
           const img = document.createElement("img");
           img.className = "art-row-thumb";
           img.src = article.img;
@@ -611,11 +637,21 @@ if (typeof document !== "undefined") {
           img.loading = "lazy";
           img.decoding = "async";
           img.referrerPolicy = "no-referrer";
-          img.addEventListener("error", () => thumbLink.remove(), { once: true });
-          thumbLink.append(img);
-          head.append(thumbLink);
+          img.addEventListener("error", showEmpty, { once: true });
+          thumbWrap.append(img);
+        } else {
+          showEmpty();
         }
+        head.append(link, thumbWrap);
         card.append(head);
+
+        const descText = article.reason || article.desc || "";
+        if (descText) {
+          const descP = document.createElement("p");
+          descP.className = "art-row-desc";
+          descP.textContent = descText;
+          card.append(descP);
+        }
 
         // Match reason badges
         const badges = document.createElement("div");
@@ -642,7 +678,7 @@ if (typeof document !== "undefined") {
           const appBtn = document.createElement("a");
           appBtn.className = "art-row-app";
           appBtn.href = SCPDocsRecommendCore.articleAppURL(article, window.location.href);
-          appBtn.textContent = locale === "ja" ? "アプリ" : (locale === "ko" ? "앱" : "App");
+          appBtn.textContent = locale === "ja" ? "アプリで開く" : (locale === "ko" ? "앱에서 열기" : "App");
           foot.append(appBtn);
           card.append(foot);
         }

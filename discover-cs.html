@@ -134,8 +134,9 @@
               <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Hodn.</button>
               <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Nové</button>
             </div>
+            <button id="filter-drawer-btn" class="filter-drawer-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-panel" disabled>Filtry<span id="filter-active-badge" class="filter-active-badge" hidden></span></button>
           </div>
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="Typ" disabled>
               <option value="">Typ</option>
               <option>SCP-CS</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
@@ -201,118 +202,134 @@
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/eticky-kvartet" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">26m</span><span class="art-chip art-chip-score">+10</span></div>
                 <b class="art-row-title">Etický kvartet</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +10</small>
-                <p class="art-row-desc">Ticho. V místnosti vládl absolutní klid, jako v čekárně u zubaře. Nepříjemná dusivá atmosféra zavřeného okna s žaluziem…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">absurdní</span><span class="art-chip art-chip-tag">agentka-d&#x27;ammas</span><span class="art-chip art-chip-tag">komedie</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-cs.wikidot.com/eticky-kvartet" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs-sandbox-2.wdfiles.com/local--files/utyandmuse1/etika-mikroskop.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-cs.wikidot.com/eticky-kvartet" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs-sandbox-2.wdfiles.com/local--files/utyandmuse1/etika-mikroskop.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Ticho. V místnosti vládl absolutní klid, jako v čekárně u zubaře. Nepříjemná dusivá atmosféra zavřeného okna s žaluziem…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-019-cs" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-019-CS</span><span class="art-chip">7m</span><span class="art-chip art-chip-score">+25</span></div>
                 <b class="art-row-title">Muž beze jména</b>
-                <small class="art-row-meta"><i>SCP-019-CS</i> ・ Keter ・ +25</small>
-                <p class="art-row-desc">O SCP-019-CS musí být veřejně známo, že nemá jméno. SCP-019-CS nemělo, nemá a nikdy mít jméno nebude. Výzkum SCP-019-CS…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">bezejmenní</span><span class="art-chip art-chip-tag">cs-soutěž-6</span><span class="art-chip art-chip-tag">humanoid</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-cs.wikidot.com/scp-019-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://atom-computer.wikidot.com/local--files/scp-019-cs/header.gif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-cs.wikidot.com/scp-019-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://atom-computer.wikidot.com/local--files/scp-019-cs/header.gif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">O SCP-019-CS musí být veřejně známo, že nemá jméno. SCP-019-CS nemělo, nemá a nikdy mít jméno nebude. Výzkum SCP-019-CS…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/proc-ztracis-cas-ctenim-url-nemas-snad-nic-lepsiho-na-praci" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">2m</span><span class="art-chip art-chip-score">+22</span></div>
                 <b class="art-row-title">V Oblasti-91 se pořád něco děje</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +22</small>
-                <p class="art-row-desc">Sedíš ve své kanceláři a děláš nějakou strašně zajímavou věc, možná píšeš nějaký nudný článek, nebo hraješ solitaire, j…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">crack-fic</span><span class="art-chip art-chip-tag">cs-crack-fic</span><span class="art-chip art-chip-tag">interaktivní</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-cs.wikidot.com/proc-ztracis-cas-ctenim-url-nemas-snad-nic-lepsiho-na-praci" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Sedíš ve své kanceláři a děláš nějakou strašně zajímavou věc, možná píšeš nějaký nudný článek, nebo hraješ solitaire, j…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-1730" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-1730</span><span class="art-chip">110m</span><span class="art-chip art-chip-score">+21</span></div>
                 <b class="art-row-title">Co se stalo Oblasti-13?</b>
-                <small class="art-row-meta"><i>SCP-1730</i> ・ Neutralized ・ +21</small>
-                <p class="art-row-desc">Perimetr byl zbudován v okruhu 2 km od SCP-1730 spolu s karanténní zónou v okruhu 1 km od SCP-1730. Personál chystající…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-neutralized">Neutralized</span><span class="art-chip art-chip-tag">budova</span><span class="art-chip art-chip-tag">extradimenzionální</span><span class="art-chip art-chip-tag">klaun-bobble</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-cs.wikidot.com/scp-1730" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-1730/warehouse-new.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-cs.wikidot.com/scp-1730" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-1730/warehouse-new.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Perimetr byl zbudován v okruhu 2 km od SCP-1730 spolu s karanténní zónou v okruhu 1 km od SCP-1730. Personál chystající…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-118-cs" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-118-CS</span><span class="art-chip">7m</span><span class="art-chip art-chip-score">+17</span></div>
                 <b class="art-row-title">Ze života Fiatu</b>
-                <small class="art-row-meta"><i>SCP-118-CS</i> ・ Keter ・ +17</small>
-                <p class="art-row-desc">SCP-118-CS je uchováváno v kryogenně stabilizované bioizolační komoře umístěné v podúrovni Oblasti-07CS. Zadržovací jed…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">hmyz</span><span class="art-chip art-chip-tag">korekce</span><span class="art-chip art-chip-tag">roj</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-cs.wikidot.com/scp-118-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs-sandbox-2.wikidot.com/local--files/scp-117-cs/%C5%A1k%C3%A1la" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-cs.wikidot.com/scp-118-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs-sandbox-2.wikidot.com/local--files/scp-117-cs/%C5%A1k%C3%A1la" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-118-CS je uchováváno v kryogenně stabilizované bioizolační komoře umístěné v podúrovni Oblasti-07CS. Zadržovací jed…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-117-cs" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-117-CS</span><span class="art-chip">11m</span><span class="art-chip art-chip-score">+15</span></div>
                 <b class="art-row-title">Nekonečná želva</b>
-                <small class="art-row-meta"><i>SCP-117-CS</i> ・ Neutralized ・ +15</small>
-                <p class="art-row-desc">SCP-117-CS musí být umístěno ve vyztužené zadržovací cele pro velké tvory. Cela musí být vybavena systémem krmení schop…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-neutralized">Neutralized</span><span class="art-chip art-chip-tag">gru-divize-p</span><span class="art-chip art-chip-tag">oheň</span><span class="art-chip art-chip-tag">plazovité</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-cs.wikidot.com/scp-117-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs-sandbox-3.wikidot.com/local--files/archiv:archiv/SCP-117-CS-Tutel" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-cs.wikidot.com/scp-117-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs-sandbox-3.wikidot.com/local--files/archiv:archiv/SCP-117-CS-Tutel" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-117-CS musí být umístěno ve vyztužené zadržovací cele pro velké tvory. Cela musí být vybavena systémem krmení schop…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-004-cs" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-004-CS</span><span class="art-chip">11m</span><span class="art-chip art-chip-score">+11</span></div>
                 <b class="art-row-title">Linka D</b>
-                <small class="art-row-meta"><i>SCP-004-CS</i> ・ +11</small>
-                <p class="art-row-desc">Agenti Nadace jsou instruováni se SCP-004-CS vyhýbat jak ve službě, tak mimo pracovní hodiny. To se nevztahuje na agent…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">broken-masquerade</span><span class="art-chip art-chip-tag">cs-rewrite-soutěž</span><span class="art-chip art-chip-tag">ezoterická-třída</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-cs.wikidot.com/scp-004-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Ciputra_Shopping_Mall%2C_Jakarta%2C_Indonesia.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-cs.wikidot.com/scp-004-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Ciputra_Shopping_Mall%2C_Jakarta%2C_Indonesia.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Agenti Nadace jsou instruováni se SCP-004-CS vyhýbat jak ve službě, tak mimo pracovní hodiny. To se nevztahuje na agent…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-173</span><span class="art-chip">2m</span><span class="art-chip art-chip-score">+26</span></div>
                 <b class="art-row-title">Socha - Originál</b>
-                <small class="art-row-meta"><i>SCP-173</i> ・ Euclid ・ +26</small>
-                <p class="art-row-desc">SCP-173 musí být vždy v uzamčeném kontejneru. Když musí personál vstoupit do kontejneru, nesmí vstoupit méně než 3 osob…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">autonomní</span><span class="art-chip art-chip-tag">pozorování</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-cs.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs.wdfiles.com/local--files/scp-173/SCP-173.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-cs.wikidot.com/scp-173" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs.wdfiles.com/local--files/scp-173/SCP-173.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-173 musí být vždy v uzamčeném kontejneru. Když musí personál vstoupit do kontejneru, nesmí vstoupit méně než 3 osob…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/pte-4201-scarlet-dagger-clockwork" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">GoI</span><span class="art-chip">9m</span><span class="art-chip art-chip-score">+5</span></div>
                 <b class="art-row-title">PTE-4201-Scarlet Dagger-Clockwork</b>
-                <small class="art-row-meta"><i>GoI</i> ・ +5</small>
-                <p class="art-row-desc">PTE-4201-Scarlet Dagger-Clockwork, nebo li „Pravčická brána“ je pískovcový skalní útvar, nacházející se v Českém Švýcar…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">globální-okultní-koalice</span><span class="art-chip art-chip-tag">soutěž-spolupráce2025</span><span class="art-chip art-chip-tag">české</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-cs.wikidot.com/pte-4201-scarlet-dagger-clockwork" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">PTE-4201-Scarlet Dagger-Clockwork, nebo li „Pravčická brána“ je pískovcový skalní útvar, nacházející se v Českém Švýcar…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-129-cs" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-129-CS</span><span class="art-chip">3m</span><span class="art-chip art-chip-score">+7</span></div>
                 <b class="art-row-title">Fronta na pomeranče</b>
-                <small class="art-row-meta"><i>SCP-129-CS</i> ・ Safe ・ +7</small>
-                <p class="art-row-desc">SCP-129-CS se nachází za zatáčkou na silnici vedoucí k Oblasti-01CS. Zaměstnanci směřující do Oblasti-01CS musí být pře…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">jídlo</span><span class="art-chip art-chip-tag">kognitohazard</span><span class="art-chip art-chip-tag">ovlivňující-mysl</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-cs.wikidot.com/scp-129-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs-sandbox-2.wdfiles.com/local--files/utyandmuse1/pomeranc.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-cs.wikidot.com/scp-129-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-cs-sandbox-2.wdfiles.com/local--files/utyandmuse1/pomeranc.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-129-CS se nachází za zatáčkou na silnici vedoucí k Oblasti-01CS. Zaměstnanci směřující do Oblasti-01CS musí být pře…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-131-cs" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-131-CS</span><span class="art-chip">&lt; 1m</span><span class="art-chip art-chip-score">0</span></div>
                 <b class="art-row-title">O ČEM TO KURVA MLUVÍŠ??!?!!?</b>
-                <small class="art-row-meta"><i>SCP-131-CS</i> ・ 0</small>
-                <p class="art-row-desc">K SCP-131 musí být neustále přikládány předměty, o kterých je známo, že je objekt rád konzumuje (Viz Seznam předmětů př…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">absurdní</span><span class="art-chip art-chip-tag">alternativní-historie</span><span class="art-chip art-chip-tag">ezoterická-třída</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-cs.wikidot.com/scp-131-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">K SCP-131 musí být neustále přikládány předměty, o kterých je známo, že je objekt rád konzumuje (Viz Seznam předmětů př…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-cs.wikidot.com/scp-128-cs" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-128-CS</span><span class="art-chip">2m</span><span class="art-chip art-chip-score">+1</span></div>
                 <b class="art-row-title">Krásné nebe</b>
-                <small class="art-row-meta"><i>SCP-128-CS</i> ・ Safe ・ +1</small>
-                <p class="art-row-desc">Do prostoru obsahujícího SCP-128-CS byl umístěn altánek se strmou střechou.</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">kognitohazard</span><span class="art-chip art-chip-tag">lokace</span><span class="art-chip art-chip-tag">pozorování</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-cs.wikidot.com/scp-128-cs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Do prostoru obsahujícího SCP-128-CS byl umístěn altánek se strmou střechou.</p>
           </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>

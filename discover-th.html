@@ -134,8 +134,9 @@
               <button type="button" data-quick-sort="score" aria-pressed="false" disabled>คะแนน</button>
               <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>ใหม่สุด</button>
             </div>
+            <button id="filter-drawer-btn" class="filter-drawer-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-panel" disabled>ตัวกรอง<span id="filter-active-badge" class="filter-active-badge" hidden></span></button>
           </div>
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="ประเภท" disabled>
               <option value="">ประเภท</option>
               <option>SCP-TH</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
@@ -201,119 +202,134 @@
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-055-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-055-TH</span><span class="art-chip">6m</span><span class="art-chip art-chip-score">+33</span></div>
                 <b class="art-row-title">วันที่ไม่มีวันจบของดร.ไวเนอร์</b>
-                <small class="art-row-meta"><i>SCP-055-TH</i> ・ Euclid ・ +33</small>
-                <p class="art-row-desc">ปัจจุบันพื้นที่เอเรีย-██ ได้ถูกปิดตัวลงแล้ว โดยไม่อนุญาตให้บุคลากรคนใดเข้าไปภายในพื้นที่นี้อีกเป็นอันขาด ผู้รอดชีวิตทั้…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">scp-th</span><span class="art-chip art-chip-tag">การนอนหลับ</span><span class="art-chip art-chip-tag">ปรากฏการณ์</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-th.wikidot.com/scp-055-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">ปัจจุบันพื้นที่เอเรีย-██ ได้ถูกปิดตัวลงแล้ว โดยไม่อนุญาตให้บุคลากรคนใดเข้าไปภายในพื้นที่นี้อีกเป็นอันขาด ผู้รอดชีวิตทั้…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-002-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-002-TH</span><span class="art-chip">3m</span><span class="art-chip art-chip-score">+32</span></div>
                 <b class="art-row-title">วิทยุสื่ออนาคตของวิล</b>
-                <small class="art-row-meta"><i>SCP-002-TH</i> ・ Neutralized ・ +32</small>
-                <p class="art-row-desc">ปัจจุบัน SCP-002-TH นั้นได้หยุดการทํางานที่ผิดปกติไปแล้วก่อนที่จะได้รับการตรวจสอบโดยสถาบัน มันจึงถูกตรวจสอบในเบื้องต้นก…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-neutralized">Neutralized</span><span class="art-chip art-chip-tag">scp-th</span><span class="art-chip art-chip-tag">site29a</span><span class="art-chip art-chip-tag">คลื่นเสียง</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-th.wikidot.com/scp-002-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/SCP-002-TH.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-th.wikidot.com/scp-002-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/SCP-002-TH.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">ปัจจุบัน SCP-002-TH นั้นได้หยุดการทํางานที่ผิดปกติไปแล้วก่อนที่จะได้รับการตรวจสอบโดยสถาบัน มันจึงถูกตรวจสอบในเบื้องต้นก…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-014-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-014-TH</span><span class="art-chip">4m</span><span class="art-chip art-chip-score">+32</span></div>
                 <b class="art-row-title">นาย &quot;ว่างเปล่า&quot;</b>
-                <small class="art-row-meta"><i>SCP-014-TH</i> ・ Safe ・ +32</small>
-                <p class="art-row-desc">ไม่มี SCP-014-TH ได้ถูกย้ายไปยังอาคารในสหรัฐฯแล้ว การดําเนินการกักกันใดๆจะขึ้นอยู่กับสถาบัน SCP สาขาใหญ่เท่านั้น SCP-01…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">dothis-s-proposal</span><span class="art-chip art-chip-tag">scp-th</span><span class="art-chip art-chip-tag">site20</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-th.wikidot.com/scp-014-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/SCP-014-TH.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-th.wikidot.com/scp-014-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/SCP-014-TH.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">ไม่มี SCP-014-TH ได้ถูกย้ายไปยังอาคารในสหรัฐฯแล้ว การดําเนินการกักกันใดๆจะขึ้นอยู่กับสถาบัน SCP สาขาใหญ่เท่านั้น SCP-01…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-072-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-072-TH</span><span class="art-chip">6m</span><span class="art-chip art-chip-score">+30</span></div>
                 <b class="art-row-title">ผู้เฝ้าปราสาท</b>
-                <small class="art-row-meta"><i>SCP-072-TH</i> ・ Euclid ・ +30</small>
-                <p class="art-row-desc">เนื่องจากว่ายังไม่สามารถทําการเคลื่อนย้าย SCP-072-TH ได้ ในขณะนี้การกักกันจึงเน้นไปที่การกักกันบนเกาะ███████เป็นส่วนใหญ…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">area72</span><span class="art-chip art-chip-tag">scp-th</span><span class="art-chip art-chip-tag">มีสติปัญญา</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-th.wikidot.com/scp-072-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/scp-072-th-1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-th.wikidot.com/scp-072-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/scp-072-th-1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">เนื่องจากว่ายังไม่สามารถทําการเคลื่อนย้าย SCP-072-TH ได้ ในขณะนี้การกักกันจึงเน้นไปที่การกักกันบนเกาะ███████เป็นส่วนใหญ…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-022-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-022-TH</span><span class="art-chip">2m</span><span class="art-chip art-chip-score">+30</span></div>
                 <b class="art-row-title">หัวใจแห่งกลีบกุหลาบ</b>
-                <small class="art-row-meta"><i>SCP-022-TH</i> ・ Safe ・ +30</small>
-                <p class="art-row-desc">SCP-022-TH อยู่ในภาชนะใสคล้ายแก้ว ถูกกักเก็บไว้ภายในห้องเดี่ยวที่ปลอดเชื้อ ขนาด 5 X 6 เมตร ในไซต์-R31 ในตอนเช้าของทุกๆว…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">royer-house</span><span class="art-chip art-chip-tag">scp-th</span><span class="art-chip art-chip-tag">siterh31</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-th.wikidot.com/scp-022-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img1.pic.in.th/images/SCP-022-TH.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-th.wikidot.com/scp-022-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img1.pic.in.th/images/SCP-022-TH.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-022-TH อยู่ในภาชนะใสคล้ายแก้ว ถูกกักเก็บไว้ภายในห้องเดี่ยวที่ปลอดเชื้อ ขนาด 5 X 6 เมตร ในไซต์-R31 ในตอนเช้าของทุกๆว…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-056-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-056-TH</span><span class="art-chip">8m</span><span class="art-chip art-chip-score">+30</span></div>
                 <b class="art-row-title">เป็นผีที่อีกโลก</b>
-                <small class="art-row-meta"><i>SCP-056-TH</i> ・ Safe ・ +30</small>
-                <p class="art-row-desc">SCP-056-TH ถูกเก็บเอาไว้ให้ทดสอบ-A12 ของไซต์-29a ตลอดเวลาโดยมีคําสั่งห้ามเคลื่อนย้ายวัตถุอย่างเด็ดขาด เมื่อไม่มีการวิจั…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">scp-th</span><span class="art-chip art-chip-tag">site29a</span><span class="art-chip art-chip-tag">ทางศาสนา</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-th.wikidot.com/scp-056-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/056-th.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-th.wikidot.com/scp-056-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/056-th.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-056-TH ถูกเก็บเอาไว้ให้ทดสอบ-A12 ของไซต์-29a ตลอดเวลาโดยมีคําสั่งห้ามเคลื่อนย้ายวัตถุอย่างเด็ดขาด เมื่อไม่มีการวิจั…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/the-story-of-agent-arms" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">3m</span><span class="art-chip art-chip-score">+20</span></div>
                 <b class="art-row-title">บันทึกลับของเอเย่นต์อาร์ม</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +20</small>
-                <p class="art-row-desc">&quot;การมีตัวตนอยู่เหนือจินตนาการ คือสิ่งที่วิเศษสำหรับเด็กชายช่างฝัน&quot;</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">agent-arms</span><span class="art-chip art-chip-tag">tale-th</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-th.wikidot.com/the-story-of-agent-arms" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">&quot;การมีตัวตนอยู่เหนือจินตนาการ คือสิ่งที่วิเศษสำหรับเด็กชายช่างฝัน&quot;</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-728-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-728-TH</span><span class="art-chip">3m</span><span class="art-chip art-chip-score">+5</span></div>
                 <b class="art-row-title">ฏงคง</b>
-                <small class="art-row-meta"><i>SCP-728-TH</i> ・ Euclid ・ +5</small>
-                <p class="art-row-desc">SCP-728-TH ทั้งหมดถูกบรรจุเอาไว้ในหีบเหล็กที่ปิดสนิทสองชั้นขนาด 1 เมตร X 1 เมตร ตั้งอยู่ภายในห้องกักกันขนาด 3 เมตร X 4…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">alive</span><span class="art-chip art-chip-tag">hostile</span><span class="art-chip art-chip-tag">indestructible</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-th.wikidot.com/scp-728-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-th.wdfiles.com/local--files/scp-728-th/SCP-728-TH.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-th.wikidot.com/scp-728-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-th.wdfiles.com/local--files/scp-728-th/SCP-728-TH.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-728-TH ทั้งหมดถูกบรรจุเอาไว้ในหีบเหล็กที่ปิดสนิทสองชั้นขนาด 1 เมตร X 1 เมตร ตั้งอยู่ภายในห้องกักกันขนาด 3 เมตร X 4…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/find-test-subject" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">4m</span><span class="art-chip art-chip-score">+15</span></div>
                 <b class="art-row-title">การจัดหาตัวทดลอง</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +15</small>
-                <p class="art-row-desc">“ฮืออออ!!!” เสียงร้องของเอเย่นต์ยูทำให้เอเย่นต์สไตน์เบิร์กหันมาที่เธอ</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">agent-nelson</span><span class="art-chip art-chip-tag">agent-steinberg</span><span class="art-chip art-chip-tag">doctor-ran</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-th.wikidot.com/find-test-subject" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">“ฮืออออ!!!” เสียงร้องของเอเย่นต์ยูทำให้เอเย่นต์สไตน์เบิร์กหันมาที่เธอ</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-045-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-045-TH</span><span class="art-chip">6m</span><span class="art-chip art-chip-score">+5</span></div>
                 <b class="art-row-title">นิยายเชิงประสบการณ์</b>
-                <small class="art-row-meta"><i>SCP-045-TH</i> ・ Safe ・ +5</small>
-                <p class="art-row-desc">SCP-045-TH ทั้งหมดที่ค้นพบถูกจะถูกเก็บไว้ในห้องสมุดไซต์ 29a แต่ SCP-045-TH แนวที่จะกระทบจิตใจต่อผู้อ่านจะถูกเก็บไว้ในตู…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">knowing-publishing</span><span class="art-chip art-chip-tag">scp-th</span><span class="art-chip art-chip-tag">สิ่งพิมพ์</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-th.wikidot.com/scp-045-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/20260825_184320.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-th.wikidot.com/scp-045-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img2.pic.in.th/20260825_184320.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-045-TH ทั้งหมดที่ค้นพบถูกจะถูกเก็บไว้ในห้องสมุดไซต์ 29a แต่ SCP-045-TH แนวที่จะกระทบจิตใจต่อผู้อ่านจะถูกเก็บไว้ในตู…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-036-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-036-TH</span><span class="art-chip">21m</span><span class="art-chip art-chip-score">+5</span></div>
                 <b class="art-row-title">คล้ายกินรี</b>
-                <small class="art-row-meta"><i>SCP-036-TH</i> ・ Euclid ・ +5</small>
-                <p class="art-row-desc">SCP-036-TH ถูกกักกันภายในโดมกักกันทางชีวภาพของศูนย์-20 ที่ออกแบบเพื่อลดการส่งผ่านเสียงความถี่ต่ํา ผนังโดมแบ่งออกเป็น 3…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">doctor-chan</span><span class="art-chip art-chip-tag">marshall-carter-and-dark</span><span class="art-chip art-chip-tag">scp-th</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-th.wikidot.com/scp-036-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img1.pic.in.th/images/036TH.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-th.wikidot.com/scp-036-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://img1.pic.in.th/images/036TH.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-036-TH ถูกกักกันภายในโดมกักกันทางชีวภาพของศูนย์-20 ที่ออกแบบเพื่อลดการส่งผ่านเสียงความถี่ต่ํา ผนังโดมแบ่งออกเป็น 3…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-th.wikidot.com/scp-444-th" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-444-TH</span><span class="art-chip">11m</span><span class="art-chip art-chip-score">+5</span></div>
                 <b class="art-row-title">เอกอัครราชทูตจากกาลอวกาศ</b>
-                <small class="art-row-meta"><i>SCP-444-TH</i> ・ Thaumiel ・ +5</small>
-                <p class="art-row-desc">ทางสถาบันได้จัดตั้งศูนย์ควบคุมข่าวสารและข่าวกรองเพื่อป้องกันการรั่วไหลของข้อมูลที่เกี่ยวข้องกับ SCP-444-TH ทุกรูปแบบที่…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-thaumiel">Thaumiel</span><span class="art-chip art-chip-tag">scp-th</span><span class="art-chip art-chip-tag">thegiantesses</span><span class="art-chip art-chip-tag">คล้ายมนุษย์</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-th.wikidot.com/scp-444-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://i.imgur.com/EyKzoEE.jpeg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-th.wikidot.com/scp-444-th" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://i.imgur.com/EyKzoEE.jpeg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">ทางสถาบันได้จัดตั้งศูนย์ควบคุมข่าวสารและข่าวกรองเพื่อป้องกันการรั่วไหลของข้อมูลที่เกี่ยวข้องกับ SCP-444-TH ทุกรูปแบบที่…</p>
           </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>

@@ -144,6 +144,16 @@
     update();
   }
 
+  const NO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>';
+  document.addEventListener("error", event => {
+    const img = event.target;
+    if (!img || img.tagName !== "IMG" || !img.classList.contains("art-row-thumb")) return;
+    const wrap = img.closest(".art-row-thumb-wrap");
+    if (!wrap || wrap.classList.contains("is-empty")) return;
+    wrap.classList.add("is-empty");
+    wrap.innerHTML = NO_IMG_SVG;
+  }, true);
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initCompactHeader, { once: true });
   } else {

@@ -14,7 +14,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from fresh_feed_ui import _explainer_links_html
+from fresh_feed_ui import _explainer_links_html, _length_chip_label, _tags_row_html, _thumb_html
 from guides_pages import guide_promo_strip
 from scp_link_index import scp_page_href
 
@@ -168,30 +168,22 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
         is_scp = bool(scp_re.match(aid))
         kind_labels = ui.get("kind_labels") or {}
         code_label = aid.upper() if is_scp else str(kind_labels.get(article.get("kindKey")) or article.get("kind") or "Tale")
-        meta_parts: list[str] = []
-        if article.get("objectClass"):
-            meta_parts.append(str(article["objectClass"]).capitalize())
-        chars = int(article.get("characters") or 0)
-        if chars:
-            est = _format_reading_time(chars, lang, ui)
-            if est:
-                meta_parts.append(est)
+        top_chips = [f'<span class="art-row-code">{f(code_label)}</span>']
+        len_lbl = _length_chip_label(int(article.get("characters") or 0), lang)
+        if len_lbl:
+            top_chips.append(f'<span class="art-chip">{f(len_lbl)}</span>')
         score = int(article.get("score") or 0)
         if score != 0 or article.get("kind") != "Canon":
-            meta_parts.append(f"{'+' if score > 0 else ''}{score}")
-        meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
+            top_chips.append(f'<span class="art-chip art-chip-score">{"+" if score > 0 else ""}{score}</span>')
+        tags_html = _tags_row_html(article)
+        thumb = _thumb_html(str(article["url"]), article.get("img"))
 
-        note_html = f'\n                <p class="reading-list-reason">{f(reason_text)}</p>{credit_html}' if reason_text else ""
+        note_html = f'\n              <p class="reading-list-reason">{f(reason_text)}</p>{credit_html}' if reason_text else ""
         scp_href = scp_page_href(aid, lang)
         detail_lbl = "解説・詳細ページ →" if lang == "ja" else ("해설·상세 페이지 →" if lang == "ko" else "Explainer & Guide Page →")
         scp_link_html = (
-            f'\n                <p class="reading-list-detail-link"><a href="{f(scp_href)}">{f(detail_lbl)}</a></p>'
+            f'\n              <p class="reading-list-detail-link"><a href="{f(scp_href)}">{f(detail_lbl)}</a></p>'
             if scp_href else ""
-        )
-        thumb_html = (
-            f'\n                <a class="art-row-thumb-link" href="{f(str(article["url"]))}" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">'
-            f'<img class="art-row-thumb" src="{f(str(article["img"]))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>'
-            if article.get("img") else ""
         )
         exp_bar = _explainer_links_html(article, lang)
         foot_html = f'\n              <div class="art-row-foot">{exp_bar}</div>' if exp_bar else ""
@@ -199,9 +191,10 @@ def render_reading_ssr(lang: str, asset_locale: str, *, fallback_loading: str) -
             f"""            <li class="reading-list-article art-row">
               <div class="art-row-head">
                 <a class="art-row-link" href="{f(str(article['url']))}" target="_blank" rel="noopener noreferrer">
-                  <b class="art-row-title">{f(str(article['title']))}</b>
-                  <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
-                </a>{thumb_html}
+                  <div class="art-row-top">{"".join(top_chips)}</div>
+                  <b class="art-row-title">{f(str(article['title']))}</b>{tags_html}
+                </a>
+                {thumb}
               </div>{note_html}{scp_link_html}{foot_html}
             </li>"""
         )

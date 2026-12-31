@@ -3231,7 +3231,14 @@ def build_discover_page(lang: str) -> str:
         "tr": ("Numara", "Puan", "Yeni"),
         "id": ("Nomor", "Skor", "Terbaru"),
     }
+    filter_toggle_labels = {
+        "ja": "詳細条件", "en": "Filters", "fr": "Filtres", "ru": "Фильтры", "ko": "상세 필터",
+        "es": "Filtros", "pl": "Filtry", "cs": "Filtry", "de": "Filter", "it": "Filtri",
+        "pt-BR": "Filtros", "th": "ตัวกรอง", "vi": "Bộ lọc", "zh-Hans": "筛选条件",
+        "zh-Hant": "篩選條件", "tr": "Filtreler", "id": "Filter",
+    }
     tag_btn = tag_short_labels.get(lang, "Tag")
+    filter_toggle_lbl = filter_toggle_labels.get(lang, "Filters")
     branch_all = branch_all_labels.get(lang, "All branches")
     branch_aria = branch_aria_labels.get(lang, "Branch")
     num_sort_lbl = sort_num_labels.get(lang, "Number")
@@ -3245,6 +3252,7 @@ def build_discover_page(lang: str) -> str:
               <button type="button" data-quick-sort="score" aria-pressed="false" disabled>{escape(q_score)}</button>
               <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>{escape(q_new)}</button>
             </div>
+            <button id="filter-drawer-btn" class="filter-drawer-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-panel" disabled>{escape(filter_toggle_lbl)}<span id="filter-active-badge" class="filter-active-badge" hidden></span></button>
           </div>"""
     if lang == "ja":
         body = f"""
@@ -3257,7 +3265,7 @@ def build_discover_page(lang: str) -> str:
             <button type="submit" disabled>検索</button>
           </div>
 {browse_bar_html}
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="種別" disabled>
               <option value="">種別</option>
               <option>SCP-JP</option><option>翻訳SCP</option><option>SCP-INT</option><option>Tale</option>
@@ -3369,7 +3377,7 @@ def build_discover_page(lang: str) -> str:
             <button type="submit" disabled>Search</button>
           </div>
 {browse_bar_html}
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="Type" disabled>
               <option value="">Type</option>
               <option>SCP</option><option>SCP-INT</option><option>Tale</option>
@@ -3489,7 +3497,7 @@ def build_discover_page(lang: str) -> str:
             <button type="submit" disabled>{f(c['search_btn'])}</button>
           </div>
 {browse_bar_html}
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="{f(c['kind_lbl'])}" disabled>
               <option value="">{f(c['kind_lbl'])}</option>
               <option>{f(b['code'])}</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>

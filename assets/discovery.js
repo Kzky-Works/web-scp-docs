@@ -404,6 +404,9 @@ if (typeof document !== "undefined") {
     const objectClass = document.querySelector("#filter-object-class");
     const branchSelect = document.querySelector("#filter-branch");
     const quickSortButtons = [...document.querySelectorAll("[data-quick-sort]")];
+    const filterDrawerBtn = document.querySelector("#filter-drawer-btn");
+    const filterPanel = document.querySelector("#catalog-filter-panel");
+    const filterActiveBadge = document.querySelector("#filter-active-badge");
     const length = document.querySelector("#filter-length");
     const minimumScore = document.querySelector("#filter-score");
     const sort = document.querySelector("#filter-sort");
@@ -574,11 +577,54 @@ if (typeof document !== "undefined") {
       return locale === "ja" ? `約${mins}分` : `~${mins} min`;
     }
 
+    function readingLengthLabel(chars) {
+      const n = Number(chars || 0);
+      if (!Number.isFinite(n) || n <= 0) return "";
+      if (locale === "ja") {
+        if (n < 5000) return "短編";
+        if (n < 15000) return "中編";
+        return "長編";
+      }
+      const cpm = CJK_LOCALES.has(locale) ? 550 : 1100;
+      if (n < cpm) return "< 1m";
+      return `${Math.max(1, Math.round(n / cpm))}m`;
+    }
+
     function appBtnLabel() {
-      if (locale === "ja") return "アプリ";
-      if (locale === "ko") return "앱";
+      if (locale === "ja") return "アプリで開く";
+      if (locale === "ko") return "앱에서 열기";
       if (locale === "zh-hans" || locale === "zh-hant") return "App";
       return "App";
+    }
+
+    const NO_IMG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span>';
+
+    function buildThumbEl(article) {
+      const wrap = document.createElement("a");
+      wrap.className = "art-row-thumb-wrap";
+      wrap.href = article.url;
+      wrap.target = "_blank";
+      wrap.rel = "noopener noreferrer";
+      wrap.setAttribute("aria-hidden", "true");
+      wrap.tabIndex = -1;
+      const showEmpty = () => {
+        wrap.classList.add("is-empty");
+        wrap.innerHTML = NO_IMG_SVG;
+      };
+      if (article.img) {
+        const img = document.createElement("img");
+        img.className = "art-row-thumb";
+        img.src = article.img;
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", showEmpty, { once: true });
+        wrap.append(img);
+      } else {
+        showEmpty();
+      }
+      return wrap;
     }
 
     function articleCard(article) {
@@ -595,62 +641,68 @@ if (typeof document !== "undefined") {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
 
+      // Line 1: Code + Length chip + Score chip (App Trifold style)
+      const metaEl = document.createElement("div");
+      metaEl.className = "art-row-top";
+      const codeEl = document.createElement("span");
+      codeEl.className = "art-row-code";
+      codeEl.textContent = displayCode(article);
+      metaEl.append(codeEl);
+
+      const lenLbl = readingLengthLabel(article.characters);
+      if (lenLbl) {
+        const lenChip = document.createElement("span");
+        lenChip.className = "art-chip";
+        lenChip.textContent = lenLbl;
+        metaEl.append(lenChip);
+      }
+      const sc = Number(article.score || 0);
+      const scoreChip = document.createElement("span");
+      scoreChip.className = "art-chip art-chip-score";
+      scoreChip.textContent = `${sc > 0 ? "+" : ""}${sc.toLocaleString(numberLocale)}`;
+      metaEl.append(scoreChip);
+
+      // Line 2: Crisp sans-serif bold title
       const titleEl = document.createElement("b");
       titleEl.className = "art-row-title";
       titleEl.textContent = article.title;
 
-      const metaEl = document.createElement("small");
-      metaEl.className = "art-row-meta";
-      const codeEl = document.createElement("i");
-      codeEl.textContent = displayCode(article);
-      metaEl.append(codeEl);
+      link.append(metaEl, titleEl);
 
-      const extras = [];
-      if (article.objectClass) {
-        const oc = String(article.objectClass);
-        extras.push(oc.charAt(0).toUpperCase() + oc.slice(1));
+      // Line 3: Color-coded Object Class badge + up to 3 tag chips
+      const ocRaw = String(article.objectClass || "").toLowerCase();
+      const visibleTags = (article.tags || [])
+        .filter(t => t && t.toLowerCase() !== ocRaw && t.toLowerCase() !== String(article.id || "").toLowerCase())
+        .slice(0, 3);
+      if (ocRaw || visibleTags.length > 0) {
+        const tagRow = document.createElement("div");
+        tagRow.className = "art-row-tags";
+        if (ocRaw) {
+          const oc = document.createElement("span");
+          oc.className = `art-oc-badge oc-${ocRaw.replace(/[^a-z-]/g, "")}`;
+          oc.textContent = ocRaw === "esoteric-class" ? "Esoteric" : ocRaw.charAt(0).toUpperCase() + ocRaw.slice(1);
+          tagRow.append(oc);
+        }
+        for (const t of visibleTags) {
+          const chip = document.createElement("span");
+          chip.className = "art-chip art-chip-tag";
+          chip.textContent = t;
+          tagRow.append(chip);
+        }
+        link.append(tagRow);
       }
-      const rt = readingTime(article.characters);
-      if (rt) extras.push(rt);
-      const sc = Number(article.score || 0);
-      extras.push(`${sc > 0 ? "+" : ""}${sc}`);
-      if (extras.length > 0) {
-        metaEl.append(` ・ ${extras.join(" ・ ")}`);
-      }
 
-      link.append(titleEl, metaEl);
+      head.append(link, buildThumbEl(article));
+      row.append(head);
 
+      // Full-width 2-line desc right below header
       const descText = article.desc || descMap[article.id] || "";
       if (descText) {
         const descEl = document.createElement("p");
         descEl.className = "art-row-desc";
         descEl.textContent = descText;
-        link.append(descEl);
+        row.append(descEl);
       }
-
-      head.append(link);
-
-      if (article.img) {
-        const thumbLink = document.createElement("a");
-        thumbLink.className = "art-row-thumb-link";
-        thumbLink.href = article.url;
-        thumbLink.target = "_blank";
-        thumbLink.rel = "noopener noreferrer";
-        thumbLink.setAttribute("aria-hidden", "true");
-        thumbLink.tabIndex = -1;
-        const img = document.createElement("img");
-        img.className = "art-row-thumb";
-        img.src = article.img;
-        img.alt = "";
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.referrerPolicy = "no-referrer";
-        img.addEventListener("error", () => thumbLink.remove(), { once: true });
-        thumbLink.append(img);
-        head.append(thumbLink);
-      }
-
-      row.append(head);
 
       if (isAppleMobile()) {
         const foot = document.createElement("div");
@@ -676,13 +728,13 @@ if (typeof document !== "undefined") {
       for (const row of results.querySelectorAll(".art-row[data-article-id]")) {
         const aid = row.dataset.articleId;
         const text = aid && descMap[aid];
-        if (!text) continue;
-        const link = row.querySelector(".art-row-link");
-        if (!link || link.querySelector(".art-row-desc")) continue;
+        if (!text || row.querySelector(":scope > .art-row-desc")) continue;
         const descEl = document.createElement("p");
         descEl.className = "art-row-desc";
         descEl.textContent = text;
-        link.append(descEl);
+        const foot = row.querySelector(":scope > .art-row-foot");
+        if (foot) row.insertBefore(descEl, foot);
+        else row.append(descEl);
       }
     }
 
@@ -738,6 +790,18 @@ if (typeof document !== "undefined") {
       sort.value = state.sort;
       for (const btn of quickSortButtons) {
         btn.setAttribute("aria-pressed", String(btn.dataset.quickSort === state.sort));
+      }
+      const detailFilterCount = [
+        state.kind, state.objectClass, state.length,
+        state.minimumScore ? "1" : "", state.tag,
+        (state.sort === "shortest" || state.sort === "longest") ? state.sort : "",
+      ].filter(Boolean).length;
+      if (filterActiveBadge) {
+        filterActiveBadge.hidden = detailFilterCount === 0;
+        filterActiveBadge.textContent = detailFilterCount ? String(detailFilterCount) : "";
+      }
+      if (filterDrawerBtn) {
+        filterDrawerBtn.classList.toggle("is-active", detailFilterCount > 0);
       }
       const active = hasActiveConditions();
       if (reset) reset.hidden = !(active || state.sort !== "relevance");
@@ -865,6 +929,13 @@ if (typeof document !== "undefined") {
         state.mode = state.mode === button.dataset.searchPreset ? "" : button.dataset.searchPreset;
         state.page = 1;
         render(true);
+      });
+    }
+    if (filterDrawerBtn && filterPanel) {
+      filterDrawerBtn.addEventListener("click", () => {
+        const nextOpen = filterPanel.hidden;
+        filterPanel.hidden = !nextOpen;
+        filterDrawerBtn.setAttribute("aria-expanded", String(nextOpen));
       });
     }
     if (tagToggleBtn && tagPanel) {

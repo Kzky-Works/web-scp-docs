@@ -134,8 +134,9 @@
               <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Ocena</button>
               <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Nowe</button>
             </div>
+            <button id="filter-drawer-btn" class="filter-drawer-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-panel" disabled>Filtry<span id="filter-active-badge" class="filter-active-badge" hidden></span></button>
           </div>
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="Typ" disabled>
               <option value="">Typ</option>
               <option>SCP-PL</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
@@ -201,121 +202,135 @@
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-400" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-400</span><span class="art-chip">33m</span><span class="art-chip art-chip-score">+42</span></div>
                 <b class="art-row-title">Warszawa (nie)odbudowana</b>
-                <small class="art-row-meta"><i>SCP-PL-400</i> ・ +42</small>
-                <p class="art-row-desc">Bezpośrednie monitorowanie elementów systemów SCP-PL-400 podlega pod pobliski Ośrodek PL-55 — ma on za zadanie zarządza…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">anna-świtoń</span><span class="art-chip art-chip-tag">budynek</span><span class="art-chip art-chip-tag">ezoteryczne</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-pl-400" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpsandbox-pl.wdfiles.com/local--files/jasiu/Omega.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-pl-400" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpsandbox-pl.wdfiles.com/local--files/jasiu/Omega.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Bezpośrednie monitorowanie elementów systemów SCP-PL-400 podlega pod pobliski Ośrodek PL-55 — ma on za zadanie zarządza…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-313" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-313</span><span class="art-chip">6m</span><span class="art-chip art-chip-score">+32</span></div>
                 <b class="art-row-title">&quot;Zbyszko 3 Cytryny&quot;</b>
-                <small class="art-row-meta"><i>SCP-PL-313</i> ・ Safe ・ +32</small>
-                <p class="art-row-desc">SCP-PL-313 powinien być przechowywany w szczelnym pojemniku, w zapewnionej atmosferze dwutlenku węgla, w optymalnej tem…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">artefakt</span><span class="art-chip art-chip-tag">bezpieczne</span><span class="art-chip art-chip-tag">ciecz</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-pl-313" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-pl.wdfiles.com/local--files/scp-pl-313/Pepsi_Can.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-pl-313" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-pl.wdfiles.com/local--files/scp-pl-313/Pepsi_Can.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-PL-313 powinien być przechowywany w szczelnym pojemniku, w zapewnionej atmosferze dwutlenku węgla, w optymalnej tem…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-324" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-324</span><span class="art-chip">8m</span><span class="art-chip art-chip-score">+29</span></div>
                 <b class="art-row-title">Tak daleko od domu</b>
-                <small class="art-row-meta"><i>SCP-PL-324</i> ・ +29</small>
-                <p class="art-row-desc">SCP-PL-324 ma być przechowywany w skrytce przechowawczej anomalnych obiektów niskiego ryzyka w Ośrodku 324. Dostęp do o…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">empatyczne</span><span class="art-chip art-chip-tag">ezoteryczne</span><span class="art-chip art-chip-tag">idiomcon2024</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-pl-324" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Handmade_teddy_bear.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-pl-324" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Handmade_teddy_bear.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-PL-324 ma być przechowywany w skrytce przechowawczej anomalnych obiektów niskiego ryzyka w Ośrodku 324. Dostęp do o…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-499" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-499</span><span class="art-chip">30m</span><span class="art-chip art-chip-score">+28</span></div>
                 <b class="art-row-title">O maszynie, co bajkę skończyła</b>
-                <small class="art-row-meta"><i>SCP-PL-499</i> ・ Euclid ・ +28</small>
-                <p class="art-row-desc">SCP-PL-499 jest zabezpieczony w Strefie PL-89 w swojej oryginalnej komorze przechowawczej poddanej znacznej odbudowie i…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">dokument</span><span class="art-chip art-chip-tag">ektoentropiczne</span><span class="art-chip art-chip-tag">ipsylon-4-nowi-sąsiedzi</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-pl-499" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpsandbox-pl.wikidot.com/local--files/filingpie/plac%C3%B3wkapak.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-pl-499" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpsandbox-pl.wikidot.com/local--files/filingpie/plac%C3%B3wkapak.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-PL-499 jest zabezpieczony w Strefie PL-89 w swojej oryginalnej komorze przechowawczej poddanej znacznej odbudowie i…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-404" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-404</span><span class="art-chip">13m</span><span class="art-chip art-chip-score">+27</span></div>
                 <b class="art-row-title">Naukowy bełkot</b>
-                <small class="art-row-meta"><i>SCP-PL-404</i> ・ +27</small>
-                <p class="art-row-desc">Przez szczególne powiązanie anomalii SCP-PL-404 z osobnikami SCP-PL-404-1, niemożliwe jest przechowywanie obiektu SCP-P…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">antymemetyczne</span><span class="art-chip art-chip-tag">chemiczne</span><span class="art-chip art-chip-tag">ciecz</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-pl-404" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://smlt.wdfiles.com/local--files/douglas-ma%3Aboksik-kounkurs/boxplotscp.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-pl-404" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://smlt.wdfiles.com/local--files/douglas-ma%3Aboksik-kounkurs/boxplotscp.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Przez szczególne powiązanie anomalii SCP-PL-404 z osobnikami SCP-PL-404-1, niemożliwe jest przechowywanie obiektu SCP-P…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-419" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-419</span><span class="art-chip">5m</span><span class="art-chip art-chip-score">+26</span></div>
                 <b class="art-row-title">Zaakceptuj przegrany mecz</b>
-                <small class="art-row-meta"><i>SCP-PL-419</i> ・ +26</small>
-                <p class="art-row-desc">Kręgielnia Discoball w Centrum Handlowym Marine Seattle , mimo zaprzestania aktywności SCP-PL-419, ma pozostać pod stał…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">empatyczne</span><span class="art-chip art-chip-tag">ezoteryczne</span><span class="art-chip art-chip-tag">gra</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-pl.wikidot.com/scp-pl-419" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Kręgielnia Discoball w Centrum Handlowym Marine Seattle , mimo zaprzestania aktywności SCP-PL-419, ma pozostać pod stał…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-002" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-002</span><span class="art-chip">7m</span><span class="art-chip art-chip-score">+122</span></div>
                 <b class="art-row-title">Cząstka Złego Humoru</b>
-                <small class="art-row-meta"><i>SCP-PL-002</i> ・ Keter ・ +122</small>
-                <p class="art-row-desc">SCP-PL-002 musi zostać schwytany i zniszczony najszybciej jak to możliwe. Agentów przebywających na obszarach, gdzie mo…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">autonomiczne</span><span class="art-chip art-chip-tag">empatyczne</span><span class="art-chip art-chip-tag">halucynacja</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-pl-002" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-pl.wdfiles.com/local--files/scp-pl-002/pl002.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-pl-002" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-pl.wdfiles.com/local--files/scp-pl-002/pl002.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-PL-002 musi zostać schwytany i zniszczony najszybciej jak to możliwe. Agentów przebywających na obszarach, gdzie mo…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-035" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-035</span><span class="art-chip">9m</span><span class="art-chip art-chip-score">+44</span></div>
                 <b class="art-row-title">Dzierżawcza maska</b>
-                <small class="art-row-meta"><i>SCP-035</i> ・ Keter ・ +44</small>
-                <p class="art-row-desc">SCP-035 zamknięty jest w hermetycznej, szklanej gablocie o ściankach minimalnej grubości 10 [cm] (4 cale). Gablotka zaw…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-keter">Keter</span><span class="art-chip art-chip-tag">dzierżawcza-maska</span><span class="art-chip art-chip-tag">ektoentropiczne</span><span class="art-chip art-chip-tag">krew</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-035" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-035/scp--035--002-new.gif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-035" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-wiki.wdfiles.com/local--files/scp-035/scp--035--002-new.gif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-035 zamknięty jest w hermetycznej, szklanej gablocie o ściankach minimalnej grubości 10 [cm] (4 cale). Gablotka zaw…</p>
             <div class="art-row-foot"><div class="explainer-links art-row-exp-bar"><span class="art-row-exp-label">Omówienie</span><a href="https://www.youtube.com/watch?v=tF4TDtTRAts" target="_blank" rel="noopener noreferrer">piofli (YouTube) ↗</a></div></div>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-foundation-gripe-sheet" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">7m</span><span class="art-chip art-chip-score">+36</span></div>
                 <b class="art-row-title">Księga zażaleń Fundacji SCP</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +36</small>
-                <p class="art-row-desc">Pracownicy Fundacji zgłaszają problemy techniczne, wykorzystując tzw. formularze zażaleń, by informować techników z upo…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">doktor-glass</span><span class="art-chip art-chip-tag">doktor-king</span><span class="art-chip art-chip-tag">kolaboracja</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-pl.wikidot.com/scp-foundation-gripe-sheet" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">Pracownicy Fundacji zgłaszają problemy techniczne, wykorzystując tzw. formularze zażaleń, by informować techników z upo…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-438" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-438</span><span class="art-chip">30m</span><span class="art-chip art-chip-score">+6</span></div>
                 <b class="art-row-title">Gasnący płomień</b>
-                <small class="art-row-meta"><i>SCP-PL-438</i> ・ Safe ・ +6</small>
-                <p class="art-row-desc">Zgodnie z wytycznymi Komitetu ds. Etyki z dnia 01.08.2026 SCP-PL-438 należy traktować jako moralnie uzasadnione w użyci…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">artefakt</span><span class="art-chip art-chip-tag">bezpieczne</span><span class="art-chip art-chip-tag">elektroniczne</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-pl-438" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpsandbox-pl.wikidot.com/local--files/cartersandbox/Vintage_Men&#x27;s_Electronic_Digital_Watch%2C_Most_Likely_A_Gillette_Reflex_5-Function_Digital_Quartz_Watch%2C_Model_312%2C_Red_LED_Display%2C_Turn_Your_Wrist_To_Display_Time_Automatically%2C_Circa_1976_(35865504364).jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-pl-438" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpsandbox-pl.wikidot.com/local--files/cartersandbox/Vintage_Men&#x27;s_Electronic_Digital_Watch%2C_Most_Likely_A_Gillette_Reflex_5-Function_Digital_Quartz_Watch%2C_Model_312%2C_Red_LED_Display%2C_Turn_Your_Wrist_To_Display_Time_Automatically%2C_Circa_1976_(35865504364).jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Zgodnie z wytycznymi Komitetu ds. Etyki z dnia 01.08.2026 SCP-PL-438 należy traktować jako moralnie uzasadnione w użyci…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-420" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-420</span><span class="art-chip">16m</span><span class="art-chip art-chip-score">+15</span></div>
                 <b class="art-row-title">Es-Ce-Pe Pe-El Fortłenti</b>
-                <small class="art-row-meta"><i>SCP-PL-420</i> ・ +15</small>
-                <p class="art-row-desc">Es-Ce-Pe Pe-El Fortłenti należy raz dziennie karmić dowolnym znaczeniem rozpoznawanym przez doktora Witolda Mogiłę. Pod…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">ezoteryczne</span><span class="art-chip art-chip-tag">meta</span><span class="art-chip art-chip-tag">oryginał</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-pl-420" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpsandbox-pl.wdfiles.com/local--files/pliki%3Adraven/Spinny_Dunk_gif.gif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-pl-420" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpsandbox-pl.wdfiles.com/local--files/pliki%3Adraven/Spinny_Dunk_gif.gif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Es-Ce-Pe Pe-El Fortłenti należy raz dziennie karmić dowolnym znaczeniem rozpoznawanym przez doktora Witolda Mogiłę. Pod…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-pl.wikidot.com/scp-pl-480" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-PL-480</span><span class="art-chip">15m</span><span class="art-chip art-chip-score">+7</span></div>
                 <b class="art-row-title">Porcelanowy Dżentelmen</b>
-                <small class="art-row-meta"><i>SCP-PL-480</i> ・ +7</small>
-                <p class="art-row-desc">SCP-PL-480 ma być przechowywany w standardowej komorze przechowawczej dla bytów średniej wielkości. W związku z podjęci…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">oryginał</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-pl.wikidot.com/scp-pl-480" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/8/81/Man%27s_tailcoat_1825-1830.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-pl.wikidot.com/scp-pl-480" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://upload.wikimedia.org/wikipedia/commons/8/81/Man%27s_tailcoat_1825-1830.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">SCP-PL-480 ma być przechowywany w standardowej komorze przechowawczej dla bytów średniej wielkości. W związku z podjęci…</p>
           </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>

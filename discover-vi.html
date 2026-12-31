@@ -134,8 +134,9 @@
               <button type="button" data-quick-sort="score" aria-pressed="false" disabled>Điểm</button>
               <button type="button" data-quick-sort="newest" aria-pressed="false" disabled>Mới nhất</button>
             </div>
+            <button id="filter-drawer-btn" class="filter-drawer-btn" type="button" aria-expanded="false" aria-controls="catalog-filter-panel" disabled>Bộ lọc<span id="filter-active-badge" class="filter-active-badge" hidden></span></button>
           </div>
-          <div class="catalog-filter-grid">
+          <div id="catalog-filter-panel" class="catalog-filter-grid" hidden>
             <select id="filter-kind" aria-label="Loại tài liệu" disabled>
               <option value="">Loại tài liệu</option>
               <option>SCP-VN</option><option>SCP</option><option>SCP-INT</option><option>Tale</option>
@@ -201,120 +202,133 @@
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/aic-vn-list-probably" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">15m</span><span class="art-chip art-chip-score">+18</span></div>
                 <b class="art-row-title">Danh Sách Tổng hợp các AIC Việt Nam, có lẽ là dị ó</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +18</small>
-                <p class="art-row-desc">Trí tuệ nhân tạo đóng vai trò quan trọng trong công tác quản lý cơ sở tài nguyên và các quy trình quản thúc của Tổ Chức…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">hài-hước</span><span class="art-chip art-chip-tag">hợp-tác</span><span class="art-chip art-chip-tag">minh-họa</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/aic-vn-list-probably" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvnsandbox3.wikidot.com/local--files/kus-va-ch-tham-quan/CHLOE.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/aic-vn-list-probably" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvnsandbox3.wikidot.com/local--files/kus-va-ch-tham-quan/CHLOE.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Trí tuệ nhân tạo đóng vai trò quan trọng trong công tác quản lý cơ sở tài nguyên và các quy trình quản thúc của Tổ Chức…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/ma-dao-thanh-cong-tai-ong-mat-ngua" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">97m</span><span class="art-chip art-chip-score">+17</span></div>
                 <b class="art-row-title">Mã Đáo Thành Công – Tái Ông Mất Ngựa</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +17</small>
-                <p class="art-row-desc">Hôm ấy là một ngày làm việc giáp Tết rất bình thường ở Điểm-29-VN. Cho đến khi, phần mềm nhắn tin SCiPNET cài trên máy…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">bùi-anh-đức</span><span class="art-chip art-chip-tag">giám-đốc-nguyễn-dương</span><span class="art-chip art-chip-tag">giám-đốc-vũ-quỳnh-thư</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/ma-dao-thanh-cong-tai-ong-mat-ngua" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://khoaigarret.wikidot.com/local--files/bougain-media/tet2026_nya.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/ma-dao-thanh-cong-tai-ong-mat-ngua" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://khoaigarret.wikidot.com/local--files/bougain-media/tet2026_nya.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Hôm ấy là một ngày làm việc giáp Tết rất bình thường ở Điểm-29-VN. Cho đến khi, phần mềm nhắn tin SCiPNET cài trên máy…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/oh-but-you-are-alone" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">17m</span><span class="art-chip art-chip-score">+16</span></div>
                 <b class="art-row-title">Trùng hợp thay, ông cũng ở một mình.</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +16</small>
-                <p class="art-row-desc">“Về căn bệnh viêm khớp dạng thấp của mình,” tay bác sĩ đầu hai thứ tóc lên tiếng, “ông sẽ phải ngâm chân trong cát nhiề…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">goivncon26</span><span class="art-chip art-chip-tag">truyện-vn</span></div>
               </a>
+              <a class="art-row-thumb-wrap is-empty" href="https://scp-vn.wikidot.com/oh-but-you-are-alone" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg><span>NO IMAGE</span></a>
             </div>
+            <p class="art-row-desc">“Về căn bệnh viêm khớp dạng thấp của mình,” tay bác sĩ đầu hai thứ tóc lên tiếng, “ông sẽ phải ngâm chân trong cát nhiề…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/the-house-cleaning-lady" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">29m</span><span class="art-chip art-chip-score">+16</span></div>
                 <b class="art-row-title">Cô Linh Dọn Nhà</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +16</small>
-                <p class="art-row-desc">&quot;Thưa ngài Ivan! Ngài chỉ còn chín ngày trước khi Thần chết đem ngài đi thôi!&quot;</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">buồn-vui-lẫn-lộn</span><span class="art-chip art-chip-tag">goivncon26</span><span class="art-chip art-chip-tag">truyện-vn</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/the-house-cleaning-lady" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://khoaigarret.wikidot.com/local--files/ht:kirq-pic-site-21-vn/dieddude.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/the-house-cleaning-lady" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://khoaigarret.wikidot.com/local--files/ht:kirq-pic-site-21-vn/dieddude.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">&quot;Thưa ngài Ivan! Ngài chỉ còn chín ngày trước khi Thần chết đem ngài đi thôi!&quot;</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/woodenwolf-drop-little-pearls" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-INT</span><span class="art-chip">&lt; 1m</span><span class="art-chip art-chip-score">+15</span></div>
                 <b class="art-row-title">Lại Mơ Tưởng Nữa Rồi</b>
-                <small class="art-row-meta"><i>SCP-INT</i> ・ +15</small>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">af2025-cn</span><span class="art-chip art-chip-tag">bustling-outside-world</span><span class="art-chip art-chip-tag">quốc-tế</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/woodenwolf-drop-little-pearls" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-vn.wdfiles.com/local--resized-images/woodenwolf-drop-little-pearls/{$image-url}/medium.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/woodenwolf-drop-little-pearls" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-vn.wdfiles.com/local--resized-images/woodenwolf-drop-little-pearls/{$image-url}/medium.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-187-vn" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-187-VN</span><span class="art-chip">5m</span><span class="art-chip art-chip-score">+13</span></div>
                 <b class="art-row-title">Đất Lành Chim Đậu</b>
-                <small class="art-row-meta"><i>SCP-187-VN</i> ・ +13</small>
-                <p class="art-row-desc">Một khu vực an ninh bán kính 200 m phải được thiết lập xung quanh khuôn viên SCP-187-VN dưới vỏ bọc khu vực bảo tồn rừn…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">công-trình</span><span class="art-chip art-chip-tag">huyền-thuật</span><span class="art-chip art-chip-tag">lịch-sử</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/scp-187-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://petersandbox.wikidot.com/local--files/images/iamanarchitect.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/scp-187-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://petersandbox.wikidot.com/local--files/images/iamanarchitect.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Một khu vực an ninh bán kính 200 m phải được thiết lập xung quanh khuôn viên SCP-187-VN dưới vỏ bọc khu vực bảo tồn rừn…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-002-vn" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-002-VN</span><span class="art-chip">2m</span><span class="art-chip art-chip-score">+87</span></div>
                 <b class="art-row-title">Đám Tang</b>
-                <small class="art-row-meta"><i>SCP-002-VN</i> ・ Safe ・ +87</small>
-                <p class="art-row-desc">Do Khu Chôn cất 26 là tài sản sở hữu của Tổ Chức, các biện pháp an ninh khác hiện không cần thiết. Máy ghi âm đã được l…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">công-trình</span><span class="art-chip art-chip-tag">dạng-người</span><span class="art-chip art-chip-tag">linh-hồn</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/scp-002-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-vn.wdfiles.com/local--files/scp-002-vn/funeral.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/scp-002-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-vn.wdfiles.com/local--files/scp-002-vn/funeral.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Do Khu Chôn cất 26 là tài sản sở hữu của Tổ Chức, các biện pháp an ninh khác hiện không cần thiết. Máy ghi âm đã được l…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-099-vn" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-099-VN</span><span class="art-chip">9m</span><span class="art-chip art-chip-score">+44</span></div>
                 <b class="art-row-title">Thiên Đường Waifu</b>
-                <small class="art-row-meta"><i>SCP-099-VN</i> ・ Euclid ・ +44</small>
-                <p class="art-row-desc">Tổ Chức cần truy vết và thu hồi toàn bộ các thiết bị di động đã cài đặt SCP-099-VN. Sau khi thu hồi thành công, toàn bộ…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-euclid">Euclid</span><span class="art-chip art-chip-tag">100-vn</span><span class="art-chip art-chip-tag">pamwac</span><span class="art-chip art-chip-tag">scp-vn</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/scp-099-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-vn.wdfiles.com/local--files/scp-099-vn/Waifu%20heaven.jfif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/scp-099-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-vn.wdfiles.com/local--files/scp-099-vn/Waifu%20heaven.jfif" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Tổ Chức cần truy vết và thu hồi toàn bộ các thiết bị di động đã cài đặt SCP-099-VN. Sau khi thu hồi thành công, toàn bộ…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/nx-59-vn" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">Tale</span><span class="art-chip">12m</span><span class="art-chip art-chip-score">+30</span></div>
                 <b class="art-row-title">NX-59-VN - Quận Không</b>
-                <small class="art-row-meta"><i>Tale</i> ・ +30</small>
-                <p class="art-row-desc">MarkNguyen (trang tác giả) là người đưa ra ý tưởng về dị điểm và cơ chế đăng nhập của nó. Goose of the Pool là người đư…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">diệp-tôn</span><span class="art-chip art-chip-tag">gendastrerie</span><span class="art-chip art-chip-tag">goc</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/nx-59-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-vn.wikidot.com/local--files/nx-59-vn/HCM-VN.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/nx-59-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scp-vn.wikidot.com/local--files/nx-59-vn/HCM-VN.svg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">MarkNguyen (trang tác giả) là người đưa ra ý tưởng về dị điểm và cơ chế đăng nhập của nó. Goose of the Pool là người đư…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-011-vn" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-011-VN</span><span class="art-chip">7m</span><span class="art-chip art-chip-score">+20</span></div>
                 <b class="art-row-title">Nhưng mà mẹ ơi, con không có muốn làm toán nữa đâu màaaaaa. Con muốn trở thành một tay viết để có thể đóng góp cho dự án hợp tác viết truyện kinh dị phong cách khoa học trên mạng rồi trở thành người nổi tiếng ẩn mình sau Internet .·´¯`(&gt;▂&lt;)´¯`·.</b>
-                <small class="art-row-meta"><i>SCP-011-VN</i> ・ Safe ・ +20</small>
-                <p class="art-row-desc">Do không thể ngăn cản quá trình thực hiện SCP-011-VN nhưng đồng thời tỉ lệ con người thực hiện hành động này vô cùng th…</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">có-thể-viết-lại</span><span class="art-chip art-chip-tag">dụng-cụ</span><span class="art-chip art-chip-tag">scp-vn</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/scp-011-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://khoaigarret.wikidot.com/local--files/ht:kirq-pic-site-21-vn/mathlarpiguess.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/scp-011-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://khoaigarret.wikidot.com/local--files/ht:kirq-pic-site-21-vn/mathlarpiguess.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Do không thể ngăn cản quá trình thực hiện SCP-011-VN nhưng đồng thời tỉ lệ con người thực hiện hành động này vô cùng th…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-179-vn" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-179-VN</span><span class="art-chip">10m</span><span class="art-chip art-chip-score">+10</span></div>
                 <b class="art-row-title">Tình Mẹ Vĩnh Cửu</b>
-                <small class="art-row-meta"><i>SCP-179-VN</i> ・ +10</small>
-                <p class="art-row-desc">Giám sát, theo dõi tất cả cá nhân hiện sinh sống tại làng ██████, đồng thời báo cáo bất kỳ tình huống, hiện trạng bất t…</p>
+                  <div class="art-row-tags"><span class="art-chip art-chip-tag">chất-lỏng</span><span class="art-chip art-chip-tag">cây-gỗ</span><span class="art-chip art-chip-tag">pending</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/scp-179-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvnsandbox3.wikidot.com/local--files/zzzzzzzzzzzzzzzzzzzzzzzz/oldman.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/scp-179-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://scpvnsandbox3.wikidot.com/local--files/zzzzzzzzzzzzzzzzzzzzzzzz/oldman.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Giám sát, theo dõi tất cả cá nhân hiện sinh sống tại làng ██████, đồng thời báo cáo bất kỳ tình huống, hiện trạng bất t…</p>
           </div>
           <div class="art-row">
             <div class="art-row-head">
               <a class="art-row-link" href="https://scp-vn.wikidot.com/scp-189-vn" target="_blank" rel="noopener noreferrer">
+                <div class="art-row-top"><span class="art-row-code">SCP-189-VN</span><span class="art-chip">10m</span><span class="art-chip art-chip-score">+15</span></div>
                 <b class="art-row-title">Hiệp Sĩ Bóng Tối</b>
-                <small class="art-row-meta"><i>SCP-189-VN</i> ・ Safe ・ +15</small>
-                <p class="art-row-desc">Các biện pháp hạn chế tiếp cận đã được thiết lập. Nghiên cứu sâu hơn đang được tiến hành.</p>
+                  <div class="art-row-tags"><span class="art-oc-badge oc-safe">Safe</span><span class="art-chip art-chip-tag">biểu-diễn</span><span class="art-chip art-chip-tag">kỳ-ảo</span><span class="art-chip art-chip-tag">linh-hồn</span></div>
               </a>
-              <a class="art-row-thumb-link" href="https://scp-vn.wikidot.com/scp-189-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://khoaigarret.wikidot.com/local--files/chooseme/roinuoc.JPG" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></a>
+              <a class="art-row-thumb-wrap" href="https://scp-vn.wikidot.com/scp-189-vn" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"><img class="art-row-thumb" src="https://khoaigarret.wikidot.com/local--files/chooseme/roinuoc.JPG" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
             </div>
+            <p class="art-row-desc">Các biện pháp hạn chế tiếp cận đã được thiết lập. Nghiên cứu sâu hơn đang được tiến hành.</p>
           </div>
         </div>
         <nav id="search-pagination" class="search-pagination" aria-label="Pagination"></nav>
