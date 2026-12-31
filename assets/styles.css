@@ -26,6 +26,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 va
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; color: inherit; border-radius: 0; }
 img { max-width: 100%; height: auto; }
+video { max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
@@ -48,7 +49,7 @@ img { max-width: 100%; height: auto; }
 }
 
 /* Typography (2 families, 6 sizes: 34/25, 24/21, 18/17, 16, 14, 13) */
-.page-h1, .discover-title, .hero-title { margin: 28px 0 14px; color: var(--ink); font: 700 34px/1.35 var(--font-serif); }
+.page-h1, .discover-title, .hero-title { margin: 32px 0 14px; color: var(--ink); font: 700 34px/1.35 var(--font-serif); }
 .section-title-lg, h2 { margin: 0 0 12px; color: var(--ink); font: 700 24px/1.4 var(--font-serif); }
 h3 { margin: 0 0 8px; color: var(--ink); font: 700 18px/1.45 var(--font-serif); }
 .hero-lede, .lede { margin: 0 0 14px; color: var(--ink-soft); font-size: 16px; line-height: 1.7; }
@@ -299,7 +300,25 @@ h3 { margin: 0 0 8px; color: var(--ink); font: 700 18px/1.45 var(--font-serif); 
 .links-grid, .guide-strip-grid, .grid-2, .feature-grid, .feature-shot-grid, .plan-bento-grid, .media-showcase-grid { display: grid; gap: 12px; }
 @media (min-width: 680px) { .links-grid, .guide-strip-grid, .grid-2, .plan-bento-grid, .media-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .feature-grid, .feature-shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .feature-shot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.link-card, .guide-strip-card, .card, .feature-card, .plan-card, .links-submit-box, .links-app-showcase { padding: 16px; border: 1px solid var(--line); background: var(--sheet); }
+.link-card, .guide-strip-card, .card, .card-invert, .feature-card, .plan-card, .links-submit-box, .links-app-showcase { padding: 16px; border: 1px solid var(--line); background: var(--sheet); }
+.card-invert { border-color: var(--ink); }
+.card-invert a, .home-text-link { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ft-list { margin: 0; padding-left: 1.25em; }
+.ft-list li + li { margin-top: 6px; }
+.release-showcase { margin-top: 8px; }
+.released-section { margin-top: 36px; }
+.media-showcase-grid { margin-top: 16px; }
+.press-figure { margin: 0; padding: 12px; border: 1px solid var(--line); background: var(--sheet); }
+.press-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.tour-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--navy); object-fit: contain; }
+.plan-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.plan-card-head h3 { margin: 0; }
+.plan-badge { padding: 2px 8px; border: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.plan-card-premium { border-color: var(--ink); }
+.plan-card-premium .plan-badge { border-color: var(--accent); color: var(--accent); }
+.plan-chips { margin: 0 0 12px; padding-left: 1.25em; font-size: 14px; color: var(--ink); }
+.plan-chips li + li { margin-top: 4px; }
+.share-bento-card { margin-top: 12px; }
 .link-card { display: grid; gap: 4px; color: var(--ink); }
 .link-card h3 { color: var(--accent); }
 .link-card p, .guide-strip-card span, .card p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
@@ -394,7 +413,7 @@ article.prose p { margin: 8px 0; color: var(--ink-soft); }
   .site-wordmark { font-size: 27px; }
   .terminal-header nav.nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
   .terminal-header nav.nav a { font-size: 14px; padding: 0 2px; }
-  .page-h1, .discover-title, .hero-title { font-size: 25px; margin: 18px 0 10px; }
+  .page-h1, .discover-title, .hero-title { font-size: 25px; margin: 20px 0 10px; }
   .section-title-lg, h2 { font-size: 21px; }
   .home-sec, .fresh-feed-section { margin-top: 30px; }
   .mood { grid-template-columns: repeat(2, minmax(0, 1fr)); }

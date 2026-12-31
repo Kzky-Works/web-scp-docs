@@ -131,6 +131,29 @@ class DiscoveryCatalogTests(unittest.TestCase):
 
         self.assertEqual([a["id"] for a in catalog["articles"]], ["scp-cn-2000"])
 
+    def test_catalog_unescapes_html_entities_in_titles(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            branch_dir = Path(directory)
+            (branch_dir / "manifest_scp-jp.json").write_text(
+                json.dumps({
+                    "generatedAt": "2026-12-31T00:00:00Z",
+                    "entries": [
+                        {
+                            "i": "scp-1234-jp",
+                            "t": "廃村:37 - 捜記&quot;美しきを見よ&quot; &amp; &#39;記録&#39;",
+                            "u": "https://scp-jp.wikidot.com/scp-1234-jp",
+                        },
+                    ],
+                    "metadata": {
+                        "scp-1234-jp": {"os": 50, "cc": 2000, "g": ["safe", "jp"]},
+                    },
+                }),
+                encoding="utf-8",
+            )
+            catalog = subject.build_catalog(branch_dir, locale="ja")
+
+        self.assertEqual(catalog["articles"][0]["title"], '廃村:37 - 捜記"美しきを見よ" & \'記録\'')
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -154,7 +154,7 @@ def install(g):
           </div>
           <div class="media-showcase-grid">
             <figure class="press-figure">
-              <video class="tour-video" controls playsinline preload="metadata" poster="press/scp-docs-new-in-6-2-0.png">
+              <video class="tour-video" controls playsinline preload="metadata" poster="{f(g['screenshot_path'](lang, 'home'))}">
                 <source src="press/scp-docs-6-2-0-tour.mp4" type="video/mp4" />
               </video>
               <figcaption>{f(h['tour_caption'])}</figcaption>
@@ -305,14 +305,29 @@ def install(g):
                 f'<figure class="screen-frame"><img src="{g["screenshot_path"](lang, kind)}" alt="SCP docs · {f(cap)}" width="600" height="1304" loading="lazy" /><figcaption>{f(cap)}</figcaption></figure>'
                 for kind, cap in zip(kinds, captions)
             )
-            feature_showcase = media_showcase.replace(
-                '<h2 id="whats-new-title"', '<h1 id="whats-new-title"', 1
-            ).replace(
-                f"{f(h['whats_new_title'])}</h2>", f"{f(h['whats_new_title'])}</h1>", 1
-            )
+            features_h1 = {
+                "ja": "SCP docs の iOS アプリ",
+                "en": "SCP docs iOS App",
+                "fr": "Application iOS SCP docs",
+                "ru": "Приложение SCP docs для iOS",
+                "ko": "SCP docs iOS 앱",
+                "es": "App iOS de SCP docs",
+                "pl": "Aplikacja SCP docs na iOS",
+                "cs": "Aplikace SCP docs pro iOS",
+                "de": "SCP docs iOS-App",
+                "it": "App iOS SCP docs",
+                "pt-BR": "App SCP docs para iOS",
+                "th": "แอป iOS SCP docs",
+                "vi": "Ứng dụng iOS SCP docs",
+                "zh-Hans": "SCP docs iOS 应用",
+                "zh-Hant": "SCP docs iOS 應用程式",
+                "tr": "SCP docs iOS Uygulaması",
+                "id": "Aplikasi iOS SCP docs",
+            }.get(lang, "SCP docs iOS App")
             g["FEATURES"][lang]["body"] = (
                 '<main class="main-pad">'
-                + feature_showcase
+                + f'<h1 class="page-h1">{f(features_h1)}</h1>'
+                + media_showcase
                 + mid_ad
                 + current
                 + f'<section style="margin-top:40px;"><p class="section-label">6.2.0 Screens · Home / Reader / Dossier / Search</p><div class="feature-shot-grid">{screens}</div></section>'

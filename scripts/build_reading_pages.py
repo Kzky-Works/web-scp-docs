@@ -11,13 +11,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from html import escape
 from pathlib import Path
 from typing import Any
 
 from fresh_feed_ui import _explainer_links_html
 from guides_pages import guide_promo_strip
-from reading_ssr import _format_detail
+from reading_ssr import _format_reading_time
 from scp_link_index import scp_page_href
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -150,13 +151,28 @@ def _render_shelf_html(
         )
         explainer_html = _explainer_links_html(article, locale)
         explainer_line = f"\n                {explainer_html}" if explainer_html else ""
+        is_scp = bool(re.match(r"^scp-(?:[a-z]{2,3}-)?\d+(?:-[a-z0-9]+)*$", aid, re.I))
+        kind_labels = ui.get("kind_labels") or {}
+        code_label = aid.upper() if is_scp else str(kind_labels.get(article.get("kindKey")) or article.get("kind") or "Tale")
+        meta_parts: list[str] = []
+        if article.get("objectClass"):
+            meta_parts.append(str(article["objectClass"]).capitalize())
+        chars = int(article.get("characters") or 0)
+        if chars:
+            est = _format_reading_time(chars, locale, ui)
+            if est:
+                meta_parts.append(est)
+        score = int(article.get("score") or 0)
+        if score != 0 or article.get("kind") != "Canon":
+            meta_parts.append(f"{'+' if score > 0 else ''}{score}")
+        meta_tail = f" ・ {f(' ・ '.join(meta_parts))}" if meta_parts else ""
         rows.append(
-            f"""            <li class="reading-list-article">
-              <span class="reading-list-number">{idx:02d}</span>
-              <div>
-                <p class="reading-list-file">{f(aid)}</p>
-                <h4><a href="{f(str(article['url']))}" target="_blank" rel="noopener noreferrer">{f(str(article['title']))}</a></h4>
-                <p class="reading-list-meta">{f(_format_detail(article, locale, ui))}</p>{reason_html}{scp_link_html}{explainer_line}
+            f"""            <li class="reading-list-article art-row">
+              <div class="art-row-main">
+                <a class="art-row-link" href="{f(str(article['url']))}" target="_blank" rel="noopener noreferrer">
+                  <b class="art-row-title">{f(str(article['title']))}</b>
+                  <small class="art-row-meta"><i>{f(code_label)}</i>{meta_tail}</small>
+                </a>{reason_html}{scp_link_html}{explainer_line}
               </div>
             </li>"""
         )
@@ -247,11 +263,8 @@ def _render_shelf_html(
         <a class="btn-outline" href="{rec_href}">{f(quiz_lbl)}</a>
       </div>
 
-      <section class="reading-list-panel" aria-labelledby="shelf-list-heading" style="margin-top:20px;">
-        <div class="reading-list-header">
-          <h2 id="shelf-list-heading">{f(str(theme['title']))}</h2>
-          <p class="reading-list-count">{len(resolved):,} {f(ui['article_word'])}</p>
-        </div>
+      <section class="reading-list-panel" aria-label="{f(str(theme['title']), quote=True)}" style="margin-top:20px;">
+        <p class="reading-list-count" style="margin:0 0 8px;">{len(resolved):,} {f(ui['article_word'])}</p>
         <ol class="reading-list-articles art-rows">
 {chr(10).join(rows)}
         </ol>

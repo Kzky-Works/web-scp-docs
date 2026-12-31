@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import html
 import json
 from pathlib import Path
 from typing import Any
@@ -363,7 +364,7 @@ def load_candidates(branch_dir: Path, *, locale: str = "ja") -> tuple[list[dict[
         metadata = payload.get("metadata", {})
         for entry in payload.get("entries", []):
             article_id = str(entry.get("i", "")).lower()
-            title = str(entry.get("t", "")).strip()
+            title = html.unescape(str(entry.get("t", ""))).strip()
             url = str(entry.get("u", "")).strip()
             if url.startswith("http://"):
                 url = "https://" + url.removeprefix("http://")

@@ -357,7 +357,7 @@ def header(page: str, active_lang: str, brand_line: str, title: str, depth: str 
     menu_aria = "メニュー" if active_lang == "ja" else "Menu"
     hidden_h1 = (
         f'\n          <h1 class="visually-hidden">{title}</h1>'
-        if page not in {"index", "features", "support", "discover", "reading", "recommend", "links", "guide-classes", "guide-glossary", "guide-goi", "scp", "reading-shelf"}
+        if page not in {"index", "features", "support", "privacy", "discover", "reading", "recommend", "links", "guide-classes", "guide-glossary", "guide-goi", "scp", "reading-shelf"}
         else ""
     )
     drawer_links = (
@@ -3121,10 +3121,11 @@ def support_body(data: dict[str, object], lang: str) -> str:
         else ""
     )
     return f"""
-    <main class="main-pad layout" style="padding-top:12px;">
+    <main class="main-pad layout">
+      <h1 class="page-h1">{escape(str(data["heading"]))}</h1>
       <section aria-labelledby="contact-title">
         <p class="section-label">Contact</p>
-        <h1 id="contact-title" class="section-title-lg">{data["contact_title"]}</h1>
+        <h2 id="contact-title" class="section-title-lg">{data["contact_title"]}</h2>
         <div class="card-invert">
           <p class="lede" style="margin-top:0;">{data["contact_copy"]}</p>
           <p style="margin-bottom:0;">
