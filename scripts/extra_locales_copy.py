@@ -1,7 +1,7 @@
 """Localized Features metadata, Terms of Use, and Rating & Safety copy for the 10 added locales."""
 from __future__ import annotations
 
-CONTACT_EMAIL = "scpdocs_admin@proton.me"
+CONTACT_EMAIL = "scpdocs@nutsworks.link"
 X_URL = "https://x.com/SCPdocs"
 CC_LINK = '<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA 3.0</a>'
 CONTACT_HTML = f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a><br /><a href="{X_URL}" target="_blank" rel="noopener noreferrer">X: @SCPdocs</a>'

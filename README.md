@@ -154,7 +154,7 @@ GitHub **Settings → Pages → Build and deployment → Source**: **GitHub Acti
 
 ## 連絡先の変更
 
-`scpdocs_admin@proton.me` または `@SCPdocs` を変えるときは、各 HTML のフッターと `support.html` を置換後、`git push`。
+`scpdocs@nutsworks.link` または `@SCPdocs` を変えるときは、各 HTML のフッターと `support.html` を置換後、`git push`。
 
 ## 6.2.0 紹介文・英語版記事検索・メディア刷新（2026-12-06）
 

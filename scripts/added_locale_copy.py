@@ -1,6 +1,6 @@
 """Copy for the locales added with the SCP Docs 5.0.0 release."""
 
-EMAIL = "scpdocs_admin@proton.me"
+EMAIL = "scpdocs@nutsworks.link"
 X_LINK = '<a href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X: @SCPdocs</a>'
 GOOGLE_PRIVACY = '<a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>'
 ADMOB_PRIVACY = '<a href="https://developers.google.com/admob/ios/privacy/play-data-disclosure" rel="noopener noreferrer">Ads &amp; privacy</a>'

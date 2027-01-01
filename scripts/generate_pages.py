@@ -30,7 +30,7 @@ from tools_locale_copy import (
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://scpdocs.link"
 APP_STORE_URL = "https://apps.apple.com/app/scp-docs/id6765882660"
-CONTACT_EMAIL = "scpdocs_admin@proton.me"
+CONTACT_EMAIL = "scpdocs@nutsworks.link"
 X_URL = "https://x.com/SCPdocs"
 COPYRIGHT_HOLDER = "NutsWorks"
 COPYRIGHT_YEAR = 2026

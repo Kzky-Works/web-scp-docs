@@ -352,7 +352,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <p>「このSCPの考察記事（note・個人ブログ・解説動画など）がとてもわかりやすかった！」というリンクがあればぜひ教えてください。内容を確認のうえ、該当SCPの直接解説リンクとして順次追加します。</p>
         <div class="links-submit-actions">
           <a class="links-submit-btn links-submit-btn-primary" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">X (@SCPdocs) で推薦する ↗</a>
-          <a class="links-submit-btn" href="mailto:scpdocs_admin@proton.me?subject=SCP%E8%A7%A3%E8%AA%AC%E3%83%AA%E3%83%B3%E3%82%AF%E6%8E%A8%E8%96%A6">メールで推薦する</a>
+          <a class="links-submit-btn" href="mailto:scpdocs@nutsworks.link?subject=SCP%E8%A7%A3%E8%AA%AC%E3%83%AA%E3%83%B3%E3%82%AF%E6%8E%A8%E8%96%A6">メールで推薦する</a>
         </div>
       </section>
 
@@ -454,7 +454,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <p>Know a thoughtful blog breakdown, deep-dive essay, or clear explainer page for a specific SCP? Send us the link — after review, we add verified direct links straight to that SCP's cards.</p>
         <div class="links-submit-actions">
           <a class="links-submit-btn links-submit-btn-primary" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">Recommend via X (@SCPdocs) ↗</a>
-          <a class="links-submit-btn" href="mailto:scpdocs_admin@proton.me?subject=SCP%20Explainer%20Recommendation">Email a link</a>
+          <a class="links-submit-btn" href="mailto:scpdocs@nutsworks.link?subject=SCP%20Explainer%20Recommendation">Email a link</a>
         </div>
       </section>
 
@@ -600,7 +600,7 @@ def build_links_body(lang: str, *, mid_ad: str, bottom_ad: str) -> str:
         <p>{f(c['sub_p'])}</p>
         <div class="links-submit-actions">
           <a class="links-submit-btn links-submit-btn-primary" href="https://x.com/SCPdocs" target="_blank" rel="noopener noreferrer">{f(c['sub_x'])}</a>
-          <a class="links-submit-btn" href="mailto:scpdocs_admin@proton.me?subject=SCP%20Explainer%20Recommendation">{f(c['sub_mail'])}</a>
+          <a class="links-submit-btn" href="mailto:scpdocs@nutsworks.link?subject=SCP%20Explainer%20Recommendation">{f(c['sub_mail'])}</a>
         </div>
       </section>
 
