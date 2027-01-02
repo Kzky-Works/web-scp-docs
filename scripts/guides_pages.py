@@ -355,22 +355,26 @@ def build_guide_page(page_key: str, lang: str, *, layout_fn, ad_slot_fn) -> str:
         aria_label="広告" if lang == "ja" else "Advertisement",
     )
 
-    extra_ld: list[dict] = [{
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": meta["h1"],
-        "description": meta["description"],
-        "inLanguage": lang,
-        "publisher": {"@type": "Organization", "name": "NutsWorks", "url": "https://scpdocs.link/"},
-        "breadcrumb": {
+    home_canonical = "https://scpdocs.link/index-ja.html" if lang == "ja" else "https://scpdocs.link/"
+    extra_ld: list[dict] = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": meta["h1"],
+            "description": meta["description"],
+            "inLanguage": lang,
+            "publisher": {"@type": "Organization", "name": "NutsWorks", "url": "https://scpdocs.link/"},
+        },
+        {
+            "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "ホーム" if lang == "ja" else "Home", "url": f"https://scpdocs.link/{home}"},
-                {"@type": "ListItem", "position": 2, "name": "テーマで読む" if lang == "ja" else "Collections", "url": f"https://scpdocs.link/{reading}"},
-                {"@type": "ListItem", "position": 3, "name": meta["page_title"], "url": f"https://scpdocs.link/{page_key}{'-ja' if lang == 'ja' else ''}.html"},
+                {"@type": "ListItem", "position": 1, "name": "ホーム" if lang == "ja" else "Home", "item": home_canonical},
+                {"@type": "ListItem", "position": 2, "name": "テーマで読む" if lang == "ja" else "Collections", "item": f"https://scpdocs.link/{reading}"},
+                {"@type": "ListItem", "position": 3, "name": meta["page_title"], "item": f"https://scpdocs.link/{page_key}{'-ja' if lang == 'ja' else ''}.html"},
             ],
         },
-    }]
+    ]
 
     if page_key == "guide-classes":
         primary_cards = []

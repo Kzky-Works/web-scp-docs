@@ -505,9 +505,9 @@ def _render_scp_html(
         "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": home_lbl, "url": f"{BASE_URL}/" if locale == "en" else f"{BASE_URL}/index-{locale}.html"},
-                {"@type": "ListItem", "position": 2, "name": links_lbl, "url": f"{BASE_URL}/links.html" if locale == "en" else f"{BASE_URL}/links-{locale}.html"},
-                {"@type": "ListItem", "position": 3, "name": code, "url": canonical},
+                {"@type": "ListItem", "position": 1, "name": home_lbl, "item": f"{BASE_URL}/" if locale == "en" else f"{BASE_URL}/index-{locale}.html"},
+                {"@type": "ListItem", "position": 2, "name": links_lbl, "item": f"{BASE_URL}/links.html" if locale == "en" else f"{BASE_URL}/links-{locale}.html"},
+                {"@type": "ListItem", "position": 3, "name": code, "item": canonical},
             ],
         },
     }

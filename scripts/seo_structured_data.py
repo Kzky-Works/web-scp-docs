@@ -192,12 +192,12 @@ def build_json_ld(
 
     if not payload:
         return ""
-    if page != "index" and home_url and isinstance(payload, dict) and "@type" in payload:
+    if page != "index" and not page.startswith("guide-") and home_url and isinstance(payload, dict) and "@type" in payload:
         payload["breadcrumb"] = {
             "@type": "BreadcrumbList",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": home_label, "url": home_url},
-                {"@type": "ListItem", "position": 2, "name": page_label or title, "url": url},
+                {"@type": "ListItem", "position": 1, "name": home_label, "item": home_url},
+                {"@type": "ListItem", "position": 2, "name": page_label or title, "item": url},
             ],
         }
     serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

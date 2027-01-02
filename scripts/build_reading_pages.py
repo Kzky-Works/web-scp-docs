@@ -208,9 +208,9 @@ def _render_shelf_html(
         "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": home_lbl, "url": f"{BASE_URL}/" if locale == "en" else f"{BASE_URL}/index-ja.html"},
-                {"@type": "ListItem", "position": 2, "name": reading_lbl, "url": f"{BASE_URL}/reading.html" if locale == "en" else f"{BASE_URL}/reading-ja.html"},
-                {"@type": "ListItem", "position": 3, "name": str(theme["label"]), "url": canonical},
+                {"@type": "ListItem", "position": 1, "name": home_lbl, "item": f"{BASE_URL}/" if locale == "en" else f"{BASE_URL}/index-ja.html"},
+                {"@type": "ListItem", "position": 2, "name": reading_lbl, "item": f"{BASE_URL}/reading.html" if locale == "en" else f"{BASE_URL}/reading-ja.html"},
+                {"@type": "ListItem", "position": 3, "name": str(theme["label"]), "item": canonical},
             ],
         },
     }

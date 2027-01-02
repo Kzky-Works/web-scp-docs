@@ -154,6 +154,48 @@ class SeoTests(unittest.TestCase):
             self.assertIn("https://scpdocs.link/reading/ja/scp-001.html", sm)
             self.assertIn("https://scpdocs.link/reading/en/scp001.html", sm)
             self.assertIn("https://scpdocs.link/scp/ja/scp-173.html", sm)
+            # Check BreadcrumbList on /scp/ and /reading/ uses 'item' (Google Search Console requirement)
+            for sample_html in (scp173_ja, not_scary):
+                for raw_ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', sample_html, re.DOTALL):
+                    doc = json.loads(raw_ld)
+                    bc = doc.get("breadcrumb") if isinstance(doc, dict) else None
+                    if bc and bc.get("@type") == "BreadcrumbList":
+                        for idx, elem in enumerate(bc["itemListElement"], start=1):
+                            self.assertEqual(elem["position"], idx)
+                            self.assertTrue(elem.get("name"))
+                            self.assertTrue(str(elem.get("item", "")).startswith("https://"))
+                            self.assertNotIn("url", elem)
+
+    def test_all_root_breadcrumb_lists_include_valid_item_urls(self) -> None:
+        def collect_breadcrumbs(node: object, out: list[dict]) -> None:
+            if isinstance(node, dict):
+                if node.get("@type") == "BreadcrumbList":
+                    out.append(node)
+                for value in node.values():
+                    collect_breadcrumbs(value, out)
+            elif isinstance(node, list):
+                for item in node:
+                    collect_breadcrumbs(item, out)
+
+        total_breadcrumbs = 0
+        for path in sorted(ROOT.glob("*.html")):
+            html = path.read_text(encoding="utf-8")
+            for raw_ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.DOTALL):
+                parsed = json.loads(raw_ld)
+                bcs: list[dict] = []
+                collect_breadcrumbs(parsed, bcs)
+                for bc in bcs:
+                    total_breadcrumbs += 1
+                    elements = bc.get("itemListElement") or []
+                    self.assertGreaterEqual(len(elements), 2, path.name)
+                    for idx, elem in enumerate(elements, start=1):
+                        with self.subTest(page=path.name, position=idx):
+                            self.assertEqual(elem.get("@type"), "ListItem")
+                            self.assertEqual(elem.get("position"), idx)
+                            self.assertTrue(str(elem.get("name") or "").strip())
+                            self.assertTrue(str(elem.get("item") or "").startswith("https://"))
+                            self.assertNotIn("url", elem)
+        self.assertGreaterEqual(total_breadcrumbs, 100)
 
 
 if __name__ == "__main__":
